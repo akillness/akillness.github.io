@@ -1,8 +1,8 @@
 ---
 title: "PyTorch 2.6 Compiler Internals: TorchDynamo Graph Capture and Inductor Kernel Fusion"
 description: "PyTorch 2.6 컴파일러 실무: TorchDynamo 그래프 캡처와 Inductor 커널 퓨전에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 06:00:04 +0900
-lastmod: 2026-11-29 06:00:04 +0900
+date: 2026-11-29 06:00:38 +0900
+lastmod: 2026-11-29 06:00:38 +0900
 categories: [AI, FRONTIER]
 tags: [pytorch, dynamo, inductor]
 image:
