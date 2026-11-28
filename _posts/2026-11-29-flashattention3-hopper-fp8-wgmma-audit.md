@@ -1,8 +1,8 @@
 ---
 title: "FlashAttention-3 Architecture: Hopper FP8 Asynchronous WGMMA and SRAM Pipelining"
 description: "FlashAttention-3 GPU 연산 최적화: Hopper FP8 비동기 WGMMA와 온칩 SRAM 활용에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 05:27:16 +0900
-lastmod: 2026-11-29 05:27:16 +0900
+date: 2026-11-29 05:30:03 +0900
+lastmod: 2026-11-29 05:30:03 +0900
 categories: [AI, FRONTIER]
 tags: [flashattention, hopper, wgmma]
 image:
