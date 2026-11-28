@@ -1,8 +1,8 @@
 ---
 title: "TGI Architecture: Continuous Batching and SafeTensors Rust Runtime"
 description: "Text Generation Inference(TGI) 실무: 연속적 배치와 Rust 기반 안전 텐서 서빙에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 08:00:03 +0900
-lastmod: 2026-11-29 08:00:03 +0900
+date: 2026-11-29 08:07:02 +0900
+lastmod: 2026-11-29 08:07:02 +0900
 categories: [AI, FRONTIER]
 tags: [tgi, rust, batching]
 image:
