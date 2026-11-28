@@ -1,8 +1,8 @@
 ---
 title: "Hugging Face TRL: GRPO and DPO Reasoning Model Alignment in Practice"
 description: "Hugging Face TRL 정렬 실무: DPO 및 GRPO 기반 추론 모델 강화학습에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 07:00:02 +0900
-lastmod: 2026-11-29 07:00:02 +0900
+date: 2026-11-29 07:03:51 +0900
+lastmod: 2026-11-29 07:03:51 +0900
 categories: [AI, FRONTIER]
 tags: [trl, grpo, alignment]
 image:
