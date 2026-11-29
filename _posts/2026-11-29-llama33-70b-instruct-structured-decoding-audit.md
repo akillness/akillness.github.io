@@ -1,8 +1,8 @@
 ---
 title: "Llama 3.3 70B: 128k Context Management and Strict System Prompt Steerability"
 description: "Llama 3.3 70B 구조화 프롬프팅: 128k 컨텍스트 윈도우와 시스템 프롬프트 제어에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 10:00:03 +0900
-lastmod: 2026-11-29 10:00:03 +0900
+date: 2026-11-29 10:13:38 +0900
+lastmod: 2026-11-29 10:13:38 +0900
 categories: [AI, FRONTIER]
 tags: [llama, prompting, context]
 image:
