@@ -1,8 +1,8 @@
 ---
 title: "Megatron-LM: Tensor-Pipeline 3D Parallelism and Communication Overlap"
 description: "Megatron-LM 텐서 병렬화: 3D 파이프라인 병렬성과 통신 버퍼 오버랩 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 15:00:04 +0900
-lastmod: 2026-11-29 15:00:04 +0900
+date: 2026-11-29 15:18:06 +0900
+lastmod: 2026-11-29 15:18:06 +0900
 categories: [AI, FRONTIER]
 tags: [megatron, tensorparallel, 3d]
 image:
