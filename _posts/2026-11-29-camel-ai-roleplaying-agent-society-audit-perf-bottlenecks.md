@@ -1,8 +1,8 @@
 ---
 title: "Camel-AI Agent Society: Performance Benchmarks & Memory Optimization"
 description: "[엔지니어링 딥다이브] Camel-AI 커뮤니케이션 에이전트: 성능 벤치마크 및 메모리 병목 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 20:24:38 +0900
-lastmod: 2026-11-29 20:24:38 +0900
+date: 2026-11-29 20:30:03 +0900
+lastmod: 2026-11-29 20:30:03 +0900
 categories: [AI, BUILD]
 tags: [camel, roleplaying, agents]
 image:
