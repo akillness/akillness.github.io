@@ -1,8 +1,8 @@
 ---
 title: "Ray Serve Internals: Dynamic Request Multiplexing and Actor Scheduling"
 description: "Ray Serve 동적 요청 다중화: 복합 모델 파이프라인과 액터 기반 배치 스케줄링에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 12:00:04 +0900
-lastmod: 2026-11-29 12:00:04 +0900
+date: 2026-11-29 12:26:04 +0900
+lastmod: 2026-11-29 12:26:04 +0900
 categories: [AI, FRONTIER]
 tags: [ray, serve, actor]
 image:
