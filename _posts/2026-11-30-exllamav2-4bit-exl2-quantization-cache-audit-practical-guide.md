@@ -1,8 +1,8 @@
 ---
 title: "ExLlamaV2: Practical Production Engineering Guide"
 description: "ExLlamaV2 4비트 EXL2 양자화 행렬: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-30 05:00:04 +0900
-lastmod: 2026-11-30 05:00:04 +0900
+date: 2026-11-30 05:23:57 +0900
+lastmod: 2026-11-30 05:23:57 +0900
 categories: [AI, BUILD]
 tags: [exllamav2, exl2, cuda]
 image:
