@@ -1,8 +1,8 @@
 ---
 title: "DeepSpeed ZeRO-3: Parameter Sharding and CPU/NVMe Memory Offloading"
 description: "DeepSpeed ZeRO-3 가중치 분할: CPU·NVMe 오프로딩과 초대형 모델 분산 학습에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 14:00:03 +0900
-lastmod: 2026-11-29 14:00:03 +0900
+date: 2026-11-29 14:10:41 +0900
+lastmod: 2026-11-29 14:10:41 +0900
 categories: [AI, FRONTIER]
 tags: [deepspeed, zero3, offload]
 image:
