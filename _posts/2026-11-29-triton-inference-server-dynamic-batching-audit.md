@@ -1,8 +1,8 @@
 ---
 title: "Triton Inference Server: Dynamic Batching and Multi-Backend Concurrency"
 description: "Triton Inference Server 엔터프라이즈 서빙: 동적 배치와 다중 백엔드 동시 실행에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 13:00:04 +0900
-lastmod: 2026-11-29 13:00:04 +0900
+date: 2026-11-29 13:03:20 +0900
+lastmod: 2026-11-29 13:03:20 +0900
 categories: [AI, FRONTIER]
 tags: [tritonserver, batching, nvidia]
 image:
