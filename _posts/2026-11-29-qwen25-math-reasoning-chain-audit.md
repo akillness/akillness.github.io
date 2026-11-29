@@ -1,8 +1,8 @@
 ---
 title: "Qwen 2.5 Math: Step-by-Step Chain-of-Thought Verification and Formal Proofs"
 description: "Qwen 2.5 Math 수학적 추론 모델: 단계별 사고 사슬(CoT) 검증과 형식 증명 연동에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 09:00:03 +0900
-lastmod: 2026-11-29 09:00:03 +0900
+date: 2026-11-29 09:10:16 +0900
+lastmod: 2026-11-29 09:10:16 +0900
 categories: [AI, FRONTIER]
 tags: [qwen, math, cot]
 image:
