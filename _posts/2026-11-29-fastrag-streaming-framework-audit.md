@@ -1,8 +1,8 @@
 ---
 title: "FastRAG Architecture: Ultra-Low Latency Knowledge Retrieval and Streaming RAG"
 description: "FastRAG 초저지연 지식 검색: 경량 임베딩 모델과 실시간 토큰 스트리밍 RAG에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-29 18:00:04 +0900
-lastmod: 2026-11-29 18:00:04 +0900
+date: 2026-11-29 18:10:00 +0900
+lastmod: 2026-11-29 18:10:00 +0900
 categories: [AI, FRONTIER]
 tags: [fastrag, streaming, retrieval]
 image:
