@@ -1,8 +1,8 @@
 ---
 title: "Milvus 2.4 Architecture: Practical Production Engineering Guide"
 description: "[아키텍처] Milvus 2.4 분산 벡터 데이터베이스의 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-01 07:00:02 +0900
-lastmod: 2026-12-01 07:00:02 +0900
+date: 2026-12-01 07:12:17 +0900
+lastmod: 2026-12-01 07:12:17 +0900
 categories: [AI, ENGINE]
 tags: [milvus, knowhere, disaggregated]
 image:
