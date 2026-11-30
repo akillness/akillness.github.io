@@ -1,8 +1,8 @@
 ---
 title: "Qdrant: Practical Production Engineering Guide"
 description: "Qdrant 세그먼트 스토리지 심층 분석: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-01 05:00:03 +0900
-lastmod: 2026-12-01 05:00:03 +0900
+date: 2026-12-01 05:05:08 +0900
+lastmod: 2026-12-01 05:05:08 +0900
 categories: [AI, BUILD]
 tags: [qdrant, rust, hnsw]
 image:
