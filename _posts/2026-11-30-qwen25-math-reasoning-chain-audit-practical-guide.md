@@ -1,8 +1,8 @@
 ---
 title: "Qwen 2.5 Math: Practical Production Engineering Guide"
 description: "[아키텍처] Qwen 2.5 Math 수학적 추론 모델의 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-30 15:00:07 +0900
-lastmod: 2026-11-30 15:00:07 +0900
+date: 2026-11-30 15:29:41 +0900
+lastmod: 2026-11-30 15:29:41 +0900
 categories: [AI, RESEARCH]
 tags: [qwen, math, cot]
 image:
