@@ -1,8 +1,8 @@
 ---
 title: "Megatron-LM: Practical Production Engineering Guide"
 description: "Megatron-LM 텐서 병렬화: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-30 21:00:03 +0900
-lastmod: 2026-11-30 21:00:03 +0900
+date: 2026-11-30 21:21:01 +0900
+lastmod: 2026-11-30 21:21:01 +0900
 categories: [AI, FRONTIER]
 tags: [megatron, tensorparallel, 3d]
 image:
