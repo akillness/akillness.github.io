@@ -1,8 +1,8 @@
 ---
 title: "Ray Serve Internals: Practical Production Engineering Guide"
 description: "[실무 분석] Ray Serve 동적 요청 다중화 - 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-11-30 18:00:03 +0900
-lastmod: 2026-11-30 18:00:03 +0900
+date: 2026-11-30 18:10:26 +0900
+lastmod: 2026-11-30 18:10:26 +0900
 categories: [AI, RESEARCH]
 tags: [ray, serve, actor]
 image:
