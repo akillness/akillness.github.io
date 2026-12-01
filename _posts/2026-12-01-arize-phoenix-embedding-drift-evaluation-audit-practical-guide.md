@@ -1,8 +1,8 @@
 ---
 title: "Arize Phoenix: Practical Production Engineering Guide"
 description: "[엔지니어링 딥다이브] Arize Phoenix 임베딩 드리프트 탐지: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-01 20:05:23 +0900
-lastmod: 2026-12-01 20:05:23 +0900
+date: 2026-12-01 20:06:39 +0900
+lastmod: 2026-12-01 20:06:39 +0900
 categories: [AI, BUILD]
 tags: [phoenix, umap, drift]
 image:
