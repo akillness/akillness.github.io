@@ -1,8 +1,8 @@
 ---
 title: "LangSmith Production Evaluation: Practical Production Engineering Guide"
 description: "[아키텍처] LangSmith 프로덕션 평가 파이프라인의 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-01 19:03:07 +0900
-lastmod: 2026-12-01 19:03:07 +0900
+date: 2026-12-01 19:05:10 +0900
+lastmod: 2026-12-01 19:05:10 +0900
 categories: [AI, ENGINE]
 tags: [langsmith, evaluation, datasets]
 image:
