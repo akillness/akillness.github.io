@@ -1,8 +1,8 @@
 ---
 title: "Kafka KRaft Architecture: Practical Production Engineering Guide"
 description: "Apache Kafka KRaft 쿼럼 컨트롤러: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-02 21:09:44 +0900
-lastmod: 2026-12-02 21:09:44 +0900
+date: 2026-12-02 21:10:37 +0900
+lastmod: 2026-12-02 21:10:37 +0900
 categories: [AI, BUILD]
 tags: [kafka, kraft, eventstreaming]
 image:
