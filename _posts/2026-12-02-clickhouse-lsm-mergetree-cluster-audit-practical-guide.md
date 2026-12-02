@@ -1,8 +1,8 @@
 ---
 title: "ClickHouse Architecture: Practical Production Engineering Guide"
 description: "[실무 분석] ClickHouse 실시간 집계 파이프라인 - 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-02 10:07:36 +0900
-lastmod: 2026-12-02 10:07:36 +0900
+date: 2026-12-02 10:09:05 +0900
+lastmod: 2026-12-02 10:09:05 +0900
 categories: [AI, RESEARCH]
 tags: [clickhouse, mergetree, sharding]
 image:
