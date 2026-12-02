@@ -1,8 +1,8 @@
 ---
 title: "Karpenter Node Autoscaler: Practical Production Engineering Guide"
 description: "Karpenter 쿠버네티스 노드 오토스케일러: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-02 17:09:21 +0900
-lastmod: 2026-12-02 17:09:21 +0900
+date: 2026-12-02 17:28:24 +0900
+lastmod: 2026-12-02 17:28:24 +0900
 categories: [AI, BUILD]
 tags: [karpenter, kubernetes, autoscaler]
 image:
