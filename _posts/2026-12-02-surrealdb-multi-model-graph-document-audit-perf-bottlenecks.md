@@ -1,8 +1,8 @@
 ---
 title: "SurrealDB Internals: Performance Benchmarks & Memory Optimization"
 description: "[아키텍처] SurrealDB 멀티모델 데이터베이스의 성능 벤치마크 및 메모리 병목 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-02 23:10:28 +0900
-lastmod: 2026-12-02 23:10:28 +0900
+date: 2026-12-02 23:16:32 +0900
+lastmod: 2026-12-02 23:16:32 +0900
 categories: [AI, ENGINE]
 tags: [surrealdb, multimodel, graph]
 image:
