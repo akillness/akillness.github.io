@@ -1,8 +1,8 @@
 ---
 title: "PydanticAI: Practical Production Engineering Guide"
 description: "[엔지니어링 딥다이브] PydanticAI 타입 안전 도구 디스패치: 실무 엔지니어링 가이드 및 프로덕션 도입에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 08:12:01 +0900
-lastmod: 2026-12-03 08:12:01 +0900
+date: 2026-12-03 08:28:48 +0900
+lastmod: 2026-12-03 08:28:48 +0900
 categories: [AI, FRONTIER]
 tags: [pydantic, typesafe, dispatch]
 image:
