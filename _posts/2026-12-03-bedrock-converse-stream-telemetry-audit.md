@@ -1,8 +1,8 @@
 ---
 title: "Amazon Bedrock ConverseStream API: Asynchronous Chunk Ingestion and Latency Metrics"
 description: "Amazon Bedrock ConverseStream API: 비동기 청크 수집과 지연시간 메트릭 모니터링에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 23:44:55 +0900
-lastmod: 2026-12-03 23:44:55 +0900
+date: 2026-12-03 23:53:46 +0900
+lastmod: 2026-12-03 23:53:46 +0900
 categories: [AI, FRONTIER]
 tags: [bedrock, stream, telemetry]
 image:
