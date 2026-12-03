@@ -1,8 +1,8 @@
 ---
 title: "Langfuse SDK Source Audit: Batch Exporters and ClickHouse Distributed Telemetry"
 description: "Langfuse SDK 배치 익스포터: ClickHouse 영속화와 비동기 텔레메트리 큐에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 05:15:15 +0900
-lastmod: 2026-12-04 05:15:15 +0900
+date: 2026-12-04 05:27:01 +0900
+lastmod: 2026-12-04 05:27:01 +0900
 categories: [AI, BUILD]
 tags: [langfuse, clickhouse, exporter]
 image:
