@@ -1,8 +1,8 @@
 ---
 title: "gRPC Source Audit: Protobuf vs FlatBuffers Zero-Copy Serialization Pipelines"
 description: "gRPC 직렬화 성능 튜닝: Protobuf vs FlatBuffers 제로카피 역직렬화 벤치마크에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 14:12:35 +0900
-lastmod: 2026-12-03 14:12:35 +0900
+date: 2026-12-03 14:15:34 +0900
+lastmod: 2026-12-03 14:15:34 +0900
 categories: [AI, RESEARCH]
 tags: [grpc, flatbuffers, protobuf]
 image:
