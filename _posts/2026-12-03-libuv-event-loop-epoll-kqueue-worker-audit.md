@@ -1,8 +1,8 @@
 ---
 title: "libuv Source Audit: epoll/kqueue Multi-Platform Event Loops and Worker Pools"
 description: "libuv 이벤트 루프 아키텍처: epoll·kqueue 시스템 추상화와 비동기 스레드 풀에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 16:13:08 +0900
-lastmod: 2026-12-03 16:13:08 +0900
+date: 2026-12-03 16:22:28 +0900
+lastmod: 2026-12-03 16:22:28 +0900
 categories: [AI, FRONTIER]
 tags: [libuv, eventloop, epoll]
 image:
