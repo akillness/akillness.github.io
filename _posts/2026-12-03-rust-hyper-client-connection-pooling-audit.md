@@ -1,8 +1,8 @@
 ---
 title: "Hyper Source Audit: High-Performance HTTP/2 Socket Multiplexing and Connection Pools"
 description: "Rust Hyper 커넥션 풀링: HTTP/1.1 파이프라이닝과 HTTP/2 다중화 소켓 런타임에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 13:12:22 +0900
-lastmod: 2026-12-03 13:12:22 +0900
+date: 2026-12-03 13:12:34 +0900
+lastmod: 2026-12-03 13:12:34 +0900
 categories: [AI, BUILD]
 tags: [hyper, rust, http2]
 image:
