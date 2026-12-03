@@ -1,8 +1,8 @@
 ---
 title: "Guidance Source Audit: Interleaved Program Control Flow and Token Generation"
 description: "Guidance 인터리브 생성 문법: 프로그래밍 제어문과 LLM 생성 토큰의 결합 실행에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 21:12:05 +0900
-lastmod: 2026-12-03 21:12:05 +0900
+date: 2026-12-03 21:14:20 +0900
+lastmod: 2026-12-03 21:14:20 +0900
 categories: [AI, FRONTIER]
 tags: [guidance, grammar, generation]
 image:
