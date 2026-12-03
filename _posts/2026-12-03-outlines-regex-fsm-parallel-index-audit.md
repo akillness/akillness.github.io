@@ -1,8 +1,8 @@
 ---
 title: "Outlines Source Audit: Parallel Finite State Machine Indexes and Real-Time Masking"
 description: "Outlines 정규식 FSM 가속: 병렬 상태 전이 테이블 인덱싱과 실시간 토큰 마스킹에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 22:14:25 +0900
-lastmod: 2026-12-03 22:14:25 +0900
+date: 2026-12-03 22:15:27 +0900
+lastmod: 2026-12-03 22:15:27 +0900
 categories: [AI, FRONTIER]
 tags: [outlines, regex, fsm]
 image:
