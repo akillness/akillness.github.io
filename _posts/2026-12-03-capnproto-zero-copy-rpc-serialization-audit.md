@@ -1,8 +1,8 @@
 ---
 title: "Cap'n Proto Source Audit: Zero-Copy Serialization and Time-Travel RPC Architectures"
 description: "Cap'n Proto 제로카피 RPC 프로토콜: 메모리 레이아웃 직통 전송과 시간 순회 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 15:12:50 +0900
-lastmod: 2026-12-03 15:12:50 +0900
+date: 2026-12-03 15:18:48 +0900
+lastmod: 2026-12-03 15:18:48 +0900
 categories: [AI, ENGINE]
 tags: [capnproto, zerocopy, rpc]
 image:
