@@ -1,8 +1,8 @@
 ---
 title: "Instructor Source Audit: AfterValidator Handlers and Automated Prompt Error Feedback"
 description: "Instructor 사후 검증기(AfterValidator): Pydantic 필드 검증과 자동 오류 피드백 루프에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-03 23:14:42 +0900
-lastmod: 2026-12-03 23:14:42 +0900
+date: 2026-12-03 23:20:17 +0900
+lastmod: 2026-12-03 23:20:17 +0900
 categories: [AI, FRONTIER]
 tags: [instructor, aftervalidator, pydantic]
 image:
