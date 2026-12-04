@@ -1,8 +1,8 @@
 ---
 title: "Polars Plugin System: Compiling Custom Rust Expressions for Zero-Cost Evaluation"
 description: "Polars Rust 플러그인 시스템: 사용자 정의 표현식 컴파일과 제로 오버헤드 함수 바인딩에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 22:17:28 +0900
-lastmod: 2026-12-04 22:17:28 +0900
+date: 2026-12-04 22:19:19 +0900
+lastmod: 2026-12-04 22:19:19 +0900
 categories: [AI, ENGINE]
 tags: [polars, plugins, rustexpressions]
 image:
