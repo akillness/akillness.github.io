@@ -1,8 +1,8 @@
 ---
 title: "Vector Timber Source Audit: Topology Routers and High-Throughput Log Transformation"
 description: "Vector 텔레메트리 파이프라인: Rust 기반 토폴로지 라우터와 고성능 로그 압축에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 23:17:43 +0900
-lastmod: 2026-12-04 23:17:43 +0900
+date: 2026-12-04 23:22:12 +0900
+lastmod: 2026-12-04 23:22:12 +0900
 categories: [AI, ENGINE]
 tags: [vector, timber, telemetry]
 image:
