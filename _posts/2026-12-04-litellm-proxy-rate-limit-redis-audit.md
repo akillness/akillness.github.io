@@ -1,8 +1,8 @@
 ---
 title: "LiteLLM Proxy Source Audit: Distributed Token Bucket Rate Limiting with Redis"
 description: "LiteLLM 프록시 분산 속도 제한: Redis 토큰 버킷과 TPM/RPM 글로벌 쓰로틀링에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 14:16:29 +0900
-lastmod: 2026-12-04 14:16:29 +0900
+date: 2026-12-04 14:25:23 +0900
+lastmod: 2026-12-04 14:25:23 +0900
 categories: [AI, RESEARCH]
 tags: [litellm, redis, ratelimit]
 image:
