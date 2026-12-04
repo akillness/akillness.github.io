@@ -1,8 +1,8 @@
 ---
 title: "DeepEval Source Audit: Adversarial Testset Synthesis and Redteaming Pipelines"
 description: "DeepEval 적대적 테스트셋 합성기: 취약점 주입과 레드팀 자동화 파이프라인에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 11:15:47 +0900
-lastmod: 2026-12-04 11:15:47 +0900
+date: 2026-12-04 11:16:33 +0900
+lastmod: 2026-12-04 11:16:33 +0900
 categories: [AI, RESEARCH]
 tags: [deepeval, adversarial, redteam]
 image:
