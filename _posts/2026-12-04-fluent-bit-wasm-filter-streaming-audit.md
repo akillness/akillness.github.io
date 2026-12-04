@@ -1,8 +1,8 @@
 ---
 title: "Fluent Bit Source Audit: WebAssembly Filter Plugins and Low-Latency Stream Parsing"
 description: "Fluent Bit Wasm 필터: C/Rust 컴파일 바이트코드 기반 초저지연 로그 파싱에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 23:47:53 +0900
-lastmod: 2026-12-04 23:47:53 +0900
+date: 2026-12-04 23:55:02 +0900
+lastmod: 2026-12-04 23:55:02 +0900
 categories: [AI, ENGINE]
 tags: [fluentbit, wasm, logging]
 image:
