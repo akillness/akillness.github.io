@@ -1,8 +1,8 @@
 ---
 title: "NeMo Guardrails Source Audit: Input Moderation Rails and Policy Interception"
 description: "NeMo Guardrails 입력 레일: 유해 프롬프트 감지와 정책 위반 인터셉션에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 13:16:14 +0900
-lastmod: 2026-12-04 13:16:14 +0900
+date: 2026-12-04 13:22:19 +0900
+lastmod: 2026-12-04 13:22:19 +0900
 categories: [AI, BUILD]
 tags: [nemoguardrails, inputrails, moderation]
 image:
