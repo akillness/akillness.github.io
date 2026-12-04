@@ -1,8 +1,8 @@
 ---
 title: "DuckDB Spatial Extension Source Audit: WKB Geometry Indexing and Parquet Geo Queries"
 description: "DuckDB 공간 데이터 확장(Spatial): WKB 형상 인덱싱과 대용량 지리 정보 쿼리에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 21:16:32 +0900
-lastmod: 2026-12-04 21:16:32 +0900
+date: 2026-12-04 21:17:23 +0900
+lastmod: 2026-12-04 21:17:23 +0900
 categories: [AI, ENGINE]
 tags: [duckdb, spatial, gis]
 image:
