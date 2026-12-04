@@ -1,8 +1,8 @@
 ---
 title: "Apache Flink CDC Source Audit: Real-Time MySQL Transaction Log Ingestion with Debezium"
 description: "Apache Flink CDC 스트리밍: Debezium 기반 MySQL 트랜잭션 로그 실시간 인덱싱에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 07:35:54 +0900
-lastmod: 2026-12-05 07:35:54 +0900
+date: 2026-12-05 07:49:14 +0900
+lastmod: 2026-12-05 07:49:14 +0900
 categories: [AI, FRONTIER]
 tags: [flink, cdc, debezium]
 image:
