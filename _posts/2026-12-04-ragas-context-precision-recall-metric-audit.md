@@ -1,8 +1,8 @@
 ---
 title: "Ragas Source Audit: Context Precision and Context Recall Evaluation Metrics"
 description: "Ragas 검색 컨텍스트 정밀도·재현율: LLM 기반 자동 평가 메트릭 수식 유도에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 10:13:19 +0900
-lastmod: 2026-12-04 10:13:19 +0900
+date: 2026-12-04 10:15:35 +0900
+lastmod: 2026-12-04 10:15:35 +0900
 categories: [AI, RESEARCH]
 tags: [ragas, precision, recall]
 image:
