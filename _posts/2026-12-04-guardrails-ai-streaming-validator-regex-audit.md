@@ -1,8 +1,8 @@
 ---
 title: "Guardrails AI Source Audit: Streaming Validators and Token Chunk Regex Masking"
 description: "Guardrails AI 스트리밍 유효성 검증: 토큰 청크별 정규식 검사와 온더플라이 마스킹에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 12:16:00 +0900
-lastmod: 2026-12-04 12:16:00 +0900
+date: 2026-12-04 12:19:27 +0900
+lastmod: 2026-12-04 12:19:27 +0900
 categories: [AI, ENGINE]
 tags: [guardrails, streaming, regex]
 image:
