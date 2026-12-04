@@ -1,8 +1,8 @@
 ---
 title: "Portkey AI Gateway Source Audit: Retry Budgets and Semantic Cache Availability"
 description: "Portkey AI 게이트웨이 신뢰성 설계: 재시도 예산(Retry Budget)과 캐시 가용성에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-04 15:17:01 +0900
-lastmod: 2026-12-04 15:17:01 +0900
+date: 2026-12-04 15:28:23 +0900
+lastmod: 2026-12-04 15:28:23 +0900
 categories: [AI, ENGINE]
 tags: [portkey, retry, gateway]
 image:
