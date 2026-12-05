@@ -1,8 +1,8 @@
 ---
 title: "Haystack Source Audit: Component Routers and Conditional Asynchronous Dataflows"
 description: "Haystack 컴포넌트 라우터 파이프라인: 비동기 데이터플로우와 조건부 브랜치 실행에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 07:30:36 +0900
-lastmod: 2026-12-06 07:30:36 +0900
+date: 2026-12-06 07:56:35 +0900
+lastmod: 2026-12-06 07:56:35 +0900
 categories: [AI, FRONTIER]
 tags: [haystack, router, pipeline]
 image:
