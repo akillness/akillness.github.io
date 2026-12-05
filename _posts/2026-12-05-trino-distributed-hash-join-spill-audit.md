@@ -1,8 +1,8 @@
 ---
 title: "Trino Source Audit: Distributed Hash Joins and Memory Spilling Optimizations"
 description: "Trino 분산 해시 조인: 메모리 초과 시 디스크 스필링(Disk Spilling)과 파티셔닝에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 13:46:38 +0900
-lastmod: 2026-12-05 13:46:38 +0900
+date: 2026-12-05 14:27:17 +0900
+lastmod: 2026-12-05 14:27:17 +0900
 categories: [AI, FRONTIER]
 tags: [trino, hashjoin, spilling]
 image:
