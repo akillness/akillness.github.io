@@ -1,8 +1,8 @@
 ---
 title: "Apache Kafka Source Audit: Tiered Storage Remote Log Segment Managers (RLMM)"
 description: "Apache Kafka 계층형 스토리지: 원격 로그 관리자(RLMM)와 오브젝트 스토리지 오프로드에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 16:35:16 +0900
-lastmod: 2026-12-05 16:35:16 +0900
+date: 2026-12-05 18:22:27 +0900
+lastmod: 2026-12-05 18:22:27 +0900
 categories: [AI, FRONTIER]
 tags: [kafka, tieredstorage, rlmm]
 image:
