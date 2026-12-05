@@ -1,8 +1,8 @@
 ---
 title: "Materialize Source Audit: Timely Dataflow Engines and Incremental View Maintenance"
 description: "Materialize 실시간 SQL 엔진: Timely Dataflow 기반 점증적 뷰 계산 아키텍처에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 18:17:32 +0900
-lastmod: 2026-12-05 18:17:32 +0900
+date: 2026-12-05 19:16:18 +0900
+lastmod: 2026-12-05 19:16:18 +0900
 categories: [AI, FRONTIER]
 tags: [materialize, timelydataflow, incrementalsql]
 image:
