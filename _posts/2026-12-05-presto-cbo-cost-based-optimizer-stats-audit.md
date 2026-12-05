@@ -1,8 +1,8 @@
 ---
 title: "Presto CBO Source Audit: Cost-Based Optimizers and Join Order Re-Ordering"
 description: "Presto CBO 비용 기반 최적화기: 통계 수집과 분산 조인 순서 재정렬 알고리즘에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 13:08:32 +0900
-lastmod: 2026-12-05 13:08:32 +0900
+date: 2026-12-05 13:47:54 +0900
+lastmod: 2026-12-05 13:47:54 +0900
 categories: [AI, FRONTIER]
 tags: [presto, cbo, optimizer]
 image:
