@@ -1,8 +1,8 @@
 ---
 title: "Syft Source Audit: Software Bill of Materials (SBOM) Generation and CycloneDX Catalogs"
 description: "Syft SBOM 소프트웨어 명세서: CycloneDX 패키지 종속성 트리 카탈로그 스캐너에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 20:14:09 +0900
-lastmod: 2026-12-05 20:14:09 +0900
+date: 2026-12-05 21:19:39 +0900
+lastmod: 2026-12-05 21:19:39 +0900
 categories: [AI, FRONTIER]
 tags: [syft, sbom, cyclonedx]
 image:
