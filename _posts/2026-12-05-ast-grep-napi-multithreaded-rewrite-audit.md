@@ -1,8 +1,8 @@
 ---
 title: "ast-grep Source Audit: Multi-Threaded AST Traversal and NAPI Code Rewriting in Rust"
 description: "ast-grep 고성능 코드 재작성: Rust NAPI 바인딩과 대규모 코드베이스 멀티스레드 탐색에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 20:03:24 +0900
-lastmod: 2026-12-05 20:03:24 +0900
+date: 2026-12-05 21:04:32 +0900
+lastmod: 2026-12-05 21:04:32 +0900
 categories: [AI, FRONTIER]
 tags: [astgrep, rust, napi]
 image:
