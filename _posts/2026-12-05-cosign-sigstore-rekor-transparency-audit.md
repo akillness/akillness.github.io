@@ -1,8 +1,8 @@
 ---
 title: "Cosign Sigstore Source Audit: Rekor Transparency Logs and Keyless Cryptographic Signing"
 description: "Cosign Sigstore 소프트웨어 서명: Rekor 투명성 로그와 OIDC 기반 키리스(Keyless) 서명에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 20:05:27 +0900
-lastmod: 2026-12-05 20:05:27 +0900
+date: 2026-12-05 21:08:03 +0900
+lastmod: 2026-12-05 21:08:03 +0900
 categories: [AI, FRONTIER]
 tags: [cosign, sigstore, rekor]
 image:
