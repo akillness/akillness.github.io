@@ -1,8 +1,8 @@
 ---
 title: "gVisor Sentry Source Audit: Userspace Virtual File Systems and Process Isolation"
 description: "gVisor Sentry 유저스페이스 커널: 가상 파일시스템(VFS)과 프로세스 격리 샌드박스에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 22:42:10 +0900
-lastmod: 2026-12-05 22:42:10 +0900
+date: 2026-12-05 23:57:24 +0900
+lastmod: 2026-12-05 23:57:24 +0900
 categories: [AI, FRONTIER]
 tags: [gvisor, sentry, vfs]
 image:
