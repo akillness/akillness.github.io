@@ -1,8 +1,8 @@
 ---
 title: "Tetragon Source Audit: Real-Time Process Tracing and Kernel-Level Security Enforcement"
 description: "Tetragon eBPF 프로세스 관측성: 네임스페이스 트레이싱과 커널 레벨 악성 행위 실시간 차단에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 21:12:48 +0900
-lastmod: 2026-12-05 21:12:48 +0900
+date: 2026-12-05 22:29:52 +0900
+lastmod: 2026-12-05 22:29:52 +0900
 categories: [AI, FRONTIER]
 tags: [tetragon, ebpf, cilium]
 image:
