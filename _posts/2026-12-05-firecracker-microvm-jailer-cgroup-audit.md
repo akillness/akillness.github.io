@@ -1,8 +1,8 @@
 ---
 title: "Firecracker MicroVM Source Audit: Jailer Process Confinement and cgroups Limits"
 description: "Firecracker 마이크로VM 격리: Jailer 프로세스 구속과 cgroups 기반 vCPU 자원 제한에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 22:13:58 +0900
-lastmod: 2026-12-05 22:13:58 +0900
+date: 2026-12-05 23:31:33 +0900
+lastmod: 2026-12-05 23:31:33 +0900
 categories: [AI, FRONTIER]
 tags: [firecracker, microvm, jailer]
 image:
