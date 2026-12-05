@@ -1,8 +1,8 @@
 ---
 title: "Apache Spark AQE Source Audit: Adaptive Query Execution and Runtime Skew Join Tuning"
 description: "Apache Spark AQE 적응형 쿼리: 런타임 셔플 파티션 병합과 Skew Join 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 10:32:58 +0900
-lastmod: 2026-12-05 10:32:58 +0900
+date: 2026-12-05 11:09:47 +0900
+lastmod: 2026-12-05 11:09:47 +0900
 categories: [AI, FRONTIER]
 tags: [spark, aqe, queryexecution]
 image:
