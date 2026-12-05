@@ -1,8 +1,8 @@
 ---
 title: "Falco Source Audit: eBPF Kernel Probes and Real-Time Syscall Anomaly Detection"
 description: "Falco eBPF 커널 런타임 보안: 시스템 콜 탐침과 이상 징후 실시간 탐지 엔진에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 21:10:17 +0900
-lastmod: 2026-12-05 21:10:17 +0900
+date: 2026-12-05 22:27:20 +0900
+lastmod: 2026-12-05 22:27:20 +0900
 categories: [AI, FRONTIER]
 tags: [falco, ebpf, security]
 image:
