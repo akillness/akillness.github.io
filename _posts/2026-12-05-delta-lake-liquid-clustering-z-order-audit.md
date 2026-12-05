@@ -1,8 +1,8 @@
 ---
 title: "Delta Lake Source Audit: Liquid Clustering Algorithms and Data Skipping Optimization"
 description: "Delta Lake 리퀴드 클러스터링: Z-Order 대체 다차원 파티셔닝과 압축 최적화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 13:44:12 +0900
-lastmod: 2026-12-05 13:44:12 +0900
+date: 2026-12-05 14:24:53 +0900
+lastmod: 2026-12-05 14:24:53 +0900
 categories: [AI, FRONTIER]
 tags: [deltalake, liquidclustering, zorder]
 image:
