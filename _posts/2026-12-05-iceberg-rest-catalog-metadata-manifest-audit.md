@@ -1,8 +1,8 @@
 ---
 title: "Apache Iceberg Source Audit: REST Catalog Specifications and Manifest File Trees"
 description: "Apache Iceberg REST 카탈로그: 매니페스트 파일 트리와 분산 ACID 트랜잭션에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 09:22:19 +0900
-lastmod: 2026-12-05 09:22:19 +0900
+date: 2026-12-05 09:58:16 +0900
+lastmod: 2026-12-05 09:58:16 +0900
 categories: [AI, FRONTIER]
 tags: [iceberg, lakehouse, catalog]
 image:
