@@ -1,8 +1,8 @@
 ---
 title: "RisingWave Source Audit: Streaming Materialized Views and S3 Cloud Persistence"
 description: "RisingWave 스트리밍 데이터베이스: 일관된 머티리얼라이즈드 뷰와 S3 영속성 레이어에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 13:49:07 +0900
-lastmod: 2026-12-05 13:49:07 +0900
+date: 2026-12-05 14:29:51 +0900
+lastmod: 2026-12-05 14:29:51 +0900
 categories: [AI, FRONTIER]
 tags: [risingwave, streamingdb, materializedviews]
 image:
