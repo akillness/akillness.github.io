@@ -1,8 +1,8 @@
 ---
 title: "Semgrep Source Audit: Multi-Language AST Pattern Matching and Security Rule Compilation"
 description: "Semgrep 패턴 매칭 엔진: 다국어 구문 트리 추상화와 보안 취약점 규칙 컴파일에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 21:02:22 +0900
-lastmod: 2026-12-05 21:02:22 +0900
+date: 2026-12-05 22:20:39 +0900
+lastmod: 2026-12-05 22:20:39 +0900
 categories: [AI, FRONTIER]
 tags: [semgrep, ast, security]
 image:
