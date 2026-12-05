@@ -1,8 +1,8 @@
 ---
 title: "tree-sitter Source Audit: Incremental Concrete Syntax Trees and Error Recovery"
 description: "tree-sitter 점증적 구문 분석기: 구체적 구문 트리(CST)와 실시간 문법 에러 복구에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 22:18:30 +0900
-lastmod: 2026-12-05 22:18:30 +0900
+date: 2026-12-05 23:34:00 +0900
+lastmod: 2026-12-05 23:34:00 +0900
 categories: [AI, FRONTIER]
 tags: [treesitter, parser, cst]
 image:
