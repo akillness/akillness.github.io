@@ -1,8 +1,8 @@
 ---
 title: "Wasmtime Source Audit: Fuel Metering Execution Limits and DoS Defense in WebAssembly"
 description: "Wasmtime 연료 계량(Fuel Metering): WebAssembly 실행 사이클 제한과 DoS 공격 방어에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 22:44:25 +0900
-lastmod: 2026-12-05 22:44:25 +0900
+date: 2026-12-05 23:59:46 +0900
+lastmod: 2026-12-05 23:59:46 +0900
 categories: [AI, FRONTIER]
 tags: [wasmtime, fuel, sandboxing]
 image:
