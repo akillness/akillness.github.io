@@ -1,8 +1,8 @@
 ---
 title: "OpenSSF Scorecard Source Audit: Automated Security Probes and Supply Chain Health"
 description: "OpenSSF Scorecard 공급망 감사: 자동화된 보안 체크리스트와 브랜치 보호 정책 검증에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 21:15:02 +0900
-lastmod: 2026-12-05 21:15:02 +0900
+date: 2026-12-05 22:34:40 +0900
+lastmod: 2026-12-05 22:34:40 +0900
 categories: [AI, FRONTIER]
 tags: [openssf, scorecard, security]
 image:
