@@ -1,8 +1,8 @@
 ---
 title: "Kata Shim v2 Source Audit: containerd Integration and MicroVM Lifecycle Management"
 description: "Kata Shim v2 containerd 연동: OCI 런타임 스펙 변환과 마이크로VM 수명주기 관리에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 21:32:29 +0900
-lastmod: 2026-12-05 21:32:29 +0900
+date: 2026-12-05 22:47:31 +0900
+lastmod: 2026-12-05 22:47:31 +0900
 categories: [AI, FRONTIER]
 tags: [kata, containerd, shimv2]
 image:
