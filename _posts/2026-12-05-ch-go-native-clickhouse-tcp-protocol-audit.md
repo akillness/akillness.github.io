@@ -1,8 +1,8 @@
 ---
 title: "ch-go Source Audit: Native ClickHouse TCP Protocol and High-Throughput Encoders"
 description: "ch-go 네이티브 ClickHouse 드라이버: Go 기반 초고속 TCP 프로토콜과 블록 인코딩에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 20:55:14 +0900
-lastmod: 2026-12-05 20:55:14 +0900
+date: 2026-12-05 22:11:42 +0900
+lastmod: 2026-12-05 22:11:42 +0900
 categories: [AI, FRONTIER]
 tags: [chgo, clickhouse, tcp]
 image:
