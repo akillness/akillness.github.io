@@ -1,8 +1,8 @@
 ---
 title: "Arrow ADBC Source Audit: Arrow Database Connectivity and Zero-Copy Query Transfer"
 description: "Apache Arrow ADBC 데이터베이스 커넥터: ODBC/JDBC 대체 열 지향 제로카피 전송에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-05 20:53:06 +0900
-lastmod: 2026-12-05 20:53:06 +0900
+date: 2026-12-05 20:53:20 +0900
+lastmod: 2026-12-05 20:53:20 +0900
 categories: [AI, FRONTIER]
 tags: [arrow, adbc, database]
 image:
