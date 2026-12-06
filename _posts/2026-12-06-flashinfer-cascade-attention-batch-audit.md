@@ -1,8 +1,8 @@
 ---
 title: "FlashInfer Source Audit: Cascade Attention and Shared-Prefix Acceleration Kernels"
 description: "FlashInfer 계층형 어텐션: 공유 프리픽스 트리 가속과 고성능 LLM 배치에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:23:30 +0900
-lastmod: 2026-12-06 21:23:30 +0900
+date: 2026-12-06 23:10:33 +0900
+lastmod: 2026-12-06 23:10:33 +0900
 categories: [AI, FRONTIER]
 tags: [flashinfer, cascade, attention]
 image:
