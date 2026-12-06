@@ -1,8 +1,8 @@
 ---
 title: "TaskWeaver Source Audit: Stateful Python Code Interpretation and Dynamic Plugins"
 description: "TaskWeaver 코드 인터프리터 런타임: 상태 유지형 파이썬 프로세스와 동적 플러그인에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 14:13:18 +0900
-lastmod: 2026-12-06 14:13:18 +0900
+date: 2026-12-06 15:08:26 +0900
+lastmod: 2026-12-06 15:08:26 +0900
 categories: [AI, FRONTIER]
 tags: [taskweaver, python, plugins]
 image:
