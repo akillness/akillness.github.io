@@ -1,8 +1,8 @@
 ---
 title: "Aphrodite Engine Source Audit: Unified Quantization Backends and High-Throughput Serving"
 description: "Aphrodite Engine 서빙 아키텍처: vLLM 호환 런타임과 양자화 백엔드 통합에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 20:01:44 +0900
-lastmod: 2026-12-06 20:01:44 +0900
+date: 2026-12-06 21:09:25 +0900
+lastmod: 2026-12-06 21:09:25 +0900
 categories: [AI, FRONTIER]
 tags: [aphrodite, vllm, quantization]
 image:
