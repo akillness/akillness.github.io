@@ -1,8 +1,8 @@
 ---
 title: "OpenAI Triton Source Audit: On-Chip SRAM Reduction and Memory Coalescing"
 description: "OpenAI Triton 소프트맥스 리덕션: 온칩 SRAM 활용과 메모리 병목 회피 커널에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:19:59 +0900
-lastmod: 2026-12-06 21:19:59 +0900
+date: 2026-12-06 23:06:05 +0900
+lastmod: 2026-12-06 23:06:05 +0900
 categories: [AI, FRONTIER]
 tags: [triton, softmax, reduction]
 image:
