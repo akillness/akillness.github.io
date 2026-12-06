@@ -1,8 +1,8 @@
 ---
 title: "kagent Source Audit: Controller-Runtime Reconcilers and CRD State Synchronization"
 description: "kagent 컨트롤러 런타임: 리컨실레이션 루프와 CRD 상태 머신 아키텍처에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 15:25:49 +0900
-lastmod: 2026-12-06 15:25:49 +0900
+date: 2026-12-06 16:51:43 +0900
+lastmod: 2026-12-06 16:51:43 +0900
 categories: [AI, FRONTIER]
 tags: [kagent, reconciler, crd]
 image:
