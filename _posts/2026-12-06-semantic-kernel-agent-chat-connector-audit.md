@@ -1,8 +1,8 @@
 ---
 title: "Semantic Kernel Source Audit: AgentChat Protocols and Enterprise Context RBAC"
 description: "Semantic Kernel AgentChat 아키텍처: 멀티모달 컨텍스트 관리와 엔터프라이즈 RBAC에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 16:57:28 +0900
-lastmod: 2026-12-06 16:57:28 +0900
+date: 2026-12-06 17:59:53 +0900
+lastmod: 2026-12-06 17:59:53 +0900
 categories: [AI, FRONTIER]
 tags: [semantic-kernel, agentchat, rbac]
 image:
