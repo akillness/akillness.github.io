@@ -1,8 +1,8 @@
 ---
 title: "Browser-Use Source Audit: Multi-Resolution Screenshot Analysis and Coordinate Prediction"
 description: "Browser-Use 비전 플래너 아키텍처: 다중 해상도 스크린샷 분석과 좌표 예측에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 15:30:51 +0900
-lastmod: 2026-12-06 15:30:51 +0900
+date: 2026-12-06 16:53:58 +0900
+lastmod: 2026-12-06 16:53:58 +0900
 categories: [AI, FRONTIER]
 tags: [browser-use, vision, automation]
 image:
