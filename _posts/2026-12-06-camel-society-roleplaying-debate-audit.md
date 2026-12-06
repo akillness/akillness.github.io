@@ -1,8 +1,8 @@
 ---
 title: "Camel-AI Source Audit: Multi-Agent Society Debates and Consensus Protocols"
 description: "Camel-AI 에이전트 사회 디베이트: 다자간 토론 검증과 구조화된 합의 프로토콜에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 18:02:39 +0900
-lastmod: 2026-12-06 18:02:39 +0900
+date: 2026-12-06 19:05:06 +0900
+lastmod: 2026-12-06 19:05:06 +0900
 categories: [AI, FRONTIER]
 tags: [camel, debate, consensus]
 image:
