@@ -1,8 +1,8 @@
 ---
 title: "MLC-LLM Source Audit: Apache TVM Compilation and Client-Side WebGPU Inference"
 description: "MLC-LLM WebGPU 컴파일러: Apache TVM 기반 클라이언트 브라우저 인퍼런스 가속에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 20:06:35 +0900
-lastmod: 2026-12-06 20:06:35 +0900
+date: 2026-12-06 21:13:47 +0900
+lastmod: 2026-12-06 21:13:47 +0900
 categories: [AI, FRONTIER]
 tags: [mlcllm, tvm, webgpu]
 image:
