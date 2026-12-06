@@ -1,8 +1,8 @@
 ---
 title: "Langroid Source Audit: Actor Model Message Passing and Multi-Agent Isolation"
 description: "Langroid 액터 메시지 전달 아키텍처: 다중 에이전트 격리와 협력적 문제 해결에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 10:19:32 +0900
-lastmod: 2026-12-06 10:19:32 +0900
+date: 2026-12-06 11:02:49 +0900
+lastmod: 2026-12-06 11:02:49 +0900
 categories: [AI, FRONTIER]
 tags: [langroid, actor, messaging]
 image:
