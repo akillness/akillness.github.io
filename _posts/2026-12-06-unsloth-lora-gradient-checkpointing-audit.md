@@ -1,8 +1,8 @@
 ---
 title: "Unsloth Source Audit: Gradient Checkpointing and Activation Recomputation"
 description: "Unsloth 그래디언트 체크포인팅: 활성화 텐서 재계산과 GPU VRAM 압축 기법에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:17:55 +0900
-lastmod: 2026-12-06 21:17:55 +0900
+date: 2026-12-06 23:01:35 +0900
+lastmod: 2026-12-06 23:01:35 +0900
 categories: [AI, FRONTIER]
 tags: [unsloth, checkpointing, vram]
 image:
