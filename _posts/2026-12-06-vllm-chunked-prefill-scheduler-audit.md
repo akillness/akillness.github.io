@@ -1,8 +1,8 @@
 ---
 title: "vLLM Source Audit: Chunked Prefill Scheduling and TTFT Latency Minimization"
 description: "vLLM 청크 기반 프리필: 디코딩 간섭 최소화와 극단적 TTFT 레이턴시 단축에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:04:38 +0900
-lastmod: 2026-12-06 21:04:38 +0900
+date: 2026-12-06 21:48:22 +0900
+lastmod: 2026-12-06 21:48:22 +0900
 categories: [AI, FRONTIER]
 tags: [vllm, prefill, scheduling]
 image:
