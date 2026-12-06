@@ -1,8 +1,8 @@
 ---
 title: "AgentOps Source Audit: Agent Session Replays and Tool Calling Event Timelines"
 description: "AgentOps 에이전트 세션 리플레이: 도구 호출 이벤트 타임라인과 비용 감사 파이프라인에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 11:07:21 +0900
-lastmod: 2026-12-06 11:07:21 +0900
+date: 2026-12-06 11:50:15 +0900
+lastmod: 2026-12-06 11:50:15 +0900
 categories: [AI, FRONTIER]
 tags: [agentops, tracing, replay]
 image:
