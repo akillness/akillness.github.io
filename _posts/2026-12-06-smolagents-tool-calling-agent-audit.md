@@ -1,8 +1,8 @@
 ---
 title: "Smolagents Source Audit: ToolCallingAgent Internals and Lightweight Tool Dispatch"
 description: "Smolagents ToolCallingAgent 내부 구조: JSON 스키마 기반 경량 도구 디스패치에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 16:45:36 +0900
-lastmod: 2026-12-06 16:45:36 +0900
+date: 2026-12-06 17:46:59 +0900
+lastmod: 2026-12-06 17:46:59 +0900
 categories: [AI, FRONTIER]
 tags: [smolagents, tools, huggingface]
 image:
