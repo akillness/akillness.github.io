@@ -1,8 +1,8 @@
 ---
 title: "OpenHands Source Audit: Runtime Event Streams and Containerized Action Execution"
 description: "OpenHands 런타임 이벤트 스트림: 원격 액션 실행기와 도커 컨테이너 상태 동기화에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 14:29:30 +0900
-lastmod: 2026-12-06 14:29:30 +0900
+date: 2026-12-06 15:23:34 +0900
+lastmod: 2026-12-06 15:23:34 +0900
 categories: [AI, FRONTIER]
 tags: [openhands, runtime, docker]
 image:
