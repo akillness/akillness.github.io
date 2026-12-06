@@ -1,8 +1,8 @@
 ---
 title: "TensorRT-LLM Source Audit: FP8 KV Cache Quantization and Memory Bandwidth Doubling"
 description: "TensorRT-LLM FP8 KV 캐시 양자화: 메모리 대역폭 2배 확보와 커널 가속에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:53:15 +0900
-lastmod: 2026-12-06 21:53:15 +0900
+date: 2026-12-06 22:39:21 +0900
+lastmod: 2026-12-06 22:39:21 +0900
 categories: [AI, FRONTIER]
 tags: [tensorrt, fp8, kvcache]
 image:
