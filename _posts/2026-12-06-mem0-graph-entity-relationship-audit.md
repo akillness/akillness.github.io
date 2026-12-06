@@ -1,8 +1,8 @@
 ---
 title: "Mem0 Source Audit: Dynamic Entity-Relation Extraction and Graph Persistence"
 description: "Mem0 지식 그래프 엔티티 추출: 동적 관계 추론과 온톨로지 영속화 파이프라인에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:42:56 +0900
-lastmod: 2026-12-06 21:42:56 +0900
+date: 2026-12-06 22:28:18 +0900
+lastmod: 2026-12-06 22:28:18 +0900
 categories: [AI, FRONTIER]
 tags: [mem0, graphrag, entities]
 image:
