@@ -1,8 +1,8 @@
 ---
 title: "SGLang Source Audit: Speculative Decoding with EAGLE Draft Heads and Verification"
 description: "SGLang 투기적 디코딩: EAGLE 드래프트 헤드와 멀티 토큰 검증 가속에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:45:36 +0900
-lastmod: 2026-12-06 21:45:36 +0900
+date: 2026-12-06 22:32:08 +0900
+lastmod: 2026-12-06 22:32:08 +0900
 categories: [AI, FRONTIER]
 tags: [sglang, speculative, eagle]
 image:
