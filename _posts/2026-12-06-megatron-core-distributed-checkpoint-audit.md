@@ -1,8 +1,8 @@
 ---
 title: "Megatron-Core Source Audit: Distributed Asynchronous Checkpointing and State Recovery"
 description: "Megatron-Core 분산 체크포인트: 비동기 I/O 텐서 저장과 초고속 클러스터 복구에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 23:27:11 +0900
-lastmod: 2026-12-06 23:27:11 +0900
+date: 2026-12-06 23:29:57 +0900
+lastmod: 2026-12-06 23:29:57 +0900
 categories: [AI, FRONTIER]
 tags: [megatron, checkpoint, distributed]
 image:
