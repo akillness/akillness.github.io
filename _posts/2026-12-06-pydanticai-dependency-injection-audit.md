@@ -1,8 +1,8 @@
 ---
 title: "PydanticAI Source Audit: Dependency Injection Containers and Runtime Type Safety"
 description: "PydanticAI 의존성 주입 컨테이너: 런타임 컨텍스트 타입 안전성과 테스트 모킹에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:58:53 +0900
-lastmod: 2026-12-06 21:58:53 +0900
+date: 2026-12-06 22:19:13 +0900
+lastmod: 2026-12-06 22:19:13 +0900
 categories: [AI, FRONTIER]
 tags: [pydantic, di, testing]
 image:
