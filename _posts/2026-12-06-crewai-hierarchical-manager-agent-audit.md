@@ -1,8 +1,8 @@
 ---
 title: "CrewAI Source Audit: Hierarchical Manager Delegation Trees and Validation Callbacks"
 description: "CrewAI 계층형 관리자 프로세스: 작업 위임 트리와 검증 콜백 아키텍처에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 16:22:49 +0900
-lastmod: 2026-12-06 16:22:49 +0900
+date: 2026-12-06 16:43:25 +0900
+lastmod: 2026-12-06 16:43:25 +0900
 categories: [AI, FRONTIER]
 tags: [crewai, manager, hierarchy]
 image:
