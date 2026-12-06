@@ -1,8 +1,8 @@
 ---
 title: "AutoGen Magentic-One Source Audit: Complex Multi-Agent Orchestration and Web Tasks"
 description: "AutoGen Magentic-One 아키텍처: 고난도 웹/소프트웨어 복합 에이전트 팀 오케스트레이션에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 22:23:02 +0900
-lastmod: 2026-12-06 22:23:02 +0900
+date: 2026-12-06 22:24:06 +0900
+lastmod: 2026-12-06 22:24:06 +0900
 categories: [AI, FRONTIER]
 tags: [autogen, magentic-one, orchestration]
 image:
