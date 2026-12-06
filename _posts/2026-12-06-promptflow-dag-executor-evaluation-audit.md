@@ -1,8 +1,8 @@
 ---
 title: "Promptflow Source Audit: Directed Acyclic Graph Execution and LLM Evaluation"
 description: "Promptflow DAG 실행기 아키텍처: 엔터프라이즈 평가 파이프라인과 플로우 격리에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 12:28:20 +0900
-lastmod: 2026-12-06 12:28:20 +0900
+date: 2026-12-06 13:18:17 +0900
+lastmod: 2026-12-06 13:18:17 +0900
 categories: [AI, FRONTIER]
 tags: [promptflow, dag, evaluation]
 image:
