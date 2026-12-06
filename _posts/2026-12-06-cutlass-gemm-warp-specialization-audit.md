@@ -1,8 +1,8 @@
 ---
 title: "CUTLASS 3.x Source Audit: Warp Specialization and Asynchronous Tensor Core Pipelines"
 description: "CUTLASS 3.x 워프 특화 아키텍처: 비동기 데이터 로딩과 텐서 코어 파이프라인에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 20:20:49 +0900
-lastmod: 2026-12-06 20:20:49 +0900
+date: 2026-12-06 21:25:44 +0900
+lastmod: 2026-12-06 21:25:44 +0900
 categories: [AI, FRONTIER]
 tags: [cutlass, warp, gemm]
 image:
