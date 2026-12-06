@@ -1,8 +1,8 @@
 ---
 title: "DSPy MIPROv2 Source Audit: Multi-Stage Prompt Optimization and Automated Compilers"
 description: "DSPy MIPROv2 옵티마이저 심층 분석: 다단계 파이프라인 프롬프트 자동 컴파일에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 11:47:53 +0900
-lastmod: 2026-12-06 11:47:53 +0900
+date: 2026-12-06 12:35:44 +0900
+lastmod: 2026-12-06 12:35:44 +0900
 categories: [AI, FRONTIER]
 tags: [dspy, mipro, optimization]
 image:
