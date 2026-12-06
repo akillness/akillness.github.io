@@ -1,8 +1,8 @@
 ---
 title: "DeepSpeed MoE Source Audit: Expert Parallelism and All-to-All Communication Buffers"
 description: "DeepSpeed MoE 전문가 병렬화: 올투올(All-to-All) 통신 버퍼와 동적 라우팅에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 21:27:52 +0900
-lastmod: 2026-12-06 21:27:52 +0900
+date: 2026-12-06 23:22:43 +0900
+lastmod: 2026-12-06 23:22:43 +0900
 categories: [AI, FRONTIER]
 tags: [deepspeed, moe, expertparallel]
 image:
