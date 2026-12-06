@@ -1,8 +1,8 @@
 ---
 title: "llama.cpp Source Audit: Metal GPU Offload and Apple Silicon Unified Memory Paging"
 description: "llama.cpp Metal GPU 가속: 애플 실리콘 통합 메모리 제로카피 텐서 오프로딩에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-06 20:04:18 +0900
-lastmod: 2026-12-06 20:04:18 +0900
+date: 2026-12-06 21:11:44 +0900
+lastmod: 2026-12-06 21:11:44 +0900
 categories: [AI, FRONTIER]
 tags: [llamacpp, metal, apple]
 image:
