@@ -1,8 +1,8 @@
 ---
 title: "llama.cpp Source Audit: Speculative Sampling with Small Draft Models on CPU"
 description: "llama.cpp 투기적 샘플링: 소형 드래프트 모델 결합과 CPU 환경 추론 2배 가속에 대한 2026 최신 기술 트렌드 분석, 핵심 엔지니어링 쟁점 진단 및 실무 도입 가이드입니다."
-date: 2026-12-07 02:09:17 +0900
-lastmod: 2026-12-07 02:09:17 +0900
+date: 2026-12-07 02:09:47 +0900
+lastmod: 2026-12-07 02:09:47 +0900
 categories: [AI, BUILD]
 tags: [llamacpp, speculative, cpu]
 image:
