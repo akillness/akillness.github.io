@@ -172,3 +172,33 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+      - name: Notify IndexNow of updated URLs
+        if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.build_only)
+        continue-on-error: true
+        run: |
+          KEY="db4faa7a3b58a5bc9481970eee577b8e"
+          HOST="akillness.github.io"
+          SITEMAP_XML=$(curl -fsSL --max-time 15 "https://${HOST}/sitemap.xml" || true)
+          if [ -z "$SITEMAP_XML" ]; then
+            echo "Sitemap fetch skipped or empty."
+            exit 0
+          fi
+          PAYLOAD=$(python3 -c '
+          import json, re, sys
+          xml = sys.stdin.read()
+          locs = re.findall(r"<loc>(https://akillness\.github\.io/[^<]+)</loc>", xml)
+          urls = [u for u in locs if "/posts/" in u][-10:]
+          if not urls:
+              urls = [f"https://akillness.github.io/"]
+          print(json.dumps({
+              "host": "akillness.github.io",
+              "key": "db4faa7a3b58a5bc9481970eee577b8e",
+              "keyLocation": "https://akillness.github.io/db4faa7a3b58a5bc9481970eee577b8e.txt",
+              "urlList": urls
+          }))
+          ' <<< "$SITEMAP_XML")
+          curl -sS -o /dev/null -w "IndexNow HTTP %{http_code}\n" \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "$PAYLOAD" || true

@@ -111,6 +111,20 @@
 
   {% include consent-default.html %}
 
+  {% if site.naver_site_verification and site.naver_site_verification != empty %}
+    <meta name="naver-site-verification" content="{{ site.naver_site_verification }}">
+  {% endif %}
+  {% if site.bing_site_verification and site.bing_site_verification != empty %}
+    <meta name="msvalidate.01" content="{{ site.bing_site_verification }}">
+  {% endif %}
+  {% if jekyll.environment == 'production' and site.cloudflare_web_analytics_token and site.cloudflare_web_analytics_token != empty %}
+    <script
+      defer
+      src="https://static.cloudflareinsights.com/beacon.min.js"
+      data-cf-beacon='{"token": "{{ site.cloudflare_web_analytics_token }}"}'
+    ></script>
+  {% endif %}
+
   <!-- Google AdSense (renders only when `google_ad_client` is set in _config.yml) -->
   {% include adsense.html %}
 

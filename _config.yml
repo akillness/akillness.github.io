@@ -62,7 +62,13 @@ social:
     - https://www.linkedin.com/in/akillness38
     - https://www.youtube.com/channel/UCRgEfHyFhDWxdlEy5nvP_TQ
 
-google_site_verification: "google06c53db253d71ce5.html" # fill in to your verification string
+google_site_verification: "" # Verified via /google06c53db253d71ce5.html static file; avoid filename in meta content
+
+# Optional search-engine ownership tokens & cookieless analytics
+naver_site_verification: ""
+bing_site_verification: ""
+cloudflare_web_analytics_token: ""
+indexnow_key: "db4faa7a3b58a5bc9481970eee577b8e"
 
 # ↑ --------------------------
 # The end of `jekyll-seo-tag` settings

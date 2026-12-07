@@ -370,6 +370,29 @@ for (const file of liquidFiles) {
   check(stack.length === 0, `${file} has unclosed Liquid blocks: ${stack.join(', ')}`);
 }
 
+const gscMeta = read('_config.yml').match(/^google_site_verification:\s*["']?([^"'\n#]*)/m)?.[1]?.trim() || '';
+check(!/\.html$/i.test(gscMeta), 'google_site_verification in _config.yml must be a token or empty, never an .html filename');
+
+const rootPostStems = new Map();
+for (const file of postFiles) {
+  const source = fs.readFileSync(file, 'utf8');
+  const frontMatter = source.split(/^---\s*$/m)[1] || '';
+  const body = source.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, '');
+  const isNoindex = /^robots:\s*noindex, follow$/m.test(frontMatter);
+  const isUnpublished = /^published:\s*false$/m.test(frontMatter);
+  const relative = path.relative(root, file).split(path.sep).join('/');
+  if (!isNoindex && !isUnpublished) {
+    check(!/https:\/\/github\.com\/[a-z0-9-]+-audit\)/.test(body), `${relative}: contains fabricated *-audit GitHub 404 URL`);
+    if (path.dirname(file) === path.join(root, '_posts')) {
+      const stem = path.basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '');
+      if (rootPostStems.has(stem)) {
+        check(false, `Duplicate root post stem ${stem}: ${rootPostStems.get(stem)} and ${relative}`);
+      }
+      rootPostStems.set(stem, relative);
+    }
+  }
+}
+
 if (failures.length) {
   console.error(`Editorial boundary verification failed with ${failures.length} issue(s):`);
   for (const failure of failures) console.error(`- ${failure}`);
