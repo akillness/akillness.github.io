@@ -8,6 +8,9 @@ image:
   path: /assets/img/posts/2026-11-19-crewai-enterprise-flow-orchestration-audit/diagram.png
   alt: "CrewAI Enterprise Flows Source Audit: Hierarchical Orchestration and State Isolation Architecture Diagram"
 image_policy: source-first-fallback
+robots: noindex, follow
+sitemap: false
+ads: false
 ---
 
 ## The Architectural Shift: Linear Chains to Hierarchical Flows
