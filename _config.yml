@@ -62,7 +62,7 @@ social:
     - https://www.linkedin.com/in/akillness38
     - https://www.youtube.com/channel/UCRgEfHyFhDWxdlEy5nvP_TQ
 
-google_site_verification: "" # Verified via /google06c53db253d71ce5.html static file; avoid filename in meta content
+google_site_verification: # Verified via /google06c53db253d71ce5.html static file; null omits empty meta tag
 
 # Optional search-engine ownership tokens & cookieless analytics
 naver_site_verification: ""
