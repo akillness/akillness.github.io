@@ -2,7 +2,7 @@
 title: "GitHub Deep Dive: NVIDIA/NVSentinel - NVSentinel detects and remediates GPU faults on Kubernetes nodes"
 description: "GitHub Deep Dive: NVIDIA/NVSentinel - NVSentinel detects and remediates GPU faults on Kubernetes nodes: To satisfy rigorous factual grounding standards, this."
 date: 2026-12-08 00:06:43 +0900
-lastmod: 2026-12-08 00:06:43 +0900
+lastmod: 2026-12-08 00:06:52 +0900
 categories: [AI, Tooling]
 tags: [nvsentinel, go, AI, Inference]
 image:
