@@ -9,7 +9,7 @@ last_modified_at: 2026-10-18 08:15:00 +0900
 archive_developed: "2026-10-18"
 archive_development_note: "Rebuilt from a preliminary 2026-02 note into an authoritative source audit of Miao et al. (arXiv:2507.04009), analyzing document ingestion, persona-driven synthesis, and judge-based evaluation."
 mermaid: true
-math: false
+math: true
 image:
   path: /assets/img/2026-02-08-easy-dataset/bg2.png
   alt: "Easy Dataset Architecture Overview"
@@ -145,7 +145,7 @@ Once fine-tuning datasets are constructed, Easy Dataset provides a unified testi
 * **Automated LLM-as-a-Judge**: Evaluates candidate model responses against ground-truth references using multi-dimensional rubrics (accuracy, conciseness, instruction adherence, reasoning depth).
 * **Elo Arena Human Blind Testing**: Presents human evaluators with anonymous, side-by-side outputs from the baseline model and the fine-tuned model on identical prompts, calculating dynamic Elo ratings to eliminate presentation bias.
 
-This closed-loop evaluation workflow echoes the harness discipline discussed in our examination of [Evaluating Deep Agents CLI on Terminal Bench 2.0](/posts/evaluating-deepagents-cli-on-terminal-bench-2-0/), where benchmark verification is baked directly into the development cycle rather than treated as an afterthought.
+This closed-loop evaluation workflow echoes the harness discipline discussed in our examination of [TruLens 2.16 RAG Triad Evaluation](/posts/trulens-rag-triad-evaluation/), where metric verification is baked directly into the development cycle rather than treated as an afterthought.
 
 ---
 

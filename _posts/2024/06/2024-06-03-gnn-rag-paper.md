@@ -147,10 +147,10 @@ GNN-RAG was evaluated on two widely recognized, challenging multi-hop Knowledge 
 
 The release of GNN-RAG in mid-2024 catalyzed a substantial transformation across enterprise knowledge architectures:
 
-1. **Convergence of Graph RAG and Vector Databases:** In modern 2026 systems, pure vector databases are rarely deployed in isolation. Systems like [EdgeQuake: High-Performance Graph RAG in Rust](/posts/edgequake-graph-rag-rust/) natively combine graph databases (Apache AGE) and vector indices (pgvector) inside unified PostgreSQL engines, executing graph traversals and embedding similarity searches concurrently.
-2. **Transition from Heuristic RAG to Systematic Workflows:** As detailed in our analysis of [Building Systematic RAG Workflows: Beyond the Naive Vector Search Pattern](/posts/rag-systematic-workflow/), production pipelines now integrate hybrid sparse-dense retrieval, intent routing, and cross-encoders alongside graph extractors.
-3. **Formal Dual-Memory Foundations:** The evolution from early RAG formulations—explored in our audit of [Retrieval-Augmented Generation: Architectural Foundations and Production Evolution](/posts/rag-guid/)—culminated in hybrid architectures where non-parametric memory is bifurcated into unstructured passage indices and structured entity-relational graphs.
-4. **Deterministic Evidence Contracts in Autonomous Runtimes:** Modern multi-agent harnesses—such as the runtime policy gates examined in [RLM-FORGE: Architecting Evidence-Gated Recursion in Multi-Agent Loops](/posts/rlm-forge-evidence-gated-recursion/)—use graph-derived reasoning paths as immutable evidence handles, barring agent controllers from accepting claims that lack underlying graph verification.
+1. **Convergence of Graph RAG and Vector Databases:** In modern 2026 systems, pure vector databases are rarely deployed in isolation. Systems like [LightRAG: Graph-Enhanced Retrieval](/posts/lightrag/) combine entity-relationship graph structures with dense vector indices to serve both local detail and global synthesis queries.
+2. **Transition from Heuristic RAG to Systematic Workflows:** As detailed in our analysis of [Agentic AI with Java and Neo4j](/posts/agentic-ai-java-neo4j/), production pipelines integrate hybrid sparse-dense retrieval, graph traversal, and structured query routing alongside neural synthesis.
+3. **Formal Evaluation and Benchmark Foundations:** The evolution from early RAG formulations—evaluated in our audit of [CRAG: Comprehensive RAG Benchmark](/posts/crag-new-rag-benchmark-dataset/)—highlighted why retrieval precision and abstention matter as much as raw generation fluency.
+4. **Deterministic Provenance in Autonomous Runtimes:** Modern multi-agent harnesses—such as the provenance gates examined in [Open Science Provenance Audit](/posts/open-science-provenance-audit/)—treat traceable reasoning paths as explicit evidence boundaries rather than trusting unverified model synthesis.
 
 ---
 

@@ -146,13 +146,13 @@ flowchart TD
 ```
 
 1. **AI Agents as the Primary Consumers of Documentation**:
-   In modern software engineering, coding agents (such as Claude Code, Gemini CLI, and OpenCode, evaluated in [Why the Terminal Is the Superior Harness for Coding Agents](/posts/cli-harness-coding-agents/)) require architectural context just as much as human developers. Rather than outputting verbose prose for humans, CodeWiki architectures evolved to generate **compact project anchors** (`CLAUDE.md`, root `AGENTS.md`, and structured knowledge graphs). These machine-readable anchors allow coding agents to navigate unfamiliar repositories without burning thousands of exploratory tokens.
+   In modern software engineering, coding agents (such as Claude Code, audited in [How Claude Code Rewind Works](/posts/how-claude-code-works-agentic-loop/)) require architectural context just as much as human developers. Rather than outputting verbose prose for humans, CodeWiki architectures evolved to generate **compact project anchors** (`CLAUDE.md`, root `AGENTS.md`, and structured knowledge graphs). These machine-readable anchors allow coding agents to navigate unfamiliar repositories without burning thousands of exploratory tokens.
 
 2. **Incremental Drift Detection via Git Diffs**:
    Running a full CodeWiki pass on a 1.4-million-line repository consumes substantial compute ($20 to $50 per full generation). In late 2026, production implementations integrated Git diff watchers. Instead of regenerating the entire documentation tree, the harness identifies mutated files, invalidates only the affected leaf and subsystem agents, and re-synthesizes the parent architecture docs incrementally.
 
 3. **Coordination with Distributed Agent Teams**:
-   In complex multi-agent engineering workflows—such as Anthropic's 16-agent C compiler experiment analyzed in [Claude Opus 4.6 and Agent Teams: Lessons from the 16-Agent Compiler Harness](/posts/claude-opus-46-agent-teams/)—maintaining a shared, up-to-date architectural map is essential to prevent parallel agents from duplicating work or breaking interface contracts.
+   In complex multi-agent engineering workflows—such as the worker-validator handoffs analyzed in [Engineering Discipline's Handoff Contradicts Its Gate](/posts/engineering-discipline-ai-coding-agents/)—maintaining a shared, up-to-date architectural map is essential to prevent parallel agents from duplicating work or breaking interface contracts.
 
 ## Operational Economics and Implementation Tradeoffs
 

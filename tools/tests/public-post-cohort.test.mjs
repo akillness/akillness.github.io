@@ -139,20 +139,21 @@ test('permits Jekyll runtime hidden protection for noindex sources but not index
   assert.equal(result.routeToSource['/posts/protected/'].hidden, true);
 });
 
-test('limits the feed route set to the newest five manifest posts', async (t) => {
+test('limits the feed route set to the newest 25 manifest posts', async (t) => {
   const root = await fixture(t);
   const entries = [];
-  for (let i = 0; i < 7; i += 1) {
-    const source = await writePost(root, `2020-05-0${i + 1}-feed-${i}.md`, `title: Feed ${i}\ndate: 2020-05-0${i + 1} 10:00:00 +0900`);
+  for (let i = 0; i < 27; i += 1) {
+    const day = String(i + 1).padStart(2, '0');
+    const source = await writePost(root, `2020-05-${day}-feed-${i}.md`, `title: Feed ${i}\ndate: 2020-05-${day} 10:00:00 +0900`);
     entries.push(postEntry(source, `/posts/feed-${i}/`, {
       title: `Feed ${i}`,
-      date: `2020-05-0${i + 1}T01:00:00.000Z`
+      date: `2020-05-${day}T01:00:00.000Z`
     }));
   }
   const result = await validatePublicPostCohort({ root, manifest: manifest(entries), now });
   assert.equal(result.ok, true, result.errors.join('\\n'));
-  assert.deepEqual(result.expectedFeedRoutes, ['/posts/feed-0/', '/posts/feed-1/', '/posts/feed-2/', '/posts/feed-3/', '/posts/feed-4/']);
-  assert.equal(result.expectedFeedRoutes.length, 5);
+  assert.deepEqual(result.expectedFeedRoutes, Array.from({ length: 25 }, (_, i) => `/posts/feed-${i}/`));
+  assert.equal(result.expectedFeedRoutes.length, 25);
 });
 
 test('rejects a source noindex mismatch and a hidden indexable source', async (t) => {

@@ -135,7 +135,7 @@ Nanobot decouples this interaction:
 * **Remote MicroVM Orchestration**: The bot forwards the payload to a remote cloud worker running DeepCode inside an isolated sandbox, avoiding host machine contamination.
 * **Progressive Status Streaming**: The agent streams milestones to the mobile chat: *"Blueprint extracted (12 classes, 4 models) → Scaffolded directory → Running unit test 3/5 → Fixed tensor dimension mismatch → Build successful."*
 
-This mobile-driven orchestration pattern validates the harness engineering principles explored in [Harness Engineering: Architectural Principles for Scaling Agents to 1M Lines](/posts/harness-engineering/) and [Evaluating Deep Agents CLI on Terminal Bench 2.0](/posts/evaluating-deepagents-cli-on-terminal-bench-2-0/): when the harness feedback loop is deterministic and autonomous, human intervention is required only at task initiation and final pull request review.
+This mobile-driven orchestration pattern validates the harness engineering principles explored in [Harness Engineering: What a Benchmark Score Actually Measures](/posts/harness-engineering-agents/) and [Engineering Discipline's Handoff Contradicts Its Gate](/posts/engineering-discipline-ai-coding-agents/): when the harness feedback loop is deterministic and autonomous, human intervention is required only at task initiation and final pull request review.
 
 ---
 

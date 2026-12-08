@@ -318,6 +318,8 @@ The most interesting next step is not another shader. It is a shared scheduler a
 
 Those questions start where the viral list ends. The demos gave us desire. The source gave us constraints. Production design begins when both are true at the same time.
 
+**Related audits on this site:** explore client rendering architectures in [WebGL to WebGPU](/posts/web-gl/) and [Flutter vs React Native](/posts/flutter-tutorial/), or browse [Start Here](/start-here/).
+
 ## References
 
 **Original discovery**

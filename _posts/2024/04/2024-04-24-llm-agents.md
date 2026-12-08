@@ -67,7 +67,7 @@ The source comparison suggests a simple reporting rule: keep the conditions besi
 
 This checklist is a recommendation drawn from the differences among the sources, not a formal benchmark standard. It prevents a task-specific gain from being presented as a universal property of an architecture.
 
-For implementation patterns, see the site's separate [agentic application design-patterns analysis](/posts/agentic-application-design-patterns/). For a broader field map, compare it with the separate [LLM-agent survey note](/posts/survey-on-llm-based-autonomous-agents/). They answer different questions from this benchmark-scope audit.
+For adjacent implementation and evaluation audits, see [Hierarchical Agent Architectures](/posts/multi-agent-systems/) and [Harness Engineering: What a Benchmark Score Actually Measures](/posts/harness-engineering-agents/). They answer different questions from this benchmark-scope audit.
 
 ## Key Takeaways
 

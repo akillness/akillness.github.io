@@ -479,5 +479,5 @@ The article closes with the failure modes. I've reordered them by how expensive 
 
 **Related analysis on this publication:**
 
-- [Loop Engineering: What AI Engineers Need to Know](/posts/loop-engineering-what-ai-engineers-need-to-know/)
+- [Ouroboros: The Agent OS That Hides the Answer Key From Its Own Workers](/posts/ouroboros-agent-os-spec-first-loop/)
 - [The jeo Ecosystem: State Over History](/posts/jeo-ecosystem-context-engineering/)

@@ -132,6 +132,8 @@ Nothing here is a vulnerability report. It is an ordering choice with an undocum
 - What is the right default when an operator supplies both an allow list and deny globs — intersection, or ordered precedence?
 - How many harnesses document their rule precedence at all, rather than leaving it implicit in source order?
 
+**Related audits on this site:** compare execution and approval boundaries in [OpenShell Auto-Approval Sees Methods, Not Paths](/posts/openshell-auto-approval-sees-methods-not-paths/) and [Smolagents CodeAgent AST Execution](/posts/smolagents-codeagent-ast-sandbox-architecture/), or browse [Start Here](/start-here/).
+
 ## References
 
 **Primary source (pinned at `9b2efd7`)**

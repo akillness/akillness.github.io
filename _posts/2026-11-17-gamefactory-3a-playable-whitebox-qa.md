@@ -1,6 +1,6 @@
 ---
 title: "GameFactory-3A Source Audit: Playable Whitebox Pipelines and Multi-Engine Generative QA"
-description: "A technical source audit of OpenDCAI/GameFactory-3A (commit f9e927c0), evaluating the 5-step playable whitebox lifecycle, tri-tier asset resolution hierarchy, and 7-point playability QA gates across UE5, Unity, and Godot 4."
+description: "Source audit of GameFactory-3A (f9e927c0): 5-step playable whitebox workflow, tri-tier asset resolution, and multi-engine playability QA gates."
 date: 2026-11-17 00:30:00 +0900
 categories: [AI, Research]
 tags: [game-development, 3d-generation, unreal-engine, unity, godot, ai-agents]
@@ -89,7 +89,7 @@ flowchart TD
   <text x="320" y="228" fill="#94a3b8" font-family="system-ui,-apple-system,sans-serif" font-size="10">GDScript, WebGL, Headless Python</text>
 
   <rect x="580" y="75" width="250" height="170" rx="6" fill="#111827" stroke="#374151" stroke-width="1"/>
-  <text x="595" y="105" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">7-POINT PLAYABILITY QA</text>
+  <text x="595" y="105" fill="#34d399" font-family="system-ui,-apple-system,sans-serif" font-size="13" font-weight="700">6-POINT PLAYABILITY QA</text>
   <text x="595" y="130" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="11">1. Silhouette &amp; Topology Seams</text>
   <text x="595" y="148" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="11">2. Light Leaks &amp; Hard Shadows</text>
   <text x="595" y="166" fill="#f8fafc" font-family="system-ui,-apple-system,sans-serif" font-size="11">3. Color Palette &amp; Shader Match</text>
@@ -157,7 +157,7 @@ GameFactory-3A's playability gate evaluates gameplay recordings across seven str
 | Architectural Metric | Monolithic 3D Generation Tools | Prompt-to-Game Wrappers | GameFactory-3A (v1.0.0) |
 |---|---|---|---|
 | **Pipeline Core** | Isolated 3D Mesh Output (GLB/OBJ) | Single-pass script generation | 5-step playable whitebox lifecycle |
-| **Asset Strategy** | 100% Generative 3D diffusion | Random stock asset download | Tri-tier hierarchy (Code $\rightarrow$ CC0 $\rightarrow$ Gen AI) |
+| **Asset Strategy** | 100% Generative 3D diffusion | Random stock asset download | Tri-tier hierarchy (Code → CC0 → Gen AI) |
 | **Compute Overhead** | High GPU cost per asset ($0.10–$0.50/call) | Unbounded model invocation | Zero GPU for Tier 1 & Tier 2 assets |
 | **Engine Adapters** | None (manual import required) | Single hardcoded engine (e.g. Unity only) | 5 decoupled adapters (UE5, Unity, Godot, Blender, Three.js) |
 | **Verification Gate** | User visual inspection | "Script compiles without errors" | 7-point gameplay recording failure audit |

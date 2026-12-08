@@ -8,6 +8,7 @@ correction_note: "Removed the unsupported GSM8K/HumanEval benchmark table, VRAM 
 categories: [AI, Research]
 tags: [cllms, parallel-decoding, jacobi-iterations, speculative-decoding, inference-acceleration, llm-latency]
 mermaid: true
+math: true
 archive_developed: "2026-10-18"
 archive_development_note: "Rebuilt from brief LinkedIn summary into authoritative source audit on Consistency Large Language Models (CLLMs), Jacobi parallel decoding, and inference architectures"
 image:
@@ -167,7 +168,7 @@ The paper does contain a 3.2× figure, but it is narrower than the removed claim
 
 The official CLLM paper and the authors' repository evaluate the method on named datasets and decoding setups. They do not establish the later production claims previously attached to this article—entropy-aware speculation depth in vLLM or SGLang, browser/mobile throughput doubling, or native consistency-loss support in Unsloth. Those claims are outside the cited evidence and are removed rather than inferred.
 
-For adjacent but separate source audits, see [WebGPU local inference](/posts/phi3-webgpu/) and [LLM inference patterns](/posts/llm-inference-patterns/); neither is evidence for the CLLM claims above.
+For adjacent but separate source audits, see [WebGPU local inference](/posts/phi3-webgpu/) and [LLM inference parallelism layout](/posts/llm-inference-parallelism-layout/); neither is evidence for the CLLM claims above.
 
 ---
 

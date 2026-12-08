@@ -98,7 +98,7 @@ For a follow-up experiment, I would require a compact lineage record before comp
 4. **Evaluation:** that checkpoint and the base model on the same held-out prompts, with recorded decode settings and an explicitly named aggregation rule.
 5. **Operations:** the bill and a resource inventory, rather than an assumption that “serverless” means no persistent cost.
 
-This is a proposed evidence contract, not an experiment completed here. It connects to [RLM-FORGE's evidence-gated recursion](/posts/rlm-forge-evidence-gated-recursion/): a machine-readable result becomes useful evidence only when its inputs, scope, and provenance remain attached.
+This is a proposed evidence contract, not an experiment completed here. It connects to [Moli's benchmark provenance audit](/posts/moli-benchmark-provenance-audit/): a machine-readable result becomes useful evidence only when its inputs, scope, and provenance remain attached.
 
 ### Budget and cleanup need their own audit
 

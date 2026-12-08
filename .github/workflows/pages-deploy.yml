@@ -188,9 +188,12 @@ jobs:
           import json, re, sys
           xml = sys.stdin.read()
           locs = re.findall(r"<loc>(https://akillness\.github\.io/[^<]+)</loc>", xml)
-          urls = [u for u in locs if "/posts/" in u][-10:]
-          if not urls:
-              urls = [f"https://akillness.github.io/"]
+          post_urls = [u for u in locs if "/posts/" in u][-25:]
+          urls = list(dict.fromkeys([
+              "https://akillness.github.io/",
+              "https://akillness.github.io/start-here/",
+              *post_urls,
+          ]))
           print(json.dumps({
               "host": "akillness.github.io",
               "key": "db4faa7a3b58a5bc9481970eee577b8e",

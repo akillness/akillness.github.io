@@ -126,6 +126,8 @@ Appendix A lists three limitations, and the first one aged into the main practic
 - Of the 126,189 MNTP downloads not explained by either encoder, how many are research reproduction versus shipped fine-tunes?
 - Does the answer-side framing in LLM2Vec-Gen survive contact with a real retrieval corpus, where the answer distribution is not known in advance?
 
+**Related audits on this site:** see [Sentence Transformers v6.1 Input Order Audit](/posts/multimodal-sentence-transformers-practical-guide/) and [The Archived Matryoshka Example Audit](/posts/finetune-embedding-model-rag/) for related embedding recipe checks, or browse [Start Here](/start-here/).
+
 ## References
 
 **Paper and code**

@@ -357,6 +357,8 @@ Coming at this as someone who builds AI systems for games, here is my actual que
 - **Does this pattern transfer to game inference?** NPC dialogue, procedural quest generation, and dynamic difficulty all want a big model on a player's machine, running alongside a game that is *already* using the GPU. Elastic VRAM reallocation at scheduler safe points is exactly the primitive that would need — but can it coexist with a 60 fps render budget, or does it need a frame-aware scheduler?
 - **What happens when consumer host bandwidth jumps?** If DDR6 or CAMM2 pushes $B_H$ well past PCIe 5.0, $q^\star$ shifts hard toward CPU execution and the GPU becomes the *cache*, not the compute. Does the architecture still hold, or does the whole hierarchy want to invert?
 
+**Related audits on this site:** compare local GPU residency in [oMLX Metal Residency](/posts/omlx-metal-residency/) and cluster rank topologies in [LLM Inference Parallelism Layout](/posts/llm-inference-parallelism-layout/), or start from [Start Here](/start-here/).
+
 ---
 
 ## References

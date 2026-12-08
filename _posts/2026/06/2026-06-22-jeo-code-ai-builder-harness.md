@@ -322,6 +322,8 @@ Both repos are open source and actively maintained:
   </div>
 </div>
 
+**Related audits on this site:** see the broader architecture in [The jeo Ecosystem: State Over History](/posts/jeo-ecosystem-context-engineering/) and [Engineering Discipline's Handoff Gate Audit](/posts/engineering-discipline-ai-coding-agents/), or browse [Start Here](/start-here/).
+
 ---
 
 ## References

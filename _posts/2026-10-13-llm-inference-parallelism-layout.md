@@ -82,7 +82,7 @@ I would keep a small rank ledger beside the deployment config: engine and versio
 
 The two research papers make a related point without settling the production decision. Shift Parallelism explores switching strategies as traffic changes; Semantic Parallelism explores aligning expert placement with token activity. The useful takeaway is not that one method always wins. It is that rank membership, token movement, and communication are part of the design, not incidental details behind a strategy label.
 
-If your main question is how request shape changes latency and throughput, compare this topology map with the site’s earlier [LLM inference patterns note](/posts/llm-inference-patterns/). For the separate question of expert residency and host-memory serving, see the [FreeToken edge-native MoE serving audit](/posts/freetoken-edge-native-moe-serving/). Those topics meet in production, but they are not the same analysis.
+If your main question is how serving projects partition execution across runtimes and kernels, compare this topology map with the site’s [15 LLM serving repositories audit](/posts/15-repos-for-faster-llm-serving/). For the separate question of expert residency and host-memory serving, see the [FreeToken edge-native MoE serving audit](/posts/freetoken-edge-native-moe-serving/). Those topics meet in production, but they are not the same analysis.
 
 ## Key Takeaways
 

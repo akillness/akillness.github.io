@@ -2,7 +2,7 @@
 published: true
 title: "Harness Engineering: What a Benchmark Score Actually Measures"
 description: "A source-bound look at how model identity, prompts, tools, middleware, task sets, sandboxes, and scoring rules shape reported agent results."
-categories: ["AI, Agents"]
+categories: [AI, Agents]
 tags: [agents, harness-engineering, benchmarks, agent-evaluation, langchain, openai]
 date: 2026-02-18 17:30:00 +0900
 last_modified_at: "2026-10-14 23:54:39 +0900"

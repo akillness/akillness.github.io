@@ -193,10 +193,10 @@ export async function validatePublicPostCohort({ root, manifest, now = new Date(
     .filter((entry) => !Boolean(entry.noindex) && !Boolean(entry.hidden))
     .map((entry) => canonicalRoute(entry.url)).filter(Boolean)));
   // Jekyll's site.posts order is newest first; the Atom feed is intentionally
-  // a recent-five surface, not a full-corpus discovery index.
+  // a recent-25 surface, not a full-corpus discovery index.
   const expectedFeedRoutes = matchedEntries
     .filter((entry) => !Boolean(entry.noindex) && !Boolean(entry.hidden))
-    .slice(0, 5)
+    .slice(0, 25)
     .map((entry) => canonicalRoute(entry.url)).filter(Boolean);
   const sourceByPath = new Map(eligibleSources.map((source) => [source.path, source]));
   const routeToSource = Object.fromEntries(matchedEntries

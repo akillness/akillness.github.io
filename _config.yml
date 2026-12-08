@@ -258,6 +258,10 @@ defaults:
       path: "google06c53db253d71ce5.html"
     values:
       sitemap: false
+  - scope:
+      path: "echo-turn-unity"
+    values:
+      sitemap: false
 
 sass:
   style: compressed

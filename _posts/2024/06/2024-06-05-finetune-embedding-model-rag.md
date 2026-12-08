@@ -2,7 +2,7 @@
 published: true
 title: "The Archived Matryoshka Example Omits the Loss Wrapper"
 description: "A bounded source audit finds plain-loss examples, post-encoding slicing, and a 384-versus-768 model substitution where the recipe trains nested prefixes."
-categories: ["AI, Research"]
+categories: [AI, Research]
 tags: [matryoshka, embeddings, rag, sentence-transformers, source-audit]
 date: 2024-06-05 12:00:00 +0900
 last_modified_at: "2026-10-17 01:27:18 +0900"

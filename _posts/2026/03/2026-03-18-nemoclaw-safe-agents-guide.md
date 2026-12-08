@@ -2,7 +2,7 @@
 published: true
 title: "NemoClaw’s Personal Tier Is Broader Than Web Access"
 description: "NVIDIA’s Personal tier allows any sandbox binary TCP access on ports 80/443, subject to exclusions. Here’s the boundary, remaining controls, and one-host preview scope."
-categories: ["AI, Agents"]
+categories: [AI, Agents]
 tags: [agents, nemoclaw, openshell, sandbox-security, egress-policy]
 date: 2026-03-18 10:00:00 +0900
 last_modified_at: "2026-10-15 01:20:49 +0900"

@@ -120,6 +120,8 @@ Rights split by venue, and the split matters if you want to reuse anything. The 
 - What does the gap look like unmasked, with gaze and mouth interior scored?
 - Could a lighter distillation target close the 30-hour training gap against FLAME-rigged Gaussians while keeping most of the fidelity?
 
+**Related audits on this site:** compare Gaussian Splatting runtime trade-offs in [NeRF vs Gaussian Splatting](/posts/nerf-3d-gaussian-splatting/) and [LangSplat Two Years On](/posts/llm-3d-gaussian-splatting/), or browse the curated reading paths on [Start Here](/start-here/).
+
 ## References
 
 **Paper and project**

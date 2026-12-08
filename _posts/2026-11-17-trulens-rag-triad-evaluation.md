@@ -1,6 +1,6 @@
 ---
 title: "TruLens 2.16 Source Audit: RAG Triad Metrics and Feedback Guardrail Instrumentation"
-description: "A technical source audit of truera/trulens v2.16.0 (commit 32f57106), examining Context Relevance, Groundedness NLI claim extraction, Select.RecordCalls tracing, and real-time guardrail interception."
+description: "Source audit of truera/trulens v2.16.0 (32f57106): RAG Triad metrics, Groundedness NLI checks, Select.RecordCalls tracing, and inline guardrails."
 date: 2026-11-17 00:20:00 +0900
 categories: [AI, Tooling]
 tags: [trulens, rag, ai-agents, evaluation, llm-observability, guardrails]
@@ -9,7 +9,7 @@ image:
   alt: "Architecture diagram showing TruLens RAG Triad evaluation metrics, Select.RecordCalls tracing, and feedback guardrails."
 image_policy: source-first-fallback
 mermaid: true
-math: false
+math: true
 ---
 
 <figure class="explanatory-image">

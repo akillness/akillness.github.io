@@ -48,16 +48,52 @@
     {% assign seo_tags = seo_tags | replace: old_meta_clip, new_meta_clip %}
   {% endif %}
 
-  {{ seo_tags }}
-
   {% assign robots_directive = page.robots %}
   {% if page.layout == 'tag' or page.layout == 'category' %}
     {% assign robots_directive = 'noindex, follow' %}
   {% elsif paginator and paginator.page > 1 %}
     {% assign robots_directive = 'noindex, follow' %}
   {% endif %}
-  {% if robots_directive %}
+
+  {% assign seo_tags = seo_tags | replace: '"@type":"imageObject"', '"@type":"ImageObject"' %}
+  {% if page.layout == 'post' %}
+    {% unless robots_directive contains 'noindex' %}
+      {% capture in_lang_fragment %}"@type":"BlogPosting","inLanguage":{{ lang | default: 'en' | jsonify }}{% endcapture %}
+      {% assign seo_tags = seo_tags | replace: '"@type":"BlogPosting"', in_lang_fragment %}
+    {% endunless %}
+  {% endif %}
+
+  {{ seo_tags }}
+
+  {% if robots_directive and robots_directive != empty %}
     <meta name="robots" content="{{ robots_directive }}">
+  {% else %}
+    <meta name="robots" content="index, follow, max-image-preview:large">
+  {% endif %}
+
+  {% if page.layout == 'post' %}
+    {% unless robots_directive contains 'noindex' %}
+      <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": {{ site.data.locales[lang].tabs.home | default: 'Home' | capitalize | jsonify }},
+              "item": {{ site.url | append: site.baseurl | append: '/' | jsonify }}
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": {{ page.title | jsonify }},
+              "item": {{ site.url | append: site.baseurl | append: page.url | jsonify }}
+            }
+          ]
+        }
+      </script>
+    {% endunless %}
   {% endif %}
 
   <title>

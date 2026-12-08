@@ -353,6 +353,8 @@ Two details worth internalizing from that snippet. The bundled runtime needs **n
 
 ---
 
+**Related audits on this site:** compare plugin and permission seams in [OpenHarness Permission Order Audit](/posts/openharness-permission-order-audit/) and [ECC MCP Context Tax Audit](/posts/ecc-context-tax-audit/), or explore the full harness series via [Start Here](/start-here/).
+
 ## References
 
 **Project & Source:**

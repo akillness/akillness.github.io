@@ -183,6 +183,8 @@ This experiment is intentionally boring. It turns claims about "fast local infer
 
 The most valuable thing oMLX contributes is not another local API endpoint. It is a reminder that local AI service quality is a scheduling and residency discipline. Game development has spent decades learning that discipline. We should reuse it.
 
+**Related audits on this site:** compare bandwidth-adaptive local MoE serving in [FreeToken Edge-Native MoE Serving](/posts/freetoken-edge-native-moe-serving/) and KV cache isolation in [vLLM Prefix Cache Salt Boundary](/posts/vllm-prefix-cache-salt-boundary/), or explore [Start Here](/start-here/).
+
 ---
 
 ## References

@@ -504,7 +504,7 @@ for (const [label, json] of [['search.json', searchJson], ['search-meta.json', s
   } catch (error) { failures.push(`invalid ${label}: ${error.message}`); }
 }
 const feedRoutes = [...feedHtml.matchAll(/<entry\b[\s\S]*?<link\b[^>]*href="https:\/\/akillness\.github\.io(\/posts\/[^"?#]*\/)"/g)].map((match) => match[1].replaceAll('&amp;', '&'));
-failures.push(...compareRouteSets(feedRoutes, cohort.expectedFeedRoutes, 'latest-five feed').errors);
+failures.push(...compareRouteSets(feedRoutes, cohort.expectedFeedRoutes, 'latest-25 feed').errors);
 for (const route of noindexRoutes) {
   for (const surface of listingSurfaces) {
     check(!surface.html.includes(route), `noindex post ${route} is linked from listing ${surface.route}`);

@@ -1,6 +1,6 @@
 ---
-title: "Smolagents Source Audit: CodeAgent Security Sandbox and Dynamic Tool Synthesis"
-description: "A comprehensive source audit of Hugging Face smolagents, LocalPythonInterpreter AST static inspection, @tool schema synthesis, and execution boundary trade-offs."
+title: "Smolagents Audit: CodeAgent AST Execution & Sandbox Limits"
+description: "Source audit of Hugging Face smolagents: CodeAgent AST execution in LocalPythonExecutor, @tool prompt synthesis, and sandbox limits."
 date: 2026-11-18 11:45:00 +0900
 categories: [AI, Agents]
 tags: [smolagents, python, ast, security, codeagent]
@@ -12,73 +12,82 @@ image_policy: source-first-fallback
 
 ## The Architectural Shift: ToolCallingAgent vs CodeAgent
 
-Traditional multi-agent frameworks, including legacy LangChain chains and early AutoGen orchestrations, have long standardized on JSON-RPC schema definitions injected directly into large language model system prompts. While structured schemas provide schema validation and rigid contract boundaries, this classical design incurs severe systemic overhead when dealing with complex, multi-step engineering tasks. In workflows requiring intermediate state transformations, conditional branches, iterative filtering, or complex aggregation, the model is repeatedly forced to serialize intermediate variables into verbose JSON structures across multiple network hops.
+Traditional multi-agent frameworks—including early LangChain agent executors, AutoGen JSON tool loops, and OpenAI-style function-calling harnesses—standardized on JSON-RPC tool schemas injected directly into large language model system prompts. While structured JSON schemas provide strict parameter typing, that design introduces significant orchestration overhead on multi-step engineering tasks. Whenever a workflow needs intermediate data transformations, conditional branching, iteration over retrieved records, or multi-variable aggregation, the model must serialize every intermediate value into JSON across repeated request-response turns.
 
-Hugging Face's `smolagents` introduces a lean and expressive architectural alternative centered around the **"Code as Action"** philosophy. Instead of coercing the language model into producing nested JSON objects that require external host-side decoding and round-trip dispatching, `CodeAgent` empowers the model to generate executable Python code blocks directly. This fundamental shift eliminates the serialization bottleneck, allowing the agent to express loops, condition checks, and multi-variable assignments natively within a single generation step.
+Hugging Face's [`smolagents`](https://github.com/huggingface/smolagents) takes a deliberately minimal alternative centered on **Code Agents**, implemented in `CodeAgent` alongside a conventional `ToolCallingAgent` baseline in the [official `smolagents` documentation](https://huggingface.co/docs/smolagents/en/index). Rather than constraining the model to emit one JSON tool invocation per turn, `CodeAgent` instructs the model to emit executable Python code blocks. That shift lets a single model turn express loops, conditional checks, exception handling, and multi-tool composition directly in Python, keeping intermediate variables inside the Python execution state instead of echoing them back and forth through the LLM context window.
 
 <figure class="explanatory-image">
   <img src="/assets/img/posts/2026-11-18-smolagents-codeagent-ast-sandbox-architecture/diagram.png" alt="Smolagents CodeAgent Architecture and Security Sandbox Diagram">
   <figcaption>AI-generated illustration by Gemini; interpretation of CodeAgent architecture, not source evidence</figcaption>
 </figure>
 
-## Quantitative Token Efficiency and Context Windows
+## CodeAct Grounding: Fewer Round-Trips and Higher Compositionality
 
-In real-world benchmarking against multi-tool queries, serializing intermediate function arguments into JSON Schema representations inflates the prompt payload by 30% to 50%. For instance, consider a scenario where an agent must query a telemetry database, filter records by error thresholds, compute moving averages, and pass the filtered subset into a visualization endpoint. Under a traditional JSON tool calling agent, every intermediate slice must traverse the model context across distinct turn cycles:
+The architectural rationale behind `CodeAgent` draws directly on the **CodeAct** framework introduced by Wang et al. (2024), [*Executable Code Actions Elicit Better LLM Agents*](https://arxiv.org/abs/2402.01030). By unifying tool invocation and control flow into executable Python code rather than isolated JSON or text actions, Wang et al. demonstrated across 17 evaluated language models that executable code actions improved task success rates by up to 20 percentage points over JSON and text baselines while reducing the number of multi-turn interaction steps required to complete multi-tool tasks.
 
-1. Step 1: Tool call `fetch_records` -> Host responds with full JSON records array.
-2. Step 2: Agent reads records in context, selects items, and issues `filter_records` tool call.
-3. Step 3: Agent issues `compute_aggregates` tool call with filtered IDs.
-4. Step 4: Final formatting turn.
+Consider a concrete telemetry triage workflow where an agent must fetch service records, filter outliers above a latency threshold, compute an aggregate metric, and return a concise summary. Under a step-by-step JSON tool-calling loop, each stage forces a separate LLM turn:
 
-In contrast, a `CodeAgent` executes this logic inside a single Python script block:
+1. **Step 1**: Call `fetch_records` -> Host returns the full JSON array into the conversation history.
+2. **Step 2**: Model reads every record in context and emits a `filter_records` tool call.
+3. **Step 3**: Model issues `compute_aggregates` on the filtered subset.
+4. **Step 4**: Model formats the final user response.
+
+In `CodeAgent`, the agent can collapse those intermediate serialization round-trips into one Python action block:
 
 ```python
-# Unified action step in smolagents
+# Unified multi-step action inside smolagents CodeAgent
 records = fetch_telemetry_dataset("service-cluster-alpha")
 high_latency_samples = [r for r in records if r["latency_ms"] > 450]
 summary_metric = compute_moving_average(high_latency_samples, window=10)
-final_answer(f"Observed {len(high_latency_samples)} outliers with mean latency {summary_metric:.2f}ms")
+final_answer(
+    f"Observed {len(high_latency_samples)} outliers with mean latency {summary_metric:.2f}ms"
+)
 ```
 
-The intermediate dataset remains confined entirely to the execution runtime's memory heap, completely shielding the model's context window from unnecessary token consumption and significantly curtailing cumulative API costs.
+Because `records` and `high_latency_samples` stay inside the executor's `state` dictionary between statements, the model only sees what the script explicitly prints or passes to `final_answer(...)`. This qualitative reduction in step count and intermediate payload echoing is especially valuable in long-horizon agent harnesses—much like how event-driven orchestration in [LlamaIndex Workflows](/posts/llamaindex-workflows-event-driven-state-machines/) and typed state transitions in [PydanticAI durable graphs](/posts/pydantic-ai-durable-graph-and-replay-telemetry/) isolate intermediate state from raw prompt history.
 
-## LocalPythonInterpreter: AST Static Inspection & Whitelist Sandbox
+## How `LocalPythonExecutor` Evaluates Code via `evaluate_ast`
 
-Direct code execution naturally introduces significant security concerns. Running unverified code generated by a probabilistic model directly in a standard Python interpreter poses unacceptable risks of remote code execution, unauthorized file system access, and network egress abuse.
+Executing LLM-generated Python directly via Python's built-in `exec()` or `eval()` exposes the host to arbitrary file system writes, credential exfiltration, and subprocess execution. Rather than delegating to raw `exec()`, `smolagents` implements a custom AST-walking interpreter in [`src/smolagents/local_python_executor.py`](https://github.com/huggingface/smolagents/blob/main/src/smolagents/local_python_executor.py) centered on `LocalPythonExecutor` and the recursive `evaluate_ast` dispatcher.
 
-To mitigate these risks without requiring heavy virtualization for lightweight local tasks, `smolagents` implements `LocalPythonInterpreter` in `smolagents/local_python_interpreter.py`. The architecture relies on Python's native `ast.NodeVisitor` to inspect and execute the abstract syntax tree in an isolated virtual namespace:
+When `CodeAgent` runs a generated code snippet locally, `LocalPythonExecutor` parses the source string with Python's `ast.parse()` and passes each AST node to `evaluate_ast`, which evaluates supported syntax nodes against an explicit `state` dictionary and controlled built-in table (`BASE_PYTHON_TOOLS` / custom tools). Documented usage exposes this control directly at agent or executor initialization:
 
 ```python
-import ast
+from smolagents import CodeAgent, InferenceClientModel
+from smolagents.local_python_executor import LocalPythonExecutor
 
-class LocalPythonInterpreter:
-    def __init__(self, authorized_imports=None):
-        self.authorized_imports = authorized_imports or ["math", "datetime", "re"]
-        self.state = {}
-        self.custom_tools = {}
+# 1. Standard CodeAgent configuration with explicit import allowlisting
+agent = CodeAgent(
+    tools=[],
+    model=InferenceClientModel(),
+    additional_authorized_imports=["math", "json", "numpy"],
+)
 
-    def execute_ast_node(self, node):
-        visitor = SecurityASTVisitor(self.authorized_imports)
-        visitor.visit(node)
-        return self._evaluate(node, self.state)
+# 2. Direct LocalPythonExecutor usage for isolated AST evaluation
+executor = LocalPythonExecutor(
+    additional_authorized_imports=["math", "statistics"],
+    max_print_outputs_length=50_000,
+    timeout_seconds=30,
+)
+state = {}
+output = executor("import statistics; avg = statistics.mean([12, 18, 24])", state)
 ```
 
-The AST traversal enforces strict structural invariants before any byte evaluation occurs:
+Inside `local_python_executor.py`, safety checks are organized around explicit module allowlists, blocklists, and AST node restrictions rather than a blanket `exec()` wrapper:
 
-### Allowed AST Nodes
-- `ast.Assign` and `ast.AnnAssign`: Controlled variable bindings residing strictly within the internal virtual state dictionary.
-- `ast.BinOp`, `ast.UnaryOp`, and `ast.BoolOp`: Primitive mathematical and boolean logic operations.
-- `ast.Call`: Invocations limited exclusively to pre-registered tools and explicit safe built-ins (`print`, `range`, `len`, `min`, `max`, `enumerate`).
-- `ast.For` and `ast.If`: Bounded iteration and conditional branches, guarded by an execution counter (`max_steps`) to prevent indefinite looping.
+### Import Allowlisting: `BASE_BUILTIN_MODULES` and `authorized_imports`
+- **`BASE_BUILTIN_MODULES`**: A minimal default list of benign standard-library modules (such as `collections`, `datetime`, `itertools`, `math`, `queue`, `random`, `re`, `stat`, `statistics`, `time`, and `unicodedata`) permitted without extra opt-in.
+- **`authorized_imports` / `additional_authorized_imports`**: Any module outside `BASE_BUILTIN_MODULES`—including third-party data libraries like `numpy` or `pandas`, or submodules accessed directly—is rejected unless explicitly authorized when instantiating `CodeAgent` or `LocalPythonExecutor`.
+- **`DANGEROUS_MODULES`**: High-risk system modules—including `builtins`, `io`, `multiprocessing`, `os`, `pathlib`, `pty`, `shutil`, `socket`, `subprocess`, and `sys`—are cataloged in `DANGEROUS_MODULES` and blocked by default. Note an important operational nuance in the source: import authorization ultimately checks against `authorized_imports`, so passing a sensitive module such as `os` into `additional_authorized_imports` explicitly overrides the default restriction.
 
-### Intercepted and Forbidden Nodes
-- `ast.Import` & `ast.ImportFrom`: Dynamic imports of unauthorized modules (such as `os`, `sys`, `subprocess`, `socket`, `shutil`) trigger an immediate `InterpreterError`.
-- `ast.Attribute`: Dunder attribute traversals—the classical vector for Python sandbox escapes, such as accessing `__class__.__base__.__subclasses__()` or `__globals__`—are explicitly blocked by inspecting the target attribute identifier during node traversal.
-- `ast.FunctionDef` & `ast.ClassDef`: In default strict mode, dynamic class definitions that might attempt metaclass exploitation or monkey patching of built-in types are prohibited.
+### AST Node & Attribute Guards in `evaluate_ast`
+- **Explicit AST Dispatch**: `evaluate_ast` handles known AST constructs (`ast.Assign`, `ast.AugAssign`, `ast.Call`, `ast.For`, `ast.If`, comprehensions, function definitions, and binary/boolean operators) and raises `InterpreterError` on unsupported or disallowed syntax.
+- **Dunder Attribute & Private Access Restrictions**: Attribute lookups in `evaluate_ast` block dunder attributes (such as `__class__`, `__subclasses__`, and `__globals__`) to close classic Python object-graph sandbox-escape chains.
+- **Execution Budgets**: `LocalPythonExecutor` tracks operation counts (`MAX_OPERATIONS`), enforces per-block `timeout_seconds` limits, and caps captured stdout via `max_print_outputs_length` so runaway loops cannot hang or flood the agent context.
 
-## Dynamic Tool Synthesis via the @tool Decorator
+## Dynamic Tool Synthesis via the `@tool` Decorator
 
-Tool integration in `smolagents` is designed for minimal boilerplate. Rather than forcing developers to instantiate complex wrapper classes with repetitive Pydantic schemas, functions are annotated with the `@tool` decorator:
+Tool registration in `smolagents` avoids boilerplate Pydantic wrapper hierarchies. Any typed Python function decorated with `@tool` is inspected at initialization via Python's `inspect.signature` and AST/docstring parsing to extract parameter names, type hints, return types, and `Args:` descriptions:
 
 ```python
 from smolagents import tool
@@ -95,18 +104,24 @@ def analyze_log_cluster(cluster_id: str, severity: str = "ERROR") -> dict:
     return summarize_log_distribution(raw_entries)
 ```
 
-At agent initialization, the `@tool` decorator inspects the underlying callable using Python's `inspect.signature` module. It extracts argument names, type annotations, default parameters, and docstring descriptions. Crucially, instead of translating these into an external JSON schema dictionary, `smolagents` synthesizes compact Python function signature declarations that are appended directly to the agent's system prompt. This representation leverages the model's native code-understanding pretraining, ensuring higher prompt adherence than generic schema specifications.
+For `CodeAgent`, `smolagents` injects Python function signatures and docstrings directly into the system prompt so the model calls tools as ordinary Python functions inside its generated code blocks, leveraging code pretraining rather than verbose JSON Schema wrappers.
 
-## Execution Boundaries and Enterprise Sandbox Recommendations
+## Security Boundaries: When `LocalPythonExecutor` Is Not Enough
 
-While `LocalPythonInterpreter` represents a rigorous static inspection barrier, static AST walking fundamentally cannot guarantee absolute containment against sophisticated binary-level exploits or resource starvation attacks:
+A crucial finding from auditing both the `smolagents` codebase and the [official `smolagents` security documentation](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution) is that **`LocalPythonExecutor` is explicitly not a full security sandbox** against adversarial or untrusted inputs:
 
-1. **Native Extension Leaks**: If an authorized library like `numpy` or `torch` contains a native C-level buffer overflow or allows arbitrary memory mapping, the Python AST visitor cannot detect or constrain behavior once control transitions to the compiled binary.
-2. **Blocking Operations**: While an instruction counter tracks Python-level loop steps, calling a native C function that hangs indefinitely can lock the main interpreter thread.
-3. **Defense-in-Depth Requirements**: In enterprise environments where agents ingest untrusted user inputs or process public web content, defense-in-depth requires kernel-enforced isolation.
+1. **Authorized C-Extension & Library Surfaces**: Once a user authorizes a third-party or standard module via `additional_authorized_imports` (for example, `numpy`, `requests`, or `os`), `evaluate_ast` delegates function execution to that imported module's Python or compiled C implementation, outside AST-level visibility.
+2. **Host Process & Resource Contention**: `LocalPythonExecutor` runs inside the host Python process. Blocking C calls, memory exhaustion inside authorized libraries, or misconfigured import allowlists can still affect host availability or leak process-level environment state.
+3. **Rule Order and Policy Discipline**: Just as permission evaluation order determines real safety in [OpenHarness permission-order audits](/posts/openharness-permission-order-audit/) and daemon isolation defines safety in [Browser Use cloud execution boundaries](/posts/browser-use-1-cloud-execution-boundary/), AST filtering only protects the surface that never leaves the interpreter.
 
-Consequently, for production deployments, `smolagents` supports remote execution backends, enabling execution within microVM containers such as **E2B** or dedicated isolated **Docker** runtimes. This decouples code execution from the host operating system, providing hardware-level memory boundaries and deterministic network virtualization.
+For untrusted user prompts, multi-tenant environments, or web-connected agents, `smolagents` provides isolated remote execution backends—including **E2B** (`E2BExecutor`), **Docker** (`DockerExecutor`), **Modal**, and **Blaxel**—that move code evaluation out of the host process into disposable containers or microVMs.
 
 ## Summary and Practical Takeaways
 
-Hugging Face's `smolagents` successfully demonstrates that replacing brittle JSON-RPC tool schemas with direct Python code generation dramatically increases agent expressiveness while slashing token overhead. By pairing static AST analysis via `LocalPythonInterpreter` for fast local prototyping with isolated containerized runners for production, engineering teams can build high-performance agent pipelines that remain both secure and cost-effective.
+Hugging Face's `smolagents` keeps agent orchestration lean by treating Python code as the primary action language, aligning with Wang et al.'s CodeAct findings on multi-step composition and reduced interaction turns. In `src/smolagents/local_python_executor.py`, `LocalPythonExecutor` and `evaluate_ast` enforce import allowlists (`BASE_BUILTIN_MODULES` + `authorized_imports`), block `DANGEROUS_MODULES` by default, restrict dunder attributes, and bound execution steps—providing sensible guardrails for local, trusted workflows, while requiring remote containerized executors (`E2BExecutor` or `DockerExecutor`) whenever untrusted inputs cross the execution boundary.
+
+## References
+
+- [Hugging Face `smolagents` GitHub Repository](https://github.com/huggingface/smolagents) — Source implementation of `CodeAgent`, `@tool`, and [`src/smolagents/local_python_executor.py`](https://github.com/huggingface/smolagents/blob/main/src/smolagents/local_python_executor.py).
+- [Hugging Face `smolagents` Official Documentation](https://huggingface.co/docs/smolagents/en/index) — `CodeAgent` architecture, `additional_authorized_imports`, and [secure code execution guide](https://huggingface.co/docs/smolagents/en/tutorials/secure_code_execution).
+- Wang, X., Chen, Y., Yuan, L., Zhang, Y., Li, Y., Peng, H., & Ji, H. (2024). *Executable Code Actions Elicit Better LLM Agents* (CodeAct). ICML 2024 / [arXiv:2402.01030](https://arxiv.org/abs/2402.01030).

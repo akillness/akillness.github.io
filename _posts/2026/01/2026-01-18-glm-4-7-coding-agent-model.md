@@ -2,7 +2,7 @@
 published: true
 title: "GLM-4.7’s scorecard needs its test protocol beside it"
 description: "A source-bound reading of GLM-4.7’s reported scores, task-specific decoding settings, τ²-Bench changes, and what the results can establish."
-categories: ["AI, Research"]
+categories: [AI, Research]
 tags: [glm-4.7, benchmarks, model-evaluation, coding-agents]
 date: 2026-01-18 10:00:00 +0900
 last_modified_at: "2026-10-14 21:14:33 +0900"

@@ -8,6 +8,7 @@ last_modified_at: 2026-10-18 14:00:00 +0900
 correction_date: 2026-10-28
 correction_note: "Corrected claims about extractive factuality, NLI and FactCC verification, and long-context research and hierarchical summarization."
 mermaid: true
+math: true
 archive_developed: "2026-10-18"
 archive_development_note: "Source audit examining neural summarization pipelines, contrasting extractive algorithms with abstractive transformers and hallucination mitigation."
 ---
@@ -95,7 +96,7 @@ graph LR
 
 Natural language inference (NLI) classifiers can estimate whether a source supports a summary, but their entailment labels are model predictions, not proofs. [Falke et al.](https://aclanthology.org/P19-1213/) found that out-of-the-box NLI models did not achieve the desired performance on their summary-ranking task. [FactCC](https://aclanthology.org/2020.emnlp-main.750/) predicts sentence-level consistency and extracts supporting or conflicting spans to assist review; it does not establish external truth. A source-consistent claim can still be false if the source is wrong, so reviewers must inspect context and independently check consequential claims.
 
-For a different approach to reducing hallucinations during generation rather than checking summaries afterward, see the discussion of [DoLa decoding](/posts/new-decoding-to-reduce-hallucinations/).
+For a different approach to evaluating and mitigating hallucinations rather than checking summaries afterward, see our audits of [Prompt Repetition in causal LLMs](/posts/prompt-repetition-improves-llm-performance/) and [TruLens RAG Triad groundedness checks](/posts/trulens-rag-triad-evaluation/).
 
 ---
 
@@ -126,7 +127,7 @@ sequenceDiagram
 
 1. **Map Phase**: Transcripts are segmented at natural pauses or topic shifts into 10-to-15 minute slices. Independent LLM workers extract atomic propositions, key decisions, and speaker positions from each slice.
 2. **Reduce Phase**: Intermediate structured observations are aggregated sequentially. The master model synthesizes an overarching narrative, resolving duplicate topics and organizing timelines.
-3. **Grounding Phase**: Each high-level bullet point is explicitly cross-referenced against exact source timestamps, enabling interactive user verification in downstream UI components. Similar retrieval mechanics underpin production [retrieval-augmented generation pipelines](/posts/llm-update-rag-paper/).
+3. **Grounding Phase**: Each high-level bullet point is explicitly cross-referenced against exact source timestamps, enabling interactive user verification in downstream UI components. Similar retrieval mechanics underpin [CRAG retrieval-augmented generation benchmarks](/posts/crag-new-rag-benchmark-dataset/).
 
 ---
 

@@ -23,7 +23,7 @@ UDP offers zero guarantees:
 
 For decades in early computer science education, this lack of reliability was framed as an inferior trade-off, relegated strictly to loss-tolerant legacy voice audio. In modern high-throughput distributed systems, this architectural minimalism is recognized as UDP's greatest strength: **by refusing to impose kernel-enforced ordering and retransmission policies, UDP serves as the blank canvas upon which user-space protocols engineer deterministic, ultra-low-latency transport engines**.
 
-This transport-layer foundation connects directly to edge proxy ingress in [Production Web Systems](/posts/web-application-10-essential/), decoupled microservices in [Modern Software Architecture](/posts/modern-software-architecture/), and high-velocity delivery in [Modern Software Development Cycles](/posts/software-development-cycle/).
+This transport-layer foundation connects directly to protocol transport security in [MCP Security Depends on Transport Construction](/posts/mcp-security-depends-on-transport-construction/), distributed microservice deployments in [CanyonOS Multi-Agent Microservices](/posts/canyonos-multi-agent-orchestration-and-gpu-scaling/), and range-request cloud serving in [PMTiles v3 Single-File Cloud Storage](/posts/pmtiles-v3-single-file-cloud-storage/).
 
 ---
 

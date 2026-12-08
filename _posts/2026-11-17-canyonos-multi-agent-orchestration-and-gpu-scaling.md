@@ -1,6 +1,6 @@
 ---
 title: "CanyonOS 0.2 Source Audit: Zero-Code Multi-Agent Microservices and GPU Scaling"
-description: "A technical source audit of CanyonCodeCoreAI/canyonos v0.2.2 (commit 49e9bd04), evaluating non-invasive container packaging, declarative YAML control planes, and GPU-aware scaling topologies."
+description: "Source audit of CanyonOS v0.2.2 (49e9bd04): non-invasive container packaging via prepare.py, declarative YAML control planes, and GPU-aware scaling."
 date: 2026-11-17 10:20:00 +0900
 categories: [AI, Tooling]
 tags: [canyonos, ai-agents, multi-agent, gpu-scaling, kubernetes, orchestration]

@@ -59,7 +59,7 @@ The original article followed the `akillness/obsidian-second-brain` fork at comm
 
 The source review also changes how to read the project's “self-rewriting” description. Ingest is designed to pause for approval under the default policy, but that promise is confined to that command's procedure. Reconcile and the MCP adapter expose separate write paths. The repo's own instructions still matter, but an operator who needs approval to be mandatory should test the host boundary that actually controls every write.
 
-This narrow write-path question complements the broader [LLM Wiki review](/posts/llm-wiki-persistent-knowledge-base/), which examines agent-maintained knowledge bases, and the [GraphRAG and agent-memory comparison](/posts/ontology-graphrag-agent-memory/), which separates persistent context from governed writes. For a related execution-boundary example, see [HarnessRouter's task and execution contract](/posts/harnessrouter-execution-contract/).
+This narrow write-path question complements the broader [Context Engineering for Agent Memory audit](/posts/context-engineering-agent-memory-design/), which examines persistent agent memory boundaries, and the [GraphRAG and agent-memory comparison](/posts/ontology-graphrag-agent-memory/), which separates persistent context from governed writes. For a related execution-boundary example, see [HarnessRouter's task and execution contract](/posts/harnessrouter-execution-contract/).
 
 ## A safer deployment needs a gate at the write boundary
 
@@ -95,6 +95,6 @@ The implementation already contains useful pieces: protected paths, unique ancho
 
 **Related analysis:**
 
-- [LLM Wiki: agent-maintained knowledge base](/posts/llm-wiki-persistent-knowledge-base/)
+- [Context Engineering for Agent Memory](/posts/context-engineering-agent-memory-design/)
 - [GraphRAG, agent memory, and business ontology](/posts/ontology-graphrag-agent-memory/)
 - [HarnessRouter execution contract](/posts/harnessrouter-execution-contract/)

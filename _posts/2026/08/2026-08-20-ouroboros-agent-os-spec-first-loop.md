@@ -413,6 +413,8 @@ The framing that will stay with me is not the ambiguity score or the hidden chec
 
 Not *"how do I do this?"* but *"what IS this, really?"* When you answer *"what IS a task?"* - deletable or archivable, solo or team - you delete an entire class of rework before writing a line. **The ontological question is the most practical question.** That is true of agent harnesses, and it was true of every game system I ever shipped.
 
+**Related audits on this site:** read the custody boundary follow-up in [Ouroboros Preaches Agency and Ships Owner-First Custody](/posts/ouroboros-agency-custody-audit/) and verifier-loop patterns in [Self-Improving Agent Systems](/posts/fable-5-self-improving-agent-system/), or browse [Start Here](/start-here/).
+
 ---
 
 ## References

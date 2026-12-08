@@ -296,6 +296,8 @@ Seedance 2.0 did make much of my old tool collection redundant. It did not make 
 
 That is why these four projects remain worth studying, just not for the reason the viral shortlist gives.
 
+**Related audits on this site:** compare video pipeline control planes in [CozyClay Shot Contract](/posts/cozyclay-shot-contract/) and [MoneyPrinterTurbo Production Control Plane](/posts/moneyprinterturbo-production-control-plane/), or browse [Start Here](/start-here/).
+
 ---
 
 ## References

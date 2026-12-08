@@ -10,7 +10,7 @@ archive_developed: "2026-10-17"
 archive_development_note: "Rebuilt from the 2025-11 tutorial note into an empirical Source Audit. Eliminated generic tutorial filler and prompt-engineering platitudes; established formal working vs durable memory boundaries with pinned 2026 citations."
 pin: false
 mermaid: true
-math: false
+math: true
 ---
 
 > This Source Audit inspects memory allocation boundaries, compaction protocols, and degradation curves in stateful autonomous agents. It compares sliding-window FIFO buffers with structured hierarchical distillation.
@@ -61,7 +61,7 @@ Working memory represents the immediate scratchpad. It must contain only the use
 
 Once a tool execution or sub-goal completes, the raw payload should never remain in working memory. Instead, an episodic summarizer extracts an immutable fact-tuple:
 
-$$	ext{Fact} = \langle 	ext{Timestamp}, 	ext{Action}, 	ext{Target}, 	ext{Outcome}, 	ext{Confidence} angle$$
+$$\text{Fact} = \langle \text{Timestamp}, \text{Action}, \text{Target}, \text{Outcome}, \text{Confidence} \rangle$$
 
 ```mermaid
 sequenceDiagram
@@ -127,9 +127,7 @@ class BoundedContextManager:
         if self.distilled_facts:
             context.append({
                 "role": "system",
-                "content": "Historical Session Facts:
-" + "
-".join(self.distilled_facts[-5:])
+                "content": "Historical Session Facts:\n" + "\n".join(self.distilled_facts[-5:])
             })
         for msg in self.working_history:
             context.append({"role": msg.role, "content": msg.content})

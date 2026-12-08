@@ -2,7 +2,7 @@
 published: true
 title: "OpenContext: Stable IDs Point to Current Files, Not Snapshots"
 description: "A source audit separates OpenContext's Markdown store, agent guidance, manifest metadata, stable IDs and indexed search, without claiming automatic memory or benchmark gains."
-categories: ["AI, Agents"]
+categories: [AI, Agents]
 tags: [opencontext, agent-memory, context-engineering, mcp, source-audit]
 date: 2026-01-17 15:00:00 +0900
 last_modified_at: "2026-10-14 19:12:22 +0900"

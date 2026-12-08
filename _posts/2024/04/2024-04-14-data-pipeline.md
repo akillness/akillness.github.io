@@ -176,9 +176,9 @@ graph TD
 
 - **Vector-Native CDC Pipelines**: Some modern pipelines vectorize incoming unstructured documents through embedding services in the ingestion path, but synchronization lag depends on the workload, model, and deployment rather than a universal latency guarantee.
 - **Autonomous Pipeline Optimization**: Modern orchestrators monitor query execution plans, memory spills, and partitioning skew, dynamically adjusting shuffle partitions and vacuuming stale snapshots without manual data engineer intervention.
-- **Agent-Curated Knowledge Layers**: Instead of stopping at static BI dashboards, the consume tier feeds directly into agentic knowledge repositories—such as the [LLM Wiki compilation pattern](/posts/llm-wiki-persistent-knowledge-base/)—where AI workers summarize organizational events into persistent, interlinked Markdown vaults.
+- **Agent-Curated Knowledge Layers**: Instead of stopping at static BI dashboards, the consume tier feeds directly into agentic knowledge repositories—such as the [OpenContext persistent Markdown store](/posts/opencontext-ai-agent-memory-store/)—where AI workers summarize organizational events into persistent, interlinked Markdown vaults.
 
-For related explorations into machine learning infrastructure, examine our analysis of [hybrid MLOps pipelines with MLflow](/posts/hybrid-mlops-using-mlflow/), review [retrieval-augmented generation visualization techniques](/posts/visualize-rag-data/), and explore our source audit on [LLM Wiki persistent knowledge compilation](/posts/llm-wiki-persistent-knowledge-base/).
+For related explorations into machine learning infrastructure, examine our analyses of [LightRAG graph-enhanced retrieval](/posts/lightrag/), [CRAG benchmark evaluation](/posts/crag-new-rag-benchmark-dataset/), and [Context Engineering for Agent Memory](/posts/context-engineering-agent-memory-design/).
 
 ---
 

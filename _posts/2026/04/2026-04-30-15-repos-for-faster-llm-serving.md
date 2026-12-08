@@ -4,7 +4,7 @@ description: "A pinned-source audit finds that fifteen repositories span serving
 date: 2026-04-30 20:10:00 +0900
 last_modified_at: 2026-10-17 21:01:25 +0900
 permalink: /posts/15-repos-for-faster-llm-serving/
-categories: ["AI, Tooling"]
+categories: [AI, Tooling]
 tags: [llm-serving, inference, source-audit]
 image:
   path: /assets/img/posts/2026-04-30-15-repos-for-faster-llm-serving/cover.png

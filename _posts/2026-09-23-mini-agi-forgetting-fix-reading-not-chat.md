@@ -153,6 +153,8 @@ None of this argues against the project. It argues for measuring the chat path w
 - Should the chat server refuse to save when held-out loss rises beyond the noise floor, the way `read` already warns?
 - For a studio assistant, is a slowly learning local model better than a frozen model with a growing external memory?
 
+**Related audits on this site:** compare weight-level updates with external memory boundaries in [Context Engineering for Agent Memory](/posts/context-engineering-agent-memory-design/) and [OpenContext Persistent Store](/posts/opencontext-ai-agent-memory-store/), or browse [Start Here](/start-here/).
+
 ## References
 
 ### Primary repository evidence

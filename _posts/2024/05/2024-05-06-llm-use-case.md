@@ -78,7 +78,7 @@ pipeline:
     - bigquery_table: analytics.marketplace_enriched_listings
 ```
 
-Declarative routing abstracts away Kafka offset management, model rate-limiting, and distributed dead-letter queuing, allowing domain teams to deploy new extractors in minutes, directly aligning with [modern microservice architecture standards](/posts/microservices-popular-architectural-style/).
+Declarative routing abstracts away Kafka offset management, model rate-limiting, and distributed dead-letter queuing, allowing domain teams to deploy new extractors in minutes, aligning with containerized microservice patterns such as [CanyonOS multi-agent microservices](/posts/canyonos-multi-agent-orchestration-and-gpu-scaling/).
 
 ### 2. Schema Validation and Constrained Structured Outputs
 
@@ -131,8 +131,8 @@ sequenceDiagram
 Running every user listing through frontier commercial APIs (e.g., GPT-4o or Claude 3.5 Sonnet) generates prohibitive cloud bills at millions of queries per day. Conversely, running only small quantized models on-premise results in extraction failures on complex, ambiguous inputs.
 
 Production architectures deploy **hierarchical routing**:
-- **Tier 1 (Fast / Edge Model)**: Route suitable listings to an internal self-hosted model (such as Qwen 2.5 or Gemma 2) hosted on [Kubernetes GPU clusters](/posts/what-is-kubernetes/). The traffic share depends on routing policy and workload; it is not measured here.
-- **Tier 2 (Frontier Escalation)**: If Pydantic validation fails, if the model emits low token confidence (logprobs below a calibrated threshold), or if the listing contains multiple conflicting images, the event is automatically re-routed to a frontier API, as analyzed in [RouteLLM competitive routing benchmarks](/posts/routellm-shows-the-real-battle/).
+- **Tier 1 (Fast / Edge Model)**: Route suitable listings to an internal self-hosted model (such as Qwen 2.5 or Gemma 2) hosted on Kubernetes GPU clusters. The traffic share depends on routing policy and workload; it is not measured here.
+- **Tier 2 (Frontier Escalation)**: If Pydantic validation fails, if the model emits low token confidence (logprobs below a calibrated threshold), or if the listing contains multiple conflicting images, the event is automatically re-routed to a frontier API, a routing trade-off analyzed in [TypeSafe's price-ratio routing verdict](/posts/typesafe-routing-verdict-hinges-on-price-ratio/).
 
 ## How Real-Time LLM Pipelines Evolved Across 2026
 
@@ -141,7 +141,7 @@ Throughout 2026, streaming LLM data infrastructure matured into a resilient, low
 1. **Speculative Decoding**: [vLLM documents speculative decoding](https://docs.vllm.ai/en/stable/features/speculative_decoding/) for reducing inter-token latency under particular workloads. Actual gains depend on the model, traffic, hardware, and configuration; no time-to-first-token benchmark is presented here.
 2. **Native Multimodal Event Streaming**: Kafka event schemas expanded beyond plain text to include byte-level image embeddings and compressed image URIs. Real-time consumers inspect uploaded product photographs simultaneously with text descriptions, detecting discrepancies between the title ("Brand New iPhone") and the photo (a cracked screen) instantaneously.
 3. **Arrow and Iceberg Integration**: [PyIceberg supports writing Arrow tables](https://py.iceberg.apache.org/api/#write-to-a-table) to Iceberg. That API does not establish end-to-end zero-copy behavior or a five-second freshness guarantee; measure the actual pipeline and query path.
-4. **Automated Continuous Regression Auditing**: In production AI pipelines, prompt changes or model version updates can subtly alter classification accuracy. Enterprise harnesses run automated paired bootstrap significance tests on historical event logs, preventing production performance regressions as detailed in [essential statistical foundations](/posts/essential-statistical-concepts-must-know/).
+4. **Automated Continuous Regression Auditing**: In production AI pipelines, prompt changes or model version updates can subtly alter classification accuracy. Enterprise harnesses run automated regression checks and feedback guardrails on historical event logs, as detailed in our audit of [TruLens RAG Triad evaluation](/posts/trulens-rag-triad-evaluation/).
 
 ## Practical Implementation: Building an Asynchronous Streaming Extraction Worker
 

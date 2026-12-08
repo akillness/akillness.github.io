@@ -2,7 +2,7 @@
 published: true
 title: "Engineering Discipline's handoff contradicts its gate"
 description: "A commit-pinned Source Audit of Engineering Discipline's worker–validator handoff, the inline-execution contradiction, and what its published benchmark can and cannot establish."
-categories: ["AI, Agents"]
+categories: [AI, Agents]
 tags: [ai-engineering, coding-agents, harness-engineering, source-audit, validation, software-engineering]
 date: 2026-04-02 10:00:00 +0900
 last_modified_at: 2026-10-15 16:26:37 +0900
@@ -129,7 +129,7 @@ The practical update is a change in what a reader can responsibly decide. The so
 5. Can the benchmark be rerun with the harness revision, model, client, permissions, corpus, timeout, tests, and scoring rules pinned separately?
 6. Which comparison isolates the effect of inline execution, task validation, and whole-plan review one boundary at a time?
 
-For the measurement design behind those questions, read the existing [harness engineering agents audit](/posts/harness-engineering-agents/), which identifies the variables a controlled comparison must hold constant. The adjacent [agent-team coordination note](/posts/claude-opus-46-agent-teams/) is useful as a contrast about task ownership and locks, but its restored performance language is not evidence for this audit. The model context is separately discussed in [GLM-4.7 coding-agent model](/posts/glm-4-7-coding-agent-model/); nothing in this source review establishes cross-model superiority.
+For the measurement design behind those questions, read the existing [harness engineering agents audit](/posts/harness-engineering-agents/), which identifies the variables a controlled comparison must hold constant. The adjacent [Ouroboros agency custody audit](/posts/ouroboros-agency-custody-audit/) is useful as a contrast about task ownership and control, though it is not evidence for this audit. The model context is separately discussed in [GLM-4.7 coding-agent model](/posts/glm-4-7-coding-agent-model/); nothing in this source review establishes cross-model superiority.
 
 ## References
 
@@ -150,7 +150,7 @@ For the measurement design behind those questions, read the existing [harness en
 ### Related reading (Read 2026-10-15)
 
 - [Harness engineering agents](/posts/harness-engineering-agents/) — controlled-comparison variables for agent harness measurements.
-- [Agent-team coordination note](/posts/claude-opus-46-agent-teams/) — adjacent task-ownership and lock questions, not evidence for this audit.
+- [Ouroboros agency custody audit](/posts/ouroboros-agency-custody-audit/) — adjacent task-ownership contrast, not evidence for this audit.
 - [GLM-4.7 coding-agent model](/posts/glm-4-7-coding-agent-model/) — model context without a cross-model claim here.
 
 The original post date remains **2026-04-02 10:00:00 +0900**. This rebuild is a later Source Audit of the pinned materials, not a claim of first-hand product use, benchmark reproduction, reliability improvement, cost reduction, traffic, revenue, or AdSense outcome.

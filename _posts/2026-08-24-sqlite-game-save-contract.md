@@ -211,6 +211,8 @@ Durable local state becomes valuable when the application makes ownership, integ
 
 SQLite is not compelling because it replaces every system. It is compelling because it asks us to build fewer systems with clearer boundaries. In games, that starts by respecting the file, the runtime, and the player whose progress depends on both.
 
+**Related audits on this site:** for adjacent game-engineering verification boundaries, see [Godot Editor Preview Is Not Runtime Scene Evidence](/posts/godot-editor-preview-is-not-runtime-evidence/) and [GameDevBench Strict Confinement](/posts/gamedevbench-strict-confinement-leaderboard/), or browse [Start Here](/start-here/).
+
 ---
 
 ## References

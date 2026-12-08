@@ -145,10 +145,10 @@ flowchart TD
    Rather than transmitting double the token volume over the wire, modern serving frameworks (such as vLLM and TensorRT-LLM) began offering native **Prefix LM mode**. In Prefix LM mode, the pre-fill tokens are processed with a fully bidirectional attention mask ($M_{ij} = 0$ for all prompt tokens $i, j$), switching to causal masking only when generation starts. This achieves identical mathematical attention coverage as prompt repetition without paying for redundant token transfers or duplicated KV memory slots.
 
 2. **KV-Cache Eviction for Repeated Prefills**:
-   When serving models that strictly require standard causal weights, modern serving engines optimized token eviction. As explored in high-throughput inference architectures like the [Hugging Face Text Embeddings Inference deep dive](/posts/huggingface-text-embeddings-inference-deep-dive/), memory bandwidth during pre-fill is constrained by memory allocation. Engines running prompt repetition can discard the KV-cache of the first pass ($[Query]_1$) immediately after computing the second pass ($[Query]_2$), since subsequent generation tokens only need to attend to the second instance.
+   When serving models that strictly require standard causal weights, modern serving engines optimized token eviction. As explored in high-throughput serving topologies like [LLM Inference Parallelism Is a Rank-Topology Problem](/posts/llm-inference-parallelism-layout/), memory bandwidth during pre-fill is constrained by memory allocation. Engines running prompt repetition can discard the KV-cache of the first pass ($[Query]_1$) immediately after computing the second pass ($[Query]_2$), since subsequent generation tokens only need to attend to the second instance.
 
 3. **Synergy with Agent Evaluation Harnesses**:
-   In complex agent harnesses such as those analyzed in [evaluating Deep Agents CLI on Terminal Bench 2.0](/posts/evaluating-deepagents-cli-on-terminal-bench-2-0/), autonomous coding agents spend substantial time reading large files and extracting specific AST nodes. Applying selective prompt repetition to file-reading tools resolved needle-in-a-haystack dropouts without incurring the steep latency penalty of full reasoning models.
+   In complex agent harnesses such as those analyzed in [Harness Engineering: What a Benchmark Score Actually Measures](/posts/harness-engineering-agents/), autonomous coding agents spend substantial time reading large files and extracting specific AST nodes. Applying selective prompt repetition to file-reading tools resolved needle-in-a-haystack dropouts without incurring the steep latency penalty of full reasoning models.
 
 ## Systems Engineering Tradeoffs: KV-Cache and Pre-Fill Latency
 
@@ -194,7 +194,7 @@ While generation latency is preserved, prompt repetition introduces concrete inf
 | **Output Generation Speed** | $T_{\text{gen}}$ | $T_{\text{gen}}$ | Zero degradation in generation speed |
 | **Retrieval Accuracy** | Baseline | $+15\% \text{ to } +76\%$ | Major boost on unreasoned extraction |
 
-On platforms with tight VRAM headroom—such as memory-offloaded architectures explored in [ktransformers MoE CPU offloading](/posts/multi-agent-blog-writing-ktransformers/)—doubling the pre-fill KV-cache can trigger premature context paging. In such environments, caching only the second instance of the prompt is mandatory to maintain stable throughput.
+On platforms with tight VRAM headroom—such as edge-offloaded MoE architectures explored in [FreeToken edge-native MoE serving](/posts/freetoken-edge-native-moe-serving/)—doubling the pre-fill KV-cache can trigger premature context paging. In such environments, caching only the second instance of the prompt is mandatory to maintain stable throughput.
 
 ## Key Takeaways
 

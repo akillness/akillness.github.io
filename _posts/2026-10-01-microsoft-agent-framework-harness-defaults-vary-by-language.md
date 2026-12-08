@@ -102,6 +102,8 @@ That checklist also protects against a common demo-reading mistake. A polished D
 
 The new question I would test next is simple: can a minimal Python and .NET agent produce the same observable provider, tool, and persistence report from a pinned dependency set? That answer would make “portable Harness” a testable claim rather than an assumption.
 
+**Related audits on this site:** compare runtime harness defaults in [PydanticAI Durable Graph Audit](/posts/pydantic-ai-durable-graph-and-replay-telemetry/) and [LlamaIndex Workflows State Machines](/posts/llamaindex-workflows-event-driven-state-machines/), or browse [Start Here](/start-here/).
+
 ## References
 
 - [Microsoft Agent Framework Harness release announcement](https://devblogs.microsoft.com/agent-framework/the-microsoft-agent-framework-harness-is-now-released/)

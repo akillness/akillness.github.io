@@ -72,7 +72,7 @@ classDiagram
 
 ### 1. Unified Continuous Attention Mechanism
 
-By processing native audio codec representations directly within self-attention layers alongside visual patches (similar to vision transformers analyzed in [our vision-language model audit](/posts/vision-language-model/)), the model correlates acoustic signals directly with visual objects. If a user points a phone camera at an object and asks, *"What is that and why is it making that sound?"*, the model performs cross-modal self-attention across visual tokens and acoustic spectral features simultaneously, without intermediate textual translation.
+By processing native audio codec representations directly within self-attention layers alongside visual patches (complementing visual patch encoding analyzed in [our ColPali visual document retrieval audit](/posts/colpali-efficient-document-retrieval/)), the model correlates acoustic signals directly with visual objects. If a user points a phone camera at an object and asks, *"What is that and why is it making that sound?"*, the model performs cross-modal self-attention across visual tokens and acoustic spectral features simultaneously, without intermediate textual translation.
 
 ### 2. The `o200k_base` High-Density Tokenizer
 
@@ -177,7 +177,7 @@ graph TD
 - **Client-Side Edge Acceleration**: As explored in our audit on [Phi-3 WebGPU in-browser inference](/posts/phi3-webgpu/), modern consumer devices utilize WebGPU compute shaders and WebAssembly to run compact multimodal models locally, keeping microphone and camera streams entirely on-device.
 - **Embodied Robotics and World Models**: In robotics, native omni-modal foundations now serve as physical vision-language-action (VLA) backbones. Robots perceive video frames at 30 FPS, receive verbal commands, and directly synthesize joint actuation trajectories without intermediate text parsing layers.
 
-For deeper investigations into multimodal perception and real-time execution architectures, examine our source audit on [vision-language model architectures and benchmarks](/posts/vision-language-model/), study [Phi-3 WebGPU local browser execution](/posts/phi3-webgpu/), and explore [agentic application design patterns](/posts/agentic-application-design-patterns/).
+For deeper investigations into multimodal perception and real-time execution architectures, examine our source audit on [Multimodal Sentence Transformers](/posts/multimodal-sentence-transformers-practical-guide/), study [Phi-3 WebGPU local browser execution](/posts/phi3-webgpu/), and explore [Hierarchical Agent Architectures](/posts/multi-agent-systems/).
 
 ---
 

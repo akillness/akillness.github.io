@@ -48,7 +48,7 @@ Karpathy's [versioned gist](https://gist.github.com/karpathy/442a6bf555914893e98
 
 The artifact that persists is synthesized knowledge with links back to source material. That can help an agent or teammate avoid rebuilding the same context on every session. It is not the same as a query-time retrieval index, and it does not by itself establish that a remembered statement is current, authorized, or correct. Those properties depend on source tracking, review, and the rules for updating the wiki.
 
-The existing [LLM Wiki review](/posts/llm-wiki-persistent-knowledge-base/) covers the maintenance workflow in more depth. Here, the narrower point is that persistent knowledge answers a different question from graph retrieval: what should remain available after this task ends?
+The [OpenContext persistent Markdown store audit](/posts/opencontext-ai-agent-memory-store/) covers a related persistent-note workflow in more depth. Here, the narrower point is that persistent knowledge answers a different question from graph retrieval: what should remain available after this task ends?
 
 ## Genie Ontology adds business semantics, not agent actions
 
@@ -73,7 +73,7 @@ For a game-studio support assistant, these layers could be composed: retrieve ev
 
 A practical pilot can start with three tests: does retrieval find the right evidence, does the maintained knowledge stay current after a source changes, and do permissions block a query that should not see a record? Measure those separately. A single answer-accuracy score can hide whether failure came from stale memory, weak retrieval, or access policy.
 
-The earlier [GraphRAG overview](/posts/graphrag-opensource/) explains the graph-retrieval family. Read it alongside this comparison when the hard part is finding connected evidence; use the LLM Wiki review when the hard part is maintaining knowledge across sessions.
+The [LightRAG graph-enhanced retrieval audit](/posts/lightrag/) explains the dual-level graph-retrieval family. Read it alongside this comparison when the hard part is finding connected evidence; see the [Obsidian rewrite approval audit](/posts/obsidian-second-brain-self-rewriting-vault/) when the hard part is governing vault edits across sessions.
 
 ## Key Takeaways
 
@@ -109,5 +109,5 @@ The earlier [GraphRAG overview](/posts/graphrag-opensource/) explains the graph-
 
 ### Related coverage
 
-- [LLM Wiki: persistent knowledge and maintenance](/posts/llm-wiki-persistent-knowledge-base/), published 2026-04-05.
-- [Open-source GraphRAG overview](/posts/graphrag-opensource/), published 2024-07-05.
+- [LightRAG: Graph-Enhanced Retrieval with Dual-Level Context](/posts/lightrag/)
+- [Obsidian's Rewrite Approval Setting Stops at Ingest](/posts/obsidian-second-brain-self-rewriting-vault/)

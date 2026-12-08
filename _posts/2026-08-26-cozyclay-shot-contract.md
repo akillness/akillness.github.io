@@ -333,6 +333,8 @@ But the abstraction is worth keeping:
 
 Those questions are more durable than today's model leaderboard. They are questions about production memory.
 
+**Related audits on this site:** compare stateful generation contracts in [LongCat-Video Continuation State](/posts/longcat-video-stateful-continuation/) and [AI Drama Stack Audit](/posts/seedance-2-ai-drama-stack-audit/), or explore [Start Here](/start-here/).
+
 ---
 
 ## References

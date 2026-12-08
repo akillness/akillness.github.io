@@ -89,6 +89,12 @@ tail_includes:
     <!-- .post-byline -->
 
     {% if page.image %}
+      {% assign page_img_src = page.image.path | default: page.image %}
+      {% assign duplicate_explanatory_hero = false %}
+      {% if content contains 'class="explanatory-image"' and content contains page_img_src %}
+        {% assign duplicate_explanatory_hero = true %}
+      {% endif %}
+      {% unless duplicate_explanatory_hero %}
       {% capture src %}src="{{ page.image.path | default: page.image }}"{% endcapture %}
       {% capture class %}class="preview-img{% if page.image.no_bg %}{{ ' no-bg' }}{% endif %}"{% endcapture %}
       {% capture alt %}alt="{{ page.image.alt | xml_escape | default: "Preview Image" }}"{% endcapture %}
@@ -106,6 +112,7 @@ tail_includes:
           <figcaption class="text-center pt-2 pb-2">{{ page.image.alt }}</figcaption>
         {%- endif -%}
       </figure>
+      {% endunless %}
     {% endif %}
   </header>
 
