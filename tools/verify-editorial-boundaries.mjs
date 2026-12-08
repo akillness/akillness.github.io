@@ -383,6 +383,20 @@ for (const file of postFiles) {
   const relative = path.relative(root, file).split(path.sep).join('/');
   if (!isNoindex && !isUnpublished) {
     check(!/https:\/\/github\.com\/[a-z0-9-]+-audit\)/.test(body), `${relative}: contains fabricated *-audit GitHub 404 URL`);
+    check(!/To satisfy rigorous factual grounding standards/i.test(body), `${relative}: contains automated grounding boilerplate phrase`);
+    check(!/Publisher Policy and Editorial Disclosures/i.test(body), `${relative}: contains redundant Publisher Policy boilerplate section`);
+    check(!/::\s*README\.md\s*&\s*core\//i.test(body), `${relative}: contains fabricated core/ repo path`);
+
+    const descMatch = frontMatter.match(/^description:\s*["']?([^"'\n]+)["']?/m)?.[1]?.trim() || '';
+    const baseName = path.basename(file);
+    if (baseName >= '2026-12-01') {
+      check(!/``[^`\n]+`/.test(body), `${relative}: contains broken nested backticks`);
+      check(!/[가-힣]/.test(descMatch), `${relative}: description must be English without Hangul`);
+      check(!/[가-힣]/.test(body), `${relative}: post dated >= 2026-12-01 must not contain Hangul in English body`);
+    }
+    if (descMatch) {
+      check(!/\b(?:this|the|and|for|to|of|in|with|a|an)\.\s*$/i.test(descMatch), `${relative}: description ends on a dangling stopword (${descMatch})`);
+    }
     if (path.dirname(file) === path.join(root, '_posts')) {
       const stem = path.basename(file, '.md').replace(/^\d{4}-\d{2}-\d{2}-/, '');
       if (rootPostStems.has(stem)) {
