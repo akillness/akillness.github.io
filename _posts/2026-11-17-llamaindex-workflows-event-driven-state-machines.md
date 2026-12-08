@@ -1,6 +1,6 @@
 ---
 title: "LlamaIndex Workflows Source Audit: Event-Driven Multi-Agent State Machines"
-description: "A technical source audit of run-llama/llama_index Workflows (commit 8d39c01b), evaluating event-driven async queue routing, ctx.collect_events fan-in synchronization barriers, and context checkpointing."
+description: "Source audit of run-llama/llama_index Workflows (8d39c01b): event-driven async queue routing, ctx.collect_events fan-in barriers, and context checkpointing."
 date: 2026-11-17 10:55:00 +0900
 categories: [AI, Tooling]
 tags: [llamaindex, workflows, ai-agents, multi-agent, async-python, event-driven]

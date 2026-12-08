@@ -3,7 +3,7 @@
 <div id="search-result-wrapper" class="d-flex justify-content-center unloaded">
   <div class="col-11 content">
     <div id="search-hints">
-      {% include_cached trending-tags.html %}
+      {% include_cached trending-tags.html lang=include.lang %}
     </div>
     <p id="search-help" class="text-muted mt-3">Search article titles, categories, and tags. Full text is searched when needed.</p>
     <p id="search-status" role="status" aria-live="polite" aria-atomic="true">Type to search articles.</p>
