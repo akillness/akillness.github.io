@@ -1,0 +1,1388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAIS Work Progress Dashboard &amp; Agentic Workspace | Jeong Jang-young</title>
+    <meta
+      name="description"
+      content="Architecture and internal PoC overview of the MAIS Work Progress Dashboard and Agentic Workspace: single on-premises A100 80GB 6-model stack, 6-step trust pipeline, jeo 1.0.30 Agentic RAG, maiSearch, maiSiri, and maiCode."
+    >
+    <meta name="robots" content="noindex, follow">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    >
+    <style>
+      :root {
+        --paper: #f5efe3;
+        --paper-strong: #fffaf1;
+        --surface: rgba(255, 250, 241, 0.8);
+        --surface-strong: rgba(255, 251, 244, 0.96);
+        --ink: #1f2430;
+        --muted: #5e636d;
+        --line: rgba(31, 36, 48, 0.12);
+        --accent: #e7692e;
+        --accent-soft: rgba(231, 105, 46, 0.12);
+        --accent-deep: #a6461e;
+        --accent-alt: #1f7a72;
+        --accent-alt-soft: rgba(31, 122, 114, 0.1);
+        --shadow: 0 24px 80px rgba(31, 36, 48, 0.12);
+        --shadow-soft: 0 14px 32px rgba(31, 36, 48, 0.08);
+        --radius-xl: 32px;
+        --radius-lg: 22px;
+        --radius-md: 16px;
+        --page-width: 1180px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(231, 105, 46, 0.18), transparent 32%),
+          radial-gradient(circle at top right, rgba(31, 122, 114, 0.16), transparent 28%),
+          linear-gradient(180deg, #efe5d3 0%, #f5efe3 42%, #f7f3ea 100%);
+        min-height: 100vh;
+        line-height: 1.68;
+        overflow-x: hidden;
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+      }
+
+      html[lang='ko'] body {
+        font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Manrope', sans-serif;
+        line-height: 1.78;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(31, 36, 48, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(31, 36, 48, 0.04) 1px, transparent 1px);
+        background-size: 48px 48px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 92%);
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .ambient {
+        position: fixed;
+        border-radius: 999px;
+        filter: blur(28px);
+        opacity: 0.45;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .ambient-one {
+        width: 320px;
+        height: 320px;
+        top: 100px;
+        right: -60px;
+        background: rgba(231, 105, 46, 0.16);
+      }
+
+      .ambient-two {
+        width: 240px;
+        height: 240px;
+        bottom: 80px;
+        left: -40px;
+        background: rgba(31, 122, 114, 0.14);
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: min(var(--page-width), calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 72px;
+      }
+
+      .section-shell {
+        position: relative;
+        margin-bottom: 24px;
+        padding: 32px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius-xl);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(16px);
+        overflow: hidden;
+      }
+
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+
+      .link-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 15px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow-soft);
+        color: var(--ink);
+        font-weight: 700;
+        font-size: 0.9rem;
+        text-decoration: none;
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+
+      .link-pill:hover,
+      .link-pill:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(231, 105, 46, 0.42);
+        outline: none;
+      }
+
+      .lang-switcher {
+        display: inline-flex;
+        padding: 4px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.72);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        padding: 8px 13px;
+        border-radius: 999px;
+        cursor: pointer;
+        transition: background 180ms ease, color 180ms ease;
+      }
+
+      .lang-btn.is-active {
+        background: rgba(231, 105, 46, 0.14);
+        color: var(--accent-deep);
+        font-weight: 600;
+      }
+
+      .eyebrow,
+      .section-kicker,
+      .mini-label {
+        font-family: 'IBM Plex Mono', monospace;
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        font-size: 0.78rem;
+        color: var(--accent-deep);
+      }
+
+      .mini-label {
+        display: inline-flex;
+        padding: 6px 10px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        font-size: 0.72rem;
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+        font-family: 'Space Grotesk', sans-serif;
+        letter-spacing: -0.03em;
+      }
+
+      html[lang='ko'] h1,
+      html[lang='ko'] h2,
+      html[lang='ko'] h3 {
+        font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Manrope', sans-serif;
+        letter-spacing: -0.035em;
+      }
+
+      h1 {
+        font-size: clamp(2rem, 4.2vw, 3.25rem);
+        line-height: 1.08;
+        margin-top: 12px;
+      }
+
+      h2 {
+        font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+        line-height: 1.2;
+      }
+
+      h3 {
+        font-size: 1.15rem;
+        line-height: 1.3;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.95fr);
+        gap: 28px;
+        align-items: start;
+      }
+
+      .hero-role {
+        margin: 14px 0 12px;
+        color: var(--accent-alt);
+        font-weight: 800;
+        font-size: 1.02rem;
+      }
+
+      .hero-lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1rem;
+        max-width: 64ch;
+      }
+
+      .chip-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--muted);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+
+      .hero-panel {
+        padding: 20px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.8), rgba(255, 248, 237, 0.96));
+        border: 1px solid var(--line);
+      }
+
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .stat-card {
+        padding: 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .stat-value {
+        display: block;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.48rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.15;
+      }
+
+      .stat-card--accent .stat-value {
+        color: var(--accent-deep);
+      }
+
+      .stat-card--teal .stat-value {
+        color: var(--accent-alt);
+      }
+
+      .stat-label {
+        margin-top: 8px;
+        font-size: 0.8rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+
+      .section-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-bottom: 22px;
+      }
+
+      .section-desc {
+        margin: 0;
+        color: var(--muted);
+        max-width: 72ch;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .grid-4 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .card {
+        padding: 22px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .card--teal {
+        background: linear-gradient(180deg, rgba(31, 122, 114, 0.08), rgba(255, 251, 244, 0.96));
+        border-color: rgba(31, 122, 114, 0.22);
+      }
+
+      .card--accent {
+        background: linear-gradient(180deg, rgba(231, 105, 46, 0.09), rgba(255, 251, 244, 0.96));
+        border-color: rgba(231, 105, 46, 0.24);
+      }
+
+      .card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.94rem;
+      }
+
+      .card ul {
+        margin: 12px 0 0;
+        padding-left: 18px;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .card li + li {
+        margin-top: 6px;
+      }
+
+      .step-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 30px;
+        height: 30px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        color: var(--accent-deep);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+
+      .step-badge--teal {
+        background: var(--accent-alt-soft);
+        color: var(--accent-alt);
+      }
+
+      .arch-frame {
+        padding: 16px;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--paper-strong);
+        box-shadow: var(--shadow-soft);
+      }
+
+      .arch-svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .arch-caption {
+        margin: 12px 4px 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        margin-top: 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background: var(--paper-strong);
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.9rem;
+      }
+
+      th, td {
+        text-align: left;
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--line);
+        vertical-align: top;
+      }
+
+      th {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.76rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--accent-deep);
+        background: rgba(231, 105, 46, 0.08);
+      }
+
+      tr:last-child td {
+        border-bottom: 0;
+      }
+
+      .mono-pill {
+        display: inline-flex;
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        background: rgba(31, 36, 48, 0.07);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .mono-pill--vllm {
+        background: var(--accent-soft);
+        color: var(--accent-deep);
+      }
+
+      .mono-pill--llama {
+        background: var(--accent-alt-soft);
+        color: var(--accent-alt);
+      }
+
+      .bench-list {
+        display: grid;
+        gap: 14px;
+        margin-top: 18px;
+      }
+
+      .bench-row {
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--line);
+        background: var(--paper-strong);
+      }
+
+      .bench-row--current {
+        border-color: rgba(31, 122, 114, 0.42);
+        background: linear-gradient(180deg, rgba(31, 122, 114, 0.07), #fffaf1);
+      }
+
+      .bench-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 10px;
+      }
+
+      .bench-name {
+        font-weight: 800;
+        font-size: 0.96rem;
+      }
+
+      .bench-delta {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--accent-alt);
+      }
+
+      .bar-pair {
+        display: grid;
+        gap: 8px;
+      }
+
+      .bar-line {
+        display: grid;
+        grid-template-columns: 58px minmax(0, 1fr) 48px;
+        gap: 10px;
+        align-items: center;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.8rem;
+      }
+
+      .bar-track {
+        height: 12px;
+        border-radius: 999px;
+        background: rgba(31, 36, 48, 0.08);
+        overflow: hidden;
+      }
+
+      .bar-fill {
+        height: 100%;
+        border-radius: 999px;
+      }
+
+      .bar-fill--top1 {
+        background: linear-gradient(90deg, #e7692e, #a6461e);
+      }
+
+      .bar-fill--top5 {
+        background: linear-gradient(90deg, #2ca397, #1f7a72);
+      }
+
+      .note-box {
+        margin-top: 16px;
+        padding: 16px 18px;
+        border-radius: var(--radius-md);
+        border: 1px dashed rgba(31, 36, 48, 0.22);
+        background: rgba(255, 255, 255, 0.62);
+        font-size: 0.88rem;
+        color: var(--muted);
+      }
+
+      .note-box strong {
+        color: var(--ink);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .tag {
+        display: inline-flex;
+        padding: 5px 10px;
+        border-radius: 999px;
+        font-size: 0.78rem;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.78);
+        color: var(--muted);
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+
+      @media (max-width: 980px) {
+        .hero-grid,
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .page {
+          width: min(var(--page-width), calc(100% - 20px));
+          padding-top: 24px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .section-shell {
+          padding: 20px 16px;
+          border-radius: 24px;
+        }
+
+        .metric-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .arch-frame {
+          padding: 10px;
+        }
+
+        .bar-line {
+          grid-template-columns: 50px minmax(0, 1fr) 42px;
+          gap: 8px;
+        }
+
+        .table-wrap {
+          border: 0;
+          background: transparent;
+          overflow: visible;
+        }
+
+        table, thead, tbody, tr, td {
+          display: block;
+          width: 100%;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody {
+          display: grid;
+          gap: 10px;
+        }
+
+        tbody tr {
+          border: 1px solid var(--line);
+          border-radius: var(--radius-md);
+          background: var(--paper-strong);
+          padding: 12px 14px;
+          box-shadow: var(--shadow-soft);
+        }
+
+        tbody td {
+          padding: 4px 0;
+          border-bottom: 0;
+          font-size: 0.86rem;
+        }
+
+        tbody td:nth-child(2),
+        tbody td:nth-child(3) {
+          display: inline-block;
+          width: auto;
+          margin-right: 10px;
+        }
+
+        tbody td:nth-child(3) {
+          color: var(--muted);
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 0.8rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main class="page">
+      <!-- Hero -->
+      <section class="section-shell">
+        <div class="top-bar">
+          <a id="back-link" class="link-pill" href="../">← Back to Portfolio</a>
+          <div class="lang-switcher" role="group" aria-label="Language switch">
+            <button class="lang-btn" type="button" data-lang-target="en">EN</button>
+            <button class="lang-btn" type="button" data-lang-target="ko">KO</button>
+          </div>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <div class="eyebrow" id="hero-eyebrow"></div>
+            <h1 id="hero-title"></h1>
+            <p class="hero-role" id="hero-role"></p>
+            <p class="hero-lead" id="hero-lead"></p>
+            <div class="chip-row" id="hero-chips"></div>
+          </div>
+
+          <aside class="hero-panel">
+            <span class="mini-label" id="kpi-label"></span>
+            <div class="metric-grid" id="hero-kpis"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Problem & Shift -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="shift-kicker"></div>
+          <h2 id="shift-title"></h2>
+          <p class="section-desc" id="shift-desc"></p>
+        </div>
+        <div class="grid-2" id="shift-cards"></div>
+      </section>
+
+      <!-- Architecture & 6-Model A100 Stack -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="arch-kicker"></div>
+          <h2 id="arch-title"></h2>
+          <p class="section-desc" id="arch-desc"></p>
+        </div>
+
+        <div class="arch-frame">
+          <svg viewBox="0 0 1080 570" class="arch-svg" role="img" aria-labelledby="svg-arch-title svg-arch-desc">
+            <title id="svg-arch-title">MAIS Work Progress Dashboard single A100 80GB architecture</title>
+            <desc id="svg-arch-desc">Diagram showing six local models running on a single A100 80GB GPU behind a unified gateway, feeding a network-isolated jeo 1.0.30 Agentic RAG runtime with 6-step security and trust checks, separated CocoIndex task deduplication and cocoindex-code search, and maiSearch, maiSiri, maiCode, and scheduled auto-triage surfaces.</desc>
+            <defs>
+              <marker id="mTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#1f7a72"/>
+              </marker>
+              <marker id="mOrg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                <path d="M 0 1 L 8 5 L 0 9 z" fill="#a6461e"/>
+              </marker>
+            </defs>
+
+            <!-- Background -->
+            <rect x="0" y="0" width="1080" height="570" rx="18" fill="#fbf5ea"/>
+
+            <!-- Layer 1: Single A100 80GB -->
+            <rect x="20" y="20" width="320" height="466" rx="16" fill="#fffdf8" stroke="rgba(166,70,30,0.3)" stroke-width="1.5"/>
+            <rect x="20" y="20" width="320" height="42" rx="16" fill="rgba(231,105,46,0.12)"/>
+            <rect x="20" y="42" width="320" height="20" fill="rgba(231,105,46,0.12)"/>
+            <text x="36" y="46" font-family="IBM Plex Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#a6461e">1 · A100 80GB (~50 / 60 GB)</text>
+
+            <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+              <rect x="34" y="76" width="292" height="58" rx="11" fill="#fffaf1" stroke="rgba(231,105,46,0.3)"/>
+              <text x="48" y="99" font-size="13.5" font-weight="700" fill="#1f2430">Qwen4-35B-A3B (4-bit)</text>
+              <text x="48" y="120" font-size="11.5" fill="#5e636d">vLLM · ~34.8GB · Answers, Vision</text>
+
+              <rect x="34" y="144" width="292" height="58" rx="11" fill="#fffaf1" stroke="rgba(231,105,46,0.3)"/>
+              <text x="48" y="167" font-size="13.5" font-weight="700" fill="#1f2430">Cohere Transcribe 2</text>
+              <text x="48" y="188" font-size="11.5" fill="#5e636d">vLLM · ~6.5GB · ASR · CER 1.63%</text>
+
+              <rect x="34" y="212" width="292" height="58" rx="11" fill="#edf6f4" stroke="rgba(31,122,114,0.35)"/>
+              <text x="48" y="235" font-size="13.5" font-weight="700" fill="#1f2430">Jev (H2O Lightning 4B)</text>
+              <text x="48" y="256" font-size="11.5" fill="#1f7a72">llama.cpp · ~4.3GB · ~0.1s Classifier</text>
+
+              <rect x="34" y="280" width="292" height="58" rx="11" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+              <text x="48" y="303" font-size="13.5" font-weight="700" fill="#1f2430">EmbeddingGemma 2 (image)</text>
+              <text x="48" y="324" font-size="11.5" fill="#5e636d">llama.cpp · ~2.4GB · Image / Video</text>
+
+              <rect x="34" y="348" width="292" height="58" rx="11" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+              <text x="48" y="371" font-size="13.5" font-weight="700" fill="#1f2430">EmbeddingGemma 2 (text)</text>
+              <text x="48" y="392" font-size="11.5" fill="#5e636d">llama.cpp · ~1.2GB · Line / Top-24</text>
+
+              <rect x="34" y="416" width="292" height="58" rx="11" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+              <text x="48" y="439" font-size="13.5" font-weight="700" fill="#1f2430">bge-reranker-v2-m3</text>
+              <text x="48" y="460" font-size="11.5" fill="#5e636d">llama.cpp · ~1.1GB · Reranking</text>
+            </g>
+
+            <!-- Arrow 1 -> 2 -->
+            <line x1="342" y1="252" x2="378" y2="252" stroke="#1f7a72" stroke-width="2.4" marker-end="url(#mTeal)"/>
+
+            <!-- Layer 2: Gateway + Isolated Agentic RAG + Separate Indexes -->
+            <rect x="382" y="20" width="352" height="466" rx="16" fill="#fffdf8" stroke="rgba(31,122,114,0.32)" stroke-width="1.5"/>
+            <rect x="382" y="20" width="352" height="42" rx="16" fill="rgba(31,122,114,0.12)"/>
+            <rect x="382" y="42" width="352" height="20" fill="rgba(31,122,114,0.12)"/>
+            <text x="398" y="46" font-family="IBM Plex Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1f7a72">2 · GATEWAY · TRUST · JEO 1.0.30</text>
+
+            <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+              <rect x="398" y="76" width="320" height="72" rx="12" fill="#edf6f4" stroke="rgba(31,122,114,0.28)"/>
+              <text x="414" y="100" font-size="13.5" font-weight="700" fill="#1f2430">Unified API Gateway + Net Isolation</text>
+              <text x="414" y="120" font-size="11.5" fill="#5e636d">Auth keys · Quotas · Queueing</text>
+              <text x="414" y="137" font-size="11.5" fill="#5e636d">No direct egress · Server URL proxy</text>
+
+              <rect x="398" y="160" width="320" height="66" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+              <text x="414" y="184" font-size="13.5" font-weight="700" fill="#1f2430">Pre-Retrieval Privacy &amp; ACL</text>
+              <text x="414" y="204" font-size="11.5" fill="#5e636d">ACL filter · Name → numeric ID masking</text>
+              <text x="414" y="218" font-size="11" fill="#1f7a72">Jev bypass fallback if unavailable</text>
+
+              <rect x="398" y="238" width="320" height="82" rx="12" fill="#fffaf1" stroke="rgba(231,105,46,0.32)"/>
+              <text x="414" y="262" font-size="13.5" font-weight="700" fill="#1f2430">Agentic RAG (pgvector + BM25)</text>
+              <text x="414" y="282" font-size="11.5" fill="#5e636d">Vectors only (no raw text/queries)</text>
+              <text x="414" y="299" font-size="11.5" fill="#5e636d">Line match + Reranker · BM25 fallback</text>
+              <text x="414" y="313" font-size="11" font-weight="700" fill="#a6461e">Code guard · Citations · HITL preview</text>
+
+              <!-- Separated Incremental Engines -->
+              <rect x="398" y="334" width="320" height="66" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.16)" stroke-dasharray="5 3"/>
+              <text x="414" y="358" font-size="13" font-weight="700" fill="#1f2430">CocoIndex · Task Deduplication Only</text>
+              <text x="414" y="378" font-size="11.5" fill="#5e636d">30s incremental · 134 items (0.9s → 0.5s)</text>
+              <text x="414" y="393" font-size="11" fill="#5e636d">Non-blocking duplicate warning</text>
+
+              <rect x="398" y="410" width="320" height="64" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.16)" stroke-dasharray="5 3"/>
+              <text x="414" y="434" font-size="13" font-weight="700" fill="#1f2430">cocoindex-code · Code Search Only</text>
+              <text x="414" y="454" font-size="11.5" fill="#5e636d">5-min incremental · Per-repo ACL</text>
+              <text x="414" y="468" font-size="11" font-weight="700" fill="#1f7a72">maiCode: 21/24 (87.5%) Top-3</text>
+            </g>
+
+            <!-- Arrow 2 -> 3 -->
+            <line x1="736" y1="252" x2="772" y2="252" stroke="#a6461e" stroke-width="2.4" marker-end="url(#mOrg)"/>
+
+            <!-- Layer 3: Workspace Surfaces -->
+            <rect x="776" y="20" width="284" height="466" rx="16" fill="#fffdf8" stroke="rgba(31,36,48,0.2)" stroke-width="1.5"/>
+            <rect x="776" y="20" width="284" height="42" rx="16" fill="rgba(31,36,48,0.07)"/>
+            <rect x="776" y="42" width="284" height="20" fill="rgba(31,36,48,0.07)"/>
+            <text x="792" y="46" font-family="IBM Plex Mono, Menlo, monospace" font-size="12.5" font-weight="700" fill="#1f2430">3 · BOTS &amp; WORKSPACE</text>
+
+            <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+              <rect x="792" y="78" width="252" height="84" rx="12" fill="#fffaf1" stroke="rgba(231,105,46,0.32)"/>
+              <text x="808" y="103" font-size="15" font-weight="800" fill="#a6461e">maiSearch</text>
+              <text x="808" y="124" font-size="11.5" fill="#5e636d">Grounded answers &amp; citations</text>
+              <text x="808" y="142" font-size="11.5" fill="#5e636d">PDF · Word · Excel · PPT · HWP</text>
+
+              <rect x="792" y="176" width="252" height="84" rx="12" fill="#fffaf1" stroke="rgba(31,122,114,0.32)"/>
+              <text x="808" y="201" font-size="15" font-weight="800" fill="#1f7a72">maiSiri</text>
+              <text x="808" y="222" font-size="11.5" fill="#5e636d">Task/schedule CRUD · Actions</text>
+              <text x="808" y="240" font-size="11.5" fill="#5e636d">Drafts · HITL execute preview</text>
+
+              <rect x="792" y="274" width="252" height="84" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.18)"/>
+              <text x="808" y="299" font-size="15" font-weight="800" fill="#1f2430">maiCode</text>
+              <text x="808" y="320" font-size="11.5" fill="#5e636d">Codebase RAG · Per-repo ACL</text>
+              <text x="808" y="338" font-size="11.5" fill="#5e636d">1h cross-bot context handoff</text>
+
+              <rect x="792" y="372" width="252" height="100" rx="12" fill="#edf6f4" stroke="rgba(31,122,114,0.28)"/>
+              <text x="808" y="397" font-size="13.5" font-weight="700" fill="#1f2430">Multimodal &amp; Auto-Triage</text>
+              <text x="808" y="418" font-size="11.5" fill="#5e636d">Image 9/11 · 3-frame video · ASR</text>
+              <text x="808" y="436" font-size="11.5" fill="#5e636d">3× daily: collab tools, email, Git</text>
+              <text x="808" y="454" font-size="11" fill="#1f7a72">No 1:1 chats · 10m img purge</text>
+            </g>
+
+            <!-- Bottom clarification bar -->
+            <rect x="20" y="504" width="1040" height="46" rx="12" fill="#1f2430"/>
+            <text x="540" y="532" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="12" fill="#f5efe3">
+              Chatbot task search &amp; scheduled auto-triage implement incremental refresh independently · K8s images &amp; manifests prepared (pre-deployment)
+            </text>
+          </svg>
+          <p class="arch-caption" id="arch-caption"></p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr id="model-table-head"></tr>
+            </thead>
+            <tbody id="model-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6-Step Trust Pipeline -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="trust-kicker"></div>
+          <h2 id="trust-title"></h2>
+          <p class="section-desc" id="trust-desc"></p>
+        </div>
+        <div class="grid-3" id="trust-grid"></div>
+      </section>
+
+      <!-- Benchmarks -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="bench-kicker"></div>
+          <h2 id="bench-title"></h2>
+          <p class="section-desc" id="bench-desc"></p>
+        </div>
+        <div class="bench-list" id="bench-bars"></div>
+        <div class="note-box" id="bench-note"></div>
+
+        <div class="grid-4" style="margin-top: 20px;" id="companion-metrics"></div>
+      </section>
+
+      <!-- Agent Ecosystem -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="eco-kicker"></div>
+          <h2 id="eco-title"></h2>
+          <p class="section-desc" id="eco-desc"></p>
+        </div>
+        <div class="grid-2" id="eco-grid"></div>
+      </section>
+
+      <!-- Evidence & Navigation -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="bound-kicker"></div>
+          <h2 id="bound-title"></h2>
+        </div>
+        <p class="section-desc" id="bound-copy"></p>
+        <div class="footer-links" id="footer-links"></div>
+      </section>
+    </main>
+
+    <script>
+      const content = {
+        en: {
+          pageTitle: 'MAIS Work Progress Dashboard & Agentic Workspace | Jeong Jang-young',
+          backText: '← Back to Portfolio',
+          backHref: '../',
+          heroEyebrow: 'Internal AI Platform · Dec 28, 2026 Spec',
+          heroTitle: 'MAIS Work Progress Dashboard & Agentic Workspace',
+          heroRole: 'MAIS Co., Ltd. (Megastudy Education subsidiary) · R&D Office, Head of AI Service Development · Dec 14, 2026 - Present',
+          heroLead:
+            'Within the first two weeks, I architected an on-premises AI workspace on a single A100 80GB server so work data across collaboration tools, work email, and GitHub aggregates automatically into manager progress visibility with zero extra manual reporting overhead.',
+          heroChips: [
+            'Single A100 80GB (6 Models)',
+            'jeo 1.0.30 Agentic RAG',
+            '6-Step Trust Pipeline',
+            'K8s Ready (Pre-Deployment)'
+          ],
+          kpiLabel: 'Verified Dec 28 PoC Snapshot',
+          heroKpis: [
+            { value: '58% / 83%', label: 'Top-1 / Top-5 accuracy across 74 internal PoC queries', cls: 'stat-card--teal' },
+            { value: '6 Models', label: '~50GB active within 60GB budget on one A100 80GB', cls: 'stat-card--accent' },
+            { value: '21 / 24', label: 'maiCode Top-3 accuracy (87.5%, per-repo ACL)', cls: 'stat-card--teal' },
+            { value: '1.63% CER', label: 'Cohere Transcribe 2 KO ASR (vs 2.86% Whisper turbo)', cls: 'stat-card--accent' }
+          ],
+          shiftKicker: 'First 2 Weeks · Operating Shift',
+          shiftTitle: 'From fragmented status chasing to zero-overhead visibility',
+          shiftDesc:
+            'Teams already produce rich progress signals during normal execution. The bottleneck was pulling them together without asking engineers to write duplicate reports.',
+          shiftCards: [
+            {
+              cls: 'card',
+              badge: 'BEFORE',
+              badgeCls: 'step-badge',
+              title: 'Fragmented records & manual reporting cost',
+              items: [
+                'Updates scattered across collaboration tools, work email, GitHub, and ad-hoc documents',
+                'Managers spent time reconciling stale spreadsheets and chasing individual status checks',
+                'Sensitive internal data prevented casual use of external public LLM APIs'
+              ]
+            },
+            {
+              cls: 'card card--teal',
+              badge: 'AFTER',
+              badgeCls: 'step-badge step-badge--teal',
+              title: 'On-prem automatic aggregation & Agentic RAG',
+              items: [
+                'Scheduled auto-triage runs 3× daily from collaboration tools, work email & GitHub (excluding 1:1 chats & anonymizing names)',
+                'Pilot AI task summaries condense changed items only (up to 6 bullets) into status dashboards',
+                'Direct tool-calling jeo 1.0.30 bots answer with citations, ask clarifying questions, and preview writes before HITL execution'
+              ]
+            }
+          ],
+          archKicker: 'Architecture · On-Premises Compute',
+          archTitle: 'Six local models on a single A100 80GB GPU',
+          archDesc:
+            'All inference runs on-premises inside a 60GB memory budget (~50GB active), fronted by a unified API gateway for authentication keys, quotas, and request queueing.',
+          archCaption:
+            'Scope note: CocoIndex powers 30-second incremental task deduplication only, and cocoindex-code powers 5-minute incremental code search (maiCode). Chatbot task search and scheduled auto-triage apply the same incremental principle independently rather than invoking CocoIndex directly.',
+          modelHead: ['Model', 'Runtime', 'Active VRAM', 'Role & Operational Note'],
+          models: [
+            ['Qwen4-35B-A3B (4-bit)', 'vLLM', 'vllm', '~34.8 GB', 'Primary generation, task summaries, and vision/image reading'],
+            ['Cohere Transcribe 2', 'vLLM', 'vllm', '~6.5 GB', 'Speech-to-text ASR (KO CER 1.63% vs Whisper turbo 2.86%, up to 60s, 8 concurrent, glossary post-correction, zero audio retention)'],
+            ['Jev (H2O Lightning 4B)', 'llama.cpp', 'llama', '~4.3 GB', 'Fast ~0.1s intent & clarification classifier with graceful bypass fallback when unavailable (classifier layer, not a hosting tool)'],
+            ['EmbeddingGemma 2 (image)', 'llama.cpp', 'llama', '~2.4 GB', 'Multimodal image & 3-frame video similarity search'],
+            ['EmbeddingGemma 2', 'llama.cpp', 'llama', '~1.2 GB', 'Line-level text semantic embedding retrieving top-24 candidates'],
+            ['bge-reranker-v2-m3', 'llama.cpp', 'llama', '~1.1 GB', 'Cross-encoder reranking over top-24 candidates']
+          ],
+          trustKicker: 'Security & Reliability',
+          trustTitle: '6-step trust pipeline around every internal query',
+          trustDesc:
+            'Because internal work records include access-controlled tasks and teammate names, guardrails sit outside the prompt in deterministic infrastructure and runtime code.',
+          trustSteps: [
+            ['01', 'Network Isolation & Proxy', 'Chatbot runtime has no direct internet access; public URLs are fetched exclusively through a controlled server proxy.'],
+            ['02', 'Unified API Gateway', 'Single gateway enforces authentication keys, usage quotas, and fair queueing across all 6 local models.'],
+            ['03', 'Pre-Retrieval ACL Filtering', 'Permission checks execute before semantic or lexical retrieval so restricted items never enter candidate context.'],
+            ['04', 'Name Pseudonymization', 'Teammate names are mapped to numeric IDs before LLM calls, reducing unnecessary personal-identifier exposure in prompts.'],
+            ['05', 'Minimal Retention Storage', 'pgvector stores vectors only (no raw text/queries) with BM25 fallback; ASR keeps zero audio; original team images purge within 10 minutes.'],
+            ['06', 'Code Guard & HITL Confirm', 'Post-generation code drops ungrounded task IDs/numbers and emits clickable citations; maiSiri previews mutations before human Execute.']
+          ],
+          benchKicker: 'Evaluation · Internal PoC Comparison',
+          benchTitle: '74-query Agentic RAG progression & companion metrics',
+          benchDesc:
+            'Evaluation set of 74 internal queries generated with Qwen4 for controlled retrieval-method comparison before wider rollout.',
+          benchRows: [
+            {
+              name: 'Previous baseline · bge-m3',
+              delta: 'Prior baseline',
+              top1: 54,
+              top5: 77,
+              current: false
+            },
+            {
+              name: 'Initial switch · EmbeddingGemma 2 (chunk-level)',
+              delta: '-18%p Top-1 / -12%p Top-5 vs bge-m3',
+              top1: 36,
+              top5: 65,
+              current: false
+            },
+            {
+              name: 'Current · Line-level matching + bge-reranker-v2-m3',
+              delta: '+22%p Top-1 / +18%p Top-5 vs switch (+4%p / +6%p vs bge-m3)',
+              top1: 58,
+              top5: 83,
+              current: true
+            }
+          ],
+          benchNote:
+            '<strong>Benchmark boundary:</strong> Queries were generated with Qwen4 over internal work fixtures to compare retrieval designs honestly (not a production SLA or external public leaderboard). Combining line-level matching with cross-encoder reranking resolved the initial regression from switching embeddings.',
+          companionMetrics: [
+            {
+              badge: 'maiCode',
+              title: '21 / 24 (87.5%) Top-3 code accuracy',
+              body: 'Powered by cocoindex-code on a 5-minute incremental refresh schedule with strict per-repository ACL enforcement.'
+            },
+            {
+              badge: 'ASR',
+              title: 'Korean CER 1.63% vs Whisper turbo 2.86%',
+              body: 'Cohere Transcribe 2 via vLLM supports up to 60-second clips, 8 concurrent requests, domain glossary post-correction, and zero audio retention.'
+            },
+            {
+              badge: 'MULTIMODAL',
+              title: 'Image search 9 / 11 hit rate + 3-frame video',
+              body: 'EmbeddingGemma 2 (image) handles image and 3-frame video lookup alongside audio transcription; original team images are deleted within 10 minutes.'
+            },
+            {
+              badge: 'DEDUP',
+              title: 'CocoIndex 30s incremental (0.9s → 0.5s)',
+              body: 'Measured on 134 task items for non-blocking duplicate warnings only. Chatbot task search and scheduled auto-triage implement incremental refresh independently.'
+            }
+          ],
+          ecoKicker: 'Agent Ecosystem · jeo 1.0.30',
+          ecoTitle: 'Three focused bots sharing 1-hour context handoff',
+          ecoDesc:
+            'Each surface owns bounded tools so users stay clear on whether they are querying knowledge, mutating a task, or searching authorized code.',
+          ecoCards: [
+            {
+              title: 'maiSearch — Knowledge & Docs',
+              copy: 'Grounded hybrid search over authorized work records with clickable citations, ambiguity clarification, and direct generation of PDF, Word, Excel, PPT, and HWP documents.'
+            },
+            {
+              title: 'maiSiri — Tasks, Schedules & HITL',
+              copy: 'Handles task and schedule CRUD, meeting action extraction, and draft responses with mandatory HITL preview confirmation before executing mutations. Note: reminders are stored only; notification delivery is not yet wired.'
+            },
+            {
+              title: 'maiCode — Authorized Codebase RAG',
+              copy: 'Connects Git repositories through cocoindex-code with per-repository ACL filtering, 5-minute incremental updates, and 21/24 (87.5%) Top-3 retrieval accuracy.'
+            },
+            {
+              title: 'Operations & Deployment Readiness',
+              copy: '1-hour cross-bot context handoff between surfaces; 3× daily auto-triage across collaboration tools, work email & GitHub (excluding 1:1 chats); pilot AI task summary (changed items only, up to 6 bullets); Kubernetes images and manifests prepared (pre-deployment).'
+            }
+          ],
+          boundKicker: 'Evidence & Disclosure Boundary',
+          boundTitle: 'Internal employer PoC vs public open-source code',
+          boundCopy:
+            'This page documents architecture, security controls, and internal PoC evaluation metrics from ongoing employer R&D work (Dec 2026). Specific internal collaboration tools, employee records, operational log schedules, and private screenshots are omitted for confidentiality. Public open-source agent frameworks referenced alongside this work can be inspected directly on GitHub.',
+          footerLinks: [
+            { label: '← Visual Portfolio', href: '../' },
+            { label: 'Portfolio Evidence Map (/projects/)', href: '/projects/' },
+            { label: 'jeo-code on GitHub ↗', href: 'https://github.com/akillness/jeo-code', ext: true },
+            { label: 'JeoBts (jeo-bot) on GitHub ↗', href: 'https://github.com/akillness/jeo-bot', ext: true }
+          ]
+        },
+        ko: {
+          pageTitle: 'MAIS 진행업무 현황판 · 에이전틱 워크스페이스 | 정장영',
+          backText: '← 포트폴리오로 돌아가기',
+          backHref: '../?lang=ko',
+          heroEyebrow: '사내 AI 플랫폼 · 2026.12.28 기술 소개 기준',
+          heroTitle: 'MAIS 진행업무 현황판 · 에이전틱 워크스페이스',
+          heroRole: '㈜마이스 (MAIS · 메가스터디교육 자회사) · 연구개발실 (AI 서비스 개발실장) · 2026.12.14 - 현재',
+          heroLead:
+            '입사 첫 2주 동안 단일 온프레미스 A100 80GB 서버 위에 6개 모델을 통합 설계해, 협업툴·업무 메일·GitHub에 흩어진 업무 데이터를 별도 수동 보고 코스트 없이 자동으로 취합·현황화하는 에이전틱 워크스페이스를 구축했습니다.',
+          heroChips: [
+            '단일 A100 80GB (6개 모델)',
+            'jeo 1.0.30 Agentic RAG',
+            '6단계 보안·신뢰 파이프라인',
+            'Kubernetes 전환 준비 완료(배포 전)'
+          ],
+          kpiLabel: '2026.12.28 내부 PoC 검증 스냅샷',
+          heroKpis: [
+            { value: '58% / 83%', label: '내부 평가 질의 74건 Top-1 / Top-5 정확도', cls: 'stat-card--teal' },
+            { value: '6개 모델', label: 'A100 80GB 단일 서버 (예산 60GB / 실사용 ~50GB)', cls: 'stat-card--accent' },
+            { value: '21 / 24', label: 'maiCode Top-3 정확도 (87.5%, 저장소별 ACL)', cls: 'stat-card--teal' },
+            { value: '1.63% CER', label: 'Cohere Transcribe 2 한국어 ASR (Whisper turbo 2.86%)', cls: 'stat-card--accent' }
+          ],
+          shiftKicker: '입사 첫 2주 · 운영 전환',
+          shiftTitle: '수동 현황 취합에서 추가 보고 코스트 없는 자동 관리로',
+          shiftDesc:
+            '실무 과정에서 이미 생성되는 업무 신호를 사람이 다시 정리해 보고하는 이중 작업을 없애고, 온프레미스 보안 경계 안에서 즉시 검색·실행할 수 있도록 전환했습니다.',
+          shiftCards: [
+            {
+              cls: 'card',
+              badge: 'AS-IS',
+              badgeCls: 'step-badge',
+              title: '파편화된 데이터와 수동 보고 부담',
+              items: [
+                '협업툴·업무 메일·GitHub·개별 문서에 진행 상황이 분산되어 파악 지연',
+                '팀원별 수동 취합과 관리자 확인 요청으로 반복적인 보고 코스트 발생',
+                '사내 민감 업무 데이터를 외부 공개 LLM API에 그대로 전달하기 어려움'
+              ]
+            },
+            {
+              cls: 'card card--teal',
+              badge: 'TO-BE',
+              badgeCls: 'step-badge step-badge--teal',
+              title: '온프레미스 자동 취합 · Agentic RAG',
+              items: [
+                '협업툴·업무 메일·GitHub에서 하루 3회 자동 분류(1:1 대화 제외·이름 익명화) 수행',
+                '파일럿 AI 업무 요약이 변경 항목만 최대 6개 불릿으로 간결하게 갱신',
+                'jeo 1.0.30 에이전트가 출처 인용, 모호 질의 재확인, HITL 실행 전 미리보기를 지원'
+              ]
+            }
+          ],
+          archKicker: '아키텍처 · 온프레미스 추론 스택',
+          archTitle: '단일 A100 80GB 서버 위의 6개 로컬 모델 스택',
+          archDesc:
+            '60GB 메모리 예산(실사용 ~50GB) 안에 모든 추론 모델을 배치하고, 통합 API 게이트웨이에서 인증 키·할당량·큐잉을 일원화했습니다.',
+          archCaption:
+            '범위 안내: CocoIndex는 업무 중복 확인(30초 증분)에만 사용하며, cocoindex-code는 코드 검색(maiCode, 5분 증분)에만 사용합니다. 챗봇 업무 검색과 정기 자동 분류는 CocoIndex를 직접 호출하지 않고 동일한 증분 원칙을 별도로 구현했습니다.',
+          modelHead: ['모델', '런타임', '활성 VRAM', '역할 및 운영 특징'],
+          models: [
+            ['Qwen4-35B-A3B (4-bit)', 'vLLM', 'vllm', '~34.8 GB', '질의응답·요약·비전/이미지 판독 담당 메인 생성 모델'],
+            ['Cohere Transcribe 2', 'vLLM', 'vllm', '~6.5 GB', '음성 인식 ASR (한국어 CER 1.63% vs Whisper turbo 2.86%, 최대 60초, 동시 8건, 용어집 후처리, 음성 미보관)'],
+            ['Jev (H2O Lightning 4B)', 'llama.cpp', 'llama', '~4.3 GB', '~0.1초 의도·되묻기 분류기(장애 시 우회 폴백; 호스팅 레이어 아님)'],
+            ['EmbeddingGemma 2 (image)', 'llama.cpp', 'llama', '~2.4 GB', '이미지 및 3프레임 영상 유사도 멀티모달 검색'],
+            ['EmbeddingGemma 2', 'llama.cpp', 'llama', '~1.2 GB', '줄 단위 텍스트 시맨틱 임베딩(상위 24건 후보 추출)'],
+            ['bge-reranker-v2-m3', 'llama.cpp', 'llama', '~1.1 GB', '후보 24건에 대한 크로스 인코더 리랭킹']
+          ],
+          trustKicker: '보안 · 신뢰성 설계',
+          trustTitle: '모든 사내 질의를 감싸는 6단계 보안·신뢰 파이프라인',
+          trustDesc:
+            '권한이 다른 업무 데이터와 구성원 이름이 포함되므로, 프롬프트 권고가 아니라 네트워크·검색·코드 레벨의 결정론적 경계로 보호합니다.',
+          trustSteps: [
+            ['01', '망 분리 및 서버 프록시', '챗봇 런타임의 직접 외부 인터넷 접근을 차단하고 공개 URL은 서버 프록시를 통해서만 조회합니다.'],
+            ['02', '통합 API 게이트웨이', '인증 키·사용량 할당·요청 큐잉을 단일 게이트웨이에서 중앙 통제합니다.'],
+            ['03', '검색 전 ACL 권한 필터', '임베딩·어휘 검색 전에 접근 권한을 필터링해 비인가 문서가 후보에 섞이지 않도록 합니다.'],
+            ['04', '이름 가명화(숫자 ID)', 'LLM 호출 직전 팀원 실명을 숫자 ID로 치환해 프롬프트 내 개인 식별 노출을 줄입니다.'],
+            ['05', '최소 보관 저장 구조', 'pgvector는 원문·질의 없이 벡터만 저장(BM25 폴백), ASR 음성 미보관, 원본 팀 이미지는 10분 내 삭제합니다.'],
+            ['06', '코드 가드 · HITL 승인', '생성 후 코드 가드로 근거 없는 업무 ID·수치를 제거하고 클릭 가능한 출처를 붙이며, maiSiri는 실행 전 변경 미리보기를 요구합니다.']
+          ],
+          benchKicker: '평가 · 내부 PoC 비교 결과',
+          benchTitle: '74건 Agentic RAG 검색 성능 추이 및 동반 지표',
+          benchDesc:
+            '검색 기법 비교를 위해 Qwen4로 생성한 내부 평가 질의 74건 기준의 단계별 성능 변화입니다.',
+          benchRows: [
+            {
+              name: '이전 기준 · bge-m3',
+              delta: '기존 베이스라인',
+              top1: 54,
+              top5: 77,
+              current: false
+            },
+            {
+              name: '초기 전환 · EmbeddingGemma 2 (청크 단위)',
+              delta: 'bge-m3 대비 Top-1 -18%p / Top-5 -12%p',
+              top1: 36,
+              top5: 65,
+              current: false
+            },
+            {
+              name: '현재 · 줄 단위 매칭 + bge-reranker-v2-m3',
+              delta: '초기 전환 대비 Top-1 +22%p / Top-5 +18%p (bge-m3 대비 +4%p / +6%p)',
+              top1: 58,
+              top5: 83,
+              current: true
+            }
+          ],
+          benchNote:
+            '<strong>벤치마크 경계 안내:</strong> 기법 비교를 위해 Qwen4로 생성한 내부 평가 질의 74건 기준의 PoC 결과이며, 외부 공개 벤치마크나 운영 SLA 수치가 아닙니다. 임베딩 전환 직후의 하락 원인을 줄 단위 매칭과 리랭킹으로 해소해 기존 대비 우위를 확보했습니다.',
+          companionMetrics: [
+            {
+              badge: 'maiCode',
+              title: 'Top-3 정확도 21 / 24 (87.5%)',
+              body: 'cocoindex-code 5분 증분 갱신과 저장소별 ACL 필터링으로 권한이 허용된 코드베이스만 검색합니다.'
+            },
+            {
+              badge: 'ASR',
+              title: '한국어 CER 1.63% (Whisper turbo 2.86%)',
+              body: 'vLLM 기반 Cohere Transcribe 2로 최대 60초·동시 8건·용어집 후처리를 지원하며 음성은 보관하지 않습니다.'
+            },
+            {
+              badge: '멀티모달',
+              title: '이미지 검색 9 / 11 · 영상 3프레임 탐색',
+              body: 'EmbeddingGemma 2 (image)와 음성 전사를 결합했고, 팀 원본 이미지는 10분 이내 자동 삭제합니다.'
+            },
+            {
+              badge: '중복 확인',
+              title: 'CocoIndex 30초 증분 (0.9초 → 0.5초)',
+              body: '134건 기준 비차단 중복 경고 전용입니다. 챗봇 업무 검색 및 정기 자동 분류는 증분 원칙을 별도로 구현했습니다.'
+            }
+          ],
+          ecoKicker: '에이전트 생태계 · jeo 1.0.30',
+          ecoTitle: '1시간 교차 컨텍스트 인계로 이어지는 3종 봇',
+          ecoDesc:
+            '지식 검색·업무 변경·코드 검색의 책임을 분리해 사용자가 실행 범위와 권한 경계를 명확히 인지하도록 설계했습니다.',
+          ecoCards: [
+            {
+              title: 'maiSearch — 검색 및 문서 생성',
+              copy: '출처 인용 기반 하이브리드 검색과 모호한 질의 되묻기를 지원하며, 검색 결과를 바탕으로 PDF·Word·Excel·PPT·HWP 문서를 생성합니다.'
+            },
+            {
+              title: 'maiSiri — 업무·일정 관리 및 HITL',
+              copy: '업무·일정 CRUD, 회의 액션아이템 추출, 초안 작성을 수행하며 변경 실행 전 HITL 미리보기 승인을 강제합니다. 리마인더는 저장만 지원하며 알림 발송 연동은 미연결 상태입니다.'
+            },
+            {
+              title: 'maiCode — 권한 기반 코드베이스 RAG',
+              copy: 'cocoindex-code와 Git 저장소를 연동해 저장소별 ACL, 5분 증분 갱신, Top-3 21/24(87.5%) 정확도의 코드 검색을 제공합니다.'
+            },
+            {
+              title: '교차 운영 및 인프라 전환 준비',
+              copy: '봇 간 1시간 컨텍스트 인계, 협업툴·업무 메일·GitHub 하루 3회 자동 분류(1:1 대화 제외·이름 익명화), 변경 항목 최대 6개 불릿 AI 업무 요약(파일럿), Kubernetes 전환용 이미지·매니페스트 준비 완료(배포 전).'
+            }
+          ],
+          boundKicker: '근거 및 공개 범위 안내',
+          boundTitle: '사내 연구개발 PoC와 공개 오픈소스의 경계',
+          boundCopy:
+            '이 페이지는 2026년 12월 진행 중인 사내 연구개발 프로젝트의 아키텍처·보안 설계·내부 PoC 비교 지표를 정리한 문서입니다. 기밀 유지를 위해 특정 협업툴 명칭, 내부 직원 정보, 운영 세부 로그 정책, 사내 화면 캡처는 공개하지 않았습니다. 병행 개발한 공개 오픈소스 프레임워크는 GitHub에서 직접 확인할 수 있습니다.',
+          footerLinks: [
+            { label: '← 시각 포트폴리오', href: '../?lang=ko' },
+            { label: '포트폴리오 근거 맵 (/projects/)', href: '/projects/' },
+            { label: 'jeo-code GitHub ↗', href: 'https://github.com/akillness/jeo-code', ext: true },
+            { label: 'JeoBts (jeo-bot) GitHub ↗', href: 'https://github.com/akillness/jeo-bot', ext: true }
+          ]
+        }
+      };
+
+      const setText = (id, text) => {
+        document.getElementById(id).textContent = text;
+      };
+
+      const setHtml = (id, html) => {
+        document.getElementById(id).innerHTML = html;
+      };
+
+      function applyLanguage(lang) {
+        const d = content[lang] || content.en;
+        document.documentElement.lang = lang;
+        document.title = d.pageTitle;
+
+        const back = document.getElementById('back-link');
+        back.textContent = d.backText;
+        back.setAttribute('href', d.backHref);
+
+        setText('hero-eyebrow', d.heroEyebrow);
+        setText('hero-title', d.heroTitle);
+        setText('hero-role', d.heroRole);
+        setText('hero-lead', d.heroLead);
+        setHtml('hero-chips', d.heroChips.map(c => `<span class="chip">${c}</span>`).join(''));
+        setText('kpi-label', d.kpiLabel);
+        setHtml(
+          'hero-kpis',
+          d.heroKpis
+            .map(
+              k => `<article class="stat-card ${k.cls}"><span class="stat-value">${k.value}</span><div class="stat-label">${k.label}</div></article>`
+            )
+            .join('')
+        );
+
+        setText('shift-kicker', d.shiftKicker);
+        setText('shift-title', d.shiftTitle);
+        setText('shift-desc', d.shiftDesc);
+        setHtml(
+          'shift-cards',
+          d.shiftCards
+            .map(
+              c => `<article class="${c.cls}"><span class="${c.badgeCls}">${c.badge}</span><h3>${c.title}</h3><ul>${c.items.map(i => `<li>${i}</li>`).join('')}</ul></article>`
+            )
+            .join('')
+        );
+
+        setText('arch-kicker', d.archKicker);
+        setText('arch-title', d.archTitle);
+        setText('arch-desc', d.archDesc);
+        setText('arch-caption', d.archCaption);
+        setHtml('model-table-head', d.modelHead.map(h => `<th>${h}</th>`).join(''));
+        setHtml(
+          'model-table-body',
+          d.models
+            .map(
+              m => `<tr><td><strong>${m[0]}</strong></td><td><span class="mono-pill mono-pill--${m[2]}">${m[1]}</span></td><td>${m[3]}</td><td>${m[4]}</td></tr>`
+            )
+            .join('')
+        );
+
+        setText('trust-kicker', d.trustKicker);
+        setText('trust-title', d.trustTitle);
+        setText('trust-desc', d.trustDesc);
+        setHtml(
+          'trust-grid',
+          d.trustSteps
+            .map(
+              s => `<article class="card"><span class="step-badge step-badge--teal">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></article>`
+            )
+            .join('')
+        );
+
+        setText('bench-kicker', d.benchKicker);
+        setText('bench-title', d.benchTitle);
+        setText('bench-desc', d.benchDesc);
+        setHtml(
+          'bench-bars',
+          d.benchRows
+            .map(
+              r => `
+                <article class="bench-row ${r.current ? 'bench-row--current' : ''}">
+                  <div class="bench-head">
+                    <span class="bench-name">${r.name}</span>
+                    <span class="bench-delta">${r.delta}</span>
+                  </div>
+                  <div class="bar-pair">
+                    <div class="bar-line"><span>Top-1</span><div class="bar-track"><div class="bar-fill bar-fill--top1" style="width:${r.top1}%"></div></div><strong>${r.top1}%</strong></div>
+                    <div class="bar-line"><span>Top-5</span><div class="bar-track"><div class="bar-fill bar-fill--top5" style="width:${r.top5}%"></div></div><strong>${r.top5}%</strong></div>
+                  </div>
+                </article>`
+            )
+            .join('')
+        );
+        setHtml('bench-note', d.benchNote);
+        setHtml(
+          'companion-metrics',
+          d.companionMetrics
+            .map(
+              c => `<article class="card"><span class="step-badge">${c.badge}</span><h3>${c.title}</h3><p>${c.body}</p></article>`
+            )
+            .join('')
+        );
+
+        setText('eco-kicker', d.ecoKicker);
+        setText('eco-title', d.ecoTitle);
+        setText('eco-desc', d.ecoDesc);
+        setHtml(
+          'eco-grid',
+          d.ecoCards
+            .map(c => `<article class="card card--accent"><h3>${c.title}</h3><p>${c.copy}</p></article>`)
+            .join('')
+        );
+
+        setText('bound-kicker', d.boundKicker);
+        setText('bound-title', d.boundTitle);
+        setText('bound-copy', d.boundCopy);
+        setHtml(
+          'footer-links',
+          d.footerLinks
+            .map(
+              l => `<a class="link-pill" href="${l.href}"${l.ext ? ' target="_blank" rel="noopener"' : ''}>${l.label}</a>`
+            )
+            .join('')
+        );
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.langTarget === lang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
+        });
+
+        try {
+          localStorage.setItem('resume-lang', lang);
+        } catch (e) {}
+        const url = new URL(window.location.href);
+        if (lang === 'en') url.searchParams.delete('lang');
+        else url.searchParams.set('lang', lang);
+        history.replaceState({}, '', url);
+      }
+
+      const preferredLang =
+        new URLSearchParams(window.location.search).get('lang') ||
+        (() => {
+          try {
+            return localStorage.getItem('resume-lang');
+          } catch (e) {
+            return null;
+          }
+        })() ||
+        'en';
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.langTarget));
+      });
+
+      applyLanguage(preferredLang === 'ko' ? 'ko' : 'en');
+    </script>
+  </body>
+</html>

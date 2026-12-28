@@ -23,7 +23,7 @@ mermaid: false
 </section>
 
 <div class="about-snapshot" aria-label="Background at a glance">
-  <div><span>RECENT ROLE</span><strong>Supercent</strong><small>AI Product Developer · 2025–2026</small></div>
+  <div><span>CURRENT ROLE</span><strong>MAIS</strong><small>Head of AI Service Dev · Dec 2026–Present</small></div>
   <div><span>RESEARCH</span><strong>Hongik University</strong><small>Ph.D. candidate · Game Engineering</small></div>
   <div><span>FOUNDATION</span><strong>8 years in games</strong><small>NCSOFT + Com2uS</small></div>
 </div>
@@ -55,10 +55,13 @@ The loop is **question → evidence → build → evaluate**. Evaluation feeds t
 
 I am currently focused on AI products that need more than a good demo. I care about systems that can use tools, work with multimodal inputs, stay inspectable under failure, and improve through evaluation rather than intuition alone.
 
-In my Supercent role (Dec 2025 - Sep 2026), I designed and shipped end-to-end AI products on top of multimodal-embedding RAG and agentic workflows. Two examples are internal Firebase/Genkit SaaS platforms I built in weeks:
+Since Dec 14, 2026, I lead AI service development at **MAIS Co., Ltd.** (a Megastudy Education subsidiary), architecting the internal **Work Progress Dashboard & Agentic Workspace** ([architecture note](/portfolio/mais-agentic-workspace/)). In the first two weeks, the system moved onto a single on-premises **A100 80GB** server running **6 local models** (~50GB active within a 60GB budget: `Qwen4-35B-A3B` 4-bit and `Cohere Transcribe 2` via `vLLM`; `Jev` / H2O Lightning 4B, `EmbeddingGemma 2` image and text, and `bge-reranker-v2-m3` via `llama.cpp`) behind a unified API gateway and 6-step trust pipeline. Local **`jeo 1.0.30`** bots drive **`maiSearch`** (answers plus PDF/Word/Excel/PPT/HWP generation), **`maiSiri`** (task/schedule CRUD and HITL preview confirmation), and **`maiCode`** (`cocoindex-code` 5-min incremental codebase RAG with per-repo ACL, **21/24 = 87.5% Top-3**). On 74 internal PoC evaluation queries, line-level matching plus `bge-reranker-v2-m3` reached **Top-1 58% / Top-5 83%** (up from `36% / 65%` on the initial `EmbeddingGemma 2` switch and `54% / 77%` on `bge-m3`), while `Cohere Transcribe 2` achieved **1.63% Korean CER** (vs Whisper turbo `2.86%`). `CocoIndex` runs 30-second incremental refresh solely for task deduplication (134 items: `0.9s -> 0.5s`); chatbot task search and 3x daily auto-triage across collaboration tools, work email, and GitHub apply the incremental principle independently.
+
+Previously, in my Supercent role (Dec 2025 - Sep 30, 2026), I designed and shipped end-to-end AI products on top of multimodal-embedding RAG and agentic workflows:
 
 - **SAGA** — a game-studio "AI brain": a RAG search engine over game design docs using RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and a Grounding-Guardian generation pattern, indexing 594 documents / 1,563 vectors across 15 games.
 - **Millie** — a per-user RAG assistant plus a Slack-bot-driven, local-LLM "ClawTeam" autonomous-agent system, with an admin control hub for knowledge sources (Notion/Drive/Calendar), credentials, agent assignment, and LLM call-quality monitoring.
+- **Brain** — a GCP VM-hosted multimodal Knowledge Ops RAG service pairing a `CocoIndex` incremental pipeline (`Gemini Embedding`) with a citation-first wiki and human-approved delta sync.
 
 Beyond shipped products, I spend time on problems like:
 
@@ -82,7 +85,7 @@ The common thread is simple: build systems that can perceive context, make usefu
 
 ### Current Direction
 
-My current focus builds on that shift from specialized game AI into broader AI product development. In my recent Supercent role (Dec 2025 - Sep 2026), I owned internal AI products from concept to operation, improved reliability and discoverability, and helped establish AI-native collaboration standards used by product teams. My current interests include context engineering, harness engineering, MCP-connected tools, local and open-model experiments, and practical multi-agent orchestration.
+My current focus builds on that shift from specialized game AI into broader AI product development. As Head of AI Service Development at MAIS (Dec 14, 2026 - Present), following my Supercent role (Dec 2025 - Sep 30, 2026), I own on-premises AI platforms from architecture to operation, build inspectable trust pipelines, and standardize AI-native team workflows. My ongoing interests include context engineering, harness engineering, MCP-connected tools, local and open-model serving, and practical multi-agent orchestration.
 
 I am especially interested in the part of the ecosystem that is becoming more real and less theoretical:
 
@@ -100,6 +103,7 @@ I prefer starting with one capable agent and adding orchestration only when the 
 I build and maintain agent-tooling projects in public. Each project has a different role; installing a skill or using a gate is not a guarantee of a correct outcome.
 
 <div class="about-projects" aria-label="Open source projects">
+  <a class="about-project" href="https://github.com/akillness/jeo-bot"><span>BOT FRAMEWORK</span><strong>JeoBts (jeo-bot) <span aria-hidden="true">↗</span></strong><p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeo-code"><span>CODING AGENT</span><strong>jeo-code <span aria-hidden="true">↗</span></strong><p>Bun-based agent with multi-provider tools and anchored edits.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeopi"><span>AGENT RUNTIME</span><strong>jeopi <span aria-hidden="true">↗</span></strong><p>An oh-my-pi fork with a spec-first, critic-gated workflow.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeo-skills"><span>SKILL CATALOG</span><strong>jeo-skills <span aria-hidden="true">↗</span></strong><p>Discover and install reusable instructions for coding agents.</p></a>
@@ -128,11 +132,15 @@ From game development to research and AI products: these milestones summarize wo
   </li>
   <li class="about-roadmap__stop">
     <div class="about-roadmap__marker" aria-hidden="true">04</div>
-    <div class="about-roadmap__card"><span class="about-roadmap__date">DEC 2025–SEP 2026 · SUPERCENT</span><h4>From retrieval to internal AI products</h4><p>I worked on SAGA and Millie, internal Firebase/Genkit platforms using RAG and agentic workflows.</p><span class="about-roadmap__tag">RAG &amp; AGENT WORKFLOWS</span></div>
+    <div class="about-roadmap__card"><span class="about-roadmap__date">DEC 2025–SEP 30, 2026 · SUPERCENT</span><h4>From retrieval to internal AI products</h4><p>Built SAGA, Millie, and Brain — internal Firebase/Genkit and GCP VM platforms using RAG, CocoIndex incremental indexing, and agentic workflows.</p><span class="about-roadmap__tag">RAG &amp; AGENT WORKFLOWS</span></div>
   </li>
   <li class="about-roadmap__stop about-roadmap__stop--current">
     <div class="about-roadmap__marker" aria-hidden="true">05</div>
-    <div class="about-roadmap__card"><span class="about-roadmap__date">CURRENT DIRECTION · EXPLORING</span><h4>More inspectable AI systems</h4><p>Current interests include evaluation, context engineering, MCP-connected tools, and human review for higher-risk actions.</p><a href="#open-source">Explore the open-source projects <span aria-hidden="true">→</span></a></div>
+    <div class="about-roadmap__card"><span class="about-roadmap__date">DEC 14, 2026–PRESENT · MAIS</span><h4>On-premises Agentic Workspace</h4><p>Leading AI service development at MAIS (Megastudy Education subsidiary): 6-model single A100 80GB stack, 6-step trust pipeline, and jeo 1.0.30 bots (maiSearch, maiSiri, maiCode).</p><a href="/portfolio/mais-agentic-workspace/">View architecture &amp; PoC note <span aria-hidden="true">→</span></a></div>
+  </li>
+  <li class="about-roadmap__stop">
+    <div class="about-roadmap__marker" aria-hidden="true">06</div>
+    <div class="about-roadmap__card"><span class="about-roadmap__date">CURRENT DIRECTION · EXPLORING</span><h4>More inspectable AI systems</h4><p>Ongoing open-source work covers evaluation, context engineering, Rust bot runtimes, MCP-connected tools, and human review for higher-risk actions.</p><a href="#open-source">Explore the open-source projects <span aria-hidden="true">→</span></a></div>
   </li>
 </ol>
 
@@ -191,10 +199,10 @@ This site is where those threads come together.
 
 | Area | Tools and themes |
 |:--|:--|
-| Languages and ML | Python, C, C++, C#, Dart, PyTorch, TensorFlow, Transformers, OpenCV |
-| AI stack | LangGraph, LlamaIndex, RAG, Qdrant, ColBERT, PEFT/LoRA, ONNX, MCP |
-| Product and infrastructure | Docker, Linux, GCP, AWS, Firebase, Genkit, WebSocket, PyQt, Flutter |
-| Current themes | Agents, MCP, A2A, evals, tracing, multimodal QA, tool use, product engineering |
+| Languages and ML | Python, Rust, C, C++, C#, Dart, PyTorch, TensorFlow, Transformers, OpenCV |
+| AI stack | LangGraph, LlamaIndex, RAG, pgvector, BM25, CocoIndex, Qdrant, ColBERT, PEFT/LoRA, ONNX, MCP |
+| Product and infrastructure | vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, SQLite WAL, WebSocket, PyQt, Flutter |
+| Current themes | Agents, MCP, A2A, evals, tracing, multimodal QA, tool use, trust pipelines, product engineering |
 
 ---
 
