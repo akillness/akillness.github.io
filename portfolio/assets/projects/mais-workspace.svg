@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
+  <title id="title">MAIS Work Progress Dashboard and Agentic Workspace Architecture</title>
+  <desc id="desc">Conceptual overview of a single on-premises A100 80GB 6-model stack powering jeo 1.0.30 Agentic RAG, 6-step trust pipeline, CocoIndex task deduplication, cocoindex-code search, and maiSearch, maiSiri, and maiCode workspaces.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2e7d5"/>
+      <stop offset="50%" stop-color="#f7f1e6"/>
+      <stop offset="100%" stop-color="#eef5f3"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e7692e"/>
+      <stop offset="100%" stop-color="#1f7a72"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(31,36,48,0.045)" stroke-width="1"/>
+    </pattern>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrOrange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#a6461e"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#grid)"/>
+
+  <!-- Ambient blobs -->
+  <circle cx="140" cy="110" r="180" fill="rgba(231,105,46,0.10)"/>
+  <circle cx="1070" cy="160" r="200" fill="rgba(31,122,114,0.10)"/>
+
+  <!-- Header -->
+  <rect x="48" y="38" width="236" height="30" rx="15" fill="rgba(231,105,46,0.13)" stroke="rgba(166,70,30,0.22)"/>
+  <text x="166" y="58" text-anchor="middle" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="600" letter-spacing="1.4" fill="#a6461e">ON-PREM · A100 80GB</text>
+
+  <text x="48" y="108" font-family="Space Grotesk, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#1f2430">MAIS Agentic Workspace</text>
+  <text x="48" y="140" font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif" font-size="18" fill="#5e636d">6-Model Local Stack · 6-Step Trust Pipeline · jeo 1.0.30 · Zero-Overhead Work Status</text>
+
+  <!-- Column 1: Single A100 80GB -->
+  <rect x="48" y="176" width="332" height="444" rx="22" fill="rgba(255,251,244,0.95)" stroke="rgba(31,36,48,0.14)" stroke-width="1.5"/>
+  <rect x="48" y="176" width="332" height="46" rx="22" fill="rgba(231,105,46,0.11)"/>
+  <rect x="48" y="200" width="332" height="22" fill="rgba(231,105,46,0.11)"/>
+  <text x="70" y="206" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#a6461e">SINGLE A100 80GB · ~50 / 60 GB</text>
+
+  <!-- 6 model pills -->
+  <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+    <rect x="66" y="236" width="296" height="52" rx="12" fill="#fffaf1" stroke="rgba(231,105,46,0.28)"/>
+    <text x="80" y="258" font-size="14" font-weight="700" fill="#1f2430">Qwen4-35B-A3B (4-bit)</text>
+    <text x="80" y="277" font-size="12" fill="#5e636d">vLLM · ~34.8GB · Answers, Vision</text>
+
+    <rect x="66" y="298" width="296" height="52" rx="12" fill="#fffaf1" stroke="rgba(231,105,46,0.28)"/>
+    <text x="80" y="320" font-size="14" font-weight="700" fill="#1f2430">Cohere Transcribe 2</text>
+    <text x="80" y="339" font-size="12" fill="#5e636d">vLLM · ~6.5GB · KO CER 1.63%</text>
+
+    <rect x="66" y="360" width="296" height="52" rx="12" fill="#f0f7f6" stroke="rgba(31,122,114,0.32)"/>
+    <text x="80" y="382" font-size="14" font-weight="700" fill="#1f2430">Jev (H2O Lightning 4B)</text>
+    <text x="80" y="401" font-size="12" fill="#1f7a72">llama.cpp · ~4.3GB · ~0.1s Classifier</text>
+
+    <rect x="66" y="422" width="296" height="52" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.12)"/>
+    <text x="80" y="444" font-size="14" font-weight="700" fill="#1f2430">EmbeddingGemma 2 (image)</text>
+    <text x="80" y="463" font-size="12" fill="#5e636d">llama.cpp · ~2.4GB · Image / 3-Frame</text>
+
+    <rect x="66" y="484" width="296" height="52" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.12)"/>
+    <text x="80" y="506" font-size="14" font-weight="700" fill="#1f2430">EmbeddingGemma 2 (text)</text>
+    <text x="80" y="525" font-size="12" fill="#5e636d">llama.cpp · ~1.2GB · Top-24 Recall</text>
+
+    <rect x="66" y="546" width="296" height="52" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.12)"/>
+    <text x="80" y="568" font-size="14" font-weight="700" fill="#1f2430">bge-reranker-v2-m3</text>
+    <text x="80" y="587" font-size="12" fill="#5e636d">llama.cpp · ~1.1GB · Cross-Encoder</text>
+  </g>
+
+  <!-- Connector 1 -> 2 -->
+  <line x1="382" y1="398" x2="424" y2="398" stroke="#1f7a72" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+
+  <!-- Column 2: Trust Pipeline + Agentic RAG + Separate Incremental Engines -->
+  <rect x="428" y="176" width="356" height="444" rx="22" fill="rgba(255,251,244,0.95)" stroke="rgba(31,36,48,0.14)" stroke-width="1.5"/>
+  <rect x="428" y="176" width="356" height="46" rx="22" fill="rgba(31,122,114,0.11)"/>
+  <rect x="428" y="200" width="356" height="22" fill="rgba(31,122,114,0.11)"/>
+  <text x="450" y="206" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#1f7a72">TRUST PIPELINE &amp; JEO 1.0.30</text>
+
+  <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+    <rect x="448" y="236" width="316" height="82" rx="14" fill="#f0f7f6" stroke="rgba(31,122,114,0.28)"/>
+    <text x="466" y="261" font-size="14" font-weight="700" fill="#1f2430">Unified Gateway &amp; Isolation</text>
+    <text x="466" y="282" font-size="12" fill="#5e636d">Auth keys · Quotas · Queueing · Server proxy</text>
+    <text x="466" y="301" font-size="12" fill="#5e636d">ACL filter · Name pseudonymization (IDs)</text>
+
+    <rect x="448" y="330" width="316" height="88" rx="14" fill="#fffaf1" stroke="rgba(231,105,46,0.28)"/>
+    <text x="466" y="355" font-size="14" font-weight="700" fill="#1f2430">Hybrid Agentic RAG Core</text>
+    <text x="466" y="376" font-size="12" fill="#5e636d">pgvector (vectors only) + BM25 fallback</text>
+    <text x="466" y="395" font-size="12" fill="#5e636d">Line-level match + bge-reranker-v2-m3</text>
+    <text x="466" y="411" font-size="11.5" font-weight="600" fill="#a6461e">Code guard · Citations · HITL confirm</text>
+
+    <rect x="448" y="432" width="316" height="80" rx="14" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+    <text x="466" y="457" font-size="13.5" font-weight="700" fill="#1f2430">CocoIndex · Task Deduplication</text>
+    <text x="466" y="478" font-size="12" fill="#5e636d">30s incremental (134 items: 0.9s → 0.5s)</text>
+    <text x="466" y="497" font-size="11.5" fill="#5e636d">Non-blocking duplicate warning only</text>
+
+    <rect x="448" y="524" width="316" height="74" rx="14" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
+    <text x="466" y="549" font-size="13.5" font-weight="700" fill="#1f2430">cocoindex-code · Code Search</text>
+    <text x="466" y="570" font-size="12" fill="#5e636d">5-min incremental · Per-repo ACL</text>
+    <text x="466" y="587" font-size="11.5" font-weight="600" fill="#1f7a72">maiCode: 21/24 (87.5%) Top-3 accuracy</text>
+  </g>
+
+  <!-- Connector 2 -> 3 -->
+  <line x1="786" y1="398" x2="828" y2="398" stroke="#a6461e" stroke-width="2.5" marker-end="url(#arrOrange)"/>
+
+  <!-- Column 3: Connected Surfaces -->
+  <rect x="832" y="176" width="320" height="444" rx="22" fill="rgba(255,251,244,0.95)" stroke="rgba(31,36,48,0.14)" stroke-width="1.5"/>
+  <rect x="832" y="176" width="320" height="46" rx="22" fill="rgba(31,36,48,0.06)"/>
+  <rect x="832" y="200" width="320" height="22" fill="rgba(31,36,48,0.06)"/>
+  <text x="854" y="206" font-family="IBM Plex Mono, Menlo, monospace" font-size="13" font-weight="700" letter-spacing="1" fill="#1f2430">WORKSPACE SURFACES</text>
+
+  <g font-family="Manrope, Apple SD Gothic Neo, Arial, sans-serif">
+    <rect x="852" y="238" width="280" height="82" rx="14" fill="#fffaf1" stroke="rgba(231,105,46,0.3)"/>
+    <text x="870" y="264" font-size="16" font-weight="800" fill="#a6461e">maiSearch</text>
+    <text x="870" y="286" font-size="12.5" fill="#5e636d">Grounded answers &amp; citations</text>
+    <text x="870" y="305" font-size="12.5" fill="#5e636d">PDF · Word · Excel · PPT · HWP</text>
+
+    <rect x="852" y="334" width="280" height="82" rx="14" fill="#fffaf1" stroke="rgba(31,122,114,0.3)"/>
+    <text x="870" y="360" font-size="16" font-weight="800" fill="#1f7a72">maiSiri</text>
+    <text x="870" y="382" font-size="12.5" fill="#5e636d">Task &amp; schedule CRUD · Actions</text>
+    <text x="870" y="401" font-size="12.5" fill="#5e636d">Drafts · HITL execute preview</text>
+
+    <rect x="852" y="430" width="280" height="82" rx="14" fill="#fffaf1" stroke="rgba(31,36,48,0.18)"/>
+    <text x="870" y="456" font-size="16" font-weight="800" fill="#1f2430">maiCode</text>
+    <text x="870" y="478" font-size="12.5" fill="#5e636d">Git codebase RAG · Per-repo ACL</text>
+    <text x="870" y="497" font-size="12.5" fill="#5e636d">1h cross-bot context handoff</text>
+
+    <rect x="852" y="526" width="280" height="72" rx="14" fill="#f0f7f6" stroke="rgba(31,122,114,0.22)"/>
+    <text x="870" y="551" font-size="14" font-weight="700" fill="#1f2430">Auto-Triage (3x / day)</text>
+    <text x="870" y="571" font-size="12" fill="#5e636d">Collaboration tools, work email</text>
+    <text x="870" y="587" font-size="12" fill="#5e636d">&amp; GitHub · No 1:1 chats</text>
+  </g>
+
+  <!-- Bottom KPI Ribbon -->
+  <rect x="48" y="646" width="1104" height="68" rx="18" fill="#1f2430"/>
+  <rect x="48" y="646" width="1104" height="4" rx="2" fill="url(#accentGrad)"/>
+
+  <g font-family="IBM Plex Mono, Menlo, monospace" fill="#fffaf1" text-anchor="middle">
+    <text x="190" y="675" font-size="18" font-weight="700" fill="#ffb38a">58% / 83%</text>
+    <text x="190" y="697" font-size="11.5" fill="#c9d0db">Top-1 / Top-5 (74q PoC)</text>
+
+    <line x1="330" y1="664" x2="330" y2="700" stroke="rgba(255,255,255,0.16)"/>
+
+    <text x="470" y="675" font-size="18" font-weight="700" fill="#8ce4d1">21/24 (87.5%)</text>
+    <text x="470" y="697" font-size="11.5" fill="#c9d0db">maiCode Top-3 Accuracy</text>
+
+    <line x1="610" y1="664" x2="610" y2="700" stroke="rgba(255,255,255,0.16)"/>
+
+    <text x="750" y="675" font-size="18" font-weight="700" fill="#ffb38a">1.63% CER</text>
+    <text x="750" y="697" font-size="11.5" fill="#c9d0db">KO ASR (vs 2.86% Whisper)</text>
+
+    <line x1="890" y1="664" x2="890" y2="700" stroke="rgba(255,255,255,0.16)"/>
+
+    <text x="1020" y="675" font-size="18" font-weight="700" fill="#8ce4d1">9/11 Hits</text>
+    <text x="1020" y="697" font-size="11.5" fill="#c9d0db">Image Search · 10m Purge</text>
+  </g>
+</svg>
