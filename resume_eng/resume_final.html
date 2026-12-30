@@ -197,6 +197,7 @@
           <a href="mailto:akillness38@gmail.com">akillness38@gmail.com</a>
           <a href="https://akillness.github.io/portfolio/">akillness.github.io/portfolio/</a>
           <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/">.../mais-agentic-workspace/</a>
+          <a href="https://blog.mais-ai.com/en/">blog.mais-ai.com</a>
           <a href="https://github.com/akillness">github.com/akillness</a>
           <a href="https://www.linkedin.com/in/akillness38/">linkedin.com/in/akillness38</a>
         </div>
@@ -223,8 +224,8 @@
               <ul class="bullets">
                 <li>Architected the internal <strong>Work Progress Dashboard &amp; Agentic Workspace</strong> on one on-prem <strong>A100 80GB</strong> GPU (6 models, ~50GB active / 60GB budget): <code>Qwen4-35B-A3B</code> 4-bit (~34.8GB) &amp; <code>Cohere Transcribe 2</code> (~6.5GB) via <strong>vLLM</strong>; <code>Jev (H2O Lightning 4B)</code> (~4.3GB, ~0.1s classifier with bypass), <code>EmbeddingGemma 2</code> image (~2.4GB) &amp; text (~1.2GB, top-24), and <code>bge-reranker-v2-m3</code> (~1.1GB) via <strong>llama.cpp</strong>.</li>
                 <li>Built a 6-step trust pipeline: network-isolated runtime + server proxy, unified API gateway (auth, quotas, queueing), pre-retrieval ACL, name pseudonymization to numeric IDs, <code>pgvector</code> vectors-only storage w/ BM25 fallback (zero audio retention; 10m image purge), post-gen code guard w/ citations, and <code>maiSiri</code> HITL preview confirmation.</li>
-                <li><strong>Internal PoC benchmarks:</strong> 74-query Agentic RAG (Qwen4-generated) reached <strong>58% Top-1 / 83% Top-5</strong> via line-level matching + reranker (vs 36%/65% initial EmbeddingGemma 2 switch; 54%/77% bge-m3). <code>Cohere Transcribe 2</code> hit <strong>1.63% KO CER</strong> (vs 2.86% Whisper turbo); image search <strong>9/11</strong>.</li>
-                <li>Shipped <code>jeo 1.0.30</code> bots — <strong>maiSearch</strong> (PDF/Word/Excel/PPT/HWP docs), <strong>maiSiri</strong> (CRUD/drafts/HITL; reminders stored only), <strong>maiCode</strong> (<code>cocoindex-code</code> 5m incremental, per-repo ACL, <strong>21/24 = 87.5% Top-3</strong>). <code>CocoIndex</code> runs 30s incremental solely for task dedup (134 items: 0.9s → 0.5s); chatbot search &amp; 3× daily auto-triage (collaboration tools, work email &amp; GitHub; no 1:1 chats) implement incremental refresh independently. K8s manifests ready (pre-deployment).</li>
+                <li><strong>Internal PoC benchmarks &amp; evals:</strong> 74-query Agentic RAG (Qwen4-generated) reached <strong>58% Top-1 / 83% Top-5</strong> via line-level matching + reranker (vs 36%/65% initial switch; 54%/77% bge-m3); logged dropped methods (2:1 rank fusion 51→48/60, reranker swap noise, 0.97 semantic collision) and 26/26 holdout split (hybrid 25/26 vs keyword 20–21/26). <code>Cohere Transcribe 2</code> hit <strong>1.63% KO CER</strong> (vs 2.86% Whisper turbo); image search <strong>9/11</strong>.</li>
+                <li>Shipped <code>jeo 1.0.30</code> bots — <strong>maiSearch</strong> (4-step ACL-first search, code-verified PDF/Word/Excel/PPT/HWP), <strong>maiSiri</strong> (CRUD/drafts/30m TTL idempotent HITL; reminders stored only), <strong>maiSource</strong> (<code>cocoindex-code</code> 5m incremental, read-only per-repo ACL, <strong>MCP</strong>, <strong>21/24 = 87.5% Top-3</strong>, 44→120/120 exact-filename boost). Factored all 3 into standalone internal packages passing blind AI-agent install tests, launched bilingual MAIS Tech Blog (<code>blog.mais-ai.com</code>), and prepped K8s manifests. <code>CocoIndex</code> runs 30s incremental solely for task dedup (134 items: 0.9s → 0.5s).</li>
               </ul>
             </article>
 
@@ -303,8 +304,8 @@
             <h2 class="section-title">Technologies</h2>
             <ul class="skills-list">
               <li><strong>Languages:</strong> Python, Rust, C/C++, C#, Dart, JS, SQL</li>
-              <li><strong>AI / RAG:</strong> PyTorch, Transformers, vLLM, llama.cpp, LangGraph, LlamaIndex, pgvector, BM25, CocoIndex, Qdrant, MCP, ONNX, PEFT/LoRA, OpenCV</li>
-              <li><strong>Infra / App:</strong> Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, SQLite WAL, Git, Flutter, WebSocket</li>
+              <li><strong>AI / RAG:</strong> PyTorch, Transformers, vLLM, llama.cpp, LangGraph, LlamaIndex, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, MCP, ONNX, PEFT/LoRA, OpenCV</li>
+              <li><strong>Infra / App:</strong> Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, Next.js, SQLite WAL, Git, Flutter, WebSocket</li>
             </ul>
           </section>
 

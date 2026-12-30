@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img" aria-labelledby="title desc">
   <title id="title">MAIS Work Progress Dashboard and Agentic Workspace Architecture</title>
-  <desc id="desc">Conceptual overview of a single on-premises A100 80GB 6-model stack powering jeo 1.0.30 Agentic RAG, 6-step trust pipeline, CocoIndex task deduplication, cocoindex-code search, and maiSearch, maiSiri, and maiCode workspaces.</desc>
+  <desc id="desc">Conceptual overview of a single on-premises A100 80GB 6-model stack powering jeo 1.0.30 Agentic RAG, 6-step trust pipeline, CocoIndex task deduplication, cocoindex-code MCP search, and maiSearch, maiSiri, and maiSource workspaces.</desc>
   <defs>
     <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#f2e7d5"/>
@@ -97,8 +97,8 @@
 
     <rect x="448" y="524" width="316" height="74" rx="14" fill="#fffaf1" stroke="rgba(31,36,48,0.14)"/>
     <text x="466" y="549" font-size="13.5" font-weight="700" fill="#1f2430">cocoindex-code · Code Search</text>
-    <text x="466" y="570" font-size="12" fill="#5e636d">5-min incremental · Per-repo ACL</text>
-    <text x="466" y="587" font-size="11.5" font-weight="600" fill="#1f7a72">maiCode: 21/24 (87.5%) Top-3 accuracy</text>
+    <text x="466" y="570" font-size="12" fill="#5e636d">5-min incremental · Per-repo ACL · MCP</text>
+    <text x="466" y="587" font-size="11.5" font-weight="600" fill="#1f7a72">maiSource: 21/24 (87.5%) Top-3</text>
   </g>
 
   <!-- Connector 2 -> 3 -->
@@ -122,9 +122,9 @@
     <text x="870" y="401" font-size="12.5" fill="#5e636d">Drafts · HITL execute preview</text>
 
     <rect x="852" y="430" width="280" height="82" rx="14" fill="#fffaf1" stroke="rgba(31,36,48,0.18)"/>
-    <text x="870" y="456" font-size="16" font-weight="800" fill="#1f2430">maiCode</text>
-    <text x="870" y="478" font-size="12.5" fill="#5e636d">Git codebase RAG · Per-repo ACL</text>
-    <text x="870" y="497" font-size="12.5" fill="#5e636d">1h cross-bot context handoff</text>
+    <text x="870" y="456" font-size="16" font-weight="800" fill="#1f2430">maiSource</text>
+    <text x="870" y="478" font-size="12.5" fill="#5e636d">Git codebase RAG · MCP · Read-only</text>
+    <text x="870" y="497" font-size="12.5" fill="#5e636d">Exact-name boost · 1h handoff</text>
 
     <rect x="852" y="526" width="280" height="72" rx="14" fill="#f0f7f6" stroke="rgba(31,122,114,0.22)"/>
     <text x="870" y="551" font-size="14" font-weight="700" fill="#1f2430">Auto-Triage (3x / day)</text>
@@ -143,7 +143,7 @@
     <line x1="330" y1="664" x2="330" y2="700" stroke="rgba(255,255,255,0.16)"/>
 
     <text x="470" y="675" font-size="18" font-weight="700" fill="#8ce4d1">21/24 (87.5%)</text>
-    <text x="470" y="697" font-size="11.5" fill="#c9d0db">maiCode Top-3 Accuracy</text>
+    <text x="470" y="697" font-size="11.5" fill="#c9d0db">maiSource Top-3 (MCP)</text>
 
     <line x1="610" y1="664" x2="610" y2="700" stroke="rgba(255,255,255,0.16)"/>
 

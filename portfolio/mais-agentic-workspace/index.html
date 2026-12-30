@@ -6,7 +6,7 @@
     <title>MAIS Work Progress Dashboard &amp; Agentic Workspace | Jeong Jang-young</title>
     <meta
       name="description"
-      content="Architecture and internal PoC overview of the MAIS Work Progress Dashboard and Agentic Workspace: single on-premises A100 80GB 6-model stack, 6-step trust pipeline, jeo 1.0.30 Agentic RAG, maiSearch, maiSiri, and maiCode."
+      content="Architecture and internal PoC overview of the MAIS Work Progress Dashboard and Agentic Workspace: single on-premises A100 80GB 6-model stack, 6-step trust pipeline, jeo 1.0.30 Agentic RAG, maiSearch, maiSiri, maiSource (MCP), retrieval evals, and independent install testing."
     >
     <meta name="robots" content="noindex, follow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -591,11 +591,75 @@
         margin-top: 18px;
       }
 
+      .visual-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+
+      .visual-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        transition: transform 180ms ease, border-color 180ms ease;
+      }
+
+      .visual-card:hover,
+      .visual-card:focus-visible {
+        transform: translateY(-2px);
+        border-color: rgba(31, 122, 114, 0.42);
+        outline: none;
+      }
+
+      .visual-card img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        background: #eef6f6;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .visual-card__body {
+        padding: 15px 16px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        flex: 1;
+      }
+
+      .visual-card__body h3 {
+        font-size: 1rem;
+      }
+
+      .visual-card__body p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.85rem;
+        line-height: 1.5;
+      }
+
+      .visual-card__link {
+        margin-top: auto;
+        padding-top: 8px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.76rem;
+        font-weight: 600;
+        color: var(--accent-alt);
+      }
+
       @media (max-width: 980px) {
         .hero-grid,
         .grid-2,
         .grid-3,
-        .grid-4 {
+        .grid-4,
+        .visual-grid {
           grid-template-columns: minmax(0, 1fr);
         }
 
@@ -725,7 +789,7 @@
         <div class="arch-frame">
           <svg viewBox="0 0 1080 570" class="arch-svg" role="img" aria-labelledby="svg-arch-title svg-arch-desc">
             <title id="svg-arch-title">MAIS Work Progress Dashboard single A100 80GB architecture</title>
-            <desc id="svg-arch-desc">Diagram showing six local models running on a single A100 80GB GPU behind a unified gateway, feeding a network-isolated jeo 1.0.30 Agentic RAG runtime with 6-step security and trust checks, separated CocoIndex task deduplication and cocoindex-code search, and maiSearch, maiSiri, maiCode, and scheduled auto-triage surfaces.</desc>
+            <desc id="svg-arch-desc">Diagram showing six local models running on a single A100 80GB GPU behind a unified gateway, feeding a network-isolated jeo 1.0.30 Agentic RAG runtime with 6-step security and trust checks, separated CocoIndex task deduplication and cocoindex-code MCP search, and maiSearch, maiSiri, maiSource, and scheduled auto-triage surfaces.</desc>
             <defs>
               <marker id="mTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
                 <path d="M 0 1 L 8 5 L 0 9 z" fill="#1f7a72"/>
@@ -803,9 +867,9 @@
               <text x="414" y="393" font-size="11" fill="#5e636d">Non-blocking duplicate warning</text>
 
               <rect x="398" y="410" width="320" height="64" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.16)" stroke-dasharray="5 3"/>
-              <text x="414" y="434" font-size="13" font-weight="700" fill="#1f2430">cocoindex-code · Code Search Only</text>
-              <text x="414" y="454" font-size="11.5" fill="#5e636d">5-min incremental · Per-repo ACL</text>
-              <text x="414" y="468" font-size="11" font-weight="700" fill="#1f7a72">maiCode: 21/24 (87.5%) Top-3</text>
+              <text x="414" y="434" font-size="13" font-weight="700" fill="#1f2430">cocoindex-code · Code Search (MCP)</text>
+              <text x="414" y="454" font-size="11.5" fill="#5e636d">5-min incremental · Per-repo ACL · Read-only</text>
+              <text x="414" y="468" font-size="11" font-weight="700" fill="#1f7a72">maiSource: 21/24 (87.5%) Top-3</text>
             </g>
 
             <!-- Arrow 2 -> 3 -->
@@ -829,9 +893,9 @@
               <text x="808" y="240" font-size="11.5" fill="#5e636d">Drafts · HITL execute preview</text>
 
               <rect x="792" y="274" width="252" height="84" rx="12" fill="#fffaf1" stroke="rgba(31,36,48,0.18)"/>
-              <text x="808" y="299" font-size="15" font-weight="800" fill="#1f2430">maiCode</text>
-              <text x="808" y="320" font-size="11.5" fill="#5e636d">Codebase RAG · Per-repo ACL</text>
-              <text x="808" y="338" font-size="11.5" fill="#5e636d">1h cross-bot context handoff</text>
+              <text x="808" y="299" font-size="15" font-weight="800" fill="#1f2430">maiSource</text>
+              <text x="808" y="320" font-size="11.5" fill="#5e636d">Codebase RAG · MCP · Per-repo ACL</text>
+              <text x="808" y="338" font-size="11.5" fill="#5e636d">Exact-name boost · 1h handoff</text>
 
               <rect x="792" y="372" width="252" height="100" rx="12" fill="#edf6f4" stroke="rgba(31,122,114,0.28)"/>
               <text x="808" y="397" font-size="13.5" font-weight="700" fill="#1f2430">Multimodal &amp; Auto-Triage</text>
@@ -879,6 +943,16 @@
         <div class="bench-list" id="bench-bars"></div>
         <div class="note-box" id="bench-note"></div>
 
+        <div class="table-wrap" style="margin-top: 20px;">
+          <table>
+            <thead>
+              <tr id="code-bench-head"></tr>
+            </thead>
+            <tbody id="code-bench-body"></tbody>
+          </table>
+        </div>
+        <div class="note-box" id="code-bench-note"></div>
+
         <div class="grid-4" style="margin-top: 20px;" id="companion-metrics"></div>
       </section>
 
@@ -890,6 +964,17 @@
           <p class="section-desc" id="eco-desc"></p>
         </div>
         <div class="grid-2" id="eco-grid"></div>
+      </section>
+
+      <!-- Public Visuals & Engineering Notes (blog.mais-ai.com) -->
+      <section class="section-shell">
+        <div class="section-heading">
+          <div class="section-kicker" id="pub-kicker"></div>
+          <h2 id="pub-title"></h2>
+          <p class="section-desc" id="pub-desc"></p>
+        </div>
+        <div class="visual-grid" id="pub-grid"></div>
+        <div class="note-box" id="pub-note"></div>
       </section>
 
       <!-- Evidence & Navigation -->
@@ -909,22 +994,23 @@
           pageTitle: 'MAIS Work Progress Dashboard & Agentic Workspace | Jeong Jang-young',
           backText: '← Back to Portfolio',
           backHref: '../',
-          heroEyebrow: 'Internal AI Platform · Dec 28, 2026 Spec',
+          heroEyebrow: 'Internal AI Platform & Public Engineering Blog · Dec 30, 2026',
           heroTitle: 'MAIS Work Progress Dashboard & Agentic Workspace',
           heroRole: 'MAIS Co., Ltd. (Megastudy Education subsidiary) · R&D Office, Head of AI Service Development · Dec 14, 2026 - Present',
           heroLead:
-            'Within the first two weeks, I architected an on-premises AI workspace on a single A100 80GB server so work data across collaboration tools, work email, and GitHub aggregates automatically into manager progress visibility with zero extra manual reporting overhead.',
+            'Within the first two weeks, I architected an on-premises AI workspace on a single A100 80GB server so work data across collaboration tools, work email, and GitHub aggregates automatically into manager progress visibility with zero extra manual reporting overhead—and published our evaluation methodology, dropped experiments, and lab services openly on the MAIS Tech Blog (blog.mais-ai.com).',
           heroChips: [
             'Single A100 80GB (6 Models)',
             'jeo 1.0.30 Agentic RAG',
             '6-Step Trust Pipeline',
+            'maiSource MCP & Blind Install QA',
             'K8s Ready (Pre-Deployment)'
           ],
-          kpiLabel: 'Verified Dec 28 PoC Snapshot',
+          kpiLabel: 'Verified Dec 28–30 PoC Snapshot',
           heroKpis: [
             { value: '58% / 83%', label: 'Top-1 / Top-5 accuracy across 74 internal PoC queries', cls: 'stat-card--teal' },
             { value: '6 Models', label: '~50GB active within 60GB budget on one A100 80GB', cls: 'stat-card--accent' },
-            { value: '21 / 24', label: 'maiCode Top-3 accuracy (87.5%, per-repo ACL)', cls: 'stat-card--teal' },
+            { value: '21 / 24', label: 'maiSource Top-3 accuracy (87.5%, MCP + per-repo ACL)', cls: 'stat-card--teal' },
             { value: '1.63% CER', label: 'Cohere Transcribe 2 KO ASR (vs 2.86% Whisper turbo)', cls: 'stat-card--accent' }
           ],
           shiftKicker: 'First 2 Weeks · Operating Shift',
@@ -960,7 +1046,7 @@
           archDesc:
             'All inference runs on-premises inside a 60GB memory budget (~50GB active), fronted by a unified API gateway for authentication keys, quotas, and request queueing.',
           archCaption:
-            'Scope note: CocoIndex powers 30-second incremental task deduplication only, and cocoindex-code powers 5-minute incremental code search (maiCode). Chatbot task search and scheduled auto-triage apply the same incremental principle independently rather than invoking CocoIndex directly.',
+            'Scope note: CocoIndex powers 30-second incremental task deduplication only, and cocoindex-code powers 5-minute incremental code search (maiSource, exposed via UI and MCP). Chatbot task search and scheduled auto-triage apply the same incremental principle independently rather than invoking CocoIndex directly.',
           modelHead: ['Model', 'Runtime', 'Active VRAM', 'Role & Operational Note'],
           models: [
             ['Qwen4-35B-A3B (4-bit)', 'vLLM', 'vllm', '~34.8 GB', 'Primary generation, task summaries, and vision/image reading'],
@@ -1010,12 +1096,21 @@
             }
           ],
           benchNote:
-            '<strong>Benchmark boundary:</strong> Queries were generated with Qwen4 over internal work fixtures to compare retrieval designs honestly (not a production SLA or external public leaderboard). Combining line-level matching with cross-encoder reranking resolved the initial regression from switching embeddings.',
+            '<strong>Benchmark boundary:</strong> Queries were generated with Qwen4 over internal work fixtures to compare retrieval designs honestly (not a production SLA or external public leaderboard). Combining line-level matching with cross-encoder reranking resolved the initial regression from switching embeddings. We also documented what we <strong>dropped</strong> after measuring: blending semantic and reranker scores 2:1 dropped Top-1 from 51/60 to 48/60 (Top-5 flat at 57/60); replacing the reranker across 80 / 224 queries stayed within random noise while adding latency; and in a 41-doc split test (26 dev / 26 holdout), hybrid hit 25/26 &amp; 25/26 Top-5 vs keyword-only 20/26 &amp; 21/26.',
+          codeBenchHead: ['maiSource 24-Query Code Search Eval (Dec 28, 2026)', 'Top-1', 'Top-3', 'Top-5', 'Decision'],
+          codeBenchRows: [
+            ['Word search (BM25)', '12 / 24', '17 / 24', '18 / 24', 'Baseline'],
+            ['Hybrid: BM25 + bge-m3', '14 / 24', '21 / 24', '21 / 24', 'Dropped — mixing hurt Top-1 (17 → 14)'],
+            ['Semantic only (bge-m3)', '17 / 24', '21 / 24', '22 / 24', 'Highest Top-1 (+1 query)'],
+            ['Semantic only (EmbeddingGemma 2)', '16 / 24', '21 / 24', '21 / 24', 'Selected — unifies model with chatbot search']
+          ],
+          codeBenchNote:
+            '<strong>Filename &amp; cross-repo checks:</strong> An audit of 120 random indexed filenames initially returned the exact file at Top-1 only 44/120 times; adding explicit filename-first prioritization raised exact-name Top-1 to 120/120 while keeping semantic ordering for descriptive queries. Testing the standalone maiSource package on 2 external public repos (24 queries) scored 12/24 Top-1 and 20/24 Top-5.',
           companionMetrics: [
             {
-              badge: 'maiCode',
-              title: '21 / 24 (87.5%) Top-3 code accuracy',
-              body: 'Powered by cocoindex-code on a 5-minute incremental refresh schedule with strict per-repository ACL enforcement.'
+              badge: 'maiSource',
+              title: '21 / 24 (87.5%) Top-3 · MCP & Exact-Name Boost',
+              body: 'Powered by cocoindex-code (5-min incremental, per-repo ACL, read-only, secret/generated-code exclusion) and connected to AI coding tools via MCP.'
             },
             {
               badge: 'ASR',
@@ -1028,39 +1123,96 @@
               body: 'EmbeddingGemma 2 (image) handles image and 3-frame video lookup alongside audio transcription; original team images are deleted within 10 minutes.'
             },
             {
-              badge: 'DEDUP',
-              title: 'CocoIndex 30s incremental (0.9s → 0.5s)',
-              body: 'Measured on 134 task items for non-blocking duplicate warnings only. Chatbot task search and scheduled auto-triage implement incremental refresh independently.'
+              badge: 'INSTALL QA',
+              title: '3 standalone packages passed blind AI-agent install',
+              body: 'A separate AI agent (not the builder) installs maiSource, maiSiri, and maiSearch from scratch using only the manual—catching reconnect, truncation, and list-numbering defects before release.'
             }
           ],
-          ecoKicker: 'Agent Ecosystem · jeo 1.0.30',
+          ecoKicker: 'Agent Ecosystem · jeo 1.0.30 & Lab Packages',
           ecoTitle: 'Three focused bots sharing 1-hour context handoff',
           ecoDesc:
-            'Each surface owns bounded tools so users stay clear on whether they are querying knowledge, mutating a task, or searching authorized code.',
+            'Each surface owns bounded tools so users stay clear on whether they are querying knowledge, mutating a task, or searching authorized code—and each also ships internally as a verified standalone package.',
           ecoCards: [
             {
-              title: 'maiSearch — Knowledge & Docs',
-              copy: 'Grounded hybrid search over authorized work records with clickable citations, ambiguity clarification, and direct generation of PDF, Word, Excel, PPT, and HWP documents.'
+              title: 'maiSearch — Knowledge, Citations & Docs',
+              copy: '4-step pipeline (pre-retrieval ACL, morphological/typo keyword search, semantic expansion, reranking) with clickable citations, core-keyword suggestion clustering (avoiding 0.97 embedding collision between "this week" vs "next week"), and PDF/Word/Excel/PPT/HWP generation with deterministic code verification of numbers, dates, and counts.'
             },
             {
-              title: 'maiSiri — Tasks, Schedules & HITL',
-              copy: 'Handles task and schedule CRUD, meeting action extraction, and draft responses with mandatory HITL preview confirmation before executing mutations. Note: reminders are stored only; notification delivery is not yet wired.'
+              title: 'maiSiri — Tasks, Schedules & Idempotent HITL',
+              copy: 'Handles task/schedule/OKR CRUD, meeting actions, and drafts (with voice input into an editable box) behind 30-min TTL confirmation cards, duplicate-click single execution, fail-closed restart safety, and explicit Korean disambiguation rules (e.g., "half" = 50% vs "3:30"). Reminders are stored only; notification delivery is not yet wired.'
             },
             {
-              title: 'maiCode — Authorized Codebase RAG',
-              copy: 'Connects Git repositories through cocoindex-code with per-repository ACL filtering, 5-minute incremental updates, and 21/24 (87.5%) Top-3 retrieval accuracy.'
+              title: 'maiSource — Authorized Codebase RAG (MCP)',
+              copy: 'Connects Git repositories through cocoindex-code (5-min incremental, per-repo ACL, read-only, secret/generated-code filtering) with 21/24 (87.5%) Top-3 accuracy, 120/120 exact-filename prioritization, and Model Context Protocol (MCP) integration for AI coding tools.'
             },
             {
-              title: 'Operations & Deployment Readiness',
-              copy: '1-hour cross-bot context handoff between surfaces; 3× daily auto-triage across collaboration tools, work email & GitHub (excluding 1:1 chats); pilot AI task summary (changed items only, up to 6 bullets); Kubernetes images and manifests prepared (pre-deployment).'
+              title: 'Standalone Packages, Auto-Triage & K8s Readiness',
+              copy: '1-hour cross-bot handoff; 3× daily auto-triage across collaboration tools, work email & GitHub (no 1:1 chats); pilot AI task summaries (up to 6 bullets); blind AI-agent independent install verification across 3 standalone internal packages (with 7 sample docs + 1 abstention test for maiSearch); K8s manifests ready (pre-deployment).'
             }
           ],
+          pubKicker: 'Public Technical Notes · blog.mais-ai.com',
+          pubTitle: 'Lab surfaces & engineering methodology published openly',
+          pubDesc:
+            'On December 30, 2026, MAIS launched its bilingual (KO/EN) Next.js technical blog ("What we built, measured, and dropped") sharing our lab services, retrieval test sets, dropped experiments, and blind install testing.',
+          pubCards: [
+            {
+              img: '../assets/projects/mais-maisearch.webp',
+              alt: 'MAIS open-eyed teal comma illustration for maiSearch grounded Q&A',
+              title: 'maiSearch — Grounded Q&A & Docs',
+              copy: 'Four-step ACL-first hybrid retrieval, 0.97 semantic collision finding, and code-verified Office/HWP generation.',
+              href: 'https://blog.mais-ai.com/en/blog/maisearch/',
+              cta: 'Read on blog.mais-ai.com ↗'
+            },
+            {
+              img: '../assets/projects/mais-maisiri.webp',
+              alt: 'MAIS open-eyed teal comma illustration for maiSiri HITL confirmation card',
+              title: 'maiSiri — Confirm-Before-Apply HITL',
+              copy: '30-minute TTL confirmation cards, duplicate-click idempotency, fail-closed restart handling, and disambiguation rules.',
+              href: 'https://blog.mais-ai.com/en/blog/maisiri/',
+              cta: 'Read on blog.mais-ai.com ↗'
+            },
+            {
+              img: '../assets/projects/mais-maisource.webp',
+              alt: 'MAIS open-eyed teal comma illustration for maiSource semantic code search',
+              title: 'maiSource — Semantic Code Search (MCP)',
+              copy: 'Korean natural-language code localization (21/24 Top-3), exact-filename prioritization (44→120/120), and MCP support.',
+              href: 'https://blog.mais-ai.com/en/blog/maisource/',
+              cta: 'Read on blog.mais-ai.com ↗'
+            },
+            {
+              img: '../assets/projects/mais-measure.webp',
+              alt: 'MAIS teal comma illustration with test checklist, ruler, and bar chart for search evaluation',
+              title: 'Measuring Search Quality (What We Dropped)',
+              copy: '4-way code search table, dropped 2:1 rank fusion (51→48/60), reranker swap check, and 26/26 holdout split test.',
+              href: 'https://blog.mais-ai.com/en/blog/measuring-search-quality/',
+              cta: 'Read on blog.mais-ai.com ↗'
+            },
+            {
+              img: '../assets/projects/mais-install.webp',
+              alt: 'MAIS teal comma illustration opening a package box with an installation manual',
+              title: 'Independent AI-Agent Install Test',
+              copy: 'Blind installation by a separate AI agent from the manual alone; fixed reconnect, truncation, and list-numbering bugs.',
+              href: 'https://blog.mais-ai.com/en/blog/independent-install-test/',
+              cta: 'Read on blog.mais-ai.com ↗'
+            },
+            {
+              img: '../assets/projects/mais-tech-blog.webp',
+              alt: 'MAIS teal comma and orange sphere resting on an open book representing the MAIS Tech Blog',
+              title: 'MAIS Tech Blog Launch (KO/EN)',
+              copy: 'Public engineering publication covering MAIS education AI services and lab engineering standards.',
+              href: 'https://blog.mais-ai.com/en/blog/hello-mais/',
+              cta: 'Open MAIS Tech Blog ↗'
+            }
+          ],
+          pubNote:
+            '<strong>Visual attribution:</strong> All six illustrations above are official public brand visuals from the <a href="https://blog.mais-ai.com/en/" target="_blank" rel="noopener">MAIS Tech Blog (blog.mais-ai.com)</a>. Internal work board records, staging URLs, and private screenshots remain excluded.',
           boundKicker: 'Evidence & Disclosure Boundary',
-          boundTitle: 'Internal employer PoC vs public open-source code',
+          boundTitle: 'Public tech blog & open source vs internal employer work board',
           boundCopy:
-            'This page documents architecture, security controls, and internal PoC evaluation metrics from ongoing employer R&D work (Dec 2026). Specific internal collaboration tools, employee records, operational log schedules, and private screenshots are omitted for confidentiality. Public open-source agent frameworks referenced alongside this work can be inspected directly on GitHub.',
+            'This page documents architecture, security controls, and PoC evaluation metrics from ongoing R&D work at MAIS (Dec 2026), aligned with public technical write-ups on blog.mais-ai.com. Internal staging URLs, specific internal collaboration tool records, employee data, and private screenshots are omitted for confidentiality. Public open-source agent frameworks referenced alongside this work can be inspected directly on GitHub.',
           footerLinks: [
             { label: '← Visual Portfolio', href: '../' },
+            { label: 'MAIS Tech Blog (EN) ↗', href: 'https://blog.mais-ai.com/en/', ext: true },
             { label: 'Portfolio Evidence Map (/projects/)', href: '/projects/' },
             { label: 'jeo-code on GitHub ↗', href: 'https://github.com/akillness/jeo-code', ext: true },
             { label: 'JeoBts (jeo-bot) on GitHub ↗', href: 'https://github.com/akillness/jeo-bot', ext: true }
@@ -1070,22 +1222,23 @@
           pageTitle: 'MAIS 진행업무 현황판 · 에이전틱 워크스페이스 | 정장영',
           backText: '← 포트폴리오로 돌아가기',
           backHref: '../?lang=ko',
-          heroEyebrow: '사내 AI 플랫폼 · 2026.12.28 기술 소개 기준',
+          heroEyebrow: '사내 AI 플랫폼 · 공개 기술 블로그 · 2026.12.30 기준',
           heroTitle: 'MAIS 진행업무 현황판 · 에이전틱 워크스페이스',
           heroRole: '㈜마이스 (MAIS · 메가스터디교육 자회사) · 연구개발실 (AI 서비스 개발실장) · 2026.12.14 - 현재',
           heroLead:
-            '입사 첫 2주 동안 단일 온프레미스 A100 80GB 서버 위에 6개 모델을 통합 설계해, 협업툴·업무 메일·GitHub에 흩어진 업무 데이터를 별도 수동 보고 코스트 없이 자동으로 취합·현황화하는 에이전틱 워크스페이스를 구축했습니다.',
+            '입사 첫 2주 동안 단일 온프레미스 A100 80GB 서버 위에 6개 모델을 통합 설계해, 협업툴·업무 메일·GitHub에 흩어진 업무 데이터를 별도 수동 보고 코스트 없이 자동으로 취합·현황화하는 에이전틱 워크스페이스를 구축했습니다. 2026년 12월 30일에는 MAIS 기술 블로그(blog.mais-ai.com)를 열어 실험실 서비스, 검색 품질 문제지 평가, 버린 선택, 독립 설치 시험을 공개했습니다.',
           heroChips: [
             '단일 A100 80GB (6개 모델)',
             'jeo 1.0.30 Agentic RAG',
             '6단계 보안·신뢰 파이프라인',
+            'maiSource MCP · 독립 설치 시험',
             'Kubernetes 전환 준비 완료(배포 전)'
           ],
-          kpiLabel: '2026.12.28 내부 PoC 검증 스냅샷',
+          kpiLabel: '2026.12.28–30 내부 PoC 검증 스냅샷',
           heroKpis: [
             { value: '58% / 83%', label: '내부 평가 질의 74건 Top-1 / Top-5 정확도', cls: 'stat-card--teal' },
             { value: '6개 모델', label: 'A100 80GB 단일 서버 (예산 60GB / 실사용 ~50GB)', cls: 'stat-card--accent' },
-            { value: '21 / 24', label: 'maiCode Top-3 정확도 (87.5%, 저장소별 ACL)', cls: 'stat-card--teal' },
+            { value: '21 / 24', label: 'maiSource Top-3 정확도 (87.5%, MCP·저장소별 ACL)', cls: 'stat-card--teal' },
             { value: '1.63% CER', label: 'Cohere Transcribe 2 한국어 ASR (Whisper turbo 2.86%)', cls: 'stat-card--accent' }
           ],
           shiftKicker: '입사 첫 2주 · 운영 전환',
@@ -1121,7 +1274,7 @@
           archDesc:
             '60GB 메모리 예산(실사용 ~50GB) 안에 모든 추론 모델을 배치하고, 통합 API 게이트웨이에서 인증 키·할당량·큐잉을 일원화했습니다.',
           archCaption:
-            '범위 안내: CocoIndex는 업무 중복 확인(30초 증분)에만 사용하며, cocoindex-code는 코드 검색(maiCode, 5분 증분)에만 사용합니다. 챗봇 업무 검색과 정기 자동 분류는 CocoIndex를 직접 호출하지 않고 동일한 증분 원칙을 별도로 구현했습니다.',
+            '범위 안내: CocoIndex는 업무 중복 확인(30초 증분)에만 사용하며, cocoindex-code는 코드 검색(maiSource, 화면·MCP 제공, 5분 증분)에만 사용합니다. 챗봇 업무 검색과 정기 자동 분류는 CocoIndex를 직접 호출하지 않고 동일한 증분 원칙을 별도로 구현했습니다.',
           modelHead: ['모델', '런타임', '활성 VRAM', '역할 및 운영 특징'],
           models: [
             ['Qwen4-35B-A3B (4-bit)', 'vLLM', 'vllm', '~34.8 GB', '질의응답·요약·비전/이미지 판독 담당 메인 생성 모델'],
@@ -1171,12 +1324,21 @@
             }
           ],
           benchNote:
-            '<strong>벤치마크 경계 안내:</strong> 기법 비교를 위해 Qwen4로 생성한 내부 평가 질의 74건 기준의 PoC 결과이며, 외부 공개 벤치마크나 운영 SLA 수치가 아닙니다. 임베딩 전환 직후의 하락 원인을 줄 단위 매칭과 리랭킹으로 해소해 기존 대비 우위를 확보했습니다.',
+            '<strong>벤치마크 경계 및 버린 선택:</strong> 기법 비교를 위해 Qwen4로 생성한 내부 평가 질의 74건 기준의 PoC 결과이며, 외부 공개 벤치마크나 운영 SLA 수치가 아닙니다. 재 보고 <strong>버린 선택</strong>도 기록했습니다: 시맨틱·리랭커 점수 2:1 혼합은 60문항에서 Top-1이 51→48로 하락(Top-5 57 동일)해 제외했고, 리랭커 교체 시험(80문항·합산 224문항)은 우연 범위 차이이자 응답 지연으로 기존 모델을 유지했습니다. 지어낸 문서 41개 분할 시험(결정 26 / 확인 26)에서는 하이브리드가 Top-5 25/26·25/26으로 낱말 단독(20/26·21/26)을 앞섰습니다.',
+          codeBenchHead: ['maiSource 코드 검색 24문항 비교 (2026.12.28)', '맨 위', '3위 안', '5위 안', '채택 여부'],
+          codeBenchRows: [
+            ['낱말 검색 (BM25)', '12 / 24', '17 / 24', '18 / 24', '베이스라인'],
+            ['낱말+뜻 섞기 (bge-m3)', '14 / 24', '21 / 24', '21 / 24', '제외 — 혼합 시 맨 위 하락 (17 → 14)'],
+            ['뜻 검색 (bge-m3)', '17 / 24', '21 / 24', '22 / 24', '맨 위 최다 (+1문항)'],
+            ['뜻 검색 (EmbeddingGemma 2)', '16 / 24', '21 / 24', '21 / 24', '채택 — 챗봇 검색과 모델 통합']
+          ],
+          codeBenchNote:
+            '<strong>파일명 우선 규칙 &amp; 타 저장소 검증:</strong> 색인된 파일명 120개를 그대로 물었을 때 맨 위 반환이 44/120에 그치던 문제를 파일명 우선 규칙으로 120/120으로 개선했습니다(풀어 쓴 질의는 시맨틱 순서 유지). 분리 패키지로 공개 저장소 2개(24문항)를 시험했을 때는 맨 위 12/24, 5위 안 20/24를 기록했습니다.',
           companionMetrics: [
             {
-              badge: 'maiCode',
-              title: 'Top-3 정확도 21 / 24 (87.5%)',
-              body: 'cocoindex-code 5분 증분 갱신과 저장소별 ACL 필터링으로 권한이 허용된 코드베이스만 검색합니다.'
+              badge: 'maiSource',
+              title: 'Top-3 21 / 24 (87.5%) · MCP & 파일명 우선',
+              body: 'cocoindex-code 5분 증분·저장소별 ACL·읽기 전용·비밀/자동생성 코드 제외로 동작하며 MCP로 AI 코딩 도구에 바로 연결됩니다.'
             },
             {
               badge: 'ASR',
@@ -1189,39 +1351,96 @@
               body: 'EmbeddingGemma 2 (image)와 음성 전사를 결합했고, 팀 원본 이미지는 10분 이내 자동 삭제합니다.'
             },
             {
-              badge: '중복 확인',
-              title: 'CocoIndex 30초 증분 (0.9초 → 0.5초)',
-              body: '134건 기준 비차단 중복 경고 전용입니다. 챗봇 업무 검색 및 정기 자동 분류는 증분 원칙을 별도로 구현했습니다.'
+              badge: '독립 설치 QA',
+              title: '분리 패키지 3종 AI 에이전트 블라인드 설치 통과',
+              body: '만들지 않은 별도 AI 에이전트가 설명서만 보고 새 폴더에 설치·검증해 재연결·표 잘림·목록 번호 초기화 버그를 선제 수정했습니다.'
             }
           ],
-          ecoKicker: '에이전트 생태계 · jeo 1.0.30',
+          ecoKicker: '에이전트 생태계 · jeo 1.0.30 & 분리 패키지',
           ecoTitle: '1시간 교차 컨텍스트 인계로 이어지는 3종 봇',
           ecoDesc:
-            '지식 검색·업무 변경·코드 검색의 책임을 분리해 사용자가 실행 범위와 권한 경계를 명확히 인지하도록 설계했습니다.',
+            '지식 검색·업무 변경·코드 검색의 책임을 분리해 사용자가 실행 범위와 권한 경계를 명확히 인지하도록 설계했으며, 사내 전용 독립 패키지로도 분리 검증했습니다.',
           ecoCards: [
             {
-              title: 'maiSearch — 검색 및 문서 생성',
-              copy: '출처 인용 기반 하이브리드 검색과 모호한 질의 되묻기를 지원하며, 검색 결과를 바탕으로 PDF·Word·Excel·PPT·HWP 문서를 생성합니다.'
+              title: 'maiSearch — 검색, 출처 인용 & 문서 생성',
+              copy: '권한 필터 → 형태소/오타 낱말 검색 → 시맨틱 확장 → 리랭킹 4단계로 동작하며 클릭 출처를 제공합니다. "이번 주 마감" vs "다음 주 마감" 유사도 0.97 충돌 발견 후 추천 질문 묶기를 핵심 낱말 기준으로 전환했고, PDF·Word·Excel·PPT·HWP 생성 시 숫자·날짜·건수를 코드로 재검증합니다.'
             },
             {
-              title: 'maiSiri — 업무·일정 관리 및 HITL',
-              copy: '업무·일정 CRUD, 회의 액션아이템 추출, 초안 작성을 수행하며 변경 실행 전 HITL 미리보기 승인을 강제합니다. 리마인더는 저장만 지원하며 알림 발송 연동은 미연결 상태입니다.'
+              title: 'maiSiri — 업무·일정·OKR & 멱등 HITL 승인',
+              copy: '업무·일정·목표 CRUD, 회의 액션 추출, 문서 초안(음성 입력칸 받아쓰기 포함)을 30분 만료 확인 카드·중복 클릭 1회 실행·서버 재기동 시 실패 닫힘(fail-closed)과 한국어 모호성 규칙("절반"=50% vs "3시 반")으로 보호합니다. 리마인더는 저장만 지원하며 알림 발송 연동은 미연결 상태입니다.'
             },
             {
-              title: 'maiCode — 권한 기반 코드베이스 RAG',
-              copy: 'cocoindex-code와 Git 저장소를 연동해 저장소별 ACL, 5분 증분 갱신, Top-3 21/24(87.5%) 정확도의 코드 검색을 제공합니다.'
+              title: 'maiSource — 권한 기반 코드베이스 RAG (MCP)',
+              copy: 'cocoindex-code와 Git 저장소를 연동해 저장소별 ACL·읽기 전용·비밀/생성 코드 제외·5분 증분 갱신, Top-3 21/24(87.5%) 정확도, 파일명 정확 일치 우선(120/120), 그리고 AI 코딩 도구용 MCP 연결을 제공합니다.'
             },
             {
-              title: '교차 운영 및 인프라 전환 준비',
-              copy: '봇 간 1시간 컨텍스트 인계, 협업툴·업무 메일·GitHub 하루 3회 자동 분류(1:1 대화 제외·이름 익명화), 변경 항목 최대 6개 불릿 AI 업무 요약(파일럿), Kubernetes 전환용 이미지·매니페스트 준비 완료(배포 전).'
+              title: '분리 패키지, 정기 자동 분류 & 인프라 전환 준비',
+              copy: '봇 간 1시간 인계, 협업툴·업무 메일·GitHub 하루 3회 자동 분류(1:1 제외), 변경 최대 6불릿 AI 요약(파일럿), 분리 패키지 3종 독립 설치 시험 통과(maiSearch 예시 문서 7개 + 답 없음 판별 포함), Kubernetes 전환 이미지·매니페스트 준비 완료(배포 전).'
             }
           ],
+          pubKicker: '공개 기술 기록 · blog.mais-ai.com',
+          pubTitle: '실험실 서비스와 검증 방법을 기술 블로그에 공개',
+          pubDesc:
+            '2026년 12월 30일 공개한 국·영문 Next.js 기술 블로그("만든 것, 잰 것, 버린 것")에서 실험실 3종 서비스, 검색 품질 문제지 평가, 버린 선택, 독립 설치 시험을 투명하게 기록했습니다.',
+          pubCards: [
+            {
+              img: '../assets/projects/mais-maisearch.webp',
+              alt: 'MAIS 눈뜬 청록 쉼표 maiSearch 근거 기반 검색 일러스트',
+              title: 'maiSearch — 근거 기반 Q&A & 문서 생성',
+              copy: '권한 우선 4단계 검색, 0.97 유사도 충돌 발견, 코드 기반 문서 수치 검증.',
+              href: 'https://blog.mais-ai.com/blog/maisearch/',
+              cta: 'blog.mais-ai.com 글 읽기 ↗'
+            },
+            {
+              img: '../assets/projects/mais-maisiri.webp',
+              alt: 'MAIS 눈뜬 청록 쉼표 maiSiri 확인 카드 HITL 일러스트',
+              title: 'maiSiri — 확인 후 반영 HITL 에이전트',
+              copy: '30분 만료 확인 카드, 중복 클릭 방지, 서버 재기동 시 안전 실패, 한국어 모호성 규칙.',
+              href: 'https://blog.mais-ai.com/blog/maisiri/',
+              cta: 'blog.mais-ai.com 글 읽기 ↗'
+            },
+            {
+              img: '../assets/projects/mais-maisource.webp',
+              alt: 'MAIS 눈뜬 청록 쉼표 maiSource 시맨틱 코드 검색 일러스트',
+              title: 'maiSource — 한국어 코드 검색 (MCP)',
+              copy: '함수명 없이 파일·줄 번호 탐색(Top-3 21/24), 파일명 우선(44→120/120), MCP 연동.',
+              href: 'https://blog.mais-ai.com/blog/maisource/',
+              cta: 'blog.mais-ai.com 글 읽기 ↗'
+            },
+            {
+              img: '../assets/projects/mais-measure.webp',
+              alt: 'MAIS 청록 쉼표와 문제지, 자, 막대그래프 검색 품질 측정 일러스트',
+              title: '검색 품질 측정 (잰 것과 버린 것)',
+              copy: '코드 검색 4종 비교표, 2:1 점수 혼합 제외(51→48/60), 리랭커 교체 기각, 26/26 분할 검증.',
+              href: 'https://blog.mais-ai.com/blog/measuring-search-quality/',
+              cta: 'blog.mais-ai.com 글 읽기 ↗'
+            },
+            {
+              img: '../assets/projects/mais-install.webp',
+              alt: 'MAIS 청록 쉼표가 설명서를 보며 패키지를 여는 독립 설치 시험 일러스트',
+              title: 'AI 에이전트 독립 설치 시험',
+              copy: '만들지 않은 에이전트가 설명서만으로 설치 검증해 재연결·표 잘림·목록 번호 버그 선제 수정.',
+              href: 'https://blog.mais-ai.com/blog/independent-install-test/',
+              cta: 'blog.mais-ai.com 글 읽기 ↗'
+            },
+            {
+              img: '../assets/projects/mais-tech-blog.webp',
+              alt: '펼친 책 위 청록 쉼표와 주황 공 MAIS 기술 블로그 시작 일러스트',
+              title: 'MAIS 기술 블로그 시작 (국·영문)',
+              copy: 'MAIS 교육 AI 서비스와 사내 실험실 엔지니어링 기준을 공개하는 기술 블로그.',
+              href: 'https://blog.mais-ai.com/blog/hello-mais/',
+              cta: 'MAIS 기술 블로그 열기 ↗'
+            }
+          ],
+          pubNote:
+            '<strong>이미지 출처:</strong> 위 6장의 일러스트는 <a href="https://blog.mais-ai.com/" target="_blank" rel="noopener">MAIS 기술 블로그(blog.mais-ai.com)</a>의 공개 브랜드 시각 자료입니다. 사내 현황판 주소·내부 업무 기록·비공개 화면 캡처는 보안상 제외했습니다.',
           boundKicker: '근거 및 공개 범위 안내',
-          boundTitle: '사내 연구개발 PoC와 공개 오픈소스의 경계',
+          boundTitle: '공개 기술 블로그·오픈소스와 사내 업무 현황판의 경계',
           boundCopy:
-            '이 페이지는 2026년 12월 진행 중인 사내 연구개발 프로젝트의 아키텍처·보안 설계·내부 PoC 비교 지표를 정리한 문서입니다. 기밀 유지를 위해 특정 협업툴 명칭, 내부 직원 정보, 운영 세부 로그 정책, 사내 화면 캡처는 공개하지 않았습니다. 병행 개발한 공개 오픈소스 프레임워크는 GitHub에서 직접 확인할 수 있습니다.',
+            '이 페이지는 2026년 12월 진행 중인 MAIS 사내 연구개발 프로젝트의 아키텍처·보안 설계·PoC 지표를 공개 기술 블로그(blog.mais-ai.com) 내용과 정합성 있게 정리한 문서입니다. 기밀 유지를 위해 사내 현황판 주소, 특정 협업툴 내부 기록, 직원 정보, 사내 화면 캡처는 공개하지 않았습니다. 병행 개발한 공개 오픈소스 프레임워크는 GitHub에서 직접 확인할 수 있습니다.',
           footerLinks: [
             { label: '← 시각 포트폴리오', href: '../?lang=ko' },
+            { label: 'MAIS 기술 블로그 ↗', href: 'https://blog.mais-ai.com/', ext: true },
             { label: '포트폴리오 근거 맵 (/projects/)', href: '/projects/' },
             { label: 'jeo-code GitHub ↗', href: 'https://github.com/akillness/jeo-code', ext: true },
             { label: 'JeoBts (jeo-bot) GitHub ↗', href: 'https://github.com/akillness/jeo-bot', ext: true }
@@ -1321,6 +1540,17 @@
             .join('')
         );
         setHtml('bench-note', d.benchNote);
+        setHtml('code-bench-head', d.codeBenchHead.map(h => `<th>${h}</th>`).join(''));
+        setHtml(
+          'code-bench-body',
+          d.codeBenchRows
+            .map(
+              (r, idx) =>
+                `<tr${idx === d.codeBenchRows.length - 1 ? ' style="background:rgba(31,122,114,0.06);font-weight:700;"' : ''}><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`
+            )
+            .join('')
+        );
+        setHtml('code-bench-note', d.codeBenchNote);
         setHtml(
           'companion-metrics',
           d.companionMetrics
@@ -1339,6 +1569,19 @@
             .map(c => `<article class="card card--accent"><h3>${c.title}</h3><p>${c.copy}</p></article>`)
             .join('')
         );
+
+        setText('pub-kicker', d.pubKicker);
+        setText('pub-title', d.pubTitle);
+        setText('pub-desc', d.pubDesc);
+        setHtml(
+          'pub-grid',
+          d.pubCards
+            .map(
+              c => `<a class="visual-card" href="${c.href}" target="_blank" rel="noopener"><img src="${c.img}" alt="${c.alt}" loading="lazy"><div class="visual-card__body"><h3>${c.title}</h3><p>${c.copy}</p><span class="visual-card__link">${c.cta}</span></div></a>`
+            )
+            .join('')
+        );
+        setHtml('pub-note', d.pubNote);
 
         setText('bound-kicker', d.boundKicker);
         setText('bound-title', d.boundTitle);

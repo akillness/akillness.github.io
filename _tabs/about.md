@@ -55,7 +55,7 @@ The loop is **question → evidence → build → evaluate**. Evaluation feeds t
 
 I am currently focused on AI products that need more than a good demo. I care about systems that can use tools, work with multimodal inputs, stay inspectable under failure, and improve through evaluation rather than intuition alone.
 
-Since Dec 14, 2026, I lead AI service development at **MAIS Co., Ltd.** (a Megastudy Education subsidiary), architecting the internal **Work Progress Dashboard & Agentic Workspace** ([architecture note](/portfolio/mais-agentic-workspace/)). In the first two weeks, the system moved onto a single on-premises **A100 80GB** server running **6 local models** (~50GB active within a 60GB budget: `Qwen4-35B-A3B` 4-bit and `Cohere Transcribe 2` via `vLLM`; `Jev` / H2O Lightning 4B, `EmbeddingGemma 2` image and text, and `bge-reranker-v2-m3` via `llama.cpp`) behind a unified API gateway and 6-step trust pipeline. Local **`jeo 1.0.30`** bots drive **`maiSearch`** (answers plus PDF/Word/Excel/PPT/HWP generation), **`maiSiri`** (task/schedule CRUD and HITL preview confirmation), and **`maiCode`** (`cocoindex-code` 5-min incremental codebase RAG with per-repo ACL, **21/24 = 87.5% Top-3**). On 74 internal PoC evaluation queries, line-level matching plus `bge-reranker-v2-m3` reached **Top-1 58% / Top-5 83%** (up from `36% / 65%` on the initial `EmbeddingGemma 2` switch and `54% / 77%` on `bge-m3`), while `Cohere Transcribe 2` achieved **1.63% Korean CER** (vs Whisper turbo `2.86%`). `CocoIndex` runs 30-second incremental refresh solely for task deduplication (134 items: `0.9s -> 0.5s`); chatbot task search and 3x daily auto-triage across collaboration tools, work email, and GitHub apply the incremental principle independently.
+Since Dec 14, 2026, I lead AI service development at **MAIS Co., Ltd.** (a Megastudy Education subsidiary), architecting the internal **Work Progress Dashboard & Agentic Workspace** ([architecture note](/portfolio/mais-agentic-workspace/)) and publishing our engineering notes openly on the [MAIS Tech Blog](https://blog.mais-ai.com/en/). In the first two weeks, the system moved onto a single on-premises **A100 80GB** server running **6 local models** (~50GB active within a 60GB budget: `Qwen4-35B-A3B` 4-bit and `Cohere Transcribe 2` via `vLLM`; `Jev` / H2O Lightning 4B, `EmbeddingGemma 2` image and text, and `bge-reranker-v2-m3` via `llama.cpp`) behind a unified API gateway and 6-step trust pipeline. Local **`jeo 1.0.30`** bots drive **`maiSearch`** (4-step ACL-first hybrid search plus code-verified PDF/Word/Excel/PPT/HWP generation), **`maiSiri`** (task/schedule/OKR CRUD, drafts, voice-to-input-box, and 30-min TTL idempotent HITL confirmation with fail-closed restart safety), and **`maiSource`** (`cocoindex-code` 5-min incremental read-only codebase RAG with per-repo ACL and **MCP** integration, **21/24 = 87.5% Top-3** and **44 → 120/120** exact-filename Top-1). On 74 internal PoC evaluation queries, line-level matching plus `bge-reranker-v2-m3` reached **Top-1 58% / Top-5 83%** (up from `36% / 65%` on the initial `EmbeddingGemma 2` switch and `54% / 77%` on `bge-m3`), while we also documented dropped methods (2:1 rank fusion `51 → 48/60`, reranker swap within noise, `0.97` semantic collision) and factored all three lab tools into standalone internal packages verified by blind AI-agent independent install testing. `Cohere Transcribe 2` achieved **1.63% Korean CER** (vs Whisper turbo `2.86%`). `CocoIndex` runs 30-second incremental refresh solely for task deduplication (134 items: `0.9s -> 0.5s`); chatbot task search and 3x daily auto-triage across collaboration tools, work email, and GitHub apply the incremental principle independently.
 
 Previously, in my Supercent role (Dec 2025 - Sep 30, 2026), I designed and shipped end-to-end AI products on top of multimodal-embedding RAG and agentic workflows:
 
@@ -136,7 +136,7 @@ From game development to research and AI products: these milestones summarize wo
   </li>
   <li class="about-roadmap__stop about-roadmap__stop--current">
     <div class="about-roadmap__marker" aria-hidden="true">05</div>
-    <div class="about-roadmap__card"><span class="about-roadmap__date">DEC 14, 2026–PRESENT · MAIS</span><h4>On-premises Agentic Workspace</h4><p>Leading AI service development at MAIS (Megastudy Education subsidiary): 6-model single A100 80GB stack, 6-step trust pipeline, and jeo 1.0.30 bots (maiSearch, maiSiri, maiCode).</p><a href="/portfolio/mais-agentic-workspace/">View architecture &amp; PoC note <span aria-hidden="true">→</span></a></div>
+    <div class="about-roadmap__card"><span class="about-roadmap__date">DEC 14, 2026–PRESENT · MAIS</span><h4>On-premises Agentic Workspace</h4><p>Leading AI service development at MAIS (Megastudy Education subsidiary): 6-model single A100 80GB stack, 6-step trust pipeline, jeo 1.0.30 bots (maiSearch, maiSiri, maiSource via MCP), blind AI-agent install QA, and the public MAIS Tech Blog.</p><a href="/portfolio/mais-agentic-workspace/">View architecture &amp; PoC note <span aria-hidden="true">→</span></a></div>
   </li>
   <li class="about-roadmap__stop">
     <div class="about-roadmap__marker" aria-hidden="true">06</div>
@@ -200,8 +200,8 @@ This site is where those threads come together.
 | Area | Tools and themes |
 |:--|:--|
 | Languages and ML | Python, Rust, C, C++, C#, Dart, PyTorch, TensorFlow, Transformers, OpenCV |
-| AI stack | LangGraph, LlamaIndex, RAG, pgvector, BM25, CocoIndex, Qdrant, ColBERT, PEFT/LoRA, ONNX, MCP |
-| Product and infrastructure | vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, SQLite WAL, WebSocket, PyQt, Flutter |
+| AI stack | LangGraph, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, ColBERT, PEFT/LoRA, ONNX, MCP |
+| Product and infrastructure | vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, Next.js, SQLite WAL, WebSocket, PyQt, Flutter |
 | Current themes | Agents, MCP, A2A, evals, tracing, multimodal QA, tool use, trust pipelines, product engineering |
 
 ---
@@ -215,6 +215,7 @@ This site is where those threads come together.
 - [LinkedIn](https://www.linkedin.com/in/akillness38/)
 - [GitHub](https://github.com/akillness)
 - [AI Tech Blog](https://akillness.github.io)
+- [MAIS Tech Blog](https://blog.mais-ai.com/en/)
 - [Naver Blog (Korean edition)](https://blog.naver.com/akillness)
 
 If you are building AI products that need to be grounded in real workflows, multimodal inputs, or interactive systems, I am always interested in comparing notes.

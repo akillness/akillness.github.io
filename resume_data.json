@@ -105,10 +105,10 @@
           "bullets": [
             "Deployed 6 local models on a single on-premises A100 80GB server (~50GB active / 60GB budget): Qwen4-35B-A3B 4-bit (~34.8GB) and Cohere Transcribe 2 (~6.5GB) on vLLM; Jev / H2O Lightning 4B (~4.3GB, ~0.1s classifier with graceful bypass), EmbeddingGemma 2 image (~2.4GB) and text (~1.2GB, top-24), and bge-reranker-v2-m3 (~1.1GB) on llama.cpp",
             "Implemented a 6-step security and trust pipeline: network-isolated chatbot runtime with server proxy + unified API gateway (auth keys, quotas, queueing), pre-retrieval ACL filtering, teammate name pseudonymization to numeric IDs, pgvector vectors-only storage with BM25 fallback (zero audio retention; team images purged within 10 min), post-generation code guard with clickable citations, and maiSiri HITL preview confirmation",
-            "Improved 74-query internal PoC retrieval (Qwen4-generated for method comparison) from 54% Top-1 / 77% Top-5 (bge-m3) and 36% / 65% (initial EmbeddingGemma 2 switch) to 58% Top-1 / 83% Top-5 via line-level matching plus bge-reranker-v2-m3 reranking",
+            "Improved 74-query internal PoC retrieval (Qwen4-generated for method comparison) from 54% Top-1 / 77% Top-5 (bge-m3) and 36% / 65% (initial EmbeddingGemma 2 switch) to 58% Top-1 / 83% Top-5 via line-level matching plus bge-reranker-v2-m3 reranking; documented dropped experiments (2:1 rank fusion 51→48/60, reranker swap within noise across 80/224q, and 0.97 semantic collision between \"this week\" vs \"next week\") plus 26/26 holdout validation (hybrid 25/26 vs keyword 20–21/26)",
             "Delivered Cohere Transcribe 2 Korean ASR at 1.63% CER vs Whisper turbo 2.86% (up to 60s, 8 concurrent, glossary post-correction, zero audio retention) and multimodal search (image 9/11 hit rate, 3-frame video search)",
-            "Scoped incremental engines cleanly: CocoIndex 30s incremental refresh for task deduplication only (134 items: 0.9s → 0.5s; non-blocking warning) and cocoindex-code 5-min incremental refresh for maiCode (per-repo ACL, 21/24 = 87.5% Top-3); chatbot task search and auto-triage implement incremental refresh independently",
-            "Operated jeo 1.0.30 bots — maiSearch (answers + PDF/Word/Excel/PPT/HWP generation), maiSiri (task/schedule CRUD, meeting actions, drafts, HITL confirm; reminders stored only), and maiCode (Git RAG) — with 1-hour cross-bot handoff, 3× daily auto-triage (no 1:1 chats), pilot AI task summaries (up to 6 bullets), and prepared Kubernetes images/manifests (pre-deployment)"
+            "Scoped incremental engines cleanly: CocoIndex 30s incremental refresh for task deduplication only (134 items: 0.9s → 0.5s; non-blocking warning) and cocoindex-code 5-min incremental refresh for maiSource (read-only, per-repo ACL, MCP integration, 21/24 = 87.5% Top-3 on 24q 4-way eval choosing semantic EmbeddingGemma 2 over hybrid, 44→120/120 exact-filename Top-1 boost, and 20/24 Top-5 across 2 public repos); chatbot task search and auto-triage implement incremental refresh independently",
+            "Operated jeo 1.0.30 bots — maiSearch (4-step ACL-first hybrid search + code-verified PDF/Word/Excel/PPT/HWP generation), maiSiri (task/schedule/OKR CRUD, drafts, voice-to-input-box, 30-min TTL idempotent HITL confirmation & fail-closed restart safety; reminders stored only), and maiSource (Git RAG + MCP) — factored all three into standalone internal packages passing blind AI-agent independent install testing, launched the bilingual MAIS Tech Blog (blog.mais-ai.com), and prepared Kubernetes images/manifests (pre-deployment)"
           ],
           "impact": "Consolidated 6 specialized local models onto one A100 80GB GPU behind deterministic privacy and ACL boundaries, turning everyday collaboration tools, work email, and GitHub activity into grounded status tracking with zero extra team reporting cost."
         },
@@ -227,13 +227,13 @@
           "title": "AI Stack",
           "items": [
             "<strong>PyTorch</strong>, TensorFlow, Transformers, OpenCV",
-            "<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, Qdrant, PEFT/LoRA, ONNX, MCP"
+            "<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, PEFT/LoRA, ONNX, MCP"
           ]
         },
         {
           "title": "Product & Infra",
           "items": [
-            "vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, SQLite WAL, WebSocket, PyQt, Flutter",
+            "vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, Next.js, SQLite WAL, WebSocket, PyQt, Flutter",
             "Used to moving prototypes into isolated, operable interfaces and on-prem/cloud environments"
           ]
         },
@@ -401,10 +401,10 @@
           "bullets": [
             "단일 온프레미스 A100 80GB 서버(예산 60GB / 실사용 ~50GB)에 6개 모델 통합 배치: vLLM(Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) + llama.cpp(Jev H2O Lightning 4B ~4.3GB ~0.1초 분류기·우회 폴백, EmbeddingGemma 2 이미지 ~2.4GB·텍스트 ~1.2GB 상위 24건, bge-reranker-v2-m3 ~1.1GB)",
             "6단계 보안·신뢰 파이프라인 구축: 망 분리·서버 프록시, 통합 API 게이트웨이(인증 키·할당량·큐잉), 검색 전 ACL 필터, LLM 호출 전 이름 숫자 ID 가명화, pgvector 벡터 전용 저장(BM25 폴백·음성 미보관·팀 이미지 10분 내 삭제), 생성 후 코드 가드·클릭 출처 및 maiSiri HITL 실행 전 미리보기",
-            "내부 평가 질의 74건(Qwen4 생성 기법 비교)에서 기존 bge-m3(Top-1 54% / Top-5 77%) 및 EmbeddingGemma 2 초기 전환(36% / 65%) 대비 줄 단위 매칭 + bge-reranker-v2-m3로 Top-1 58% / Top-5 83% 달성",
+            "내부 평가 질의 74건(Qwen4 생성 기법 비교)에서 기존 bge-m3(Top-1 54% / Top-5 77%) 및 EmbeddingGemma 2 초기 전환(36% / 65%) 대비 줄 단위 매칭 + bge-reranker-v2-m3로 Top-1 58% / Top-5 83% 달성; 버린 실험(2:1 점수 혼합 51→48/60, 리랭커 교체 80/224문항 우연 범위, \"이번 주/다음 주 마감\" 유사도 0.97 충돌)과 26/26 분할 검증(하이브리드 25/26 vs 낱말 20–21/26) 기록",
             "Cohere Transcribe 2 한국어 ASR CER 1.63%(Whisper turbo 2.86% 대비 개선, 최대 60초·동시 8건·용어집 후처리·음성 미보관) 및 멀티모달 검색(이미지 9/11·영상 3프레임) 구현",
-            "증분 엔진 역할 명확화: CocoIndex는 업무 중복 확인(30초 증분, 134건 0.9초→0.5초·비차단 경고) 전용, cocoindex-code는 maiCode(5분 증분·저장소별 ACL·Top-3 21/24=87.5%) 전용이며, 챗봇 업무 검색·정기 자동 분류는 동일 증분 원칙을 별도 구현",
-            "jeo 1.0.30 기반 maiSearch(답변+PDF·Word·Excel·PPT·HWP 생성), maiSiri(업무·일정 CRUD·회의 액션·초안·HITL 승인; 리마인더는 저장만 지원), maiCode(Git RAG) 연동, 1시간 교차 컨텍스트 인계, 협업툴·업무 메일·GitHub 하루 3회 자동 분류(1:1 제외), 변경 최대 6불릿 AI 요약(파일럿), Kubernetes 전환 이미지·매니페스트 준비 완료(배포 전)"
+            "증분 엔진 역할 명확화: CocoIndex는 업무 중복 확인(30초 증분, 134건 0.9초→0.5초·비차단 경고) 전용, cocoindex-code는 maiSource(5분 증분·읽기 전용·저장소별 ACL·MCP 연동·24문항 4종 비교로 시맨틱 EmbeddingGemma 2 채택·Top-3 21/24=87.5%·파일명 정확 일치 44→120/120·공개 저장소 2개 Top-5 20/24) 전용이며, 챗봇 업무 검색·정기 자동 분류는 동일 증분 원칙을 별도 구현",
+            "jeo 1.0.30 기반 maiSearch(4단계 권한 우선 검색+수치 코드 검증 PDF·Word·Excel·PPT·HWP 생성), maiSiri(업무·일정·OKR CRUD·초안·음성 입력칸·30분 만료 멱등 HITL·서버 재기동 안전 실패; 리마인더는 저장만 지원), maiSource(Git RAG·MCP) 연동; 3종 독립 패키지 분리 및 블라인드 AI 에이전트 독립 설치 시험 통과, 국·영문 MAIS 기술 블로그(blog.mais-ai.com) 공개, Kubernetes 전환 매니페스트 준비 완료(배포 전)"
           ],
           "impact": "단일 A100 80GB 위에 6개 특화 로컬 모델과 결정론적 보안·신뢰 경계를 정립해, 일상 업무 활동이 수동 보고 없이 근거 기반 현황으로 수렴하는 온프레미스 AI 플랫폼 기반을 세웠습니다."
         },
@@ -523,13 +523,13 @@
           "title": "AI Stack",
           "items": [
             "<strong>PyTorch</strong>, TensorFlow, Transformers, OpenCV",
-            "<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, Qdrant, PEFT/LoRA, ONNX, MCP"
+            "<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, PEFT/LoRA, ONNX, MCP"
           ]
         },
         {
           "title": "Product & Infra",
           "items": [
-            "vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, SQLite WAL, WebSocket, PyQt, Flutter",
+            "vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, Next.js, SQLite WAL, WebSocket, PyQt, Flutter",
             "프로토타입을 보안 경계가 갖춰진 온프레미스·클라우드 운영 환경으로 전환하는 데 익숙"
           ]
         },
