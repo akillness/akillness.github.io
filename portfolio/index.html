@@ -697,6 +697,10 @@
         border: 1px solid var(--line);
         background: rgba(255, 252, 246, 0.9);
         color: var(--ink);
+        cursor: pointer;
+        font: inherit;
+        appearance: none;
+        -webkit-appearance: none;
         font-family: 'IBM Plex Mono', monospace;
         font-size: 0.76rem;
         font-weight: 600;
@@ -2111,18 +2115,18 @@
           </div>
 
           <div class="char-jump-row" id="char-jump-row" aria-label="Jump to flagship character">
-            <a class="char-pill" href="#card-mai" data-jump="card-mai">
+            <button type="button" class="char-pill" data-jump="card-mai">
               <span class="char-dot char-dot--mai" aria-hidden="true"></span>mai
-            </a>
-            <a class="char-pill" href="#card-jeobts" data-jump="card-jeobts">
+            </button>
+            <button type="button" class="char-pill" data-jump="card-jeobts">
               <span class="char-dot char-dot--jeobts" aria-hidden="true"></span>JeoBts
-            </a>
-            <a class="char-pill" href="#card-jeo" data-jump="card-jeo">
+            </button>
+            <button type="button" class="char-pill" data-jump="card-jeo">
               <span class="char-dot char-dot--jeo" aria-hidden="true"></span>jeo
-            </a>
-            <a class="char-pill" href="#card-jeo-skills" data-jump="card-jeo-skills">
+            </button>
+            <button type="button" class="char-pill" data-jump="card-jeo-skills">
               <span class="char-dot char-dot--skills" aria-hidden="true"></span>jeo-skills
-            </a>
+            </button>
           </div>
 
           <div class="metric-grid" id="metric-grid"></div>
@@ -4986,11 +4990,12 @@
 
       /* ─── Character Jump Highlight ─── */
       const initCharacterJumps = () => {
-        document.querySelectorAll('[data-jump]').forEach(link => {
-          link.addEventListener('click', () => {
-            const targetId = link.dataset.jump;
+        document.querySelectorAll('[data-jump]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const targetId = btn.dataset.jump;
             const card = document.getElementById(targetId);
             if (!card) return;
+            card.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
             card.classList.remove('is-highlighted');
             void card.offsetWidth;
             card.classList.add('is-highlighted');
