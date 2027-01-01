@@ -3,22 +3,34 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>정장영 | 이력서 (2026)</title>
+    <title>정장영 | 이력서 (2027)</title>
     <meta name="robots" content="noindex, follow">
+    <meta
+      name="description"
+      content="정장영(Jeong Jang-young) 국문 이력서 — MAIS AI 서비스 개발실장, AI Systems &amp; Agentic Architect, 홍익대 게임공학 박사과정."
+    >
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700;800&display=swap"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      rel="stylesheet"
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     >
     <style>
       :root {
         --ink: #1f2430;
-        --muted: #525965;
+        --muted: #424854;
         --accent: #a6461e;
         --teal: #1f7a72;
         --line: #dcd4c6;
+        --line-soft: #ebe4d8;
         --soft: #faf5eb;
+        --card: #fffdf9;
+        --mat: #f8f2e7;
       }
 
       * {
@@ -27,24 +39,37 @@
 
       @page {
         size: A4;
-        margin: 10mm 11mm;
+        margin: 9.5mm 10.5mm;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       body {
-        margin: 0;
         background: #ece5d8;
         color: var(--ink);
-        font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+        font-family: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
         line-height: 1.48;
         word-break: keep-all;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
       }
 
       .sheet {
         width: 210mm;
         min-height: 277mm;
-        margin: 0 auto 12px;
-        padding: 10mm 11mm;
+        margin: 10px auto;
+        padding: 9.5mm 10.5mm;
         background: #ffffff;
+        box-shadow: 0 10px 30px rgba(31, 36, 48, 0.1);
         display: flex;
         flex-direction: column;
         justify-content: space-between;
@@ -57,102 +82,157 @@
       .header {
         display: flex;
         justify-content: space-between;
-        align-items: flex-end;
-        gap: 16px;
+        align-items: center;
+        gap: 14px;
         padding-bottom: 10px;
         border-bottom: 2.5px solid var(--accent);
-        margin-bottom: 12px;
+        margin-bottom: 14px;
+      }
+
+      .identity {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .medallion {
+        width: 46px;
+        height: 46px;
+        flex: 0 0 46px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid var(--line);
+        background: var(--mat);
       }
 
       .name {
-        font-size: 24px;
+        font-size: 23px;
         font-weight: 800;
         letter-spacing: -0.03em;
+        line-height: 1.15;
       }
 
       .name span {
-        font-size: 13px;
+        font-size: 12.5px;
         font-weight: 600;
         color: var(--muted);
         margin-left: 6px;
+        letter-spacing: -0.01em;
       }
 
       .role {
         margin-top: 3px;
-        font-size: 11.5px;
+        font-size: 10.5px;
         font-weight: 700;
         color: var(--teal);
+        letter-spacing: -0.01em;
       }
 
       .contact {
         text-align: right;
-        font-size: 9.2px;
+        font-size: 8.9px;
         color: var(--muted);
-        line-height: 1.55;
+        line-height: 1.56;
+        white-space: nowrap;
       }
 
-      .contact a {
-        color: inherit;
-        text-decoration: none;
+      .contact a.highlight {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .page-mini-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 6px;
+        margin-bottom: 13px;
+        border-bottom: 1.5px solid var(--accent);
+        font-size: 8.9px;
+        color: var(--muted);
+      }
+
+      .page-mini-head strong {
+        font-size: 10.5px;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+      }
+
+      .page-mini-head span.en-sub {
+        color: var(--teal);
+        font-weight: 600;
       }
 
       .section {
-        margin-bottom: 12px;
+        margin-bottom: 14px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .section:last-child {
+        margin-bottom: 0;
       }
 
       .section-title {
-        font-size: 10.5px;
+        font-size: 10.1px;
         font-weight: 800;
         color: var(--accent);
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        border-bottom: 1px solid var(--line);
+        border-bottom: 1.2px solid var(--line);
         padding-bottom: 3px;
-        margin-bottom: 7px;
+        margin-bottom: 8px;
       }
 
       .summary-box {
         background: var(--soft);
         border: 1px solid var(--line);
-        border-radius: 8px;
+        border-left: 3px solid var(--teal);
+        border-radius: 7px;
         padding: 9px 12px;
-        font-size: 9.6px;
-        line-height: 1.58;
+        font-size: 9.4px;
+        line-height: 1.56;
       }
 
       .kpi-strip {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 7px;
-        margin-top: 8px;
+        gap: 8px;
+        margin-top: 9px;
       }
 
       .kpi {
         border: 1px solid var(--line);
         border-radius: 7px;
-        padding: 6px 8px;
-        background: #fffdf9;
+        padding: 7px 9px;
+        background: var(--card);
       }
 
       .kpi strong {
         display: block;
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 10.5px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 10.4px;
+        font-weight: 600;
         color: var(--teal);
+        font-variant-numeric: tabular-nums;
       }
 
       .kpi span {
         font-size: 8.1px;
         color: var(--muted);
-        line-height: 1.3;
+        line-height: 1.32;
         display: block;
         margin-top: 2px;
       }
 
       .job {
-        margin-bottom: 10px;
-        padding-bottom: 9px;
-        border-bottom: 1px solid #ebe4d8;
+        margin-bottom: 11px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid var(--line-soft);
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .job:last-child {
@@ -164,34 +244,55 @@
       .job-head {
         display: flex;
         justify-content: space-between;
-        align-items: baseline;
+        align-items: center;
         gap: 10px;
+      }
+
+      .company-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
+
+      .brand-icon-company {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: 5px;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid var(--line);
+        background: var(--mat);
       }
 
       .company {
         font-size: 11.4px;
         font-weight: 800;
+        letter-spacing: -0.02em;
       }
 
       .period {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 8.9px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 8.7px;
         font-weight: 600;
         color: var(--accent);
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
 
       .job-role {
-        font-size: 9.6px;
+        font-size: 9.4px;
         font-weight: 700;
         color: var(--teal);
-        margin: 1.5px 0 4px;
+        margin: 2px 0 4.5px;
       }
 
       .job-desc {
-        font-size: 9.2px;
+        font-size: 9px;
         color: var(--muted);
-        margin-bottom: 4px;
+        line-height: 1.44;
+        margin-bottom: 5px;
       }
 
       ul.bullets {
@@ -199,22 +300,32 @@
       }
 
       ul.bullets li {
-        font-size: 9px;
+        font-size: 9.05px;
         line-height: 1.48;
-        margin-bottom: 2.5px;
+        margin-bottom: 3.5px;
+      }
+
+      ul.bullets li:last-child {
+        margin-bottom: 0;
+      }
+
+      ul.bullets li::marker {
+        color: var(--accent);
       }
 
       .mini-table {
         width: 100%;
         border-collapse: collapse;
         font-size: 8.5px;
-        margin-top: 5px;
-        background: #fffdf9;
+        margin-top: 7px;
+        background: var(--card);
+        font-variant-numeric: tabular-nums;
       }
 
-      .mini-table th, .mini-table td {
+      .mini-table th,
+      .mini-table td {
         border: 1px solid var(--line);
-        padding: 3.5px 6px;
+        padding: 4px 7px;
         text-align: left;
       }
 
@@ -227,48 +338,95 @@
       .two-col {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        gap: 14px;
       }
 
       .oss-grid {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: 7px;
+        gap: 8px;
       }
 
       .oss-card {
         border: 1px solid var(--line);
         border-radius: 7px;
-        padding: 7px 9px;
-        background: #fffdf9;
+        padding: 8px 9.5px;
+        background: var(--card);
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .oss-head {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 4px;
+      }
+
+      .oss-icon {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        border-radius: 6px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--mat);
+      }
+
+      .oss-icon.pos-jeobts {
+        object-position: center;
+      }
+
+      .oss-icon.pos-jeo {
+        object-position: center;
+      }
+
+      .oss-icon.pos-skills {
+        object-position: center;
+      }
+
+      .oss-monogram {
+        width: 24px;
+        height: 24px;
+        flex: 0 0 24px;
+        border-radius: 6px;
+        border: 1px solid var(--line);
+        background: var(--soft);
+        display: grid;
+        place-items: center;
+      }
+
+      .oss-title-wrap {
+        min-width: 0;
       }
 
       .oss-card strong {
         display: block;
-        font-size: 9.5px;
+        font-size: 9.4px;
         color: var(--ink);
+        line-height: 1.22;
       }
 
       .oss-card .oss-url {
-        font-family: 'IBM Plex Mono', monospace;
-        font-size: 7.7px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.45px;
         color: var(--teal);
         display: block;
-        margin: 1px 0 3px;
+        margin-top: 1px;
       }
 
       .oss-card p {
-        font-size: 8.5px;
+        font-size: 8.45px;
         color: var(--muted);
-        line-height: 1.42;
+        line-height: 1.44;
       }
 
       .skill-row {
         display: grid;
-        grid-template-columns: 92px 1fr;
-        gap: 8px;
-        font-size: 8.9px;
-        padding: 3.5px 0;
+        grid-template-columns: 96px 1fr;
+        gap: 10px;
+        font-size: 8.95px;
+        padding: 4.5px 0;
         border-bottom: 1px dashed #e6dfd2;
       }
 
@@ -280,20 +438,32 @@
         color: var(--ink);
       }
 
+      .link-grid {
+        margin-top: 5px;
+        display: grid;
+        gap: 2.5px;
+        font-size: 8.75px;
+      }
+
+      .link-grid a {
+        color: var(--teal);
+        font-weight: 600;
+      }
+
       .page-footer {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        gap: 8px;
+        gap: 10px;
+        margin-top: 10px;
         padding-top: 6px;
         border-top: 1px solid var(--line);
-        font-size: 8.2px;
+        font-size: 8.1px;
         color: var(--muted);
       }
 
       .page-footer a {
         color: var(--teal);
-        text-decoration: none;
         font-weight: 600;
       }
 
@@ -304,10 +474,11 @@
 
         .sheet {
           width: auto;
-          min-height: auto;
-          height: 274mm;
+          height: auto;
+          min-height: 270mm;
           margin: 0;
           padding: 0;
+          box-shadow: none;
           page-break-after: always;
           break-after: page;
         }
@@ -324,28 +495,35 @@
     <div class="sheet">
       <div>
         <header class="header">
-          <div>
-            <h1 class="name">정장영 <span>Jang Young Jeong</span></h1>
-            <p class="role">AI 서비스 개발실장 · AI 제품 엔지니어 · 홍익대학교 게임공학 박사과정</p>
+          <div class="identity">
+            <img
+              class="medallion"
+              src="../portfolio/assets/brand/icons/signature.jpg"
+              alt="정장영 브랜드 메달리온"
+            >
+            <div>
+              <h1 class="name">정장영 <span>Jeong Jang-young</span></h1>
+              <p class="role">AI 서비스 개발실장 · AI Systems &amp; Agentic Architect · 홍익대 게임공학 박사과정</p>
+            </div>
           </div>
           <div class="contact">
             <div>경기도 화성시 (대한민국)</div>
             <div><a href="mailto:akillness38@gmail.com">akillness38@gmail.com</a></div>
             <div><a href="https://github.com/akillness">github.com/akillness</a> · <a href="https://www.linkedin.com/in/akillness38/">linkedin.com/in/akillness38</a></div>
-            <div><a href="https://akillness.github.io/portfolio/?lang=ko">akillness.github.io/portfolio/?lang=ko</a></div>
+            <div><a class="highlight" href="https://akillness.github.io/portfolio/?lang=ko">akillness.github.io/portfolio/?lang=ko</a></div>
           </div>
         </header>
 
         <section class="section">
           <h2 class="section-title">요약 (Summary)</h2>
           <div class="summary-box">
-            게임 AI 실무 8년(엔씨소프트·컴투스)과 사내 RAG·에이전트 제품화(슈퍼센트), 스마트홈 AI 거버넌스(SK인텔릭스)를 거쳐 현재 메가스터디교육 자회사 <strong>㈜마이스(MAIS) 연구개발실 AI 서비스 개발실장</strong>으로 재직 중입니다. 단일 온프레미스 A100 80GB 기반의 6개 로컬 모델 스택과 결정론적 보안·신뢰 파이프라인을 설계해, 수동 보고 코스트 없는 업무 현황 자동화와 Agentic RAG를 구축하고 있습니다.
+            <strong>10년차 AI 엔지니어 · 리더</strong>(2016–2027). 게임 AI 상용화(엔씨소프트·컴투스), 스마트홈 AI 컴플라이언스(SK인텔릭스), 사내 RAG·에이전트 제품화(슈퍼센트)를 거쳐 메가스터디교육 자회사 <strong>㈜마이스(MAIS) 연구개발실 AI 서비스 개발실장</strong>을 맡고 있습니다. 단일 온프레미스 A100 80GB 기반 6개 모델 스택과 결정론적 보안·신뢰 파이프라인을 직접 설계해, 수동 보고 코스트 없는 업무 현황 자동화와 Agentic RAG를 구축하고 있습니다.
           </div>
           <div class="kpi-strip">
             <div class="kpi"><strong>58% / 83%</strong><span>MAIS 74건 PoC Top-1/Top-5</span></div>
             <div class="kpi"><strong>21/24 (87.5%)</strong><span>maiSource Top-3 (MCP·ACL)</span></div>
             <div class="kpi"><strong>1.63% CER</strong><span>한국어 ASR (vs 2.86% Whisper)</span></div>
-            <div class="kpi"><strong>3종 패키지 통과</strong><span>AI 에이전트 독립 설치 시험</span></div>
+            <div class="kpi"><strong>11-Crate Rust</strong><span>JeoBts zero-unsafe 에이전트 코어</span></div>
           </div>
         </section>
 
@@ -354,16 +532,23 @@
 
           <article class="job">
             <div class="job-head">
-              <div class="company">㈜마이스 (MAIS · 메가스터디교육 자회사)</div>
+              <div class="company-wrap">
+                <img
+                  class="brand-icon-company"
+                  src="../portfolio/assets/brand/icons/mai.jpg"
+                  alt="MAIS 브랜드 아이콘"
+                >
+                <div class="company">㈜마이스 (MAIS · 메가스터디교육 자회사)</div>
+              </div>
               <div class="period">2026.12.14 - 현재</div>
             </div>
             <div class="job-role">연구개발실 · AI 서비스 개발실장</div>
-            <p class="job-desc">입사 첫 2주 동안 진행업무 현황판과 에이전틱 워크스페이스를 설계·구축해, 협업툴·업무 메일·GitHub에 분산된 업무 신호를 추가 보고 코스트 없이 자동 취합·관리자 현황화했습니다.</p>
+            <p class="job-desc">협업툴·업무 메일·GitHub에 분산된 업무 신호를 추가 보고 코스트 없이 자동 취합·현황화하는 사내 에이전틱 워크스페이스와 온프레미스 LLM 플랫폼을 총괄 설계·구축했습니다.</p>
             <ul class="bullets">
-              <li><strong>단일 A100 80GB 온프레미스 6개 모델 통합(예산 60GB / 실사용 ~50GB):</strong> vLLM(Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) + llama.cpp(Jev H2O Lightning 4B ~4.3GB ~0.1초 분류기·우회 폴백, EmbeddingGemma 2 이미지 ~2.4GB·텍스트 ~1.2GB 상위 24건, bge-reranker-v2-m3 ~1.1GB).</li>
-              <li><strong>6단계 보안·신뢰 파이프라인:</strong> 망 분리·서버 프록시, 통합 API 게이트웨이(인증 키·할당량·큐잉), 검색 전 ACL 필터, LLM 호출 전 실명 숫자 ID 가명화, pgvector 벡터 전용 저장(BM25 폴백·음성 미보관·팀 이미지 10분 내 삭제), 생성 후 코드 가드·클릭 출처 및 maiSiri HITL 실행 전 미리보기 승인.</li>
-              <li><strong>내부 PoC 검색·멀티모달 성능:</strong> Qwen4 생성 내부 평가 질의 74건 기준 Top-1 54%/Top-5 77%(bge-m3) → 36%/65%(EmbeddingGemma 2 초기 전환) → <strong>58%/83%(줄 단위 매칭+bge-reranker-v2-m3)</strong>. 버린 실험(2:1 점수 혼합 51→48/60, 리랭커 교체 우연 범위, 0.97 유사도 충돌)과 26/26 분할 검증(하이브리드 25/26 vs 낱말 20–21/26) 기록. Cohere Transcribe 2 한국어 CER 1.63%(최대 60초·동시 8건·용어집 후처리), 이미지 9/11·영상 3프레임.</li>
-              <li><strong>증분 엔진 범위 &amp; jeo 1.0.30 에이전트·독립 패키지:</strong> CocoIndex 30초 증분(134건 0.9초→0.5초)은 <strong>업무 중복 확인 전용</strong>, cocoindex-code(5분 증분·읽기 전용·저장소별 ACL·MCP)는 <strong>maiSource 코드 검색 전용</strong>(24문항 4종 비교로 시맨틱 EmbeddingGemma 2 채택·Top-3 21/24=87.5%·파일명 일치 44→120/120). maiSearch(수치 코드 검증 PDF·Word·Excel·PPT·HWP), maiSiri(CRUD·초안·30분 만료 멱등 HITL·재기동 안전 실패; 리마인더는 저장만) 포함 3종을 독립 패키지로 분리해 <strong>블라인드 AI 에이전트 독립 설치 시험</strong> 통과. 국·영문 MAIS 기술 블로그(blog.mais-ai.com) 공개, Kubernetes 매니페스트 준비 완료(배포 전).</li>
+              <li><strong>단일 A100 80GB 6개 모델 통합(실사용 ~50GB / 예산 60GB):</strong> vLLM(Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) + llama.cpp(Jev H2O Lightning 4B ~4.3GB ~0.1초 분류기·우회 폴백, EmbeddingGemma 2 이미지 ~2.4GB·텍스트 ~1.2GB 상위 24건, bge-reranker-v2-m3 ~1.1GB).</li>
+              <li><strong>6단계 보안·신뢰 파이프라인:</strong> 망 분리·프록시, 통합 API 게이트웨이(인증·할당량·큐잉), 검색 전 ACL, 실명 숫자 ID 가명화, pgvector 벡터 전용 저장(BM25 폴백·음성 미보관·팀 이미지 10분 내 삭제), 생성 후 코드 가드·클릭 출처 및 maiSiri HITL 사전 승인.</li>
+              <li><strong>PoC 정량 평가 &amp; 실패 기록:</strong> 74건 내부 평가 질의에서 <strong>Top-1 58% / Top-5 83%</strong> 달성(초기 전환 36%/65%, bge-m3 54%/77%). 버린 실험(2:1 혼합 51→48/60, 리랭커 교체 우연 범위, 0.97 충돌)과 26/26 분할 검증(하이브리드 25/26 vs 낱말 20–21/26) 기록. 한국어 ASR <strong>CER 1.63%</strong>(vs Whisper 2.86%), 이미지 검색 <strong>9/11</strong>·영상 3프레임.</li>
+              <li><strong>jeo 1.0.30 · 독립 패키지 3종:</strong> maiSearch(PDF·Office·HWP 코드 검증), maiSiri(30분 TTL 멱등 HITL·리마인더 저장 전용), maiSource(cocoindex-code 5분 ACL·MCP, <strong>Top-3 21/24=87.5%</strong>, 파일명 44→120/120; CocoIndex 30초 중복 확인 0.9→0.5초). 3종 독립 패키지로 분리해 <strong>블라인드 AI 에이전트 설치 시험</strong> 통과, 국·영문 MAIS 기술 블로그 공개 및 K8s 매니페스트 준비 완료.</li>
             </ul>
             <table class="mini-table">
               <thead>
@@ -382,12 +567,12 @@
               <div class="company">슈퍼센트 주식회사 (Supercent)</div>
               <div class="period">2025.12 - 2026.09.30</div>
             </div>
-            <div class="job-role">AI Product Developer (팀원)</div>
+            <div class="job-role">AI Product Developer</div>
             <ul class="bullets">
               <li><strong>SAGA</strong> (Firebase App Hosting · Genkit, 3주, 2026.02): 15개 게임·594개 문서·1,563개 벡터 대상 RAG-Fusion·CRAG·하이브리드 검색·Cross-Encoder 재순위·Grounding Guardian 생성 검색엔진 구축.</li>
               <li><strong>Millie</strong> (Firebase, 4주, 2026.03 말): 사용자별 RAG 어시스턴트 + Slack Bot 로컬 LLM ClawTeam 자율 에이전트 및 지식소스(Notion·Drive·Calendar)·권한·품질 관제 허브 구축.</li>
-              <li><strong>Brain</strong> (GCP VM): CocoIndex 증분 파이프라인(Source→Refine→Load→Serve) + Gemini Embedding 기반 멀티모달 Knowledge Ops RAG, 출처 인용 Wiki 및 승인된 변경 delta만 동기화.</li>
-              <li>On-Premise AI 제품 운영, AI Native 협업 표준 수립 및 게임 개발 파이프라인 AI 생산성 도구 개발.</li>
+              <li><strong>Brain</strong> (GCP VM): CocoIndex 증분 파이프라인(Source→Refine→Load→Serve) + Gemini Embedding 기반 멀티모달 Knowledge Ops RAG, 출처 인용 Wiki 및 승인 delta 동기화.</li>
+              <li>온프레미스 AI 제품 운영 및 조직 AI Native 협업 표준·게임 개발 파이프라인 생산성 도구 개발.</li>
             </ul>
           </article>
 
@@ -398,7 +583,7 @@
             </div>
             <div class="job-role">스마트홈Tech · AI Manager</div>
             <ul class="bullets">
-              <li>스마트홈 AI 기능 컴플라이언스 체계 수립 및 오픈생태계 연동 기술 검토, NAMUHx Airsolution 관련 CV·LLM 기술 동향 테크레터 발간 및 TTS/STT 모듈 협업 과제 담당.</li>
+              <li>스마트홈 AI 컴플라이언스 체계 수립·오픈생태계 연동 검토, NAMUHx Airsolution CV·LLM 기술 동향 테크레터 발간 및 TTS/STT 모듈 협업 과제 담당.</li>
               <li>실시간 디바이스 상태 모니터링 운영관제 웹 프론트엔드 개발 및 Git 기반 개발자 운영 프로세스 관리.</li>
             </ul>
           </article>
@@ -406,7 +591,7 @@
       </div>
 
       <footer class="page-footer">
-        <span>1 / 2 · 정장영 이력서 (2026.12 업데이트)</span>
+        <span>1 / 2 · 정장영 이력서 (2027.01 업데이트)</span>
         <span>MAIS 아키텍처 상세: <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko">akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko</a></span>
       </footer>
     </div>
@@ -414,6 +599,11 @@
     <!-- PAGE 2 -->
     <div class="sheet">
       <div>
+        <div class="page-mini-head">
+          <div><strong>정장영</strong> <span class="en-sub">Jeong Jang-young</span></div>
+          <div>AI 서비스 개발실장 · 경력 계속, 오픈소스, 기술 스택 &amp; 연구</div>
+        </div>
+
         <section class="section">
           <h2 class="section-title">경력 계속 (Experience Continued)</h2>
 
@@ -424,7 +614,7 @@
             </div>
             <div class="job-role">AI Programmer · Technical Builder</div>
             <ul class="bullets">
-              <li>Match-3 퍼즐 난이도 평가 MCTS 시뮬레이션 에이전트, Cellular Automata·GAN 기반 레벨 생성기(수작업 대비 동일 산출물 제작 시간 약 1/4로 단축) 및 Flask 테스트 웹 도구 구축.</li>
+              <li>Match-3 퍼즐 난이도 평가 <strong>MCTS 시뮬레이션 에이전트</strong>, Cellular Automata·GAN 기반 레벨 생성기(수작업 대비 동일 산출물 제작 시간 <strong>약 1/4로 단축</strong>) 및 Flask 테스트 웹 도구 구축.</li>
               <li>4D 페이셜 스캔 로우폴리·후처리 디지털 휴먼 파이프라인과 로보틱스 캘리브레이션 자동화 개발.</li>
             </ul>
           </article>
@@ -436,7 +626,8 @@
             </div>
             <div class="job-role">Game / AI Programmer</div>
             <ul class="bullets">
-              <li>TensorFlow DQN 강화학습 프로토타입(Unity↔Python 소켓 연동) 및 프론트·백엔드·DB 포함 사내 이슈 트래킹/협업 웹 도구 개발.</li>
+              <li>TensorFlow DQN 강화학습 프로토타입(Unity↔Python 실시간 소켓 연동) 설계·구현.</li>
+              <li>프론트엔드·백엔드·DB를 아우르는 사내 이슈 트래킹 및 협업 웹 도구 개발.</li>
             </ul>
           </article>
         </section>
@@ -445,33 +636,90 @@
           <h2 class="section-title">오픈소스 프로젝트 (Open Source)</h2>
           <div class="oss-grid">
             <div class="oss-card">
-              <strong>JeoBts (jeo-bot) · v0.5.0</strong>
-              <span class="oss-url">github.com/akillness/jeo-bot · npm: jeo-bot</span>
-              <p>11-crate zero-unsafe Rust 2021 SuperAgent 비서 봇 프레임워크(CLI jbs/jb). Rattle 정책 코어 미러, 이중 SQLite WAL(state.db + kg.db 온톨로지·Ring-16 롤백), Smart Router, Jev/RTK, Web UI·6뷰 TUI.</p>
+              <div class="oss-head">
+                <img
+                  class="oss-icon pos-jeobts"
+                  src="../portfolio/assets/brand/icons/jeobts.jpg"
+                  alt="JeoBts 브랜드 캐릭터"
+                >
+                <div class="oss-title-wrap">
+                  <strong>JeoBts (jeo-bot) · v0.0.5</strong>
+                  <span class="oss-url">github.com/akillness/jeo-bot</span>
+                </div>
+              </div>
+              <p>로컬 8-봇 AI 팀(제오 + 전문 봇 7종): 브라우저(jbs ui)·Tailscale QR 휴대폰·터미널·Slack/Discord. 읽기 기본+변경 승인, 11-crate zero-unsafe Rust 단일 바이너리(state.db + kg.db, 6개 Rattle 정적 동등성 미러, MCP·선택형 JEV).</p>
             </div>
             <div class="oss-card">
-              <strong>jeo-code</strong>
-              <span class="oss-url">github.com/akillness/jeo-code</span>
+              <div class="oss-head">
+                <img
+                  class="oss-icon pos-jeo"
+                  src="../portfolio/assets/brand/icons/jeo.jpg"
+                  alt="jeo-code 브랜드 캐릭터"
+                >
+                <div class="oss-title-wrap">
+                  <strong>jeo-code</strong>
+                  <span class="oss-url">github.com/akillness/jeo-code</span>
+                </div>
+              </div>
               <p>멀티 프로바이더 통합 툴 루프, 앵커 기반 편집 무결성, verify-before-done 루프를 갖춘 Bun 기반 코딩 에이전트 하네스/CLI 프레임워크.</p>
             </div>
             <div class="oss-card">
-              <strong>jeopi</strong>
-              <span class="oss-url">github.com/akillness/jeopi</span>
+              <div class="oss-head">
+                <img
+                  class="oss-icon pos-jeo"
+                  src="../portfolio/assets/brand/icons/jeo.jpg"
+                  alt="jeopi 브랜드 캐릭터"
+                >
+                <div class="oss-title-wrap">
+                  <strong>jeopi</strong>
+                  <span class="oss-url">github.com/akillness/jeopi</span>
+                </div>
+              </div>
               <p>Rust 기반 가속 엔진에 critic-gated plan/execute/verify 스파인과 Hashline 편집 무결성을 결합한 oh-my-pi/pi-mono 스펙 기반 포크.</p>
             </div>
             <div class="oss-card">
-              <strong>jeo-skills</strong>
-              <span class="oss-url">github.com/akillness/jeo-skills</span>
+              <div class="oss-head">
+                <img
+                  class="oss-icon pos-skills"
+                  src="../portfolio/assets/brand/icons/jeo-skills.jpg"
+                  alt="jeo-skills 브랜드 아이콘"
+                >
+                <div class="oss-title-wrap">
+                  <strong>jeo-skills</strong>
+                  <span class="oss-url">github.com/akillness/jeo-skills</span>
+                </div>
+              </div>
               <p>여러 코딩 에이전트 런타임에서 재사용 가능한 하네스 엔지니어링 스킬 명세·패키징을 제공하는 크로스플랫폼 카탈로그.</p>
             </div>
             <div class="oss-card">
-              <strong>oh-my-jeo</strong>
-              <span class="oss-url">github.com/akillness/oh-my-jeo</span>
+              <div class="oss-head">
+                <img
+                  class="oss-icon pos-jeo"
+                  src="../portfolio/assets/brand/icons/jeo.jpg"
+                  alt="oh-my-jeo 브랜드 캐릭터"
+                >
+                <div class="oss-title-wrap">
+                  <strong>oh-my-jeo</strong>
+                  <span class="oss-url">github.com/akillness/oh-my-jeo</span>
+                </div>
+              </div>
               <p>챗 에이전트(Hermes 런타임)를 감싸는 스펙 기반 워크플로우 팩·결정론적 계약 레이어 및 CodeGraph 지원.</p>
             </div>
             <div class="oss-card">
-              <strong>jeo-claw</strong>
-              <span class="oss-url">github.com/akillness/jeo-claw</span>
+              <div class="oss-head">
+                <div class="oss-monogram" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                    <path d="M4 12L8 4L12 12" stroke="#1f7a72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="4" cy="12" r="1.7" fill="#a6461e"/>
+                    <circle cx="12" cy="12" r="1.7" fill="#a6461e"/>
+                    <circle cx="8" cy="4" r="1.7" fill="#1f7a72"/>
+                  </svg>
+                </div>
+                <div class="oss-title-wrap">
+                  <strong>jeo-claw</strong>
+                  <span class="oss-url">github.com/akillness/jeo-claw</span>
+                </div>
+              </div>
               <p>Discord 명령으로 저장소를 안전하게 업데이트하는 듀얼 런타임 agentic 자동화 에이전트.</p>
             </div>
           </div>
@@ -490,7 +738,7 @@
           <div>
             <h2 class="section-title">학력 (Education)</h2>
             <ul class="bullets">
-              <li><strong>홍익대학교 게임공학 박사과정</strong> · 2024.09 - 현재<br><span style="color:#525965;">멀티모달 QA(AutoQA)·VLM 버그 리포팅·에이전트 워크플로우 연구</span></li>
+              <li><strong>홍익대학교 게임공학 박사과정</strong> · 2024.09 - 현재<br><span style="color:#525965;">VideoGameQA Bench · 멀티모달 QA(AutoQA) · VLM 버그 리포팅 · 에이전트 워크플로우 연구</span></li>
               <li><strong>홍익대학교 게임공학 석사</strong> · 2014.08 - 2016.08</li>
               <li><strong>홍익대학교 게임공학 학사</strong> · 2007.03 - 2014.02</li>
             </ul>
@@ -498,11 +746,11 @@
           <div>
             <h2 class="section-title">연구 · 특허 · 대외 활동</h2>
             <ul class="bullets">
-              <li>특허 2건(게임 난이도 평가 · 감성 컴퓨팅, JTBC 기술이전)</li>
-              <li>2025 CMC 논문 2저자(게임 캡셔닝 버그 탐지 BERT-Score p &lt; 0.001)</li>
-              <li>IEEE RAAI 2024 포스터(이미지 기반 게임 QA 자동화)</li>
-              <li>PeerJ SCI-E(2015) · HCI Korea(2016) 논문</li>
-              <li>NCFellowship 운영(2019–2022) · NCDP2020 발표 · 기술 블로그 운영</li>
+              <li>특허 2건 (게임 난이도 평가 · 감성 컴퓨팅, JTBC 기술이전)</li>
+              <li>2025 CMC 논문 2저자 (게임 캡셔닝 버그 탐지 BERT-Score p &lt; 0.001)</li>
+              <li>IEEE RAAI 2024 포스터 (이미지 기반 게임 QA 자동화)</li>
+              <li>PeerJ SCI-E (2015) · HCI Korea (2016) 논문</li>
+              <li>NCFellowship 운영 (2019–2022) · NCDP2020 발표 · 기술 블로그 운영</li>
             </ul>
           </div>
         </section>
@@ -510,16 +758,18 @@
         <section class="section">
           <h2 class="section-title">철학 &amp; 포트폴리오 (Philosophy &amp; Links)</h2>
           <div class="summary-box">
-            <strong>Curiosity → Retrieve → Innovation.</strong> 모델 이름의 새로움보다, 권한·출처·평가·UX가 맞물려 실제 팀이 관찰하고 운영할 수 있는 AI 시스템을 지향합니다.<br>
-            • 시각 포트폴리오(국문): <a href="https://akillness.github.io/portfolio/?lang=ko" style="color:#1f7a72;text-decoration:none;font-weight:600;">akillness.github.io/portfolio/?lang=ko</a><br>
-            • MAIS 아키텍처 상세: <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko" style="color:#1f7a72;text-decoration:none;font-weight:600;">akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko</a> · MAIS 기술 블로그: <a href="https://blog.mais-ai.com/" style="color:#1f7a72;text-decoration:none;font-weight:600;">blog.mais-ai.com</a><br>
-            • 근거 기반 기술 블로그: <a href="https://akillness.github.io" style="color:#1f7a72;text-decoration:none;font-weight:600;">akillness.github.io</a> · 네이버 블로그: <a href="https://blog.naver.com/akillness" style="color:#1f7a72;text-decoration:none;font-weight:600;">blog.naver.com/akillness</a>
+            <strong>Curiosity → Retrieve → Innovation.</strong> 모델 이름의 새로움보다, 권한·출처·평가·UX가 맞물려 실제 조직이 관찰·검증·운영할 수 있는 AI 시스템을 설계하고 끝까지 배포하는 빌더·리더를 지향합니다.
+            <div class="link-grid">
+              <div>• 시각 포트폴리오(국문): <a href="https://akillness.github.io/portfolio/?lang=ko">akillness.github.io/portfolio/?lang=ko</a></div>
+              <div>• MAIS 아키텍처 상세: <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko">akillness.github.io/portfolio/mais-agentic-workspace/?lang=ko</a> · MAIS 기술 블로그: <a href="https://blog.mais-ai.com/">blog.mais-ai.com</a></div>
+              <div>• 근거 기반 기술 블로그: <a href="https://akillness.github.io">akillness.github.io</a> · 네이버 블로그: <a href="https://blog.naver.com/akillness">blog.naver.com/akillness</a></div>
+            </div>
           </div>
         </section>
       </div>
 
       <footer class="page-footer">
-        <span>2 / 2 · 정장영 이력서 (2026.12 업데이트)</span>
+        <span>2 / 2 · 정장영 이력서 (2027.01 업데이트)</span>
         <span>프로젝트 상세 및 추가 작업물: <a href="https://akillness.github.io/portfolio/?lang=ko">akillness.github.io/portfolio/?lang=ko</a></span>
       </footer>
     </div>

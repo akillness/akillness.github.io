@@ -3,37 +3,43 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jeong Jang-young | AI Solutions Architect</title>
+    <title>Jeong Jang-young | Head of AI Service Development &amp; Agentic Architect</title>
     <meta name="robots" content="noindex, follow">
     <meta
       name="description"
-      content="Resume of Jeong Jang-young, an AI solutions architect and product engineer building agentic AI, multimodal systems, retrieval workflows, and production-ready AI delivery on top of eight years of game AI experience."
+      content="Resume of Jeong Jang-young, Head of AI Service Development at MAIS (Megastudy Education subsidiary), architecting on-premises A100 Agentic RAG workspaces, 6-step trust pipelines, multimodal QA, and local-first 8-bot AI team / Rust-MCP agent harnesses (JeoBts, jeo-code, jeopi, jeo-skills)."
     >
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      rel="stylesheet"
+    >
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
       rel="stylesheet"
     >
     <style>
       :root {
-        --paper: #f5efe3;
-        --paper-strong: #fffaf1;
-        --surface: rgba(255, 250, 241, 0.78);
-        --surface-strong: rgba(255, 251, 244, 0.95);
-        --ink: #1f2430;
-        --muted: #5e636d;
-        --line: rgba(31, 36, 48, 0.12);
-        --accent: #e7692e;
-        --accent-soft: rgba(231, 105, 46, 0.12);
-        --accent-deep: #a6461e;
-        --accent-alt: #1f7a72;
-        --shadow: 0 24px 80px rgba(31, 36, 48, 0.12);
-        --shadow-soft: 0 16px 36px rgba(31, 36, 48, 0.08);
-        --radius-xl: 34px;
-        --radius-lg: 24px;
-        --radius-md: 18px;
-        --page-width: 1180px;
+        --desk: #efe8db;
+        --paper: #fffdf9;
+        --paper-alt: #faf5ec;
+        --paper-tint: #f5efe4;
+        --ink: #1a1f2b;
+        --ink-soft: #283040;
+        --muted: #454b57;
+        --rule: #dfd6c7;
+        --rule-soft: #ebe3d6;
+        --terracotta: #a6461e;
+        --terracotta-bright: #e7692e;
+        --terracotta-tint: rgba(231, 105, 46, 0.09);
+        --teal: #1f7a72;
+        --teal-tint: rgba(31, 122, 114, 0.08);
+        --sheet-width: 1020px;
+        --radius-sheet: 16px;
+        --radius-card: 12px;
+        --radius-sm: 8px;
       }
 
       * {
@@ -46,135 +52,133 @@
 
       body {
         margin: 0;
-        font-family: 'Manrope', sans-serif;
         color: var(--ink);
-        background:
-          radial-gradient(circle at top left, rgba(231, 105, 46, 0.18), transparent 32%),
-          radial-gradient(circle at top right, rgba(31, 122, 114, 0.16), transparent 28%),
-          linear-gradient(180deg, #efe5d3 0%, #f5efe3 42%, #f7f3ea 100%);
-        min-height: 100vh;
-        line-height: 1.7;
+        background-color: var(--desk);
+        background-image: radial-gradient(rgba(31, 36, 48, 0.055) 1px, transparent 1px);
+        background-size: 20px 20px;
+        font-family: 'Manrope', 'Pretendard Variable', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+        font-size: 15px;
+        line-height: 1.66;
         overflow-x: hidden;
         word-break: keep-all;
+        -webkit-font-smoothing: antialiased;
       }
 
       html[lang='ko'] body {
-        font-family: 'Noto Sans KR', 'Manrope', sans-serif;
-        line-height: 1.82;
+        font-family: 'Pretendard Variable', 'Pretendard', 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        line-height: 1.72;
       }
 
-      body::before {
-        content: '';
-        position: fixed;
-        inset: 0;
-        background-image:
-          linear-gradient(rgba(31, 36, 48, 0.04) 1px, transparent 1px),
-          linear-gradient(90deg, rgba(31, 36, 48, 0.04) 1px, transparent 1px);
-        background-size: 48px 48px;
-        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.8), transparent 92%);
-        pointer-events: none;
-        z-index: 0;
+      a {
+        color: inherit;
       }
 
-      .ambient {
-        position: fixed;
-        border-radius: 999px;
-        filter: blur(28px);
-        opacity: 0.45;
-        pointer-events: none;
-        z-index: 0;
-        animation: drift 16s ease-in-out infinite alternate;
+      /* ── Sticky Action Bar ─────────────────────────────────── */
+      .action-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 253, 249, 0.94);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--rule);
       }
 
-      .ambient-one {
-        width: 320px;
-        height: 320px;
-        top: 120px;
-        right: -60px;
-        background: rgba(231, 105, 46, 0.16);
-      }
-
-      .ambient-two {
-        width: 240px;
-        height: 240px;
-        bottom: 80px;
-        left: -40px;
-        background: rgba(31, 122, 114, 0.14);
-        animation-duration: 18s;
-      }
-
-      .page {
-        position: relative;
-        z-index: 1;
-        width: min(var(--page-width), calc(100% - 32px));
+      .action-bar-inner {
+        max-width: var(--sheet-width);
         margin: 0 auto;
-        padding: 56px 0 72px;
-      }
-
-      .section-shell {
-        position: relative;
-        margin-bottom: 24px;
-        padding: 32px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-xl);
-        background: var(--surface);
-        box-shadow: var(--shadow);
-        backdrop-filter: blur(16px);
-        overflow: hidden;
-      }
-
-      .section-shell::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        border-radius: inherit;
-        border: 1px solid rgba(255, 255, 255, 0.32);
-        pointer-events: none;
-      }
-
-      .hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.95fr);
-        gap: 28px;
-        padding-top: 36px;
-      }
-
-      .hero-copy,
-      .hero-panel {
-        position: relative;
-        z-index: 1;
-      }
-
-      .hero-top {
+        padding: 9px 20px;
         display: flex;
-        align-items: flex-start;
+        align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: 12px;
+        flex-wrap: wrap;
       }
 
-      .eyebrow,
-      .section-kicker,
-      .mini-label,
-      .timeline-period,
-      .signal-meta {
-        font-family: 'IBM Plex Mono', monospace;
-        text-transform: uppercase;
-        letter-spacing: 0.12em;
-      }
-
-      .eyebrow,
-      .section-kicker {
-        color: var(--accent-deep);
-        font-size: 0.82rem;
-      }
-
-      .lang-switcher {
+      .bar-brand {
         display: inline-flex;
-        padding: 5px;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .bar-dot {
+        width: 8px;
+        height: 8px;
         border-radius: 999px;
-        border: 1px solid var(--line);
-        background: rgba(255, 255, 255, 0.66);
-        box-shadow: var(--shadow-soft);
+        background: var(--terracotta);
+        flex-shrink: 0;
+      }
+
+      .bar-label {
+        font-weight: 700;
+        font-size: 0.88rem;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .bar-edition {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        border-left: 1px solid var(--rule);
+        padding-left: 10px;
+        white-space: nowrap;
+      }
+
+      .bar-controls {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+
+      .bar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 5px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--rule);
+        background: var(--paper);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.73rem;
+        font-weight: 500;
+        color: var(--ink-soft);
+        text-decoration: none;
+        white-space: nowrap;
+        transition: border-color 160ms ease, color 160ms ease, background 160ms ease;
+      }
+
+      .bar-link:hover,
+      .bar-link:focus-visible {
+        border-color: var(--terracotta);
+        color: var(--terracotta);
+        background: var(--paper-alt);
+        outline: none;
+      }
+
+      .bar-link--primary {
+        border-color: var(--ink);
+        background: var(--ink);
+        color: var(--paper);
+      }
+
+      .bar-link--primary:hover,
+      .bar-link--primary:focus-visible {
+        border-color: var(--terracotta);
+        background: var(--terracotta);
+        color: var(--paper);
+      }
+
+      .lang-group {
+        display: inline-flex;
+        padding: 2px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--rule);
+        background: var(--paper-tint);
+        margin-left: 2px;
       }
 
       .lang-btn {
@@ -182,535 +186,1119 @@
         background: transparent;
         color: var(--muted);
         font-family: 'IBM Plex Mono', monospace;
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        padding: 9px 12px;
-        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.06em;
+        padding: 4px 9px;
+        border-radius: 6px;
         cursor: pointer;
-        transition:
-          background 180ms ease,
-          color 180ms ease,
-          transform 180ms ease;
+        transition: background 150ms ease, color 150ms ease;
       }
 
       .lang-btn.is-active {
-        background: rgba(231, 105, 46, 0.14);
-        color: var(--accent-deep);
+        background: var(--paper);
+        color: var(--terracotta);
+        box-shadow: 0 1px 2px rgba(31, 36, 48, 0.1);
       }
 
       .lang-btn:hover,
       .lang-btn:focus-visible {
-        transform: translateY(-1px);
+        color: var(--ink);
         outline: none;
       }
 
-      h1,
-      h2,
-      h3 {
-        margin: 0;
-        font-family: 'Space Grotesk', sans-serif;
-        letter-spacing: -0.03em;
-        word-break: keep-all;
+      /* ── Dossier Sheet Shell ───────────────────────────────── */
+      .sheet-wrap {
+        max-width: calc(var(--sheet-width) + 32px);
+        margin: 0 auto;
+        padding: 24px 16px 56px;
       }
 
-      html[lang='ko'] h1,
-      html[lang='ko'] h2,
-      html[lang='ko'] h3 {
-        font-family: 'Noto Sans KR', 'Manrope', sans-serif;
-        letter-spacing: -0.04em;
+      .dossier {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-sheet);
+        box-shadow:
+          0 1px 2px rgba(31, 36, 48, 0.05),
+          0 18px 44px rgba(31, 36, 48, 0.07);
+        overflow: hidden;
+      }
+
+      .dossier-top-rule {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 44px;
+        background: var(--paper-alt);
+        border-bottom: 1px solid var(--rule);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.71rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--terracotta);
+      }
+
+      .dossier-top-rule .meta-right {
+        color: var(--muted);
+      }
+
+      /* ── Identity Header ───────────────────────────────────── */
+      .doc-header {
+        padding: 36px 44px 28px;
+      }
+
+      .identity-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .medallion {
+        width: 64px;
+        height: 64px;
+        border-radius: 12px;
+        border: 1px solid var(--rule);
+        background: #faf6ee;
+        object-fit: cover;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .identity-copy {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .name-line {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 10px 14px;
       }
 
       h1 {
-        font-size: clamp(3rem, 6vw, 5.1rem);
-        line-height: 0.92;
-        margin-top: 16px;
+        margin: 0;
+        font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+        font-size: clamp(2rem, 4vw, 2.75rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      html[lang='ko'] h1 {
+        font-family: 'Pretendard Variable', 'Space Grotesk', sans-serif;
+        letter-spacing: -0.035em;
+      }
+
+      .name-sub {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--muted);
+        letter-spacing: 0.01em;
       }
 
       .hero-role {
-        margin: 18px 0 16px;
-        font-size: 1.18rem;
-        color: var(--accent-alt);
+        margin: 6px 0 0;
+        font-size: 1.02rem;
         font-weight: 700;
-        word-break: keep-all;
+        color: var(--teal);
+        letter-spacing: -0.01em;
       }
 
       .hero-summary {
-        max-width: 62ch;
-        margin: 0;
-        font-size: 1.05rem;
+        margin: 14px 0 0;
+        max-width: 78ch;
         color: var(--muted);
-        word-break: keep-all;
+        font-size: 0.96rem;
+        line-height: 1.66;
       }
 
-      html[lang='ko'] .hero-summary,
-      html[lang='ko'] .section-description,
-      html[lang='ko'] .card-copy,
-      html[lang='ko'] .timeline-copy,
-      html[lang='ko'] .timeline-impact,
-      html[lang='ko'] .stat-label,
-      html[lang='ko'] .closing-quote,
-      html[lang='ko'] .closing-note {
-        line-height: 1.82;
-      }
-
-      .link-row,
-      .chip-row,
-      .tag-row {
+      .contact-row {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--rule-soft);
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
+        align-items: center;
+        gap: 6px 16px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.77rem;
+        color: var(--ink-soft);
       }
 
-      .link-row {
-        margin-top: 24px;
-      }
-
-      .link-pill,
-      .chip,
-      .tag,
-      .stat-card,
-      .story-card,
-      .signal-card,
-      .tool-card,
-      .principle-card,
-      .education-card {
-        border: 1px solid var(--line);
-        background: var(--surface-strong);
-        box-shadow: var(--shadow-soft);
-      }
-
-      .link-pill,
-      .chip,
-      .tag {
+      .contact-item {
         display: inline-flex;
         align-items: center;
-        gap: 8px;
-        padding: 10px 14px;
-        border-radius: 999px;
+        gap: 4px;
         text-decoration: none;
-        line-height: 1.35;
+        padding-bottom: 1px;
+        border-bottom: 1px solid transparent;
+        transition: border-color 150ms ease, color 150ms ease;
       }
 
-      .link-pill {
-        color: var(--ink);
-        font-weight: 700;
-        overflow-wrap: anywhere;
-        transition:
-          transform 180ms ease,
-          border-color 180ms ease,
-          background 180ms ease;
-      }
-
-      .link-pill::before {
-        content: '↗';
-        color: var(--accent);
-        font-size: 0.95rem;
-      }
-
-      .link-pill:hover,
-      .link-pill:focus-visible {
-        transform: translateY(-2px);
-        border-color: rgba(231, 105, 46, 0.4);
-        background: #fffdf8;
+      a.contact-item:hover,
+      a.contact-item:focus-visible {
+        color: var(--terracotta);
+        border-bottom-color: var(--terracotta);
         outline: none;
       }
 
-      .chip-row {
-        margin-top: 18px;
+      .contact-item--plain {
+        color: var(--muted);
       }
 
-      .chip,
-      .tag {
-        color: var(--muted);
-        font-size: 0.93rem;
-        overflow-wrap: anywhere;
+      .chip-row {
+        margin-top: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
       }
 
       .chip {
-        background: rgba(255, 255, 255, 0.54);
-      }
-
-      .hero-panel {
-        padding: 22px;
-        border-radius: 28px;
-        background:
-          linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 248, 237, 0.95)),
-          radial-gradient(circle at top right, rgba(231, 105, 46, 0.12), transparent 48%);
-        border: 1px solid rgba(31, 36, 48, 0.1);
-      }
-
-      .mini-label {
         display: inline-flex;
-        padding: 6px 10px;
-        border-radius: 999px;
-        background: var(--accent-soft);
-        color: var(--accent-deep);
-        font-size: 0.72rem;
+        align-items: center;
+        gap: 7px;
+        width: auto;
+        padding: 4px 10px;
+        border-radius: var(--radius-sm);
+        border: 1px solid var(--rule);
+        background: var(--paper-alt);
+        color: var(--ink-soft);
+        font-size: 0.79rem;
+        font-weight: 600;
+        line-height: 1.35;
       }
 
-      .metric-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        margin-top: 18px;
-      }
-
-      .stat-card {
-        padding: 18px;
-        border-radius: var(--radius-md);
-      }
-
-      .stat-value {
-        display: block;
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 2rem;
-        line-height: 1;
-      }
-
-      .stat-label {
-        margin-top: 10px;
-        color: var(--muted);
-        font-size: 0.92rem;
-        word-break: keep-all;
-      }
-
-      .focus-note {
-        margin-top: 18px;
-        padding: 18px;
-        border-radius: var(--radius-md);
-        background: rgba(31, 122, 114, 0.08);
-        border: 1px solid rgba(31, 122, 114, 0.16);
-      }
-
-      .focus-note p {
-        margin: 0 0 10px;
-        font-weight: 800;
-      }
-
-      .compact-list,
-      .timeline-points,
-      .signal-list,
-      .tool-list {
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .compact-list li,
-      .timeline-points li,
-      .signal-list li,
-      .tool-list li {
-        position: relative;
-        padding-left: 18px;
-        color: var(--muted);
-      }
-
-      .compact-list li + li,
-      .timeline-points li + li,
-      .signal-list li + li,
-      .tool-list li + li {
-        margin-top: 8px;
-      }
-
-      .compact-list li::before,
-      .timeline-points li::before,
-      .signal-list li::before,
-      .tool-list li::before {
+      .chip::before {
         content: '';
-        position: absolute;
-        left: 0;
-        top: 0.72em;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: linear-gradient(135deg, var(--accent), var(--accent-alt));
+        width: 5px;
+        height: 5px;
+        border-radius: 999px;
+        background: var(--teal);
+        flex-shrink: 0;
       }
 
-      .section-heading {
+      .chip:first-child {
+        border-color: rgba(166, 70, 30, 0.3);
+        background: var(--terracotta-tint);
+        color: var(--terracotta);
+      }
+
+      .chip:first-child::before {
+        background: var(--terracotta-bright);
+      }
+
+      /* ── 4-Project Character Strip ─────────────────────────── */
+      .character-band {
+        padding: 20px 44px 24px;
+        background: var(--paper-alt);
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .band-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.69rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 12px;
+      }
+
+      .project-strip {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .project-card {
         display: flex;
         flex-direction: column;
-        gap: 8px;
-        margin-bottom: 24px;
+        text-decoration: none;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-card);
+        padding: 8px;
+        transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
       }
 
-      .section-heading h2 {
-        font-size: clamp(1.9rem, 3vw, 2.8rem);
+      .project-card:hover,
+      .project-card:focus-visible {
+        border-color: var(--terracotta);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(31, 36, 48, 0.08);
+        outline: none;
       }
 
-      .section-description {
-        max-width: 64ch;
-        margin: 0;
-        color: var(--muted);
-        word-break: keep-all;
+      .project-thumb-wrap {
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        border-radius: var(--radius-sm);
+        overflow: hidden;
+        border: 1px solid var(--rule-soft);
+        background: #f8f4ec;
       }
 
-      .card-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
+      .project-thumb {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        transition: transform 240ms ease;
       }
 
-      .story-card,
-      .signal-card,
-      .tool-card,
-      .principle-card,
-      .education-card {
-        padding: 24px;
-        border-radius: var(--radius-lg);
+      .project-card:hover .project-thumb {
+        transform: scale(1.03);
       }
 
-      .story-card h3,
-      .signal-card h3,
-      .tool-card h3,
-      .principle-card h3,
-      .education-card h3,
-      .timeline-content h3 {
-        font-size: 1.3rem;
+      .project-info {
+        padding: 9px 4px 3px;
+        min-width: 0;
       }
 
-      .card-copy,
-      .timeline-copy {
-        margin: 12px 0 0;
-        color: var(--muted);
-        word-break: keep-all;
+      .project-title-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
       }
 
-      .tag-row {
-        margin-top: 18px;
+      .project-name {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 700;
+        color: var(--ink);
+        letter-spacing: -0.02em;
+        line-height: 1.2;
       }
 
-      .tag {
-        font-size: 0.84rem;
-        background: rgba(255, 255, 255, 0.72);
-      }
-
-      .tag.highlight {
-        color: var(--accent-deep);
-        border-color: rgba(231, 105, 46, 0.2);
-        background: var(--accent-soft);
-      }
-
-      .timeline {
-        position: relative;
-        --timeline-axis: 15px;
-        --timeline-stroke: 2px;
-        --timeline-gutter: 42px;
-        --timeline-marker-size: 14px;
-        --timeline-marker-ring: 4px;
-      }
-
-      .timeline::before {
-        content: '';
-        position: absolute;
-        left: calc(var(--timeline-axis) - (var(--timeline-stroke) / 2));
-        top: 14px;
-        bottom: 14px;
-        width: var(--timeline-stroke);
-        background: linear-gradient(180deg, rgba(231, 105, 46, 0.55), rgba(31, 122, 114, 0.45));
-      }
-
-      .timeline-item {
-        position: relative;
-        display: grid;
-        grid-template-columns: 160px minmax(0, 1fr);
-        gap: 20px;
-        padding: 6px 0 24px var(--timeline-gutter);
-      }
-
-      .timeline-item:last-child {
-        padding-bottom: 0;
-      }
-
-      .timeline-item::before {
-        content: '';
-        position: absolute;
-        left: calc(
-          var(--timeline-axis) - ((var(--timeline-marker-size) + (var(--timeline-marker-ring) * 2)) / 2)
-        );
-        top: 14px;
-        width: var(--timeline-marker-size);
-        height: var(--timeline-marker-size);
-        border-radius: 50%;
-        background: var(--paper-strong);
-        border: var(--timeline-marker-ring) solid var(--accent);
-        box-shadow: 0 0 0 6px rgba(231, 105, 46, 0.12);
-      }
-
-      .timeline-period {
-        color: var(--accent-deep);
+      .project-arrow {
+        font-family: 'IBM Plex Mono', monospace;
         font-size: 0.78rem;
-        padding-top: 6px;
+        color: var(--terracotta);
       }
 
-      .timeline-company {
+      .project-tag {
+        margin: 3px 0 0;
+        font-size: 0.78rem;
+        line-height: 1.44;
+        color: var(--muted);
+      }
+
+      /* ── Executive KPI Strip ───────────────────────────────── */
+      .kpi-section {
+        padding: 24px 44px 8px;
+      }
+
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-card);
+        background: var(--paper);
+        overflow: hidden;
+      }
+
+      .kpi-tile {
+        padding: 16px 18px;
+        border-right: 1px solid var(--rule);
+        position: relative;
+      }
+
+      .kpi-tile:last-child {
+        border-right: 0;
+      }
+
+      .kpi-tile:first-child::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--terracotta-bright);
+      }
+
+      .kpi-value {
+        display: block;
+        font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+        font-size: clamp(1.32rem, 2.2vw, 1.62rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+
+      .kpi-tile:first-child .kpi-value {
+        color: var(--terracotta);
+      }
+
+      .kpi-label {
         margin-top: 6px;
-        color: var(--accent-alt);
-        font-weight: 800;
-        word-break: keep-all;
+        font-size: 0.8rem;
+        line-height: 1.45;
+        color: var(--muted);
       }
 
-      .timeline-impact {
-        margin-top: 16px;
-        padding: 14px 16px;
-        border-radius: var(--radius-md);
-        background: rgba(255, 255, 255, 0.72);
-        border: 1px solid var(--line);
-        color: var(--ink);
+      /* ── Generic Editorial Sections ────────────────────────── */
+      .doc-section {
+        padding: 34px 44px;
+        border-bottom: 1px solid var(--rule);
       }
 
-      .signal-grid,
-      .tool-grid,
-      .principle-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 18px;
-      }
-
-      .signal-meta {
-        display: inline-flex;
-        margin-top: 14px;
-        color: var(--accent-deep);
-        font-size: 0.74rem;
-      }
-
-      .tool-list strong {
-        color: var(--ink);
-      }
-
-      .education-card {
-        display: grid;
-        gap: 14px;
-      }
-
-      .education-line {
-        padding-bottom: 14px;
-        border-bottom: 1px solid var(--line);
-      }
-
-      .education-line:last-child {
-        padding-bottom: 0;
+      .doc-section--no-border {
         border-bottom: 0;
       }
 
-      .education-line strong {
-        display: block;
-        font-size: 1rem;
+      .kpi-section + .doc-section {
+        padding-top: 30px;
       }
 
-      .education-line span {
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+        flex-wrap: wrap;
+        padding-bottom: 12px;
+        margin-bottom: 22px;
+        border-bottom: 1px solid var(--ink);
+      }
+
+      .section-title-group {
+        display: flex;
+        align-items: baseline;
+        gap: 12px;
+      }
+
+      .section-index {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--terracotta);
+        letter-spacing: 0.06em;
+      }
+
+      h2 {
+        margin: 0;
+        font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+        font-size: clamp(1.22rem, 2vw, 1.48rem);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+
+      html[lang='ko'] h2 {
+        font-family: 'Pretendard Variable', 'Space Grotesk', sans-serif;
+        letter-spacing: -0.03em;
+      }
+
+      .section-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
         color: var(--muted);
       }
 
-      .principle-card {
-        min-height: 100%;
+      .section-desc {
+        margin: -10px 0 22px;
+        font-size: 0.9rem;
+        color: var(--muted);
+        max-width: 72ch;
       }
 
-      .principle-number {
+      /* ── Experience Timeline ───────────────────────────────── */
+      .exp-list {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .exp-item {
+        display: grid;
+        grid-template-columns: 196px minmax(0, 1fr);
+        gap: 24px;
+        padding: 20px 0;
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .exp-item:first-child {
+        padding-top: 6px;
+      }
+
+      .exp-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 4px;
+      }
+
+      .exp-item--current {
+        padding: 18px 20px;
+        margin: 0 -20px 4px;
+        border-radius: var(--radius-card);
+        border: 1px solid var(--rule);
+        border-left: 3px solid var(--terracotta);
+        background: var(--paper-alt);
+      }
+
+      .exp-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .exp-period {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--terracotta);
+        letter-spacing: 0.02em;
+      }
+
+      .exp-company {
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: var(--ink);
+        line-height: 1.32;
+      }
+
+      .exp-role {
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--teal);
+        line-height: 1.38;
+      }
+
+      .current-badge {
         display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        width: 34px;
-        height: 34px;
-        margin-bottom: 14px;
-        border-radius: 50%;
-        background: var(--accent-soft);
-        color: var(--accent-deep);
-        font-family: 'Space Grotesk', sans-serif;
-        font-size: 1rem;
+        align-self: flex-start;
+        margin-top: 4px;
+        padding: 2px 7px;
+        border-radius: 4px;
+        background: var(--terracotta);
+        color: var(--paper);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.63rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+      }
+
+      .exp-summary {
+        margin: 0 0 10px;
+        font-size: 0.91rem;
+        font-weight: 600;
+        color: var(--ink-soft);
+        line-height: 1.56;
+      }
+
+      .exp-bullets {
+        margin: 0;
+        padding-left: 16px;
+        color: var(--muted);
+        font-size: 0.865rem;
+        line-height: 1.6;
+      }
+
+      .exp-bullets li + li {
+        margin-top: 6px;
+      }
+
+      .exp-bullets strong {
+        color: var(--ink);
         font-weight: 700;
       }
 
-      .closing {
+      .exp-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 12px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(31, 122, 114, 0.35);
+        background: var(--teal-tint);
+        color: var(--teal);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.74rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+      }
+
+      .exp-link:hover,
+      .exp-link:focus-visible {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: var(--paper);
+        outline: none;
+      }
+
+      /* ── Open-Source 2×2 Grid ──────────────────────────────── */
+      .oss-grid {
         display: grid;
-        grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-        gap: 18px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .oss-card {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        padding: 18px 20px;
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-card);
+        background: #fffefa;
+        transition: border-color 160ms ease;
+      }
+
+      .oss-card-body {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .oss-card:hover {
+        border-color: rgba(166, 70, 30, 0.45);
+      }
+
+      .oss-meta {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.69rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        color: var(--terracotta);
+        text-transform: uppercase;
+      }
+
+      .oss-card h3 {
+        margin: 5px 0 7px;
+        font-family: 'Space Grotesk', 'Pretendard Variable', sans-serif;
+        font-size: 1.08rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .oss-copy {
+        margin: 0;
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      .oss-footer {
+        margin-top: auto;
+        padding-top: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        width: auto;
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid var(--rule);
+        background: var(--paper-alt);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.73rem;
+        color: var(--ink-soft);
+      }
+
+      .oss-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .oss-link {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--teal);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      .oss-link:hover,
+      .oss-link:focus-visible {
+        border-bottom-color: var(--teal);
+        outline: none;
+      }
+
+      /* ── Technical Stack Matrix ────────────────────────────── */
+      .stack-matrix {
+        border-top: 1px solid var(--rule);
+      }
+
+      .stack-row {
+        display: grid;
+        grid-template-columns: 184px minmax(0, 1fr);
+        gap: 20px;
+        padding: 14px 0;
+        border-bottom: 1px solid var(--rule);
         align-items: start;
       }
 
-      .closing-quote {
-        font-size: 1.18rem;
-        color: var(--ink);
+      .stack-cat {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.77rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        color: var(--terracotta);
+        padding-top: 2px;
+      }
+
+      .stack-primary {
+        font-size: 0.89rem;
         font-weight: 700;
-        line-height: 1.6;
+        color: var(--ink);
+        line-height: 1.5;
+      }
+
+      .stack-note {
+        margin-top: 3px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      /* ── Education & Research 2-Col ────────────────────────── */
+      .cred-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+        gap: 0;
+      }
+
+      .cred-col {
+        min-width: 0;
+      }
+
+      .cred-col--left {
+        padding-right: 30px;
+        border-right: 1px solid var(--rule);
+      }
+
+      .cred-col--right {
+        padding-left: 30px;
+      }
+
+      .cred-subheading {
+        margin: 0 0 14px;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+
+      .edu-item {
+        padding: 13px 0;
+        border-bottom: 1px solid var(--rule-soft);
+      }
+
+      .edu-item:first-of-type {
+        padding-top: 2px;
+      }
+
+      .edu-item:last-of-type {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .edu-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .edu-degree {
+        font-size: 0.93rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .edu-period {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
+        color: var(--terracotta);
+        white-space: nowrap;
+      }
+
+      .edu-detail {
+        margin: 5px 0 0;
+        font-size: 0.835rem;
+        color: var(--muted);
+        line-height: 1.56;
+      }
+
+      .signal-group + .signal-group {
+        margin-top: 18px;
+        padding-top: 16px;
+        border-top: 1px solid var(--rule-soft);
+      }
+
+      .signal-group-label {
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 8px;
+      }
+
+      .signal-list {
+        margin: 0;
+        padding-left: 16px;
+        font-size: 0.84rem;
+        color: var(--muted);
+        line-height: 1.56;
+      }
+
+      .signal-list li + li {
+        margin-top: 5px;
+      }
+
+      /* ── Closing & Principles ──────────────────────────────── */
+      .principle-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--rule);
+        border-radius: var(--radius-card);
+        background: var(--paper-alt);
+        overflow: hidden;
+        margin-bottom: 22px;
+      }
+
+      .principle-cell {
+        padding: 18px 20px;
+        border-right: 1px solid var(--rule);
+      }
+
+      .principle-cell:last-child {
+        border-right: 0;
+      }
+
+      .principle-num {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: var(--terracotta);
+        letter-spacing: 0.1em;
+      }
+
+      .principle-title {
+        margin: 3px 0 6px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .principle-copy {
+        margin: 0;
+        font-size: 0.835rem;
+        color: var(--muted);
+        line-height: 1.56;
+      }
+
+      .closing-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+        gap: 22px;
+        align-items: stretch;
+      }
+
+      .closing-quote {
+        margin: 0;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.62;
+        letter-spacing: -0.015em;
+        padding-left: 16px;
+        border-left: 3px solid var(--terracotta);
       }
 
       .closing-note {
         margin: 14px 0 0;
+        font-size: 0.89rem;
+        color: var(--muted);
+        line-height: 1.64;
+      }
+
+      .exec-callout {
+        padding: 20px 22px;
+        border-radius: var(--radius-card);
+        background: var(--ink);
+        color: var(--paper);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .exec-kicker {
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: #f39a6d;
+      }
+
+      .exec-copy {
+        margin: 6px 0 0;
+        font-size: 0.87rem;
+        line-height: 1.58;
+        color: rgba(255, 253, 249, 0.88);
+      }
+
+      .exec-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .exec-tag {
+        display: inline-flex;
+        width: auto;
+        padding: 3px 8px;
+        border-radius: 5px;
+        border: 1px solid rgba(255, 253, 249, 0.2);
+        background: rgba(255, 253, 249, 0.08);
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.68rem;
+        color: rgba(255, 253, 249, 0.9);
+      }
+
+      /* ── Footer ────────────────────────────────────────────── */
+      .dossier-footer {
+        padding: 16px 44px;
+        background: var(--paper-alt);
+        border-top: 1px solid var(--rule);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        font-family: 'IBM Plex Mono', monospace;
+        font-size: 0.72rem;
         color: var(--muted);
       }
 
-      .callout {
-        padding: 22px;
-        border-radius: var(--radius-lg);
-        background: linear-gradient(180deg, rgba(231, 105, 46, 0.1), rgba(31, 122, 114, 0.08));
-        border: 1px solid rgba(31, 36, 48, 0.12);
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
       }
 
-      .callout h3 {
-        margin-bottom: 10px;
+      .footer-links a {
+        text-decoration: none;
+        color: var(--ink-soft);
+        border-bottom: 1px solid transparent;
       }
 
-      @keyframes drift {
-        from {
-          transform: translate3d(0, 0, 0) scale(1);
+      .footer-links a:hover,
+      .footer-links a:focus-visible {
+        color: var(--terracotta);
+        border-bottom-color: var(--terracotta);
+        outline: none;
+      }
+
+      /* ── Scroll Reveal (opt-in once JS runs) ───────────────── */
+      html.js-reveal-ready .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 460ms cubic-bezier(0.22, 1, 0.36, 1), transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      html.js-reveal-ready .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── Responsive ────────────────────────────────────────── */
+      @media (max-width: 860px) {
+        .dossier-top-rule,
+        .doc-header,
+        .character-band,
+        .kpi-section,
+        .doc-section,
+        .dossier-footer {
+          padding-left: 24px;
+          padding-right: 24px;
         }
 
-        to {
-          transform: translate3d(12px, -18px, 0) scale(1.08);
+        .exp-item--current {
+          margin-left: -12px;
+          margin-right: -12px;
+          padding: 16px 14px;
+        }
+
+        .project-strip,
+        .kpi-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .kpi-tile:nth-child(2) {
+          border-right: 0;
+        }
+
+        .kpi-tile:nth-child(1),
+        .kpi-tile:nth-child(2) {
+          border-bottom: 1px solid var(--rule);
+        }
+
+        .cred-grid {
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+
+        .cred-col--left {
+          padding-right: 0;
+          padding-bottom: 24px;
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+
+        .cred-col--right {
+          padding-left: 0;
+        }
+
+        .closing-grid {
+          grid-template-columns: 1fr;
         }
       }
 
-      @media (max-width: 980px) {
-        .hero,
-        .closing,
-        .timeline-item,
-        .signal-grid,
-        .tool-grid,
-        .principle-grid,
-        .card-grid {
+      @media (max-width: 720px) {
+        .exp-item,
+        .stack-row {
+          grid-template-columns: 1fr;
+          gap: 8px;
+        }
+
+        .oss-grid,
+        .principle-strip {
           grid-template-columns: 1fr;
         }
 
-        .page {
-          width: min(var(--page-width), calc(100% - 20px));
-          padding-top: 36px;
+        .principle-cell {
+          border-right: 0;
+          border-bottom: 1px solid var(--rule);
+        }
+
+        .principle-cell:last-child {
+          border-bottom: 0;
         }
       }
 
       @media (max-width: 640px) {
-        .section-shell {
-          padding: 24px 20px;
-          border-radius: 26px;
+        .action-bar-inner {
+          padding: 8px 12px;
+          gap: 8px;
         }
 
-        .hero-top {
-          flex-direction: column;
-          align-items: stretch;
+        .bar-edition {
+          display: none;
         }
 
-        .lang-switcher {
-          align-self: flex-start;
+        .bar-controls {
+          width: 100%;
+          justify-content: flex-start;
         }
 
-        h1 {
-          font-size: 2.8rem;
+        .sheet-wrap {
+          padding: 14px 10px 40px;
         }
 
-        .metric-grid {
+        .dossier {
+          border-radius: 12px;
+        }
+
+        .dossier-top-rule {
+          padding: 10px 18px;
+          font-size: 0.65rem;
+          flex-wrap: wrap;
+        }
+
+        .dossier-top-rule .meta-right {
+          display: none;
+        }
+
+        .doc-header,
+        .character-band,
+        .kpi-section,
+        .doc-section,
+        .dossier-footer {
+          padding-left: 18px;
+          padding-right: 18px;
+        }
+
+        .doc-header {
+          padding-top: 24px;
+          padding-bottom: 22px;
+        }
+
+        .identity-row {
+          gap: 14px;
+        }
+
+        .medallion {
+          width: 52px;
+          height: 52px;
+          border-radius: 10px;
+        }
+
+        .chip,
+        .tag,
+        .exec-tag {
+          width: auto;
+        }
+
+        .contact-row {
+          gap: 6px 12px;
+          font-size: 0.72rem;
+        }
+
+        .exp-item--current {
+          margin-left: -6px;
+          margin-right: -6px;
+          padding: 14px 12px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .project-strip {
           grid-template-columns: 1fr;
         }
 
-        .link-row,
-        .chip-row,
-        .tag-row {
-          gap: 10px;
+        .project-card {
+          flex-direction: row;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 10px 8px 8px;
         }
 
-        .link-pill,
-        .chip,
-        .tag {
-          width: 100%;
-          justify-content: flex-start;
+        .project-thumb-wrap {
+          width: 112px;
+          flex-shrink: 0;
+        }
+
+        .project-info {
+          padding: 0;
+          flex: 1;
         }
       }
 
@@ -719,838 +1307,1141 @@
           scroll-behavior: auto;
         }
 
-        .ambient {
-          animation: none;
+        .reveal,
+        html.js-reveal-ready .reveal {
+          opacity: 1 !important;
+          transform: none !important;
+          transition: none !important;
+        }
+
+        .project-card,
+        .project-thumb,
+        .bar-link,
+        .exp-link {
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        body {
+          background: #fff;
+        }
+
+        .action-bar {
+          display: none;
+        }
+
+        .sheet-wrap {
+          max-width: 100%;
+          padding: 0;
+        }
+
+        .dossier {
+          border: 0;
+          border-radius: 0;
+          box-shadow: none;
+        }
+
+        .reveal,
+        html.js-reveal-ready .reveal {
+          opacity: 1 !important;
+          transform: none !important;
         }
       }
     </style>
   </head>
   <body>
-    <div class="ambient ambient-one" aria-hidden="true"></div>
-    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <nav class="action-bar" aria-label="Resume actions">
+      <div class="action-bar-inner">
+        <div class="bar-brand">
+          <span class="bar-dot" aria-hidden="true"></span>
+          <span class="bar-label" id="bar-label">Jeong Jang-young · CV</span>
+          <span class="bar-edition" id="bar-edition">2027.01 EDITION</span>
+        </div>
+        <div class="bar-controls">
+          <a class="bar-link" id="btn-pdf-ko" href="../assets/pdf/resume_ko.pdf">PDF (국문)</a>
+          <a class="bar-link bar-link--primary" id="btn-pdf-en" href="../assets/pdf/resume_final.pdf">PDF (EN)</a>
+          <a class="bar-link" id="btn-print" href="../resume_eng/resume_final.html">Print Sheet</a>
+          <a class="bar-link" id="btn-portfolio" href="../portfolio/">Portfolio ↗</a>
+          <div class="lang-group" role="group" aria-label="Language switch">
+            <button class="lang-btn" type="button" data-lang-target="ko">KO</button>
+            <button class="lang-btn" type="button" data-lang-target="en">EN</button>
+          </div>
+        </div>
+      </div>
+    </nav>
 
-    <main class="page">
-      <section class="section-shell hero" data-reveal>
-        <div class="hero-copy">
-          <div class="hero-top">
-            <div class="eyebrow" id="philosophy"></div>
-            <div class="lang-switcher" role="group" aria-label="Language switch">
-              <button class="lang-btn" type="button" data-lang-target="en">EN</button>
-              <button class="lang-btn" type="button" data-lang-target="ko">KO</button>
+    <div class="sheet-wrap">
+      <main class="dossier">
+        <div class="dossier-top-rule">
+          <span id="eyebrow"></span>
+          <span class="meta-right" id="dossier-tag"></span>
+        </div>
+
+        <header class="doc-header">
+          <div class="identity-row">
+            <img
+              class="medallion"
+              src="../portfolio/assets/brand/resume-signature.png"
+              width="64"
+              height="64"
+              alt="Jeong Jang-young signature ceramic medallion"
+              decoding="async"
+            >
+            <div class="identity-copy">
+              <div class="name-line">
+                <h1 id="name"></h1>
+                <span class="name-sub" id="name-sub"></span>
+              </div>
+              <p class="hero-role" id="hero-role"></p>
             </div>
           </div>
-          <h1 id="name"></h1>
-          <p class="hero-role" id="hero-role"></p>
           <p class="hero-summary" id="hero-summary"></p>
-          <div class="link-row" id="link-row"></div>
+          <div class="contact-row" id="contact-row"></div>
           <div class="chip-row" id="chip-row"></div>
-        </div>
+        </header>
 
-        <aside class="hero-panel">
-          <span class="mini-label" id="signals-label"></span>
-          <div class="metric-grid" id="metric-grid"></div>
-          <div class="focus-note">
-            <p id="focus-title"></p>
-            <ul class="compact-list" id="focus-list"></ul>
+        <section class="character-band" aria-label="Signature systems">
+          <div class="band-kicker" id="projects-kicker"></div>
+          <div class="project-strip" id="project-strip"></div>
+        </section>
+
+        <section class="kpi-section" aria-label="Key metrics">
+          <div class="kpi-grid" id="kpi-grid"></div>
+        </section>
+
+        <section class="doc-section reveal">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-index" id="exp-index"></span>
+              <h2 id="exp-title"></h2>
+            </div>
+            <span class="section-kicker" id="exp-kicker"></span>
           </div>
-        </aside>
-      </section>
+          <p class="section-desc" id="exp-desc"></p>
+          <div class="exp-list" id="exp-list"></div>
+        </section>
 
-      <section class="section-shell" data-reveal>
-        <div class="section-heading">
-          <div class="section-kicker" id="capability-kicker"></div>
-          <h2 id="capability-title"></h2>
-          <p class="section-description" id="capability-description"></p>
-        </div>
-        <div class="card-grid" id="capability-grid"></div>
-      </section>
-
-      <section class="section-shell" data-reveal>
-        <div class="section-heading">
-          <div class="section-kicker" id="career-kicker"></div>
-          <h2 id="career-title"></h2>
-          <p class="section-description" id="career-description"></p>
-        </div>
-        <div class="timeline" id="career-timeline"></div>
-      </section>
-
-      <section class="section-shell" data-reveal>
-        <div class="section-heading">
-          <div class="section-kicker" id="signals-kicker"></div>
-          <h2 id="signals-title"></h2>
-        </div>
-        <div class="signal-grid" id="signals-grid"></div>
-      </section>
-
-      <section class="section-shell" data-reveal>
-        <div class="section-heading">
-          <div class="section-kicker" id="toolbox-kicker"></div>
-          <h2 id="toolbox-title"></h2>
-        </div>
-        <div class="tool-grid" id="toolbox-grid"></div>
-      </section>
-
-      <section class="section-shell" data-reveal>
-        <div class="section-heading">
-          <div class="section-kicker" id="working-kicker"></div>
-          <h2 id="working-title"></h2>
-          <p class="section-description" id="working-description"></p>
-        </div>
-        <div class="principle-grid" id="principle-grid"></div>
-      </section>
-
-      <section class="section-shell" data-reveal>
-        <div class="closing">
-          <div>
-            <div class="section-kicker" id="next-kicker"></div>
-            <h2 id="next-title"></h2>
-            <p class="closing-quote" id="next-quote"></p>
-            <p class="closing-note" id="next-note"></p>
+        <section class="doc-section reveal">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-index" id="oss-index"></span>
+              <h2 id="oss-title"></h2>
+            </div>
+            <span class="section-kicker" id="oss-kicker"></span>
           </div>
-          <aside class="callout">
-            <h3 id="callout-title"></h3>
-            <p class="card-copy" id="callout-copy"></p>
-            <div class="tag-row" id="callout-tags"></div>
-          </aside>
-        </div>
-      </section>
-    </main>
+          <p class="section-desc" id="oss-desc"></p>
+          <div class="oss-grid" id="oss-grid"></div>
+        </section>
+
+        <section class="doc-section reveal">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-index" id="stack-index"></span>
+              <h2 id="stack-title"></h2>
+            </div>
+            <span class="section-kicker" id="stack-kicker"></span>
+          </div>
+          <div class="stack-matrix" id="stack-matrix"></div>
+        </section>
+
+        <section class="doc-section reveal">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-index" id="cred-index"></span>
+              <h2 id="cred-title"></h2>
+            </div>
+            <span class="section-kicker" id="cred-kicker"></span>
+          </div>
+          <div class="cred-grid">
+            <div class="cred-col cred-col--left">
+              <h3 class="cred-subheading" id="edu-heading"></h3>
+              <div id="edu-list"></div>
+            </div>
+            <div class="cred-col cred-col--right">
+              <h3 class="cred-subheading" id="signals-heading"></h3>
+              <div id="signals-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="doc-section doc-section--no-border reveal">
+          <div class="section-head">
+            <div class="section-title-group">
+              <span class="section-index" id="closing-index"></span>
+              <h2 id="closing-title"></h2>
+            </div>
+            <span class="section-kicker" id="closing-kicker"></span>
+          </div>
+          <div class="principle-strip" id="principle-strip"></div>
+          <div class="closing-grid">
+            <div>
+              <p class="closing-quote" id="closing-quote"></p>
+              <p class="closing-note" id="closing-note"></p>
+            </div>
+            <aside class="exec-callout">
+              <div>
+                <div class="exec-kicker" id="callout-kicker"></div>
+                <p class="exec-copy" id="callout-copy"></p>
+              </div>
+              <div class="exec-tags" id="callout-tags"></div>
+            </aside>
+          </div>
+        </section>
+
+        <footer class="dossier-footer">
+          <span id="footer-left"></span>
+          <div class="footer-links" id="footer-links"></div>
+        </footer>
+      </main>
+    </div>
 
     <script>
-      const links = [
-        { href: 'mailto:akillness38@gmail.com', label: 'akillness38@gmail.com' },
-        { href: 'https://akillness.github.io', label: 'akillness.github.io' },
-        { href: 'https://blog.mais-ai.com/en/', label: 'MAIS Tech Blog' },
-        { href: 'https://akillness.github.io/portfolio/', label: 'Portfolio' },
-        { href: 'https://github.com/akillness', label: 'GitHub' },
-        { href: 'https://www.linkedin.com/in/akillness38/', label: 'LinkedIn' }
-      ];
+      const DEFAULT_LANG = 'en';
 
       const content = {
-        en: {
-          title: 'Jeong Jang-young | Head of AI Service Development',
+        ko: {
+          title: '정장영 | AI 서비스 개발실장 · AI Systems & Agentic Architect',
           description:
-            'Resume of Jeong Jang-young, Head of AI Service Development at MAIS (Megastudy Education subsidiary) and AI solutions architect building on-premises A100 Agentic RAG workspaces, trust pipelines, multimodal QA, and JeoBts (jeo-bot).',
-          philosophy: 'Curiosity -> Retrieve -> Innovation',
-          name: 'Jeong Jang-young',
-          role: 'Head of AI Service Development | AI Solutions Architect',
+            '정장영(Jeong Jang-young)의 국문 이력서. ㈜마이스(메가스터디교육 자회사) 연구개발실 AI 서비스 개발실장으로서 단일 A100 80GB 온프레미스 Agentic RAG 워크스페이스, 6단계 보안·신뢰 파이프라인, 멀티모달 QA, 로컬 우선 8봇 AI 팀·Rust 에이전트 하네스(JeoBts, jeo-code, jeopi, jeo-skills)를 설계·운영합니다.',
+          docLabel: '정장영 · 이력서',
+          docEdition: '2027.01 EDITION',
+          eyebrow: 'CURIOSITY → RETRIEVE → INNOVATION',
+          dossierTag: 'DOSSIER · AI SYSTEMS & AGENTIC ARCHITECT',
+          name: '정장영',
+          nameSub: 'Jeong Jang-young',
+          role: 'AI 서비스 개발실장 · AI Systems & Agentic Architect',
           summary:
-            'AI leader and product builder with 8+ years shipping production AI systems across on-premises Agentic RAG platforms, internal SaaS, multimodal QA, and game AI. Currently Head of AI Service Development at MAIS (Megastudy Education subsidiary), architecting a 6-model single-A100 workspace with deterministic privacy and ACL boundaries, while pursuing a Ph.D. in Game Engineering at Hongik University.',
-          chips: [
-            'Head of AI Service Development, MAIS (Dec 14, 2026 - Present)',
-            'Former AI Product Developer, Supercent (Dec 2025 - Sep 30, 2026)',
-            'Ph.D. Candidate, Game Engineering, Hongik University',
-            '8+ years across NCSOFT, COM2US, and product teams',
-            'On-Prem A100 / Agentic RAG / Rust / MCP'
-          ],
-          signalsLabel: 'Key Signals',
-          stats: [
-            { value: '8+', label: 'years building AI-powered systems in production environments' },
-            { value: '2', label: 'patents backed by applied research work' },
-            { value: '2+1', label: 'papers plus one IEEE poster presentation' },
-            { value: 'Now', label: 'focused on agentic systems, multimodal QA, and AI product delivery' }
-          ],
-          focusTitle: 'Problems I am leaning into right now',
-          focusList: [
-            'Designing agentic AI workflows that are usable, inspectable, and production-oriented',
-            'Turning multimodal input into reliable quality-assurance and reporting loops',
-            'Connecting retrieval, planning, and execution into product-ready AI systems',
-            'Building AI-native interfaces across games, wellness, and robotics-adjacent products'
-          ],
-          capability: {
-            kicker: 'Current Focus',
-            title: 'Capability narratives shaped for AI solutions architecture',
-            description:
-              'The emphasis here is on the systems I am positioned to design and deliver next. My recent work brings together product execution, evaluation, retrieval, multimodal reasoning, and deployable AI workflows.',
-            cards: [
-              {
-                title: 'Agent Systems, Context, and Execution Architecture',
-                copy:
-                  'I design inspectable agent workflows backed by trust pipelines, MCP, function calling, semantic routing, and deterministic execution guards. In public open-source work I built JeoBts (jeo-bot, an 11-crate zero-unsafe Rust 2021 SuperAgent secretary bot framework with a Rattle policy-core mirror, dual SQLite WAL + kg.db ontology, Smart Router, Jev System-1 gating, Web UI, and TUI), oh-my-jeo (a spec-first workflow pack for chat agents), jeo-code (a Bun-based coding-agent harness/CLI framework with a uniform multi-provider tool loop, anchored-edit integrity, and a verify-before-done loop), jeopi (a spec-first fork of oh-my-pi/pi-mono with a critic-gated plan/execute/verify spine), jeo-skills (a cross-platform agent-skills catalog for harness engineering), and jeo-claw (a Discord-controlled, dual-runtime agentic repo-update agent).',
-                tags: ['JeoBts (jeo-bot)', 'jeo-code', 'jeopi', 'jeo-skills', 'oh-my-jeo', 'jeo-claw', 'MCP']
-              },
-              {
-                title: 'Multimodal QA and Computer Vision Workflows',
-                copy:
-                  'My work on image-based AutoQA, OCR, template matching, DETR and YOLO testing, and VLM-based bug reporting centers on a practical question: how visual signals become usable QA workflows for a real team.',
-                tags: ['VLM', 'OpenCV', 'OCR', 'DETR', 'YOLO']
-              },
-              {
-                title: 'Retrieval, Planning, and Product Interfaces',
-                copy:
-                  'I have built resume analysis, design assistants, coding and web-search agents, and bilingual product surfaces using LlamaIndex, ColBERT, Qdrant, and structured planning. I am comfortable translating retrieval and orchestration into user-facing product experiences.',
-                tags: ['LlamaIndex', 'ColBERT', 'Qdrant', 'RAG', 'Product UI']
-              },
-              {
-                title: 'Deployment Constraints and AI-Native Product Surfaces',
-                copy:
-                  'I think in terms of deployment shape, system reliability, and adoption friction. That perspective has led me into PEFT and LoRA, ONNX, WebSocket-based architectures, wellness-oriented interfaces, and robotics-adjacent AI surfaces.',
-                tags: ['ONNX', 'PEFT/LoRA', 'WebSocket', 'Wellness AI', 'Robotics']
-              }
-            ]
+            '메가스터디교육 자회사 ㈜마이스(MAIS) 연구개발실 AI 서비스 개발실장으로, 단일 온프레미스 A100 80GB 서버에서 6개 로컬 모델과 6단계 보안·신뢰 파이프라인을 통합한 Agentic RAG 워크스페이스를 설계·운영하고 있습니다. 2016년부터 게임 AI·사내 RAG SaaS·스마트홈 거버넌스·박사과정 멀티모달 QA 연구를 잇는 엔드투엔드 빌더로, 검증 가능한 수치와 결정론적 가드를 갖춘 실전 AI 시스템을 만듭니다.',
+          actionLabels: {
+            pdfKo: 'PDF (국문)',
+            pdfEn: 'PDF (EN)',
+            print: '인쇄용 보기',
+            portfolio: 'Portfolio ↗'
           },
-          career: {
-            kicker: 'Career Path',
-            title: 'A growth path that bridges research, architecture, and product systems',
-            description:
-              'This section tracks how the current profile was built: from production game AI, to workflow automation, to multimodal and agentic AI systems that need clear delivery quality.',
+          printHref: '../resume/resume_ko_print.html',
+          portfolioHref: '../portfolio/?lang=ko',
+          contacts: [
+            { label: 'akillness38@gmail.com', href: 'mailto:akillness38@gmail.com', external: false },
+            { label: 'GitHub', href: 'https://github.com/akillness', external: true },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akillness38/', external: true },
+            { label: 'AI Tech Blog', href: 'https://akillness.github.io', external: true },
+            { label: 'MAIS Tech Blog', href: 'https://blog.mais-ai.com/', external: true },
+            { label: '경기도 화성시', href: null, external: false }
+          ],
+          chips: [
+            'AI 서비스 개발실장 · ㈜마이스',
+            '온프레미스 Agentic RAG · Trust Pipeline',
+            'Rust · MCP 8봇 팀 · 하네스 (JeoBts)',
+            '멀티모달 QA · 홍익대 박사과정'
+          ],
+          projects: {
+            kicker: 'SIGNATURE SYSTEMS',
             items: [
               {
-                period: 'Dec 14, 2026 - Present',
-                company: 'MAIS Co., Ltd. (Megastudy Education subsidiary)',
-                title: 'R&D Office · Head of AI Service Development',
-                copy:
-                  'Architected the internal Work Progress Dashboard & Agentic Workspace in the first two weeks so scattered work signals across collaboration tools, work email, and GitHub aggregate automatically into manager visibility with zero extra manual reporting overhead.',
-                bullets: [
-                  'Deployed 6 local models on a single on-premises A100 80GB server (~50GB active / 60GB budget): Qwen4-35B-A3B 4-bit (~34.8GB) and Cohere Transcribe 2 (~6.5GB) on vLLM; Jev / H2O Lightning 4B (~4.3GB, ~0.1s classifier with graceful bypass), EmbeddingGemma 2 image (~2.4GB) and text (~1.2GB, top-24), and bge-reranker-v2-m3 (~1.1GB) on llama.cpp',
-                  'Implemented a 6-step security and trust pipeline: network-isolated chatbot runtime with server proxy + unified API gateway (auth keys, quotas, queueing), pre-retrieval ACL filtering, teammate name pseudonymization to numeric IDs, pgvector vectors-only storage with BM25 fallback (zero audio retention; team images purged within 10 min), post-generation code guard with clickable citations, and maiSiri HITL preview confirmation',
-                  'Improved 74-query internal PoC retrieval (Qwen4-generated for method comparison) from 54% Top-1 / 77% Top-5 (bge-m3) and 36% / 65% (initial EmbeddingGemma 2 switch) to 58% Top-1 / 83% Top-5 via line-level matching plus bge-reranker-v2-m3 reranking; documented dropped experiments (2:1 rank fusion 51→48/60, reranker swap within noise across 80/224q, and 0.97 semantic collision between "this week" vs "next week") plus 26/26 holdout validation (hybrid 25/26 vs keyword 20–21/26)',
-                  'Delivered Cohere Transcribe 2 Korean ASR at 1.63% CER vs Whisper turbo 2.86% (up to 60s, 8 concurrent, glossary post-correction, zero audio retention) and multimodal search (image 9/11 hit rate, 3-frame video search)',
-                  'Scoped incremental engines cleanly: CocoIndex 30s incremental refresh for task deduplication only (134 items: 0.9s → 0.5s; non-blocking warning) and cocoindex-code 5-min incremental refresh for maiSource (read-only, per-repo ACL, MCP integration, 21/24 = 87.5% Top-3 on 24q 4-way eval choosing semantic EmbeddingGemma 2 over hybrid, 44→120/120 exact-filename Top-1 boost, and 20/24 Top-5 across 2 public repos); chatbot task search and auto-triage implement incremental refresh independently',
-                  'Operated jeo 1.0.30 bots — maiSearch (4-step ACL-first hybrid search + code-verified PDF/Word/Excel/PPT/HWP generation), maiSiri (task/schedule/OKR CRUD, drafts, voice-to-input-box, 30-min TTL idempotent HITL confirmation & fail-closed restart safety; reminders stored only), and maiSource (Git RAG + MCP) — factored all three into standalone internal packages passing blind AI-agent independent install testing, launched the bilingual MAIS Tech Blog (blog.mais-ai.com), and prepared Kubernetes images/manifests (pre-deployment)'
-                ],
-                impact:
-                  'Consolidated 6 specialized local models onto one A100 80GB GPU behind deterministic privacy and ACL boundaries, turning everyday collaboration tools, work email, and GitHub activity into grounded status tracking with zero extra team reporting cost.'
+                name: 'mai',
+                image: '../portfolio/assets/brand/mai-brand.png',
+                alt: '온프레미스 A100 Agentic RAG 워크스페이스 mai 브랜드 일러스트',
+                tagline: 'On-Prem A100 Agentic RAG · 6개 모델 · 6단계 신뢰',
+                href: '../portfolio/mais-agentic-workspace/?lang=ko',
+                external: false
               },
               {
-                period: 'Dec 2025 - Sep 30, 2026',
-                company: 'Supercent Co., Ltd.',
-                title: 'AI Product Developer building production-facing AI systems',
-                copy:
-                  'I designed and delivered end-to-end AI products, including Firebase- and Genkit-based internal SaaS platforms (SAGA and Millie) and Brain, a GCP VM-hosted multimodal Knowledge Ops service. My work spanned multimodal RAG, search-driven agents, incremental indexing, and system iteration around reliability and maintainability.',
-                bullets: [
-                  'Built SAGA (Firebase App Hosting + Genkit), a game-studio "AI brain" — a RAG search engine over game design docs using RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and a Grounding-Guardian generation pattern; indexed 594 documents / 1,563 vectors across 15 games (3-week build, Feb 2026)',
-                  'Built Millie (Firebase App Hosting), a per-user RAG assistant plus a Slack-bot-driven, local-LLM "ClawTeam" autonomous-agent system, with an admin control hub for knowledge sources (Notion/Drive/Calendar), credentials, agent assignment, and LLM call-quality monitoring (4-week build, late Mar 2026)',
-                  'Built Brain (GCP VM), a multimodal Knowledge Ops RAG service — a CocoIndex-based incremental pipeline (Source → Refine → Load → Serve) with Gemini Embedding indexing, citation-first Wiki, and human-approved delta sync',
-                  'Built production-oriented AI workflows combining retrieval, agent execution, and operational interfaces',
-                  'Improved delivery quality by emphasizing inspectability, iteration speed, and real team adoption'
-                ],
-                impact:
-                  'This role sharpened my ability to translate ambiguity into AI products that actually ship and run — delivering SAGA, Millie, and Brain while keeping them inspectable and operable.'
+                name: 'JeoBts',
+                image: '../portfolio/assets/brand/jeobts-brand.png',
+                alt: '로컬 우선 8봇 AI 팀 JeoBts (제오와 7 전문 봇) 브랜드 일러스트',
+                tagline: '로컬 8봇 AI 팀 · 제오(Jeo) 위임 · Rust 11-Crate',
+                href: 'https://github.com/akillness/jeo-bot',
+                external: true
               },
               {
-                period: 'Jul 2025 - Dec 2025',
-                company: 'SK Intelix Co., Ltd.',
-                title: 'AI Manager, SmartHome Tech',
-                copy:
-                  'I worked across AI compliance, platform planning, and product-facing tooling in a wellness-oriented environment. The role expanded my view of how AI delivery must balance technical feasibility, policy constraints, and interface quality.',
-                bullets: [
-                  'Established AI compliance and technical review structures for product planning',
-                  'Analyzed LLM and computer-vision trends to support roadmap and implementation choices',
-                  'Built web-based operational tooling for internal workflow support'
-                ],
-                impact:
-                  'It strengthened my interest in AI systems where architecture, governance, and user-facing execution need to align.'
+                name: 'jeo',
+                image: '../portfolio/assets/brand/jeo-brand.png',
+                alt: '스펙 우선 코딩 하네스 jeo 브랜드 일러스트',
+                tagline: 'Spec-First 하네스 · 앵커 편집 · 비평 게이트',
+                href: 'https://github.com/akillness/jeo-code',
+                external: true
               },
               {
-                period: 'Sep 2024 - Present',
-                company: 'Hongik University · Ph.D. Candidate',
-                title: 'Researching multimodal QA, agent workflows, and deployable AI tooling',
-                copy:
-                  'My research and prototyping have focused on VLM-based bug reporting, AutoQA workflows, agentic systems, RAG assistants, and lightweight AI products. The recurring theme is how to turn a strong research idea into a deployable and evaluable system.',
-                bullets: [
-                  'Researched VLM-based error detection and reporting grounded in VideoGameQA Bench',
-                  'Designed role-based multi-agent workflows using Ollama, LangGraph, PraisonAI, and MCP',
-                  'Built applied assistant prototypes using LlamaIndex, GPT-4o mini, ColBERT, and Qdrant'
-                ],
-                impact:
-                  'This work reinforced my strength in connecting tools, instructions, evaluation, and product structure into coherent AI systems.'
-              },
-              {
-                period: 'Mar 2018 - Jun 30, 2024',
-                company: 'NCSOFT',
-                title: 'Built production game AI, generative systems, and digital human pipelines',
-                copy:
-                  'I worked on difficulty evaluation agents, procedural generation, Flask-based testing tools, 4D facial scan pipelines, digital human processing, and robotics-driven automation. These were production workflow and cost problems inside real teams, not abstract experiments.',
-                bullets: [
-                  'Built MCTS-based difficulty evaluation agents and simulation logic for game balancing',
-                  'Connected procedural generation work to testing systems and web-based operational tooling',
-                  'Developed digital human and 4D scan pipelines with automation for production efficiency'
-                ],
-                impact:
-                  'This is where my current delivery mindset was formed: high-cost workflows need reliable automation, usable interfaces, and architecture discipline.'
-              },
-              {
-                period: 'Oct 2016 - Feb 2018',
-                company: 'COM2US',
-                title: 'Started with reinforcement learning prototypes and internal engineering tools',
-                copy:
-                  'I built TensorFlow-based reinforcement learning prototypes in game environments, connected Unity and Python through socket-based architectures, and developed internal collaboration tooling. It was my first exposure to building at the seam between models and product systems.',
-                bullets: [
-                  'Developed DQN-based reinforcement learning prototypes in real game contexts',
-                  'Built internal issue-tracking and collaboration tooling for development workflows',
-                  'Worked hands-on across frontend, backend, database, and maintenance tasks'
-                ],
-                impact:
-                  'It established the end-to-end engineering style I still bring into AI product work.'
+                name: 'jeo-skills',
+                image: '../portfolio/assets/brand/jeo-skills-brand.png',
+                alt: '크로스플랫폼 스킬 계약 카탈로그 jeo-skills 브랜드 일러스트',
+                tagline: '크로스플랫폼 스킬 계약 · 선택적 설치 패키징',
+                href: 'https://github.com/akillness/jeo-skills',
+                external: true
               }
             ]
           },
-          signals: {
-            kicker: 'Credibility',
-            title: 'Research, patents, and communication signals behind the work',
-            cards: [
-              {
-                title: 'Research and Intellectual Property',
-                items: [
-                  'Two patents in game difficulty evaluation and affective computing',
-                  'PeerJ SCI-E journal publication, 2015',
-                  'HCI Korea paper, 2016',
-                  'IEEE RAAI 2024 poster: Image-Based Game Quality Assurance Automation Process',
-                  '2025 publication: automated game QA reporting based on natural language captions'
-                ],
-                meta: 'Research, Publication, Patent'
-              },
-              {
-                title: 'Leadership and Product Communication',
-                items: [
-                  'NCFellowship program management, 2019 - 2022',
-                  'NCDP2020 presentation on match-3 difficulty generation',
-                  'Technology transfer tied to a JTBC entertainment program',
-                  'Participation in NC Research AVATAR promotional content',
-                  'Ongoing technical writing on LinkedIn and personal blog about MCP, agents, and AI workflows'
-                ],
-                meta: 'Mentoring, Presentation, Technology Transfer'
-              }
-            ]
-          },
-          toolbox: {
-            kicker: 'Toolbox',
-            title: 'The combinations I reach for when shipping useful systems',
-            cards: [
-              {
-                title: 'Languages',
-                items: [
-                  '<strong>Python</strong>, <strong>Rust</strong>, SQL, JavaScript, C#, C/C++, Dart',
-                  'Comfortable across scripting, systems runtimes, model experimentation, service integration, and internal tooling'
-                ]
-              },
-              {
-                title: 'AI Stack',
-                items: [
-                  '<strong>PyTorch</strong>, TensorFlow, Transformers, OpenCV',
-                  '<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, PEFT/LoRA, ONNX, MCP'
-                ]
-              },
-              {
-                title: 'Product and Infra',
-                items: [
-                  'vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, Next.js, SQLite WAL, WebSocket, PyQt, Flutter',
-                  'Used to moving prototypes into isolated, operable on-prem and cloud environments'
-                ]
-              },
-              {
-                title: 'Domain Strengths',
-                items: [
-                  'Game AI, procedural generation, digital human pipelines, QA automation',
-                  'Retrieval systems, multimodal workflows, agentic interfaces, and workflow reliability'
-                ]
-              }
-            ]
-          },
-          working: {
-            kicker: 'Working Style',
-            title: 'My persona is also my product philosophy',
-            description:
-              'This framework has remained consistent across my blog, research, and delivery work. Strong AI products do not come from larger models alone. They come from asking the right question, retrieving the right context, and shaping the result into something people can actually use.',
-            principles: [
-              {
-                title: 'Curiosity',
-                copy:
-                  'I start with where the user or team gets blocked, not with model capability in the abstract. That keeps the work grounded in real product questions.'
-              },
-              {
-                title: 'Retrieve',
-                copy:
-                  'I look across papers, benchmarks, logs, workflows, and tool interfaces. That is usually where it becomes obvious that context, tools, evaluation, and guardrails matter as much as the model.'
-              },
-              {
-                title: 'Innovation',
-                copy:
-                  'I want the work to converge into something operational: a usable interface, a realistic workflow, or an architecture that a team can keep improving.'
-              }
-            ],
-            educationTitle: 'Education',
-            education: [
-              { title: 'Ph.D. Candidate in Game Engineering, Hongik University', date: 'Sep 2024 - Present' },
-              { title: 'M.S. in Game Engineering, Hongik University', date: 'Aug 2014 - Aug 2016' },
-              { title: 'B.S. in Game Engineering, Hongik University', date: 'Mar 2007 - Feb 2014' }
-            ]
-          },
-          next: {
-            kicker: 'Next Step',
-            title: 'I want to be judged by what I can build next',
-            quote:
-              'I am intentionally growing into the kind of AI solutions architect who can connect research to tools, evaluation, interface design, and operational delivery.',
-            note:
-              'The next step I want to go deeper on is productizing multimodal QA, agent UX, evaluation-driven delivery, open-protocol-based tool interoperability, and AI-native experiences around wellness and robotics. I create the most value on teams where AI needs to support complex workflows safely, clearly, and pragmatically.',
-            calloutTitle: 'One-line summary',
-            calloutCopy:
-              'An AI solutions builder with deep game AI production experience and growing strength in agentic, multimodal, and delivery-oriented AI systems.',
-            calloutTags: ['Product-minded', 'Research-grounded', 'Delivery-focused', 'Builder']
-          }
-        },
-        ko: {
-          title: '정장영 | AI 서비스 개발실장 · AI 제품 엔지니어',
-          description:
-            '정장영의 이력서. ㈜마이스(메가스터디교육 자회사) AI 서비스 개발실장으로서 단일 A100 80GB 온프레미스 Agentic RAG 워크스페이스, 보안 신뢰 파이프라인, 멀티모달 QA, 오픈소스 에이전트(JeoBts, jeo-code, jeopi, jeo-skills)를 설계·구축합니다.',
-          philosophy: 'Curiosity -> Retrieve -> Innovation',
-          name: '정장영',
-          role: 'AI 서비스 개발실장 | AI 제품 엔지니어',
-          summary:
-            '메가스터디교육 자회사 ㈜마이스(MAIS) 연구개발실 AI 서비스 개발실장으로, 단일 온프레미스 A100 80GB 서버 위에서 협업툴·업무 메일·GitHub 데이터를 자동 취합하는 Agentic RAG 워크스페이스를 이끌고 있습니다. 슈퍼센트(SAGA·Millie·Brain), SK인텔릭스, 엔씨소프트·컴투스 8년 실무, 홍익대 박사과정 연구 경험을 토대로 운영 가능한 AI 제품을 만듭니다.',
-          chips: [
-            '㈜마이스 AI 서비스 개발실장 (2026.12.14 - 현재)',
-            '전 슈퍼센트 AI Product Developer (2025.12 - 2026.09.30)',
-            '홍익대학교 게임공학 박사과정',
-            'NCSOFT + Com2uS 실무 8년',
-            '온프레미스 A100 / Agentic RAG / Rust / MCP'
+          kpis: [
+            { value: '10년', label: 'Production AI (2016.10~ · 게임 AI → RAG → 온프레미스 에이전트)' },
+            { value: '58% / 83%', label: 'MAIS 74문항 내부 PoC 검색 Top-1 / Top-5' },
+            { value: '1.63% CER', label: '한국어 ASR (Whisper turbo 2.86% 대비 개선)' },
+            { value: '11 Crates', label: 'Zero-Unsafe Rust 로컬 8봇 AI 팀 (JeoBts · v0.0.5)' }
           ],
-          signalsLabel: '핵심 지표',
-          stats: [
-            { value: '8+', label: '년간 현업에서 AI 기반 시스템 구축' },
-            { value: '2', label: '건의 특허와 실전형 연구 자산' },
-            { value: '2+1', label: '학술 논문 2편과 IEEE 포스터 발표' },
-            { value: '지금', label: '에이전트, 멀티모달 QA, evals, harness engineering에 집중' }
-          ],
-          focusTitle: '현재 특히 집중하는 문제',
-          focusList: [
-            '멀티모달 입력을 실제 품질 검증 루프로 연결하는 방법',
-            '툴 사용형 에이전트를 서비스 가능한 UX로 다듬는 방법',
-            '에이전트 워크플로에 eval, tracing, human-in-the-loop 안전장치를 넣는 방법',
-            '게임, 웰니스, 로보틱스를 잇는 AI-native 제품 표면을 탐색하는 방법'
-          ],
-          capability: {
-            kicker: '현재 만드는 것',
-            title: 'AI product engineering 관점에서 정리한 핵심 역량',
+          experience: {
+            index: '01',
+            kicker: 'EXPERIENCE',
+            title: '경력 타임라인',
             description:
-              '이 레주메는 긴 연혁보다 앞으로 더 잘 만들 수 있는 시스템에 무게를 둡니다. 최근 경험은 연구, 도구, 평가, 제품 경험이 하나의 구조로 수렴하고 있다는 점을 보여 줍니다.',
-            cards: [
-              {
-                title: '에이전트 시스템, 컨텍스트, 하네스 엔지니어링',
-                copy:
-                  '신뢰 파이프라인, MCP, Function Calling, 시맨틱 라우팅, 결정론적 실행 가드를 결합한 관찰 가능한 에이전트 워크플로를 설계합니다. 공개 오픈소스로는 JeoBts(jeo-bot, 11-crate zero-unsafe Rust 2021 SuperAgent 비서 봇 프레임워크 — Rattle 정책 코어 미러, 이중 SQLite WAL + kg.db 온톨로지, Smart Router, Jev System-1 게이팅, Web UI·TUI), oh-my-jeo(챗 에이전트용 스펙 기반 워크플로우 팩), jeo-code(Bun 기반 코딩 에이전트 하네스/CLI 프레임워크), jeopi(스펙 기반의 oh-my-pi/pi-mono 포크), jeo-skills(하네스 엔지니어링용 크로스플랫폼 에이전트 스킬 카탈로그), jeo-claw(Discord 제어·이중 런타임 저장소 에이전트)를 직접 개발·유지보수합니다.',
-                tags: ['JeoBts (jeo-bot)', 'jeo-code', 'jeopi', 'jeo-skills', 'oh-my-jeo', 'jeo-claw', 'MCP']
-              },
-              {
-                title: '멀티모달 QA와 컴퓨터 비전',
-                copy:
-                  'Image-based AutoQA, OCR, template matching, DETR/YOLO 테스트, VLM 기반 버그 리포팅 연구를 통해 시각적 신호를 팀이 활용할 수 있는 QA 워크플로로 바꾸는 문제를 다루고 있습니다.',
-                tags: ['VLM', 'OpenCV', 'OCR', 'DETR', 'YOLOv7']
-              },
-              {
-                title: '리트리벌, 플래닝, 제품 인터페이스',
-                copy:
-                  'LlamaIndex, ColBERT, Qdrant, task planning을 활용해 resume analysis, game design assistant, coding/web-search agent, bilingual portfolio surface까지 프로토타입으로 만들었습니다. retrieval과 작업 분해를 실제 제품 인터페이스로 연결하는 데 익숙합니다.',
-                tags: ['LlamaIndex', 'ColBERT', 'Qdrant', 'RAG', 'Product UI']
-              },
-              {
-                title: '전달 제약, 웰니스, AI-Native 표면',
-                copy:
-                  'TinyLlama, DeepSeek-R1-Distill, PEFT/LoRA, ONNX, Flutter, WebSocket 구조를 다루며 lightweight 모델과 실제 인터페이스 사이의 마찰을 줄이는 방식을 실험했습니다. 최근에는 wellness AI와 robotics로도 관심을 넓히며 모델 선택보다 배포 형태와 제품 표면을 함께 생각합니다.',
-                tags: ['ONNX', 'Flutter', 'PEFT/LoRA', 'Wellness AI', 'Robotics']
-              }
-            ]
-          },
-          career: {
-            kicker: '경력 흐름',
-            title: '연구와 제품 시스템을 잇는 성장 곡선',
-            description:
-              '모든 프로젝트를 나열하는 대신, 지금의 AI product engineering 역량이 어떻게 형성됐는지를 압축해 보여 줍니다. 생산 환경의 게임 AI에서 시작해 자동화 파이프라인, 그리고 멀티모달·에이전트 제품 작업으로 이어진 흐름입니다.',
+              '엔터프라이즈 AI 플랫폼 리드부터 사내 RAG SaaS, 스마트홈 거버넌스, 6년+ 게임 AI 프로덕션까지 실무 중심 경력입니다.',
+            currentBadge: 'CURRENT',
             items: [
               {
                 period: '2026.12.14 - 현재',
                 company: '㈜마이스 (MAIS · 메가스터디교육 자회사)',
-                title: '연구개발실 · AI 서비스 개발실장',
-                copy:
-                  '입사 첫 2주 동안 진행업무 현황판과 에이전틱 워크스페이스를 설계·구축해, 협업툴·업무 메일·GitHub에 분산된 업무 데이터가 별도 수동 보고 코스트 없이 자동으로 취합·관리자 현황화되도록 전환했습니다.',
+                role: '연구개발실 · AI 서비스 개발실장',
+                current: true,
+                summary:
+                  '입사 첫 2주 만에 협업툴·업무 메일·GitHub 신호를 추가 수동 보고 코스트 없이 자동 취합하는 진행업무 현황판과 온프레미스 Agentic RAG 워크스페이스를 구축했습니다.',
                 bullets: [
-                  '단일 온프레미스 A100 80GB 서버(예산 60GB / 실사용 ~50GB)에 6개 모델 통합 배치: vLLM(Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) + llama.cpp(Jev H2O Lightning 4B ~4.3GB ~0.1초 분류기·우회 폴백, EmbeddingGemma 2 이미지 ~2.4GB·텍스트 ~1.2GB 상위 24건, bge-reranker-v2-m3 ~1.1GB)',
-                  '6단계 보안·신뢰 파이프라인 구축: 망 분리·서버 프록시, 통합 API 게이트웨이(인증 키·할당량·큐잉), 검색 전 ACL 필터, LLM 호출 전 이름 숫자 ID 가명화, pgvector 벡터 전용 저장(BM25 폴백·음성 미보관·팀 이미지 10분 내 삭제), 생성 후 코드 가드·클릭 출처 및 maiSiri HITL 실행 전 미리보기',
-                  '내부 평가 질의 74건(Qwen4 생성 기법 비교)에서 기존 bge-m3(Top-1 54% / Top-5 77%) 및 EmbeddingGemma 2 초기 전환(36% / 65%) 대비 줄 단위 매칭 + bge-reranker-v2-m3로 Top-1 58% / Top-5 83% 달성; 버린 실험(2:1 점수 혼합 51→48/60, 리랭커 교체 80/224문항 우연 범위, "이번 주/다음 주 마감" 유사도 0.97 충돌)과 26/26 분할 검증(하이브리드 25/26 vs 낱말 20–21/26) 기록',
-                  'Cohere Transcribe 2 한국어 ASR CER 1.63%(Whisper turbo 2.86% 대비 개선, 최대 60초·동시 8건·용어집 후처리·음성 미보관) 및 멀티모달 검색(이미지 9/11·영상 3프레임) 구현',
-                  '증분 엔진 역할 명확화: CocoIndex는 업무 중복 확인(30초 증분, 134건 0.9초→0.5초·비차단 경고) 전용, cocoindex-code는 maiSource(5분 증분·읽기 전용·저장소별 ACL·MCP 연동·24문항 4종 비교로 시맨틱 EmbeddingGemma 2 채택·Top-3 21/24=87.5%·파일명 정확 일치 44→120/120·공개 저장소 2개 Top-5 20/24) 전용이며, 챗봇 업무 검색·정기 자동 분류는 동일 증분 원칙을 별도 구현',
-                  'jeo 1.0.30 기반 maiSearch(4단계 권한 우선 검색+수치 코드 검증 PDF·Word·Excel·PPT·HWP 생성), maiSiri(업무·일정·OKR CRUD·초안·음성 입력칸·30분 만료 멱등 HITL·서버 재기동 안전 실패; 리마인더는 저장만 지원), maiSource(Git RAG·MCP) 연동; 3종 독립 패키지 분리 및 블라인드 AI 에이전트 독립 설치 시험 통과, 국·영문 MAIS 기술 블로그(blog.mais-ai.com) 공개, Kubernetes 전환 매니페스트 준비 완료(배포 전)'
+                  '<strong>단일 A100 80GB 6개 모델 통합(예산 60GB / 실사용 ~50GB):</strong> vLLM(Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) + llama.cpp(Jev H2O Lightning 4B ~4.3GB ~0.1초 분류기·우회, EmbeddingGemma 2 이미지 ~2.4GB·텍스트 ~1.2GB, bge-reranker-v2-m3 ~1.1GB)를 안정 배치.',
+                  '<strong>6단계 보안·신뢰 파이프라인:</strong> 망 분리·서버 프록시 및 통합 API 게이트웨이(인증·할당량·큐잉), 검색 전 ACL 필터, 이름 숫자 ID 가명화, pgvector 벡터 전용 저장(BM25 폴백·음성 미보관·팀 이미지 10분 내 삭제), 생성 후 코드 가드·클릭 출처, maiSiri HITL 실행 전 미리보기 승인.',
+                  '<strong>검증된 PoC 평가와 투명한 실패 기록:</strong> Qwen4 생성 74문항 내부 PoC에서 줄 단위 매칭 + bge-reranker-v2-m3로 Top-1 <strong>58% / Top-5 83%</strong> 달성(bge-m3 54%/77%, 초기 전환 36%/65%); 버린 실험(2:1 혼합 51→48/60, 리랭커 교체 우연 범위, 0.97 의미 충돌)과 26/26 분할 검증(하이브리드 25/26), Cohere Transcribe 2 <strong>1.63% CER</strong>(vs Whisper turbo 2.86%), 이미지 검색 <strong>9/11</strong>·영상 3프레임 기록.',
+                  '<strong>jeo 1.0.30 에이전트·독립 패키지 & 기술 블로그:</strong> maiSearch(수치 코드 검증 PDF·Word·Excel·PPT·HWP), maiSiri(CRUD·초안·30분 만료 멱등 HITL·재기동 안전 실패; 리마인더 저장만), maiSource(cocoindex-code 5분 증분·저장소별 ACL·MCP·<strong>21/24=87.5% Top-3</strong>·파일명 44→120/120) 구축; CocoIndex 30초 증분은 업무 중복 확인 전용(134건 0.9→0.5초). 3종 독립 패키지 분리 및 블라인드 AI 에이전트 독립 설치 시험 통과, 국·영문 MAIS 기술 블로그(blog.mais-ai.com) 공개, Kubernetes 매니페스트 준비(배포 전).'
                 ],
-                impact:
-                  '단일 A100 80GB 위에 6개 특화 로컬 모델과 결정론적 보안·신뢰 경계를 정립해, 일상 업무 활동이 수동 보고 없이 근거 기반 현황으로 수렴하는 온프레미스 AI 플랫폼 기반을 세웠습니다.'
+                link: {
+                  label: 'Full Architecture & Eval Note ↗',
+                  href: '../portfolio/mais-agentic-workspace/?lang=ko',
+                  external: false
+                }
               },
               {
                 period: '2025.12 - 2026.09.30',
-                company: '슈퍼센트 주식회사',
-                title: 'AI Product Developer (팀원)',
-                copy:
-                  'Firebase·Genkit 기반 사내 SaaS 제품(SAGA·Millie)과 GCP VM 기반 멀티모달 Knowledge Ops 서비스 Brain을 직접 설계·출시했습니다.',
+                company: '슈퍼센트 주식회사 (Supercent)',
+                role: 'AI Product Developer',
+                current: false,
+                summary:
+                  'Firebase·Genkit 기반 사내 SaaS(SAGA·Millie)와 GCP VM 멀티모달 Knowledge Ops 서비스(Brain)를 기획부터 운영까지 end-to-end로 출시했습니다.',
                 bullets: [
-                  'SAGA(Firebase App Hosting · Genkit) 구축 — RAG-Fusion·CRAG·하이브리드 검색·Cross-Encoder 재순위·Grounding Guardian 생성을 적용한 게임 기획 데이터 AI 검색엔진(15개 게임·594개 문서·1,563개 벡터, 3주 개발, 2026.02)',
-                  'Millie(Firebase App Hosting) 구축 — 사용자 개인별 RAG 시스템과 Slack Bot API 기반 로컬 LLM ClawTeam 자율비서 에이전트, 지식소스(Notion·Drive·Calendar)·권한·에이전트 할당·LLM 호출 품질 관제 허브 포함(4주 개발, 2026.03 말)',
-                  'Brain 구축(GCP VM) — CocoIndex 증분 파이프라인(Source → Refine → Load → Serve)과 Gemini Embedding 인덱싱, 출처 인용 Wiki 및 승인된 변경 delta만 동기화하는 멀티모달 Knowledge Ops RAG 서비스'
+                  '<strong>SAGA 구축(3주, 2026.02):</strong> Firebase App Hosting·Genkit 기반 게임 기획 검색엔진에 RAG-Fusion·CRAG·하이브리드 검색·Cross-Encoder 재순위·Grounding-Guardian 생성 적용(<strong>15개 게임·594개 문서·1,563개 벡터</strong>).',
+                  '<strong>Millie 구축(4주, 2026.03 말):</strong> 사용자별 RAG 어시스턴트와 Slack Bot 기반 로컬 LLM ClawTeam 자율 에이전트 컨트롤타워(Notion·Drive·Calendar 지식소스, 권한·할당·호출 품질 관제 허브) 구축.',
+                  '<strong>Brain 구축(GCP VM):</strong> CocoIndex 증분 파이프라인(Source→Refine→Load→Serve)과 Gemini Embedding 02 기반 멀티모달 Knowledge Ops RAG, 출처 인용 Wiki 및 승인된 변경 delta만 Drive·Notion·팀 위키에 동기화.',
+                  '<strong>AI-Native 협업 표준·온프레미스 제품 운영:</strong> 사내 AI 제품 안정성·성능 유지보수, 팀별 AI-native 협업 프로세스 표준화 및 Python·PyTorch(CV/RL) 기반 게임 개발 생산성 도구 제작.'
                 ],
-                impact:
-                  '실험 중심 빌더에서 delivery quality까지 책임지는 AI product engineer로 성장하며 SAGA·Millie·Brain을 출시했습니다.'
+                link: null
               },
               {
                 period: '2025.07 - 2025.12',
-                company: 'SK인텔릭스(주)',
-                title: '스마트홈Tech · AI Manager',
-                copy:
-                  '스마트홈 도메인에서 AI 기능 컴플라이언스 체계를 수립하고, NAMUHx Airsolution 관련 Vision·LLM 기술 동향을 분석·공유하며, 운영관제 웹 프론트엔드 개발을 병행했습니다.',
+                company: 'SK인텔릭스(주) (SK Intelix)',
+                role: '스마트홈Tech · AI Manager',
+                current: false,
+                summary: '스마트홈 도메인에서 AI 기능 컴플라이언스 체계, 기술 전략 커뮤니케이션, 운영관제 웹 개발을 병행했습니다.',
                 bullets: [
-                  'AI 기능 Compliance 체계 수립 및 오픈생태계 연동 기술 검토·적용 방안 마련',
-                  'CV·LLM 기술 동향 테크레터 발간 및 TTS/STT 모듈 협업 과제 담당',
-                  '실시간 디바이스 상태 모니터링 관제 웹 프론트엔드 개발 및 Git 기반 개발자 운영'
+                  'AI 기능 컴플라이언스 기준을 수립하고 오픈생태계 연동을 위한 기술 검토·적용 방안을 마련.',
+                  'NAMUHx Airsolution 대상 CV·LLM 기술 동향 테크레터를 정기 발간하고 TTS/STT 모듈 협업 과제를 담당.',
+                  '실시간 디바이스 상태 모니터링용 관제 웹 프론트엔드 개발 및 PyTorch AI/ML/DL 파이프라인 온보딩·Git 기반 협업 체계 운영.'
                 ],
-                impact:
-                  'AI 거버넌스, 기술 커뮤니케이션, 제품 운영을 하나의 실행 체계로 연결했습니다.'
-              },
-              {
-                period: '2024.09 - 현재',
-                company: '홍익대학교 · 박사과정',
-                title: '멀티모달 QA, 에이전트 워크플로, 온디바이스 AI를 제품 구조로 연결',
-                copy:
-                  '최근에는 AutoQA 툴링, VLM 기반 버그 리포팅, agentic workflow, RAG assistant, 경량 챗봇 시스템을 중심으로 연구와 제품 사이의 마지막 20%를 다듬는 작업에 집중하고 있습니다.',
-                bullets: [
-                  'VideoGameQA Bench 기반의 VLM 오류 탐지 연구',
-                  'Ollama, LangGraph, PraisonAI, MCP 기반 role-driven workflow 실험',
-                  'LlamaIndex, GPT-4o mini, ColBERT, Qdrant를 활용한 assistant 프로토타입'
-                ],
-                impact:
-                  '강점은 최신 모델 이름을 아는 것이 아니라, tool use, instructions, evaluation, user experience가 함께 작동하는 구조를 설계하는 데 있습니다.'
+                link: null
               },
               {
                 period: '2018.03 - 2024.06.30',
-                company: 'NCSOFT',
-                title: '게임 AI, 생성 시스템, 디지털 휴먼 파이프라인을 실전 환경에서 구축',
-                copy:
-                  'Match-3 난이도 평가 agent, Cellular Automata와 GAN 기반 level generation, Flask 기반 테스트 도구, 4D facial scan과 digital human pipeline, calibration 자동화 등을 실제 팀 workflow 안에서 다뤘습니다.',
+                company: '엔씨소프트 (NCSOFT)',
+                role: 'AI Programmer · Technical Builder',
+                current: false,
+                summary: '실제 제작 비용과 병목을 줄이는 게임 AI 시뮬레이션, 절차적 레벨 생성, 디지털 휴먼 스캔 자동화 파이프라인을 구축했습니다.',
                 bullets: [
-                  'MCTS 기반 난이도 평가 agent와 시뮬레이션 로직 구현',
-                  '절차적 콘텐츠 생성과 테스트용 웹 툴을 연결한 운영 경험',
-                  '4D scan low-poly/post-processing pipeline과 로봇 자동화 경험'
+                  '<strong>MCTS 난이도 평가 에이전트:</strong> Match-3 퍼즐 밸런싱을 위한 MCTS 기반 시뮬레이션·자동 난이도 평가 로직 구현.',
+                  '<strong>절차적 콘텐츠 생성 & 웹 테스트 툴:</strong> Cellular Automata·GAN 기반 레벨 생성기를 구축해 수작업 대비 맵 제작 시간을 <strong>약 1/4</strong>로 단축하고 Flask 기반 테스트 웹 툴과 연동.',
+                  '<strong>4D 디지털 휴먼 & 로보틱스 자동화:</strong> 4D 페이셜 스캔 로우폴리·후처리 파이프라인과 로보틱스 캘리브레이션 자동화 시스템 개발.'
                 ],
-                impact:
-                  '이 시기의 경험은 비용이 큰 워크플로를 자동화하고 팀이 쓸 수 있는 형태로 배치하는 감각의 기반이 되었습니다.'
+                link: null
               },
               {
                 period: '2016.10 - 2018.02',
-                company: 'COM2US',
-                title: '강화학습 프로토타입과 내부 툴링으로 제품 감각의 출발점 확보',
-                copy:
-                  'TensorFlow 기반 강화학습 agent를 게임 환경에 적용해 보고, Unity와 Python을 소켓으로 연결하며, 내부 협업 툴도 직접 만들었습니다. 모델과 제품 시스템 사이의 접점을 처음부터 경험한 시기였습니다.',
+                company: '컴투스 (COM2US)',
+                role: 'Game / AI Programmer',
+                current: false,
+                summary: '강화학습 모델과 실제 게임 클라이언트·내부 웹 협업 시스템을 직접 연결하며 엔드투엔드 빌더 기반을 다졌습니다.',
                 bullets: [
-                  'DQN 기반 강화학습 prototype을 실제 게임 맥락에 적용',
-                  '사내 issue-tracking 성격의 협업 웹 툴 개발',
-                  'Front-end, back-end, database, 유지보수까지 폭넓게 수행'
+                  'TensorFlow DQN 기반 강화학습 프로토타입을 실제 게임 환경에 적용하고 Unity↔Python 소켓 아키텍처로 연동.',
+                  '프론트엔드·백엔드·DB·유지보수를 아우르는 사내 이슈 트래킹·협업 웹 툴 개발.'
                 ],
-                impact:
-                  '지금도 저는 모델만 다루는 엔지니어보다 끝까지 연결하는 end-to-end builder에 더 가깝습니다.'
+                link: null
               }
             ]
           },
-          signals: {
-            kicker: '신뢰 신호',
-            title: '경험을 뒷받침하는 연구·특허·커뮤니케이션 신호',
-            cards: [
+          oss: {
+            index: '02',
+            kicker: 'OPEN SOURCE & HARNESSES',
+            title: '대표 오픈소스 · 에이전트 생태계',
+            description: '정책 코어, 영속 메모리, 편집 무결성, 선택적 스킬 계약을 코드로 검증하는 공개 저장소입니다.',
+            items: [
               {
-                title: '연구와 지식재산',
-                items: [
-                  '게임 난이도 평가와 감성 컴퓨팅 관련 특허 2건',
-                  'PeerJ SCI-E 저널 논문 게재, 2015',
-                  'HCI Korea 논문 발표, 2016',
-                  'IEEE RAAI 2024 포스터 발표: Image-Based Game Quality Assurance Automation Process',
-                  '2025 논문: 자연어 캡션 기반 자동 게임 QA 리포팅'
-                ],
-                meta: 'Research, Publication, Patent'
+                meta: 'RUST 2021 (1.87+) · PKG jeobts · CLI jbs/jb/jeobts',
+                title: 'JeoBts (jeo-bot) · v0.0.5',
+                copy: '내 컴퓨터(~/.jeo-bot)에서 도는 로컬 우선 8봇 AI 팀. 둥근 안경의 작은 빨간 가재 호스트 제오(Jeo)가 투명한 추적 로그와 함께 7 전문 봇(누비/Nubi 리서치, 달칵/Dalkak 코딩, 꼼/Kkom 리뷰·QA, 톡/Tok 메시지, 재깍/Jaekkak 일정, 메모/Memo 노트, 픽셀/Pixel 디자인)으로 요청을 분배합니다. 단일 화면 브라우저 UI(jbs ui), 원클릭 Tailscale QR 모바일 연결(5분 일회용 코드/30일 세션), 터미널(jbs), Slack·Discord를 지원하며 로그인된 AI CLI(claude/codex/agy)·API 키·Ollama 로컬 모델 폴백으로 동작합니다. 읽기 전용 기본·파일 변경 명시 승인·외부인 도구 차단. 11-crate zero-unsafe Rust 2021 단일 바이너리(외부 에셋 0개 내장 Web UI jeo-bot-orch), 이중 로컬 SQLite(state.db + kg.db), 6-crate Rattle 정책 미러(정적 패리티 스크립트·Rust 테스트 검증, Rattle 컴파일러 미실행), 선택형 JEV 헬퍼, MCP 도구, jbs serve 프록시, 네이티브 설치본(.pkg/.exe/.deb/.tar.gz).',
+                tags: ['Rust 1.87+', '8-Bot Team', 'Tailscale QR', 'SQLite', 'MCP'],
+                links: [
+                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-bot' },
+                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeo-bot/releases' }
+                ]
               },
               {
-                title: '리더십과 제품 커뮤니케이션',
-                items: [
-                  'NCFellowship 운영관리, 2019 - 2022',
-                  'NCDP2020 발표: Match-3 난이도 생성기',
-                  'JTBC 예능 프로그램 연계 기술 이전',
-                  'NC Research AVATAR 홍보 콘텐츠 참여',
-                  'LinkedIn과 개인 블로그에서 MCP, agent workflow, harness engineering 관련 기술 글 지속 발행'
-                ],
-                meta: 'Mentoring, Presentation, Technology Transfer'
+                meta: 'BUN · RUST · SPEC-FIRST',
+                title: 'jeo-code · jeopi · oh-my-jeo',
+                copy: '멀티 프로바이더 통합 툴 루프·앵커 편집 무결성 기반 Bun 코딩 하네스(jeo-code), 비평 게이트 plan/execute/verify 스파인 기반 oh-my-pi 포크(jeopi), Hermes 챗 에이전트용 스펙 우선 래퍼 팩(oh-my-jeo).',
+                tags: ['Bun', 'Hashline', 'Critic Gate', 'MCP'],
+                links: [
+                  { label: 'jeo-code ↗', href: 'https://github.com/akillness/jeo-code' },
+                  { label: 'jeopi ↗', href: 'https://github.com/akillness/jeopi' },
+                  { label: 'oh-my-jeo ↗', href: 'https://github.com/akillness/oh-my-jeo' }
+                ]
+              },
+              {
+                meta: 'SKILL CONTRACTS',
+                title: 'jeo-skills',
+                copy: '여러 코딩 에이전트 런타임에서 하네스 엔지니어링 스킬 명세·검증 계약을 재사용하고 필요한 스킬만 선택적으로 설치·배포하는 크로스플랫폼 카탈로그.',
+                tags: ['Agent Skills', 'Cross-Runtime', 'Selective Install'],
+                links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-skills' }]
+              },
+              {
+                meta: 'DUAL-RUNTIME AGENT',
+                title: 'jeo-claw',
+                copy: 'Discord 제어 명령을 통해 명시적 실행 경계 안에서 저장소 업데이트를 수행하는 이중 런타임 에이전틱 자동화 에이전트.',
+                tags: ['Discord', 'Dual-Runtime', 'Repo Ops'],
+                links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-claw' }]
               }
             ]
           },
-          toolbox: {
-            kicker: '도구 상자',
-            title: '실제로 시스템을 만들 때 자주 꺼내는 기술 조합',
-            cards: [
+          stack: {
+            index: '03',
+            kicker: 'TECHNICAL STACK',
+            title: '기술 스택 매트릭스',
+            rows: [
               {
-                title: 'Languages',
-                items: [
-                  '<strong>Python</strong>, <strong>Rust</strong>, C/C++, C#, Dart, JavaScript, SQL',
-                  '스크립팅, 시스템 런타임, 모델 실험, 서비스 연동, 도구 개발 전반에 익숙'
-                ]
+                category: 'Languages',
+                primary: 'Python · Rust · C/C++ · C# · Dart · JavaScript · SQL',
+                note: '모델 실험, Zero-Unsafe 시스템 런타임(Bun/Rust), 서비스 연동 및 내부 툴링 전반'
               },
               {
-                title: 'AI Stack',
-                items: [
-                  '<strong>PyTorch</strong>, TensorFlow, Transformers, OpenCV',
-                  '<strong>LangGraph</strong>, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, PEFT/LoRA, ONNX, MCP'
-                ]
+                category: 'AI / RAG & Serving',
+                primary:
+                  'vLLM · llama.cpp · PyTorch · Transformers · OpenCV · LangGraph · LlamaIndex · pgvector · BM25 · CocoIndex · cocoindex-code · Qdrant · ColBERT · MCP · ONNX · PEFT/LoRA',
+                note: '단일 GPU 다중 모델 서빙, 하이브리드·증분 검색, 멀티모달 임베딩 및 한국어 ASR 통합'
               },
               {
-                title: 'Product & Infra',
-                items: [
-                  'vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Git, Next.js, SQLite WAL, WebSocket, PyQt, Flutter',
-                  '프로토타입을 보안 경계가 갖춰진 온프레미스·클라우드 운영 환경으로 전환하는 데 익숙'
-                ]
+                category: 'Infra / Product',
+                primary:
+                  'Docker · Kubernetes · Linux · GCP · AWS · Firebase · Genkit · Next.js · SQLite WAL · WebSocket · Flask · PyQt · Flutter · Git',
+                note: '망 분리 온프레미스 환경부터 클라우드 SaaS·실시간 관제 UI까지 운영형 배포'
               },
               {
-                title: 'Domain Strengths',
-                items: [
-                  'Game AI, procedural generation, digital human pipeline, QA automation',
-                  'retrieval systems, multimodal workflows, harness engineering, agentic interfaces'
-                ]
+                category: 'Domain Strengths',
+                primary:
+                  'On-Prem Agentic RAG · Trust & ACL Pipelines · Harness Engineering · Multimodal Game QA · Procedural Generation · Digital Human Pipelines',
+                note: '권한·출처·평가·HITL 가드레일을 제품 UX와 결합한 실전형 아키텍처'
               }
             ]
           },
-          working: {
-            kicker: '작업 방식',
-            title: '제가 일하는 방식은 곧 제품 철학입니다',
-            description:
-              '이 프레임은 블로그, 연구, 제품 작업 전반에서 일관되게 유지해 온 원칙입니다. 좋은 AI 제품은 더 큰 모델만으로 나오지 않고, 올바른 질문과 맥락 회수, 그리고 실제 사용 가능한 형태로의 수렴에서 나옵니다.',
-            principles: [
+          credentials: {
+            index: '04',
+            kicker: 'EDUCATION & RESEARCH',
+            title: '학력 · 연구 · 지식재산 및 대외 활동',
+            educationHeading: '학력 및 박사과정 연구',
+            education: [
               {
-                title: 'Curiosity',
-                copy:
-                  '저는 모델이 무엇을 할 수 있는지보다 사용자가 어디에서 막히는지를 먼저 봅니다. 그 전환이 모호한 기술 아이디어를 제품 질문으로 바꿔 줍니다.'
+                degree: '홍익대학교 게임공학 박사과정',
+                period: '2024.09 - 현재',
+                detail:
+                  'VideoGameQA Bench 기반 VLM 오류 탐지 및 자동 QA 리포팅 연구. 2025 CMC 논문(2저자)에서 범용 베이스라인 대비 통계적으로 유의미한 BERT-Score 개선(p < 0.001) 입증, IEEE RAAI 2024 포스터 발표.'
               },
               {
-                title: 'Retrieve',
-                copy:
-                  '논문, 벤치마크, 로그, 기존 workflow, tool interface를 함께 봅니다. 이 단계에서 왜 최근 agent system이 tools, context, evaluation, guardrails 중심으로 이동하는지가 분명해집니다.'
+                degree: '홍익대학교 게임공학 석사',
+                period: '2014.08 - 2016.08',
+                detail: '게임공학 전공 · PeerJ SCI-E(2015) 및 HCI Korea(2016) 논문 게재.'
               },
               {
-                title: 'Innovation',
-                copy:
-                  '결국에는 운영 가능한 형태로 수렴시키고 싶습니다. usable interface, realistic workflow, hybrid deployment path, 팀이 계속 개선할 수 있는 구조를 만드는 쪽으로 마무리합니다.'
+                degree: '홍익대학교 게임공학 학사',
+                period: '2007.03 - 2014.02',
+                detail: '게임공학 전공 학사 졸업.'
               }
             ],
-            educationTitle: '학력',
-            education: [
-              { title: '홍익대학교 게임공학 박사과정', date: 'Sep 2024 - Present' },
-              { title: '홍익대학교 게임공학 석사', date: 'Aug 2014 - Aug 2016' },
-              { title: '홍익대학교 게임공학 학사', date: 'Mar 2007 - Feb 2014' }
+            signalsHeading: '특허 · 논문 · 리더십',
+            signalGroups: [
+              {
+                label: 'Patents & Publications',
+                items: [
+                  '특허 2건 — 게임 난이도 평가 및 감성 컴퓨팅 (JTBC 예능 프로그램 연계 기술이전)',
+                  '2025 CMC 논문 (Kim, Jeong, Kang & Seo, 2저자) — 자연어 캡션 기반 자동 게임 QA 리포팅 (p < 0.001)',
+                  'IEEE RAAI 2024 포스터 — Image-Based Game Quality Assurance Automation Process',
+                  'PeerJ SCI-E 저널 (2015) · HCI Korea 논문 (2016)'
+                ]
+              },
+              {
+                label: 'Leadership & Technical Writing',
+                items: [
+                  'NCFellowship 프로그램 운영·멘토링 (2019 - 2022)',
+                  'NCDP2020 발표 — Match-3 난이도 자동 생성기',
+                  'NC Research AVATAR 홍보 콘텐츠 참여',
+                  '근거 기반 기술 블로그(akillness.github.io) 및 LinkedIn에서 MCP·에이전트·하네스 엔지니어링 지속 연재'
+                ]
+              }
             ]
           },
-          next: {
-            kicker: '다음 방향',
-            title: '앞으로 무엇을 더 잘 만들 수 있는지로 평가받고 싶습니다',
+          closing: {
+            index: '05',
+            kicker: 'OPERATING PRINCIPLE',
+            title: 'Curiosity → Retrieve → Innovation',
+            principles: [
+              {
+                num: '01',
+                title: 'Curiosity',
+                copy: '모델의 화려한 기능 목록이 아니라 실제 팀과 사용자가 막히는 병목에서 출발합니다. 모호한 문제를 측정 가능한 제품 질문으로 전환합니다.'
+              },
+              {
+                num: '02',
+                title: 'Retrieve',
+                copy: '논문, 벤치마크, 운영 로그, 권한 구조, 툴 인터페이스를 교차 검증합니다. 데모를 넘어 운영 가능한 시스템은 컨텍스트·평가·가드레일에서 결정됩니다.'
+              },
+              {
+                num: '03',
+                title: 'Innovation',
+                copy: '항상 실행 가능한 구조로 수렴시킵니다. 격리된 배포 경계, 검증된 수치, 팀이 지속적으로 개선할 수 있는 인터페이스까지 끝까지 책임집니다.'
+              }
+            ],
             quote:
-              '저는 연구를 이해하는 사람에 머물기보다, 연구를 도구, 평가, 인터페이스 설계, 운영 가능한 전달 구조로 연결하는 AI product engineer로 계속 성장하고 있습니다.',
-            note:
-              '다음 단계에서는 멀티모달 QA, agent UX, eval-driven delivery, open protocol 기반 tool interoperability, wellness/robotics 주변의 AI-native 경험을 더 깊게 제품화하고 싶습니다. AI가 복잡한 workflow를 안전하고 명확하게 보조해야 하는 팀에서 가장 큰 가치를 냅니다.',
-            calloutTitle: '한 줄 요약',
+              '연구를 이해하고 프로토타입을 만드는 단계를 넘어, 온프레미스 인프라·보안 신뢰 경계·평가 루프·실사용 UX를 하나로 묶어 실제 조직의 운영 시스템으로 납품하는 AI 시스템 리더이자 빌더입니다.',
+            note: '현재는 엔터프라이즈 Agentic RAG와 멀티모달 QA, eval 기반 하네스 엔지니어링, 오픈 프로토콜(MCP) 상호운용성, 웰니스·로보틱스 접점의 AI-native 제품 표면을 주도적으로 구축하고 있습니다.',
+            calloutKicker: 'EXECUTIVE PROFILE',
             calloutCopy:
-              '게임 AI production 경험을 기반으로, agentic, multimodal, product-oriented AI systems를 실제 제품으로 연결하고 있는 연구 기반 빌더입니다.',
-            calloutTags: ['제품 지향', '연구 기반', '학습 지속', '빌더']
+              '게임 AI 프로덕션의 깊이와 박사과정 연구 근거를 결합해, 측정 가능하고 안전한 온프레미스·에이전틱 AI 제품을 끝까지 설계·출시하는 기술 리더.',
+            calloutTags: ['AI Systems Lead', 'On-Prem Agentic RAG', 'Rust · MCP', 'Eval-Driven']
+          },
+          footer: {
+            left: '정장영 (Jeong Jang-young) · Curiosity → Retrieve → Innovation',
+            rightLinks: [
+              { label: 'Portfolio', href: '../portfolio/?lang=ko', external: false },
+              { label: 'AI Tech Blog', href: 'https://akillness.github.io', external: true },
+              { label: 'MAIS Tech Blog', href: 'https://blog.mais-ai.com/', external: true }
+            ]
+          }
+        },
+        en: {
+          title: 'Jeong Jang-young | Head of AI Service Development & Agentic Architect',
+          description:
+            'Resume of Jeong Jang-young, Head of AI Service Development at MAIS (Megastudy Education subsidiary), architecting on-premises A100 Agentic RAG workspaces, 6-step trust pipelines, multimodal QA, and local-first 8-bot AI team / Rust-MCP agent harnesses (JeoBts, jeo-code, jeopi, jeo-skills).',
+          docLabel: 'Jeong Jang-young · CV',
+          docEdition: '2027.01 EDITION',
+          eyebrow: 'CURIOSITY → RETRIEVE → INNOVATION',
+          dossierTag: 'DOSSIER · AI SYSTEMS & AGENTIC ARCHITECT',
+          name: 'Jeong Jang-young',
+          nameSub: '정장영',
+          role: 'Head of AI Service Development | AI Systems & Agentic Architect',
+          summary:
+            'Head of AI Service Development at MAIS (Megastudy Education subsidiary), leading a 6-model single-A100 on-premises Agentic RAG workspace wrapped in a 6-step privacy and ACL trust pipeline. Since 2016 I have bridged production game AI, internal RAG SaaS, smart-home governance, and Ph.D. multimodal QA research—shipping verifiable, deterministic AI systems built for real operations.',
+          actionLabels: {
+            pdfKo: 'PDF (국문)',
+            pdfEn: 'PDF (EN)',
+            print: 'Print Sheet',
+            portfolio: 'Portfolio ↗'
+          },
+          printHref: '../resume_eng/resume_final.html',
+          portfolioHref: '../portfolio/',
+          contacts: [
+            { label: 'akillness38@gmail.com', href: 'mailto:akillness38@gmail.com', external: false },
+            { label: 'GitHub', href: 'https://github.com/akillness', external: true },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/in/akillness38/', external: true },
+            { label: 'AI Tech Blog', href: 'https://akillness.github.io', external: true },
+            { label: 'MAIS Tech Blog', href: 'https://blog.mais-ai.com/en/', external: true },
+            { label: 'Hwaseong, KR', href: null, external: false }
+          ],
+          chips: [
+            'Head of AI Service Dev · MAIS',
+            'On-Prem Agentic RAG & Trust Pipelines',
+            'Rust · MCP 8-Bot Team & Harnesses (JeoBts)',
+            'Multimodal QA · Ph.D. Candidate'
+          ],
+          projects: {
+            kicker: 'SIGNATURE SYSTEMS',
+            items: [
+              {
+                name: 'mai',
+                image: '../portfolio/assets/brand/mai-brand.png',
+                alt: 'Brand illustration for mai on-premises A100 Agentic RAG workspace',
+                tagline: 'On-Prem A100 Agentic RAG · 6 Models · 6-Step Trust',
+                href: '../portfolio/mais-agentic-workspace/',
+                external: false
+              },
+              {
+                name: 'JeoBts',
+                image: '../portfolio/assets/brand/jeobts-brand.png',
+                alt: 'Brand illustration for JeoBts local-first 8-bot AI team led by Jeo',
+                tagline: 'Local-First 8-Bot AI Team · Jeo + 7 Bots · 11 Crates',
+                href: 'https://github.com/akillness/jeo-bot',
+                external: true
+              },
+              {
+                name: 'jeo',
+                image: '../portfolio/assets/brand/jeo-brand.png',
+                alt: 'Brand illustration for jeo spec-first coding harness',
+                tagline: 'Spec-First Coding Harnesses · Anchored Edits · Critic Gates',
+                href: 'https://github.com/akillness/jeo-code',
+                external: true
+              },
+              {
+                name: 'jeo-skills',
+                image: '../portfolio/assets/brand/jeo-skills-brand.png',
+                alt: 'Brand illustration for jeo-skills cross-platform skill contracts',
+                tagline: 'Cross-Platform Skill Contracts · Selective Install',
+                href: 'https://github.com/akillness/jeo-skills',
+                external: true
+              }
+            ]
+          },
+          kpis: [
+            { value: '10yr', label: 'Production AI (since Oct 2016 · Game AI → RAG → On-Prem Agents)' },
+            { value: '58% / 83%', label: 'MAIS 74q RAG PoC Top-1 / Top-5' },
+            { value: '1.63% CER', label: 'Korean ASR (vs 2.86% Whisper turbo)' },
+            { value: '11 Crates', label: 'Zero-Unsafe Rust 8-Bot AI Team (JeoBts · v0.0.5)' }
+          ],
+          experience: {
+            index: '01',
+            kicker: 'EXPERIENCE',
+            title: 'Career Timeline',
+            description:
+              'Employer-focused track record spanning enterprise on-premises AI leadership, internal RAG SaaS, smart-home governance, and production game AI.',
+            currentBadge: 'CURRENT',
+            items: [
+              {
+                period: 'Dec 14, 2026 - Present',
+                company: 'MAIS Co., Ltd. (Megastudy Education subsidiary)',
+                role: 'R&D Office · Head of AI Service Development',
+                current: true,
+                summary:
+                  'Architected the internal Work Progress Dashboard and on-premises Agentic RAG workspace within the first two weeks, aggregating collaboration tools, work email, and GitHub signals with zero extra reporting overhead.',
+                bullets: [
+                  '<strong>Single A100 80GB 6-Model Stack (~50GB active / 60GB budget):</strong> Serving Qwen4-35B-A3B 4-bit (~34.8GB) & Cohere Transcribe 2 (~6.5GB) on vLLM, alongside Jev / H2O Lightning 4B (~4.3GB, ~0.1s classifier w/ bypass), EmbeddingGemma 2 image (~2.4GB) & text (~1.2GB), and bge-reranker-v2-m3 (~1.1GB) on llama.cpp.',
+                  '<strong>6-Step Security & Trust Pipeline:</strong> Network-isolated runtime with server proxy and unified API gateway (auth, quotas, queueing), pre-retrieval ACL, numeric-ID name pseudonymization, pgvector vectors-only storage w/ BM25 fallback (zero audio retention; 10-min image purge), post-gen code guard w/ clickable citations, and maiSiri HITL preview confirmation.',
+                  '<strong>Verified PoC Evals & Dropped Methods:</strong> Lifted 74-query internal PoC (Qwen4-generated) to <strong>58% Top-1 / 83% Top-5</strong> via line-level matching + bge-reranker-v2-m3 (vs bge-m3 54%/77%, initial switch 36%/65%); logged dropped methods (2:1 rank fusion 51→48/60, reranker swap within noise, 0.97 semantic collision), 26/26 holdout (hybrid 25/26), <strong>1.63% KO CER</strong> (vs 2.86% Whisper turbo), and image search <strong>9/11</strong> + 3-frame video.',
+                  '<strong>jeo 1.0.30 Bots, Standalone Packages & Tech Blog:</strong> Shipped maiSearch (code-verified PDF/Word/Excel/PPT/HWP), maiSiri (CRUD/drafts/30m TTL idempotent HITL; reminders stored only), and maiSource (cocoindex-code 5m incremental, per-repo ACL, MCP, <strong>21/24 = 87.5% Top-3</strong>, 44→120/120 exact-filename boost); CocoIndex 30s incremental runs solely for task dedup (134 items: 0.9→0.5s). Factored 3 standalone packages passing blind AI-agent install tests, launched bilingual MAIS Tech Blog (blog.mais-ai.com), and prepped K8s manifests (pre-deployment).'
+                ],
+                link: {
+                  label: 'Full Architecture & Eval Note ↗',
+                  href: '../portfolio/mais-agentic-workspace/',
+                  external: false
+                }
+              },
+              {
+                period: 'Dec 2025 - Sep 30, 2026',
+                company: 'Supercent Co., Ltd.',
+                role: 'AI Product Developer',
+                current: false,
+                summary:
+                  'Owned end-to-end delivery of internal AI SaaS platforms (SAGA, Millie) on Firebase/Genkit and Brain, a GCP VM multimodal Knowledge Ops RAG service.',
+                bullets: [
+                  '<strong>SAGA (3-week build, Feb 2026):</strong> Game-design RAG search engine on Firebase App Hosting + Genkit combining RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and Grounding-Guardian generation (<strong>594 docs / 1,563 vectors across 15 games</strong>).',
+                  '<strong>Millie (4-week build, late Mar 2026):</strong> Per-user RAG assistant plus Slack-bot local-LLM ClawTeam autonomous-agent control tower covering Notion/Drive/Calendar sources, credentials, agent assignment, and LLM call-quality monitoring.',
+                  '<strong>Brain (GCP VM):</strong> Multimodal Knowledge Ops RAG built on a CocoIndex incremental pipeline (Source → Refine → Load → Serve) and Gemini Embedding 02, syncing only human-approved delta changes back to Drive, Notion, and the team wiki.',
+                  '<strong>AI-Native Standards & On-Prem Ops:</strong> Maintained on-premises AI product stability, established team-level AI-native collaboration workflows, and built PyTorch (CV/RL) productivity tooling for game pipelines.'
+                ],
+                link: null
+              },
+              {
+                period: 'Jul 2025 - Dec 2025',
+                company: 'SK Intelix Co., Ltd.',
+                role: 'AI Manager, SmartHome Tech',
+                current: false,
+                summary: 'Aligned AI governance, cross-team technical strategy, and operational web tooling across smart-home initiatives.',
+                bullets: [
+                  'Established AI feature compliance standards and open-ecosystem technical adoption plans.',
+                  'Authored internal CV/LLM trend tech letters for NAMUHx Airsolution and coordinated TTS/STT module collaboration.',
+                  'Built real-time device-monitoring web frontend, PyTorch AI/ML/DL onboarding plans, and Git-based developer operations.'
+                ],
+                link: null
+              },
+              {
+                period: 'Mar 2018 - Jun 30, 2024',
+                company: 'NCSOFT',
+                role: 'AI Programmer · Technical Builder',
+                current: false,
+                summary: 'Delivered production game AI, procedural content generation, and digital-human automation pipelines addressing real studio cost bottlenecks.',
+                bullets: [
+                  '<strong>MCTS Difficulty Agents:</strong> Built MCTS-based simulation and automated difficulty evaluation agents for match-3 balancing.',
+                  '<strong>CA/GAN Procedural Generation & Test Tooling:</strong> Cut manual map production time to <strong>~1/4</strong> with cellular automata and GAN level generators paired with Flask web testing tools.',
+                  '<strong>4D Digital Human & Robotics Automation:</strong> Engineered 4D facial-scan low-poly/post-processing pipelines and robotics calibration automation.'
+                ],
+                link: null
+              },
+              {
+                period: 'Oct 2016 - Feb 2018',
+                company: 'COM2US',
+                role: 'Game / AI Programmer',
+                current: false,
+                summary: 'Started building directly at the seam between ML models, live game clients, and internal full-stack engineering tools.',
+                bullets: [
+                  'Built TensorFlow DQN reinforcement learning prototypes integrated with Unity via Python socket architectures.',
+                  'Developed full-stack internal issue-tracking and collaboration web tooling across frontend, backend, database, and maintenance.'
+                ],
+                link: null
+              }
+            ]
+          },
+          oss: {
+            index: '02',
+            kicker: 'OPEN SOURCE & HARNESSES',
+            title: 'Signature Open-Source & Product Ecosystem',
+            description:
+              'Public repositories exploring policy cores, persistent memory, edit integrity, and selective skill contracts across coding and chat agents.',
+            items: [
+              {
+                meta: 'RUST 2021 (1.87+) · PKG jeobts · CLI jbs/jb/jeobts',
+                title: 'JeoBts (jeo-bot) · v0.0.5',
+                copy: 'Local-first team of 8 AI bots running on your own computer (~/.jeo-bot). Host Jeo (small red crayfish with round glasses) splits and delegates requests across 7 specialists—Nubi (Research), Dalkak (Coding), Kkom (Review/QA), Tok (Messages), Jaekkak (Schedule), Memo (Notes), and Pixel (Design)—with a transparent trace. Surfaces include a one-screen browser UI (jbs ui), 1-click Tailscale QR phone connect (5-min one-time code / 30-day session), terminal (jbs), and Slack/Discord, using signed-in AI CLIs (claude/codex/agy), API keys, or local Ollama models with fallback. Read-only default + explicit file-change approval; strangers get no tools. 11-crate zero-unsafe Rust 2021 single binary with embedded zero-external-asset Web UI (jeo-bot-orch), dual local SQLite (state.db + kg.db), 6-crate Rattle policy mirror (static parity script-checked + Rust tests; Rattle compiler not executed), optional JEV helper, MCP tools, jbs serve proxy, and native installers (.pkg/.exe/.deb/.tar.gz).',
+                tags: ['Rust 1.87+', '8-Bot Team', 'Tailscale QR', 'SQLite', 'MCP'],
+                links: [
+                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-bot' },
+                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeo-bot/releases' }
+                ]
+              },
+              {
+                meta: 'BUN · RUST · SPEC-FIRST',
+                title: 'jeo-code · jeopi · oh-my-jeo',
+                copy: 'Bun coding-agent harness with multi-provider tool loop and anchored edits (jeo-code); spec-first oh-my-pi/pi-mono fork with critic-gated plan/execute/verify spine (jeopi); spec-first Hermes chat-agent workflow pack (oh-my-jeo).',
+                tags: ['Bun', 'Hashline', 'Critic Gate', 'MCP'],
+                links: [
+                  { label: 'jeo-code ↗', href: 'https://github.com/akillness/jeo-code' },
+                  { label: 'jeopi ↗', href: 'https://github.com/akillness/jeopi' },
+                  { label: 'oh-my-jeo ↗', href: 'https://github.com/akillness/oh-my-jeo' }
+                ]
+              },
+              {
+                meta: 'SKILL CONTRACTS',
+                title: 'jeo-skills',
+                copy: 'Cross-platform agent-skills catalog standardizing harness engineering specifications, contract boundaries, and selective runtime installation.',
+                tags: ['Agent Skills', 'Cross-Runtime', 'Selective Install'],
+                links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-skills' }]
+              },
+              {
+                meta: 'DUAL-RUNTIME AGENT',
+                title: 'jeo-claw',
+                copy: 'Discord-controlled, dual-runtime agentic repository-update agent enforcing explicit execution and approval boundaries.',
+                tags: ['Discord', 'Dual-Runtime', 'Repo Ops'],
+                links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-claw' }]
+              }
+            ]
+          },
+          stack: {
+            index: '03',
+            kicker: 'TECHNICAL STACK',
+            title: 'Technical Stack Matrix',
+            rows: [
+              {
+                category: 'Languages',
+                primary: 'Python · Rust · C/C++ · C# · Dart · JavaScript · SQL',
+                note: 'Model experimentation, zero-unsafe systems runtimes (Rust/Bun), service integration, and internal tooling'
+              },
+              {
+                category: 'AI / RAG & Serving',
+                primary:
+                  'vLLM · llama.cpp · PyTorch · Transformers · OpenCV · LangGraph · LlamaIndex · pgvector · BM25 · CocoIndex · cocoindex-code · Qdrant · ColBERT · MCP · ONNX · PEFT/LoRA',
+                note: 'Single-GPU multi-model serving, hybrid/incremental retrieval, multimodal embeddings, and Korean ASR'
+              },
+              {
+                category: 'Infra / Product',
+                primary:
+                  'Docker · Kubernetes · Linux · GCP · AWS · Firebase · Genkit · Next.js · SQLite WAL · WebSocket · Flask · PyQt · Flutter · Git',
+                note: 'Isolated on-premises deployments through cloud SaaS platforms and real-time operational UIs'
+              },
+              {
+                category: 'Domain Strengths',
+                primary:
+                  'On-Prem Agentic RAG · Trust & ACL Pipelines · Harness Engineering · Multimodal Game QA · Procedural Generation · Digital Human Pipelines',
+                note: 'Combining ACL boundaries, citations, evals, and HITL safeguards directly into product UX'
+              }
+            ]
+          },
+          credentials: {
+            index: '04',
+            kicker: 'EDUCATION & RESEARCH',
+            title: 'Education, Patents, Publications & Leadership',
+            educationHeading: 'Education & Doctoral Research',
+            education: [
+              {
+                degree: 'Ph.D. Candidate in Game Engineering, Hongik University',
+                period: 'Sep 2024 - Present',
+                detail:
+                  'Multimodal AutoQA and VLM bug reporting grounded in VideoGameQA Bench. Second author on 2025 CMC paper achieving statistically significant BERT-Score gain (p < 0.001) over a general baseline; IEEE RAAI 2024 poster presenter.'
+              },
+              {
+                degree: 'M.S. in Game Engineering, Hongik University',
+                period: 'Aug 2014 - Aug 2016',
+                detail: 'Published in PeerJ SCI-E (2015) and HCI Korea (2016).'
+              },
+              {
+                degree: 'B.S. in Game Engineering, Hongik University',
+                period: 'Mar 2007 - Feb 2014',
+                detail: 'Bachelor of Science in Game Engineering.'
+              }
+            ],
+            signalsHeading: 'Patents, Publications & Leadership',
+            signalGroups: [
+              {
+                label: 'Patents & Publications',
+                items: [
+                  '2 Patents — Game difficulty evaluation & affective computing (JTBC program technology transfer)',
+                  '2025 CMC Paper (Kim, Jeong, Kang & Seo, 2nd author) — Natural-language-caption game QA reporting (p < 0.001)',
+                  'IEEE RAAI 2024 Poster — Image-Based Game Quality Assurance Automation Process',
+                  'PeerJ SCI-E Journal (2015) · HCI Korea Paper (2016)'
+                ]
+              },
+              {
+                label: 'Leadership & Technical Writing',
+                items: [
+                  'NCFellowship program management & mentoring (2019 - 2022)',
+                  'NCDP2020 presentation — Match-3 difficulty generation',
+                  'NC Research AVATAR promotional feature participation',
+                  'Ongoing evidence-first technical writing at akillness.github.io & LinkedIn on MCP, agent workflows, and harness engineering'
+                ]
+              }
+            ]
+          },
+          closing: {
+            index: '05',
+            kicker: 'OPERATING PRINCIPLE',
+            title: 'Curiosity → Retrieve → Innovation',
+            principles: [
+              {
+                num: '01',
+                title: 'Curiosity',
+                copy: 'Start where real teams and users get blocked—not with a model feature checklist. Turn ambiguous technical opportunities into measurable product questions.'
+              },
+              {
+                num: '02',
+                title: 'Retrieve',
+                copy: 'Cross-check papers, benchmarks, runtime logs, ACL constraints, and tool contracts. Production agent systems win on context, evaluation, and deterministic guardrails.'
+              },
+              {
+                num: '03',
+                title: 'Innovation',
+                copy: 'Converge every idea into operable infrastructure: isolated deployment boundaries, verified numbers, and clean interfaces teams can run and refine.'
+              }
+            ],
+            quote:
+              'I operate past the prototype layer—leading and shipping end-to-end AI systems that unify on-premises serving, deterministic trust boundaries, reproducible evals, and production UX.',
+            note: 'Current leadership focus spans enterprise Agentic RAG, multimodal QA, eval-driven harness engineering, open-protocol (MCP) interoperability, and AI-native surfaces across wellness and robotics.',
+            calloutKicker: 'EXECUTIVE PROFILE',
+            calloutCopy:
+              'Senior AI builder pairing production game AI depth and doctoral research rigor to ship measurable, secure on-premises and agentic platforms.',
+            calloutTags: ['AI Systems Lead', 'On-Prem Agentic RAG', 'Rust · MCP', 'Eval-Driven']
+          },
+          footer: {
+            left: 'Jeong Jang-young (정장영) · Curiosity → Retrieve → Innovation',
+            rightLinks: [
+              { label: 'Portfolio', href: '../portfolio/', external: false },
+              { label: 'AI Tech Blog', href: 'https://akillness.github.io', external: true },
+              { label: 'MAIS Tech Blog', href: 'https://blog.mais-ai.com/en/', external: true }
+            ]
           }
         }
       };
 
-      const setHtml = (id, value) => {
-        document.getElementById(id).innerHTML = value;
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
       };
 
-      const setText = (id, value) => {
-        document.getElementById(id).textContent = value;
+      const setHtml = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = val;
       };
 
-      const renderTags = tags =>
-        tags
-          .map((tag, index) => `<span class="tag ${index === 0 ? 'highlight' : ''}">${tag}</span>`)
-          .join('');
+      const extAttrs = external => (external ? ' target="_blank" rel="noopener noreferrer"' : '');
 
-      const renderListItems = items => items.map(item => `<li>${item}</li>`).join('');
+      function applyLanguage(lang, updateUrl) {
+        const activeLang = lang === 'ko' ? 'ko' : 'en';
+        const d = content[activeLang];
 
-      const renderMetricCards = stats =>
-        stats
-          .map(
-            stat => `
-              <article class="stat-card">
-                <span class="stat-value">${stat.value}</span>
-                <div class="stat-label">${stat.label}</div>
-              </article>
-            `
-          )
-          .join('');
+        document.documentElement.lang = activeLang;
+        document.title = d.title;
+        document.querySelector('meta[name="description"]').setAttribute('content', d.description);
 
-      const renderStoryCards = cards =>
-        cards
-          .map(
-            card => `
-              <article class="story-card">
-                <h3>${card.title}</h3>
-                <p class="card-copy">${card.copy}</p>
-                <div class="tag-row">${renderTags(card.tags)}</div>
-              </article>
-            `
-          )
-          .join('');
+        setText('bar-label', d.docLabel);
+        setText('bar-edition', d.docEdition);
+        setText('btn-pdf-ko', d.actionLabels.pdfKo);
+        setText('btn-pdf-en', d.actionLabels.pdfEn);
+        document.getElementById('btn-pdf-ko').classList.toggle('bar-link--primary', activeLang === 'ko');
+        document.getElementById('btn-pdf-en').classList.toggle('bar-link--primary', activeLang === 'en');
+        const printBtn = document.getElementById('btn-print');
+        printBtn.textContent = d.actionLabels.print;
+        printBtn.setAttribute('href', d.printHref);
+        const portfolioBtn = document.getElementById('btn-portfolio');
+        portfolioBtn.textContent = d.actionLabels.portfolio;
+        portfolioBtn.setAttribute('href', d.portfolioHref);
 
-      const renderTimeline = items =>
-        items
-          .map(
-            item => `
-              <article class="timeline-item">
-                <div>
-                  <div class="timeline-period">${item.period}</div>
-                  <div class="timeline-company">${item.company}</div>
-                </div>
-                <div class="timeline-content">
-                  <h3>${item.title}</h3>
-                  <p class="timeline-copy">${item.copy}</p>
-                  <ul class="timeline-points">${renderListItems(item.bullets)}</ul>
-                  <div class="timeline-impact">${item.impact}</div>
-                </div>
-              </article>
-            `
-          )
-          .join('');
+        setText('eyebrow', d.eyebrow);
+        setText('dossier-tag', d.dossierTag);
+        setText('name', d.name);
+        setText('name-sub', d.nameSub);
+        setText('hero-role', d.role);
+        setText('hero-summary', d.summary);
 
-      const renderSignalCards = cards =>
-        cards
-          .map(
-            card => `
-              <article class="signal-card">
-                <h3>${card.title}</h3>
-                <ul class="signal-list">${renderListItems(card.items)}</ul>
-                <span class="signal-meta">${card.meta}</span>
-              </article>
-            `
-          )
-          .join('');
-
-      const renderToolCards = cards =>
-        cards
-          .map(
-            card => `
-              <article class="tool-card">
-                <h3>${card.title}</h3>
-                <ul class="tool-list">${renderListItems(card.items)}</ul>
-              </article>
-            `
-          )
-          .join('');
-
-      const renderPrinciples = (principles, educationTitle, education) => {
-        const principleCards = principles
-          .map(
-            (item, index) => `
-              <article class="principle-card">
-                <span class="principle-number">${index + 1}</span>
-                <h3>${item.title}</h3>
-                <p class="card-copy">${item.copy}</p>
-              </article>
-            `
-          )
-          .join('');
-
-        const educationCard = `
-          <article class="education-card">
-            <h3>${educationTitle}</h3>
-            ${education
-              .map(
-                item => `
-                  <div class="education-line">
-                    <strong>${item.title}</strong>
-                    <span>${item.date}</span>
-                  </div>
-                `
-              )
-              .join('')}
-          </article>
-        `;
-
-        return principleCards + educationCard;
-      };
-
-      const renderLinks = () =>
-        links.map(link => `<a class="link-pill" href="${link.href}">${link.label}</a>`).join('');
-
-      function applyLanguage(lang) {
-        const data = content[lang] || content.en;
-        document.documentElement.lang = lang;
-        document.title = data.title;
-        document.querySelector('meta[name="description"]').setAttribute('content', data.description);
-
-        setText('philosophy', data.philosophy);
-        setText('name', data.name);
-        setText('hero-role', data.role);
-        setText('hero-summary', data.summary);
-        setHtml('link-row', renderLinks());
-        setHtml('chip-row', data.chips.map(chip => `<span class="chip">${chip}</span>`).join(''));
-        setText('signals-label', data.signalsLabel);
-        setHtml('metric-grid', renderMetricCards(data.stats));
-        setText('focus-title', data.focusTitle);
-        setHtml('focus-list', renderListItems(data.focusList));
-
-        setText('capability-kicker', data.capability.kicker);
-        setText('capability-title', data.capability.title);
-        setText('capability-description', data.capability.description);
-        setHtml('capability-grid', renderStoryCards(data.capability.cards));
-
-        setText('career-kicker', data.career.kicker);
-        setText('career-title', data.career.title);
-        setText('career-description', data.career.description);
-        setHtml('career-timeline', renderTimeline(data.career.items));
-
-        setText('signals-kicker', data.signals.kicker);
-        setText('signals-title', data.signals.title);
-        setHtml('signals-grid', renderSignalCards(data.signals.cards));
-
-        setText('toolbox-kicker', data.toolbox.kicker);
-        setText('toolbox-title', data.toolbox.title);
-        setHtml('toolbox-grid', renderToolCards(data.toolbox.cards));
-
-        setText('working-kicker', data.working.kicker);
-        setText('working-title', data.working.title);
-        setText('working-description', data.working.description);
         setHtml(
-          'principle-grid',
-          renderPrinciples(data.working.principles, data.working.educationTitle, data.working.education)
+          'contact-row',
+          d.contacts
+            .map(item =>
+              item.href
+                ? `<a class="contact-item" href="${item.href}"${extAttrs(item.external)}>${item.label}</a>`
+                : `<span class="contact-item contact-item--plain">${item.label}</span>`
+            )
+            .join('')
         );
 
-        setText('next-kicker', data.next.kicker);
-        setText('next-title', data.next.title);
-        setText('next-quote', data.next.quote);
-        setText('next-note', data.next.note);
-        setText('callout-title', data.next.calloutTitle);
-        setText('callout-copy', data.next.calloutCopy);
-        setHtml('callout-tags', renderTags(data.next.calloutTags));
+        setHtml('chip-row', d.chips.map(chip => `<span class="chip">${chip}</span>`).join(''));
 
-        document.querySelectorAll('.lang-btn').forEach(button => {
-          const active = button.dataset.langTarget === lang;
-          button.classList.toggle('is-active', active);
-          button.setAttribute('aria-pressed', String(active));
+        setText('projects-kicker', d.projects.kicker);
+        setHtml(
+          'project-strip',
+          d.projects.items
+            .map(
+              item => `
+                <a class="project-card" href="${item.href}"${extAttrs(item.external)}>
+                  <div class="project-thumb-wrap">
+                    <img
+                      class="project-thumb"
+                      src="${item.image}"
+                      width="1280"
+                      height="720"
+                      alt="${item.alt}"
+                      decoding="async"
+                    >
+                  </div>
+                  <div class="project-info">
+                    <div class="project-title-row">
+                      <span class="project-name">${item.name}</span>
+                      <span class="project-arrow" aria-hidden="true">${item.external ? '↗' : '→'}</span>
+                    </div>
+                    <p class="project-tag">${item.tagline}</p>
+                  </div>
+                </a>
+              `
+            )
+            .join('')
+        );
+
+        setHtml(
+          'kpi-grid',
+          d.kpis
+            .map(
+              kpi => `
+                <div class="kpi-tile">
+                  <span class="kpi-value">${kpi.value}</span>
+                  <div class="kpi-label">${kpi.label}</div>
+                </div>
+              `
+            )
+            .join('')
+        );
+
+        setText('exp-index', d.experience.index);
+        setText('exp-kicker', d.experience.kicker);
+        setText('exp-title', d.experience.title);
+        setText('exp-desc', d.experience.description);
+        setHtml(
+          'exp-list',
+          d.experience.items
+            .map(
+              item => `
+                <article class="exp-item${item.current ? ' exp-item--current' : ''}">
+                  <div class="exp-meta">
+                    <span class="exp-period">${item.period}</span>
+                    <div class="exp-company">${item.company}</div>
+                    <div class="exp-role">${item.role}</div>
+                    ${item.current ? `<span class="current-badge">${d.experience.currentBadge}</span>` : ''}
+                  </div>
+                  <div>
+                    <p class="exp-summary">${item.summary}</p>
+                    <ul class="exp-bullets">${item.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+                    ${
+                      item.link
+                        ? `<a class="exp-link" href="${item.link.href}"${extAttrs(item.link.external)}>${item.link.label}</a>`
+                        : ''
+                    }
+                  </div>
+                </article>
+              `
+            )
+            .join('')
+        );
+
+        setText('oss-index', d.oss.index);
+        setText('oss-kicker', d.oss.kicker);
+        setText('oss-title', d.oss.title);
+        setText('oss-desc', d.oss.description);
+        setHtml(
+          'oss-grid',
+          d.oss.items
+            .map(
+              item => `
+                <article class="oss-card">
+                  <div class="oss-card-body">
+                    <span class="oss-meta">${item.meta}</span>
+                    <h3>${item.title}</h3>
+                    <p class="oss-copy">${item.copy}</p>
+                  </div>
+                  <div class="oss-footer">
+                    <div class="tag-row">${item.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+                    <div class="oss-links">
+                      ${item.links.map(l => `<a class="oss-link" href="${l.href}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}
+                    </div>
+                  </div>
+                </article>
+              `
+            )
+            .join('')
+        );
+
+        setText('stack-index', d.stack.index);
+        setText('stack-kicker', d.stack.kicker);
+        setText('stack-title', d.stack.title);
+        setHtml(
+          'stack-matrix',
+          d.stack.rows
+            .map(
+              row => `
+                <div class="stack-row">
+                  <div class="stack-cat">${row.category}</div>
+                  <div>
+                    <div class="stack-primary">${row.primary}</div>
+                    <div class="stack-note">${row.note}</div>
+                  </div>
+                </div>
+              `
+            )
+            .join('')
+        );
+
+        setText('cred-index', d.credentials.index);
+        setText('cred-kicker', d.credentials.kicker);
+        setText('cred-title', d.credentials.title);
+        setText('edu-heading', d.credentials.educationHeading);
+        setHtml(
+          'edu-list',
+          d.credentials.education
+            .map(
+              edu => `
+                <div class="edu-item">
+                  <div class="edu-top">
+                    <span class="edu-degree">${edu.degree}</span>
+                    <span class="edu-period">${edu.period}</span>
+                  </div>
+                  <p class="edu-detail">${edu.detail}</p>
+                </div>
+              `
+            )
+            .join('')
+        );
+
+        setText('signals-heading', d.credentials.signalsHeading);
+        setHtml(
+          'signals-list',
+          d.credentials.signalGroups
+            .map(
+              group => `
+                <div class="signal-group">
+                  <div class="signal-group-label">${group.label}</div>
+                  <ul class="signal-list">${group.items.map(i => `<li>${i}</li>`).join('')}</ul>
+                </div>
+              `
+            )
+            .join('')
+        );
+
+        setText('closing-index', d.closing.index);
+        setText('closing-kicker', d.closing.kicker);
+        setText('closing-title', d.closing.title);
+        setHtml(
+          'principle-strip',
+          d.closing.principles
+            .map(
+              p => `
+                <div class="principle-cell">
+                  <span class="principle-num">${p.num}</span>
+                  <div class="principle-title">${p.title}</div>
+                  <p class="principle-copy">${p.copy}</p>
+                </div>
+              `
+            )
+            .join('')
+        );
+        setText('closing-quote', d.closing.quote);
+        setText('closing-note', d.closing.note);
+        setText('callout-kicker', d.closing.calloutKicker);
+        setText('callout-copy', d.closing.calloutCopy);
+        setHtml('callout-tags', d.closing.calloutTags.map(t => `<span class="exec-tag">${t}</span>`).join(''));
+
+        setText('footer-left', d.footer.left);
+        setHtml(
+          'footer-links',
+          d.footer.rightLinks
+            .map(l => `<a href="${l.href}"${extAttrs(l.external)}>${l.label}</a>`)
+            .join('')
+        );
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+          const active = btn.dataset.langTarget === activeLang;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', String(active));
         });
 
-        localStorage.setItem('resume-lang', lang);
-        const url = new URL(window.location.href);
-        if (lang === 'en') {
-          url.searchParams.delete('lang');
-        } else {
-          url.searchParams.set('lang', lang);
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          if (activeLang === DEFAULT_LANG) {
+            url.searchParams.delete('lang');
+          } else {
+            url.searchParams.set('lang', activeLang);
+          }
+          history.replaceState({}, '', url);
         }
-        history.replaceState({}, '', url);
       }
 
-      const preferredLang =
-        new URLSearchParams(window.location.search).get('lang') ||
-        localStorage.getItem('resume-lang') ||
-        'en';
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const initialLang = urlLang === 'ko' || urlLang === 'en' ? urlLang : DEFAULT_LANG;
 
-      document.querySelectorAll('.lang-btn').forEach(button => {
-        button.addEventListener('click', () => applyLanguage(button.dataset.langTarget));
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.langTarget, true));
       });
 
-      applyLanguage(preferredLang === 'ko' ? 'ko' : 'en');
+      applyLanguage(initialLang, false);
 
+      const revealEls = Array.from(document.querySelectorAll('.reveal'));
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      } else {
+        document.documentElement.classList.add('js-reveal-ready');
+        const revealVisible = () => {
+          let pending = 0;
+          revealEls.forEach(el => {
+            if (el.classList.contains('is-visible')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top <= window.innerHeight + 120) {
+              el.classList.add('is-visible');
+            } else {
+              pending += 1;
+            }
+          });
+          if (pending === 0) {
+            window.removeEventListener('scroll', revealVisible);
+            window.removeEventListener('hashchange', revealVisible);
+          }
+        };
+
+        const observer = new IntersectionObserver(
+          entries => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.01, rootMargin: '140px 0px 140px 0px' }
+        );
+        revealEls.forEach(el => observer.observe(el));
+        revealVisible();
+        window.addEventListener('scroll', revealVisible, { passive: true });
+        window.addEventListener('hashchange', revealVisible, { passive: true });
+      }
     </script>
   </body>
 </html>

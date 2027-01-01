@@ -3,19 +3,29 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jangyoung Jeong | Resume</title>
+    <title>Jeong Jang-young | Resume</title>
     <meta name="robots" content="noindex, follow">
     <meta
       name="description"
-      content="One-page resume for Jangyoung Jeong, Head of AI Service Development at MAIS and AI Product Engineer."
+      content="One-page resume for Jeong Jang-young, Head of AI Service Development at MAIS and AI Systems &amp; Agentic Architect."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
+      rel="stylesheet"
     >
     <style>
       :root {
         --paper: #fffdf8;
         --ink: #1f2430;
-        --muted: #555b66;
+        --muted: #424854;
         --accent: #a6461e;
+        --teal: #1f7a72;
         --line: #ddd5c7;
+        --line-soft: #ece3d4;
+        --soft: #faf5eb;
+        --mat: #f8f2e7;
       }
 
       * {
@@ -24,154 +34,442 @@
 
       @page {
         size: A4;
-        margin: 8.5mm 9.5mm;
+        margin: 9mm 10mm;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       body {
-        margin: 0;
-        background: #efe7d9;
+        background: #ece5d8;
         color: var(--ink);
-        font-family: "Helvetica Neue", Arial, sans-serif;
-        line-height: 1.28;
+        font-family: "Manrope", "Helvetica Neue", Arial, sans-serif;
+        font-size: 9.1px;
+        line-height: 1.36;
+        font-feature-settings: "cv02", "cv03", "cv04", "cv11";
       }
 
       main {
         width: 210mm;
-        margin: 0 auto;
-        padding: 8.5mm 9.5mm;
+        min-height: 297mm;
+        margin: 10px auto;
+        padding: 9mm 10mm;
         background: var(--paper);
+        box-shadow: 0 10px 30px rgba(31, 36, 48, 0.1);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
       }
 
       h1, h2, h3, p, ul {
         margin: 0;
       }
 
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
       .header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding-bottom: 9px;
+        border-bottom: 2.2px solid var(--accent);
+      }
+
+      .medallion {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+        border-radius: 50%;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid var(--line);
+        background: var(--mat);
+      }
+
+      .header-body {
+        min-width: 0;
+        flex: 1;
         display: grid;
         gap: 2.5px;
-        padding-bottom: 6px;
-        border-bottom: 2px solid var(--accent);
+      }
+
+      .name-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 12px;
       }
 
       .name {
-        font-size: 23px;
-        font-weight: 800;
+        font-family: "Space Grotesk", "Manrope", "Helvetica Neue", Arial, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
         letter-spacing: -0.03em;
+        line-height: 1.08;
+        color: var(--ink);
+      }
+
+      .location {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.9px;
+        color: var(--muted);
+        white-space: nowrap;
       }
 
       .role {
-        font-size: 11px;
+        font-size: 9.7px;
         font-weight: 700;
-        color: var(--accent);
+        color: var(--teal);
+        letter-spacing: 0.04em;
         text-transform: uppercase;
-        letter-spacing: 0.07em;
       }
 
       .contact {
         display: flex;
         flex-wrap: wrap;
-        gap: 4px 10px;
-        font-size: 9.2px;
+        align-items: center;
+        gap: 2px 9px;
+        font-size: 8.1px;
+        font-weight: 500;
         color: var(--muted);
       }
 
       .contact a {
-        color: inherit;
-        text-decoration: none;
+        border-bottom: 1px solid transparent;
+      }
+
+      .contact a.highlight {
+        color: var(--accent);
+        font-weight: 700;
+      }
+
+      .contact .sep {
+        color: #c8beae;
+        user-select: none;
       }
 
       .grid {
         display: grid;
-        grid-template-columns: 1.68fr 0.92fr;
-        gap: 14px;
-        margin-top: 8px;
+        grid-template-columns: 1.65fr 0.95fr;
+        gap: 16px;
+        margin-top: 11px;
+        flex: 1;
+        align-content: start;
       }
 
       .column {
-        display: grid;
-        gap: 8px;
-        align-content: start;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
 
       section {
         display: grid;
-        gap: 4px;
+        gap: 5px;
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
       .section-title {
+        font-family: "Space Grotesk", "Manrope", "Helvetica Neue", Arial, sans-serif;
         font-size: 9.2px;
-        font-weight: 800;
+        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.11em;
+        letter-spacing: 0.1em;
         color: var(--accent);
-        border-bottom: 1px solid #ece3d4;
-        padding-bottom: 2px;
+        border-bottom: 1.2px solid var(--line-soft);
+        padding-bottom: 2.5px;
       }
 
       .summary {
-        font-size: 9.4px;
-        line-height: 1.32;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-left: 2.5px solid var(--teal);
+        border-radius: 5px;
+        padding: 8px 10px;
+        font-size: 9.15px;
+        line-height: 1.38;
+        color: var(--ink);
       }
 
-      .skills-list, .bullets {
-        padding-left: 13px;
-      }
-
-      .skills-list li, .bullets li {
-        margin: 1.6px 0;
-        font-size: 8.85px;
-        line-height: 1.28;
+      .experience-list {
+        display: grid;
+        gap: 0;
       }
 
       .job {
         display: grid;
-        gap: 2px;
-        padding-top: 5px;
-        border-top: 1px solid var(--line);
+        gap: 3px;
+        padding: 10px 0;
+        border-top: 1px solid var(--line-soft);
+        break-inside: avoid;
+        page-break-inside: avoid;
       }
 
-      .job:first-of-type {
+      .job:first-child {
         border-top: 0;
-        padding-top: 0;
+        padding-top: 2px;
+      }
+
+      .job:last-child {
+        padding-bottom: 0;
       }
 
       .job-head {
         display: flex;
         justify-content: space-between;
         gap: 8px;
-        align-items: baseline;
+        align-items: center;
+      }
+
+      .job-title-wrap {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .brand-icon-inline {
+        width: 20px;
+        height: 20px;
+        flex: 0 0 20px;
+        border-radius: 5px;
+        object-fit: cover;
+        object-position: center;
+        border: 1px solid var(--line);
+        background: var(--mat);
       }
 
       .job-title {
-        font-size: 9.8px;
-        font-weight: 800;
+        font-family: "Space Grotesk", "Manrope", "Helvetica Neue", Arial, sans-serif;
+        font-size: 10.2px;
+        font-weight: 700;
+        letter-spacing: -0.015em;
+        color: var(--ink);
       }
 
       .job-date {
-        font-size: 8.4px;
-        color: var(--muted);
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.95px;
+        font-weight: 500;
+        color: var(--accent);
         white-space: nowrap;
+        font-variant-numeric: tabular-nums;
       }
 
       .job-subtitle {
-        font-size: 8.9px;
+        font-size: 8.65px;
         font-weight: 700;
-        color: var(--muted);
+        color: var(--teal);
+        margin-top: -1px;
       }
 
-      .education-item, .signal-item {
+      .bullets {
+        padding-left: 13px;
+        display: grid;
+        gap: 3.5px;
+      }
+
+      .bullets li {
+        font-size: 9.05px;
+        line-height: 1.36;
+        color: var(--ink);
+      }
+
+      .bullets li::marker {
+        color: var(--accent);
+      }
+
+      .bullets strong {
+        font-weight: 700;
+        color: #161a23;
+      }
+
+      .side-list {
+        padding-left: 12px;
+        display: grid;
+        gap: 3.5px;
+      }
+
+      .side-list li {
+        font-size: 8.8px;
+        line-height: 1.36;
+        color: var(--ink);
+      }
+
+      .side-list li::marker {
+        color: var(--teal);
+      }
+
+      .tech-group {
+        display: grid;
+        gap: 4.5px;
+      }
+
+      .tech-item {
+        font-size: 8.7px;
+        line-height: 1.36;
+        color: var(--muted);
+        padding-bottom: 4px;
+        border-bottom: 1px dashed var(--line-soft);
+      }
+
+      .tech-item:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .tech-item strong {
+        display: block;
+        color: var(--ink);
+        font-size: 8.55px;
+        margin-bottom: 1px;
+      }
+
+      .oss-list {
+        display: grid;
+        gap: 6px;
+      }
+
+      .oss-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 7px;
+        padding: 6px 7px;
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+      }
+
+      .oss-icon {
+        width: 22px;
+        height: 22px;
+        flex: 0 0 22px;
+        border-radius: 5px;
+        object-fit: cover;
+        border: 1px solid var(--line);
+        background: var(--mat);
+        margin-top: 1px;
+      }
+
+      .oss-icon.pos-jeobts {
+        object-position: center;
+      }
+
+      .oss-icon.pos-jeo {
+        object-position: center;
+      }
+
+      .oss-icon.pos-skills {
+        object-position: center;
+      }
+
+      .oss-body {
+        min-width: 0;
         display: grid;
         gap: 1.5px;
       }
 
-      .education-item strong, .signal-item strong {
-        font-size: 8.9px;
+      .oss-body strong {
+        font-size: 8.75px;
+        font-weight: 700;
+        color: var(--ink);
+        line-height: 1.24;
       }
 
-      .education-item span, .signal-item span, .note {
-        font-size: 8.6px;
+      .oss-url {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.1px;
+        color: var(--teal);
+        line-height: 1.2;
+      }
+
+      .oss-body span.oss-desc {
+        font-size: 8.2px;
         color: var(--muted);
-        line-height: 1.28;
+        line-height: 1.32;
+      }
+
+      .edu-block,
+      .signal-item {
+        display: grid;
+        gap: 1.5px;
+      }
+
+      .edu-block {
+        padding-bottom: 4.5px;
+        border-bottom: 1px dashed var(--line-soft);
+      }
+
+      .edu-block:last-child {
+        padding-bottom: 0;
+        border-bottom: 0;
+      }
+
+      .edu-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        align-items: baseline;
+      }
+
+      .edu-block strong,
+      .signal-item strong {
+        font-size: 8.75px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .edu-date {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 7.35px;
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .edu-block span,
+      .signal-item span {
+        font-size: 8.35px;
+        color: var(--muted);
+        line-height: 1.34;
+      }
+
+      .profile-card {
+        background: var(--soft);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 7px 8.5px;
+        font-size: 8.45px;
+        line-height: 1.38;
+        color: var(--ink);
+      }
+
+      .profile-card strong {
+        color: var(--accent);
+      }
+
+      .sheet-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+        padding-top: 5px;
+        border-top: 1px solid var(--line);
+        font-size: 7.6px;
+        color: var(--muted);
+      }
+
+      .sheet-footer a {
+        color: var(--teal);
+        font-weight: 600;
       }
 
       @media print {
@@ -180,181 +478,253 @@
         }
 
         main {
-          margin: 0;
           width: auto;
+          min-height: 266mm;
+          margin: 0;
           padding: 0;
+          box-shadow: none;
         }
       }
     </style>
   </head>
   <body>
     <main>
-      <header class="header">
-        <h1 class="name">Jangyoung Jeong</h1>
-        <p class="role">Head of AI Service Development | AI Solutions Architect &amp; Product Engineer</p>
-        <div class="contact">
-          <span>Hwaseong, Gyeonggi-do, South Korea</span>
-          <a href="mailto:akillness38@gmail.com">akillness38@gmail.com</a>
-          <a href="https://akillness.github.io/portfolio/">akillness.github.io/portfolio/</a>
-          <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/">.../mais-agentic-workspace/</a>
-          <a href="https://blog.mais-ai.com/en/">blog.mais-ai.com</a>
-          <a href="https://github.com/akillness">github.com/akillness</a>
-          <a href="https://www.linkedin.com/in/akillness38/">linkedin.com/in/akillness38</a>
-        </div>
-      </header>
-
-      <div class="grid">
-        <div class="column">
-          <section>
-            <h2 class="section-title">Summary</h2>
-            <p class="summary">
-              AI leader and product builder with 8+ years shipping production AI systems across on-premises Agentic RAG platforms, internal SaaS, multimodal QA, and game AI. Currently Head of AI Service Development at MAIS (Megastudy Education subsidiary), architecting a 6-model single-A100 workspace with deterministic privacy and ACL boundaries, while pursuing a Ph.D. in Game Engineering at Hongik University.
-            </p>
-          </section>
-
-          <section>
-            <h2 class="section-title">Experience</h2>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">MAIS Co., Ltd. (Megastudy Education subsidiary)</p>
-                <p class="job-date">Dec 14, 2026 - Present</p>
-              </div>
-              <p class="job-subtitle">R&amp;D Office · Head of AI Service Development</p>
-              <ul class="bullets">
-                <li>Architected the internal <strong>Work Progress Dashboard &amp; Agentic Workspace</strong> on one on-prem <strong>A100 80GB</strong> GPU (6 models, ~50GB active / 60GB budget): <code>Qwen4-35B-A3B</code> 4-bit (~34.8GB) &amp; <code>Cohere Transcribe 2</code> (~6.5GB) via <strong>vLLM</strong>; <code>Jev (H2O Lightning 4B)</code> (~4.3GB, ~0.1s classifier with bypass), <code>EmbeddingGemma 2</code> image (~2.4GB) &amp; text (~1.2GB, top-24), and <code>bge-reranker-v2-m3</code> (~1.1GB) via <strong>llama.cpp</strong>.</li>
-                <li>Built a 6-step trust pipeline: network-isolated runtime + server proxy, unified API gateway (auth, quotas, queueing), pre-retrieval ACL, name pseudonymization to numeric IDs, <code>pgvector</code> vectors-only storage w/ BM25 fallback (zero audio retention; 10m image purge), post-gen code guard w/ citations, and <code>maiSiri</code> HITL preview confirmation.</li>
-                <li><strong>Internal PoC benchmarks &amp; evals:</strong> 74-query Agentic RAG (Qwen4-generated) reached <strong>58% Top-1 / 83% Top-5</strong> via line-level matching + reranker (vs 36%/65% initial switch; 54%/77% bge-m3); logged dropped methods (2:1 rank fusion 51→48/60, reranker swap noise, 0.97 semantic collision) and 26/26 holdout split (hybrid 25/26 vs keyword 20–21/26). <code>Cohere Transcribe 2</code> hit <strong>1.63% KO CER</strong> (vs 2.86% Whisper turbo); image search <strong>9/11</strong>.</li>
-                <li>Shipped <code>jeo 1.0.30</code> bots — <strong>maiSearch</strong> (4-step ACL-first search, code-verified PDF/Word/Excel/PPT/HWP), <strong>maiSiri</strong> (CRUD/drafts/30m TTL idempotent HITL; reminders stored only), <strong>maiSource</strong> (<code>cocoindex-code</code> 5m incremental, read-only per-repo ACL, <strong>MCP</strong>, <strong>21/24 = 87.5% Top-3</strong>, 44→120/120 exact-filename boost). Factored all 3 into standalone internal packages passing blind AI-agent install tests, launched bilingual MAIS Tech Blog (<code>blog.mais-ai.com</code>), and prepped K8s manifests. <code>CocoIndex</code> runs 30s incremental solely for task dedup (134 items: 0.9s → 0.5s).</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">Supercent Co., Ltd.</p>
-                <p class="job-date">Dec 2025 - Sep 30, 2026</p>
-              </div>
-              <p class="job-subtitle">AI Product Developer</p>
-              <ul class="bullets">
-                <li>Built <strong>SAGA</strong> (Firebase + Genkit): RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and Grounding-Guardian over 594 game-design docs / 1,563 vectors across 15 games (3-week build, Feb 2026).</li>
-                <li>Built <strong>Millie</strong> (Firebase): per-user RAG assistant + Slack-bot local-LLM ClawTeam autonomous-agent hub with source/credential/quality monitoring controls (4-week build, late Mar 2026).</li>
-                <li>Built <strong>Brain</strong> (GCP VM): multimodal Knowledge Ops RAG with <strong>CocoIndex</strong> incremental pipeline (Source → Refine → Load → Serve) &amp; Gemini Embedding, citation-first wiki, and human-approved delta sync.</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">SK Intelix Co., Ltd.</p>
-                <p class="job-date">Jul 2025 - Dec 2025</p>
-              </div>
-              <p class="job-subtitle">AI Manager, SmartHome Tech</p>
-              <ul class="bullets">
-                <li>Established AI compliance standards and open-ecosystem technical review plans; authored internal CV/LLM tech letters for NAMUHx Airsolution and coordinated TTS/STT module collaboration.</li>
-                <li>Built real-time device-monitoring web frontend and managed Git-based developer operations.</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">Hongik University</p>
-                <p class="job-date">Sep 2024 - Present</p>
-              </div>
-              <p class="job-subtitle">Ph.D. Candidate, Game Engineering</p>
-              <ul class="bullets">
-                <li>Researching VLM-based automated game QA reporting (VideoGameQA Bench, 2025 CMC paper p &lt; 0.001 BERT-Score gain), multi-agent workflows (LangGraph/MCP), and deployable evaluation-backed systems.</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">NCSOFT</p>
-                <p class="job-date">Mar 2018 - Jun 30, 2024</p>
-              </div>
-              <p class="job-subtitle">AI Programmer / Technical Builder</p>
-              <ul class="bullets">
-                <li>Built MCTS difficulty-evaluation agents, CA/GAN procedural level generation (~4× faster output vs manual), Flask test tooling, and 4D digital-human scan pipelines with robotics automation.</li>
-              </ul>
-            </article>
-
-            <article class="job">
-              <div class="job-head">
-                <p class="job-title">COM2US</p>
-                <p class="job-date">Oct 2016 - Feb 2018</p>
-              </div>
-              <p class="job-subtitle">Game / AI Programmer</p>
-              <ul class="bullets">
-                <li>Built TensorFlow DQN prototypes with Unity↔Python socket communication and full-stack internal issue-tracking/collaboration tooling.</li>
-              </ul>
-            </article>
-          </section>
-        </div>
-
-        <div class="column">
-          <section>
-            <h2 class="section-title">Core Strengths</h2>
-            <ul class="skills-list">
-              <li>On-premises multi-model serving &amp; trust-pipeline architecture</li>
-              <li>Agentic RAG, hybrid retrieval, reranking &amp; incremental indexing</li>
-              <li>Harness engineering, HITL safety &amp; eval-driven delivery</li>
-              <li>Multimodal QA, CV/ASR integration &amp; product UI execution</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="section-title">Technologies</h2>
-            <ul class="skills-list">
-              <li><strong>Languages:</strong> Python, Rust, C/C++, C#, Dart, JS, SQL</li>
-              <li><strong>AI / RAG:</strong> PyTorch, Transformers, vLLM, llama.cpp, LangGraph, LlamaIndex, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, MCP, ONNX, PEFT/LoRA, OpenCV</li>
-              <li><strong>Infra / App:</strong> Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, Next.js, SQLite WAL, Git, Flutter, WebSocket</li>
-            </ul>
-          </section>
-
-          <section>
-            <h2 class="section-title">Open-Source Projects</h2>
-            <div class="signal-item">
-              <strong>JeoBts (jeo-bot) · v0.5.0</strong>
-              <span>11-crate zero-unsafe Rust 2021 SuperAgent bot framework (Rattle policy core, state.db + kg.db ontology, Smart Router, Jev/RTK, Web UI &amp; TUI).</span>
+      <div>
+        <header class="header">
+          <img
+            class="medallion"
+            src="../portfolio/assets/brand/icons/signature.jpg"
+            alt="Jeong Jang-young signature medallion"
+          >
+          <div class="header-body">
+            <div class="name-row">
+              <h1 class="name">Jeong Jang-young</h1>
+              <span class="location">Hwaseong, Gyeonggi-do, South Korea</span>
             </div>
-            <div class="signal-item">
-              <strong>jeo-code &amp; jeopi</strong>
-              <span>Bun coding-agent harness with anchored edits &amp; verify loop; Rust-accelerated spec-first oh-my-pi fork with critic gates.</span>
+            <p class="role">Head of AI Service Development | AI Systems &amp; Agentic Architect</p>
+            <div class="contact">
+              <a href="mailto:akillness38@gmail.com">akillness38@gmail.com</a>
+              <span class="sep">·</span>
+              <a href="https://akillness.github.io/portfolio/">akillness.github.io/portfolio/</a>
+              <span class="sep">·</span>
+              <a class="highlight" href="https://akillness.github.io/portfolio/mais-agentic-workspace/">MAIS Case Study</a>
+              <span class="sep">·</span>
+              <a href="https://blog.mais-ai.com/en/">blog.mais-ai.com</a>
+              <span class="sep">·</span>
+              <a href="https://github.com/akillness">github.com/akillness</a>
+              <span class="sep">·</span>
+              <a href="https://www.linkedin.com/in/akillness38/">linkedin.com/in/akillness38</a>
             </div>
-            <div class="signal-item">
-              <strong>jeo-skills · oh-my-jeo · jeo-claw</strong>
-              <span>Cross-platform agent-skills catalog; spec-first Hermes wrapper pack; Discord-controlled dual-runtime repo agent.</span>
-            </div>
-          </section>
+          </div>
+        </header>
 
-          <section>
-            <h2 class="section-title">Education</h2>
-            <div class="education-item">
-              <strong>Hongik University · Game Engineering</strong>
-              <span>Ph.D. Candidate, Sep 2024 - Present</span>
-              <span>M.S., Aug 2014 - Aug 2016</span>
-              <span>B.S., Mar 2007 - Feb 2014</span>
-            </div>
-          </section>
+        <div class="grid">
+          <div class="column">
+            <section>
+              <h2 class="section-title">Summary</h2>
+              <p class="summary">
+                AI engineering leader with a <strong>10-year production span</strong> (2016–2027) across on-premises Agentic RAG, internal SaaS, multimodal QA, and game AI. Currently <strong>Head of AI Service Development at MAIS</strong> (Megastudy Education subsidiary), shipping a 6-model single-A100 workspace with deterministic privacy and ACL boundaries, while pursuing a Ph.D. in Game Engineering at Hongik University.
+              </p>
+            </section>
 
-          <section>
-            <h2 class="section-title">Research &amp; Signals</h2>
-            <div class="signal-item">
-              <strong>Patents &amp; Publications</strong>
-              <span>2 patents (difficulty eval &amp; affective computing, JTBC transfer), 2025 CMC paper (game QA reporting), IEEE RAAI 2024 poster, PeerJ SCI-E (2015), HCI Korea (2016).</span>
-            </div>
-            <div class="signal-item">
-              <strong>Leadership &amp; Writing</strong>
-              <span>NCFellowship ops (2019–2022), NCDP2020 speaker, ongoing evidence-first blog at akillness.github.io.</span>
-            </div>
-          </section>
+            <section>
+              <h2 class="section-title">Experience</h2>
+              <div class="experience-list">
+                <article class="job">
+                  <div class="job-head">
+                    <div class="job-title-wrap">
+                      <img
+                        class="brand-icon-inline"
+                        src="../portfolio/assets/brand/icons/mai.jpg"
+                        alt="MAIS brand icon"
+                      >
+                      <p class="job-title">MAIS Co., Ltd. (Megastudy Education subsidiary)</p>
+                    </div>
+                    <p class="job-date">Dec 14, 2026 - Present</p>
+                  </div>
+                  <p class="job-subtitle">R&amp;D Office · Head of AI Service Development</p>
+                  <ul class="bullets">
+                    <li><strong>Single on-prem A100 80GB 6-model stack</strong> (~50GB active / 60GB budget): <strong>vLLM</strong> (Qwen4-35B-A3B 4-bit ~34.8GB, Cohere Transcribe 2 ~6.5GB) and <strong>llama.cpp</strong> (Jev H2O Lightning 4B ~4.3GB ~0.1s classifier/bypass, EmbeddingGemma 2 image ~2.4GB &amp; text ~1.2GB top-24, bge-reranker-v2-m3 ~1.1GB).</li>
+                    <li><strong>6-step deterministic trust pipeline:</strong> network-isolated proxy, unified API gateway (auth, quotas, queueing), pre-retrieval ACL, numeric ID pseudonymization, pgvector vectors-only/BM25 fallback (zero audio; 10m image purge), code guard + citations, and HITL preview confirmation.</li>
+                    <li><strong>Verified PoC evals:</strong> 74-query Agentic RAG reached <strong>58% Top-1 / 83% Top-5</strong> (vs 36%/65% initial switch, 54%/77% bge-m3); logged dropped methods (2:1 rank fusion 51→48/60, reranker noise, 0.97 collision) &amp; 26/26 holdout (hybrid 25/26 vs keyword 20–21/26). Korean ASR hit <strong>1.63% CER</strong> (vs 2.86% Whisper turbo); image search <strong>9/11</strong>.</li>
+                    <li><strong>jeo 1.0.30 workspace &amp; packaging:</strong> built maiSearch (code-verified PDF/Office/HWP), maiSiri (30m TTL idempotent HITL; reminders stored only), and maiSource (cocoindex-code 5m ACL + MCP, <strong>21/24 = 87.5% Top-3</strong>, 44→120/120 filename boost; CocoIndex 30s task dedup 0.9s→0.5s). Split into 3 standalone packages passing <strong>blind AI-agent install QA</strong>; launched bilingual MAIS Tech Blog &amp; prepped K8s manifests.</li>
+                  </ul>
+                </article>
 
-          <section>
-            <h2 class="section-title">Profile</h2>
-            <p class="note">
-              Research-grounded AI builder pairing 8+ years of game AI production depth with on-premises Agentic RAG and deterministic trust engineering.
-            </p>
-          </section>
+                <article class="job">
+                  <div class="job-head">
+                    <p class="job-title">Supercent Co., Ltd.</p>
+                    <p class="job-date">Dec 2025 - Sep 30, 2026</p>
+                  </div>
+                  <p class="job-subtitle">AI Product Developer</p>
+                  <ul class="bullets">
+                    <li>Built <strong>SAGA</strong> (Firebase App Hosting, Genkit; 3-week build, Feb 2026): RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and Grounding Guardian over <strong>594 docs / 1,563 vectors / 15 games</strong>.</li>
+                    <li>Built <strong>Millie</strong> (Firebase; 4-week build, late Mar 2026): per-user RAG assistant and Slackbot <strong>ClawTeam</strong> local-LLM control tower governing sources (Notion/Drive/Calendar), permissions, and quality checks.</li>
+                    <li>Built <strong>Brain</strong> (GCP VM): multimodal Knowledge Ops RAG via <strong>CocoIndex</strong> incremental pipeline (Source → Refine → Load → Serve) &amp; Gemini Embedding, citation-first wiki, and human-approved delta sync.</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <div class="job-head">
+                    <p class="job-title">SK Intelix Co., Ltd.</p>
+                    <p class="job-date">Jul 2025 - Dec 2025</p>
+                  </div>
+                  <p class="job-subtitle">AI Manager, SmartHome Tech</p>
+                  <ul class="bullets">
+                    <li>Established smart-home AI compliance standards and open-ecosystem integration reviews; authored CV/LLM tech letters for <strong>NAMUHx Airsolution</strong> and coordinated TTS/STT module collaboration.</li>
+                    <li>Developed the real-time device-monitoring web frontend and managed Git-based developer operations.</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <div class="job-head">
+                    <p class="job-title">NCSOFT</p>
+                    <p class="job-date">Mar 2018 - Jun 30, 2024</p>
+                  </div>
+                  <p class="job-subtitle">AI Programmer · Technical Builder</p>
+                  <ul class="bullets">
+                    <li>Engineered <strong>MCTS difficulty-evaluation agents</strong> for Match-3 puzzles and <strong>CA/GAN procedural level generation</strong> cutting manual production time to <strong>~1/4</strong>, paired with Flask web tooling for designer validation.</li>
+                    <li>Built <strong>4D facial-scan digital-human pipelines</strong> (low-poly conversion &amp; post-processing) and automated robotics calibration workflows for production capture teams.</li>
+                  </ul>
+                </article>
+
+                <article class="job">
+                  <div class="job-head">
+                    <p class="job-title">COM2US</p>
+                    <p class="job-date">Oct 2016 - Feb 2018</p>
+                  </div>
+                  <p class="job-subtitle">Game / AI Programmer</p>
+                  <ul class="bullets">
+                    <li>Implemented a <strong>TensorFlow DQN</strong> reinforcement-learning prototype linked via real-time Unity↔Python sockets.</li>
+                    <li>Delivered full-stack internal issue-tracking and collaboration web tooling (frontend, backend, and database).</li>
+                  </ul>
+                </article>
+              </div>
+            </section>
+          </div>
+
+          <div class="column">
+            <section>
+              <h2 class="section-title">Core Strengths</h2>
+              <ul class="side-list">
+                <li>On-prem multi-model serving &amp; trust-pipeline architecture</li>
+                <li>Agentic RAG, hybrid retrieval, reranking &amp; incremental indexing</li>
+                <li>Harness engineering, HITL safety &amp; eval-driven delivery</li>
+                <li>Multimodal QA, CV/ASR integration &amp; product UI execution</li>
+              </ul>
+            </section>
+
+            <section>
+              <h2 class="section-title">Technologies</h2>
+              <div class="tech-group">
+                <div class="tech-item">
+                  <strong>Languages &amp; Runtimes</strong>
+                  Python, Rust, C/C++, C#, Dart, JavaScript, SQL, Bun
+                </div>
+                <div class="tech-item">
+                  <strong>AI / RAG &amp; Serving</strong>
+                  vLLM, llama.cpp, PyTorch, Transformers, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, LangGraph, LlamaIndex, MCP, ONNX, PEFT/LoRA, OpenCV
+                </div>
+                <div class="tech-item">
+                  <strong>Infra &amp; App</strong>
+                  Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, Next.js, SQLite WAL, Git, Flutter, WebSocket
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="section-title">Flagship Open-Source</h2>
+              <div class="oss-list">
+                <div class="oss-item">
+                  <img
+                    class="oss-icon pos-jeobts"
+                    src="../portfolio/assets/brand/icons/jeobts.jpg"
+                    alt="JeoBts mascot icon"
+                  >
+                  <div class="oss-body">
+                    <strong>JeoBts (jeo-bot) · v0.0.5</strong>
+                    <span class="oss-url">github.com/akillness/jeo-bot</span>
+                    <span class="oss-desc">Local 8-bot AI team (Jeo + 7 specialists) via browser UI, Tailscale QR phone, terminal &amp; Slack/Discord. Read-only default + approval gates; 11-crate zero-unsafe Rust, state.db + kg.db, 6-crate Rattle parity mirror, MCP &amp; optional JEV.</span>
+                  </div>
+                </div>
+                <div class="oss-item">
+                  <img
+                    class="oss-icon pos-jeo"
+                    src="../portfolio/assets/brand/icons/jeo.jpg"
+                    alt="jeo coding agent icon"
+                  >
+                  <div class="oss-body">
+                    <strong>jeo-code · jeopi · oh-my-jeo</strong>
+                    <span class="oss-url">github.com/akillness</span>
+                    <span class="oss-desc">Bun coding-agent harness (anchored edits, verify loop); Rust-accelerated spec-first fork with critic gates; Hermes workflow pack w/ CodeGraph.</span>
+                  </div>
+                </div>
+                <div class="oss-item">
+                  <img
+                    class="oss-icon pos-skills"
+                    src="../portfolio/assets/brand/icons/jeo-skills.jpg"
+                    alt="jeo-skills icon"
+                  >
+                  <div class="oss-body">
+                    <strong>jeo-skills · jeo-claw</strong>
+                    <span class="oss-url">github.com/akillness/jeo-skills</span>
+                    <span class="oss-desc">Cross-platform harness-engineering skill catalog and Discord-controlled dual-runtime repo automation agent.</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="section-title">Education &amp; Research</h2>
+              <div class="edu-block">
+                <div class="edu-head">
+                  <strong>Ph.D. Candidate, Game Eng.</strong>
+                  <span class="edu-date">2024.09 - Present</span>
+                </div>
+                <span>Hongik University · VideoGameQA Bench, VLM bug reporting (<strong>2025 CMC paper, p &lt; 0.001</strong> BERT-Score), <strong>IEEE RAAI 2024</strong> poster, multi-agent workflows.</span>
+              </div>
+              <div class="edu-block">
+                <div class="edu-head">
+                  <strong>M.S., Game Engineering</strong>
+                  <span class="edu-date">2014.08 - 2016.08</span>
+                </div>
+                <span>Hongik University</span>
+              </div>
+              <div class="edu-block">
+                <div class="edu-head">
+                  <strong>B.S., Game Engineering</strong>
+                  <span class="edu-date">2007.03 - 2014.02</span>
+                </div>
+                <span>Hongik University</span>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="section-title">Patents &amp; Leadership</h2>
+              <div class="signal-item">
+                <strong>Patents &amp; Early Research</strong>
+                <span>2 patents (difficulty evaluation &amp; affective computing, JTBC transfer); PeerJ SCI-E (2015); HCI Korea (2016).</span>
+              </div>
+              <div class="signal-item">
+                <strong>Community &amp; Writing</strong>
+                <span>NCFellowship ops (2019–2022), NCDP2020 speaker, evidence-first engineering blog at akillness.github.io.</span>
+              </div>
+            </section>
+
+            <section>
+              <h2 class="section-title">Profile</h2>
+              <p class="profile-card">
+                <strong>Curiosity → Retrieve → Innovation.</strong> Senior AI builder turning research rigor into governed, observable systems teams rely on daily — uniting game AI craft with on-prem Agentic RAG and deterministic trust engineering.
+              </p>
+            </section>
+          </div>
         </div>
       </div>
+
+      <footer class="sheet-footer">
+        <span>Jeong Jang-young · Updated Jan 2027</span>
+        <span>Visual portfolio &amp; system notes: <a href="https://akillness.github.io/portfolio/">akillness.github.io/portfolio/</a> · <a href="https://akillness.github.io/portfolio/mais-agentic-workspace/">MAIS Case Study</a></span>
+      </footer>
     </main>
   </body>
 </html>
