@@ -1,18 +1,18 @@
 ---
 title: "The jeo Ecosystem: State Over History — Five Repos That Build Agents Which Don't Forget What Matters"
-description: "oh-my-jeo, jeo-code, jeopi, jeo-claw, and jeo-skills form one spec-first harness. A deep dive into why agent performance comes from carrying forward failed-attempt state and evidence — not from stuffing in more history — with runnable examples from each repo."
+description: "oh-my-jeo, jeo-code, jeopi, JeoBts, and jeo-skills form one spec-first ecosystem. A deep dive into carrying forward failed-attempt state and evidence instead of bloated chat transcripts."
 
 categories: [AI, Agents]
-tags: [jeo-code, oh-my-jeo, jeopi, jeo-claw, jeo-skills, ContextEngineering, AgentMemory, HarnessEngineering, ReasoningData, VerifierDesign]
+tags: [jeo-code, oh-my-jeo, jeopi, jeobts, jeo-skills, ContextEngineering, AgentMemory, HarnessEngineering, ReasoningData, VerifierDesign]
 
 date: 2026-06-29 10:00:00 +0900
-correction_date: "2026-11-02"
-correction_note: "Updated the jeo-skills catalog snapshot and corrected jeo-code and jeopi gate limitations; other historical examples have not been fully re-audited."
+correction_date: "2027-01-02"
+correction_note: "Updated the five-repo ecosystem tour on 2027-01-02 to replace retired jeo-claw with JeoBts v0.0.7 (f24394e), refresh jeo-code to v1.0.30 (4b32c54), jeopi to v16.7.15 (40da1c6), jeo-skills to v2.1.0 (648 skills, 6b91164b), and oh-my-jeo to v1.3.1 (199a627), and align diagrams and artwork with the current repos."
 pin: true
 math: false
 image:
   path: /assets/img/2026-06-29-jeo-ecosystem-context-engineering/oh-my-jeo-ecosystem-hero.png
-  alt: "The jeo ecosystem — oh-my-jeo, jeo-code, jeopi, jeo-claw, and jeo-skills working as one spec-first harness"
+  alt: "The jeo ecosystem — oh-my-jeo v1.3.1, jeo-code v1.0.30, jeopi v16.7.15, JeoBts v0.0.7, and jeo-skills v2.1.0 (648 skills) arranged around State Over History"
 
 ---
 
@@ -25,14 +25,13 @@ It isn't. What actually predicts whether an agent finishes a task well is not *h
 > **Curiosity:** What if the actual unit of agent competence isn't "context window" or "model size," but a small, disciplined *state object* — search conditions, evidence kept, failed attempts, unconfirmed candidates — that survives across turns and tool calls?
 {: .prompt-tip }
 
-That question sent me back into five repositories I keep coming back to, all under one author, all solving a different slice of the same problem: **[oh-my-jeo](https://github.com/akillness/oh-my-jeo)**, **[jeo-code](https://github.com/akillness/jeo-code)**, **[jeopi](https://github.com/akillness/jeopi)**, **[jeo-claw](https://github.com/akillness/jeo-claw)**, and **[jeo-skills](https://github.com/akillness/jeo-skills)**. I fetched all five with `scrapling` (plain HTTP was enough — no JS rendering needed for GitHub's static README rendering path), pulled their diagrams down locally, and read every README end to end. What follows is what I found, mapped against the state-over-history thesis.
-
+That question anchors five active repositories under one author, each solving a different slice of the same problem (refreshed **2027-01-02**): **[oh-my-jeo](https://github.com/akillness/oh-my-jeo)** (`v1.3.1`), **[jeo-code](https://github.com/akillness/jeo-code)** (`v1.0.30`), **[jeopi](https://github.com/akillness/jeopi)** (`v16.7.15`), **[JeoBts](https://github.com/akillness/jeoBts)** (`v0.0.7` host + Flutter app `0.0.7+4`), and **[jeo-skills](https://github.com/akillness/jeo-skills)** (`v2.1.0`, 648 skills). The retired `jeo-claw` orchestrator was replaced here by **JeoBts**, which moves the local-first team, policy mirror, and durable state machine into a zero-`unsafe` Rust workspace.
 
 ---
 
 ## Technical Analysis: Five Repos, One Underlying Bet
 
-Before the tour, here's the bet these five projects share, stated as plainly as I can:
+Before the tour, here is the bet these five projects share, stated as plainly as I can:
 
 | Belief | What it rules out |
 |---|---|
@@ -44,256 +43,213 @@ Before the tour, here's the bet these five projects share, stated as plainly as 
 
 Each repo below picks up a different piece of this.
 
-### 1. oh-my-jeo — the harness you add *without* replacing your agent
+### 1. oh-my-jeo (`v1.3.1`) — the harness you add *without* replacing your agent
 
 <img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/oh-my-jeo-hero.png" alt="Hermes agent hero illustration from oh-my-jeo" style="display:block;width:100%;max-width:640px;height:auto;margin:1.25rem auto;border-radius:12px;" />
 
-**[oh-my-jeo](https://github.com/akillness/oh-my-jeo)** starts from an uncomfortable but realistic premise: most of the time you *cannot* swap out the underlying model. What you *can* change is the layer around it. oh-my-jeo wraps a [Hermes-style chat agent](https://github.com/nousresearch/hermes-agent) with a thin, deterministic contract layer:
-
-It serves as a **Hermes-native wrapper orchestration layer**, deliberately separating chat continuity and planning (owned by the wrapper) from handoff, dispatch, and execution (owned by the linked runtime). It provides first-class CodeGraph support for external navigation (`@colbymchenry/codegraph`).
+**[oh-my-jeo](https://github.com/akillness/oh-my-jeo/tree/199a6272b093a332800d3930aed9a6321b484fa2)** (`v1.3.1`, HEAD `199a627`) starts from a realistic premise: most of the time you *cannot* swap out the underlying model. What you *can* change is the layer around it. oh-my-jeo wraps a [Hermes-style chat agent](https://github.com/nousresearch/hermes-agent) with a thin, deterministic contract layer, separating chat continuity and planning from execution handoff (`Codex`, `Claude Code`, `Pi` adapters, or `Hermes`) and shipping `@colbymchenry/codegraph` support.
 
 ```text
-
 user says a plain request in chat
   -> oh-my-jeo routes it to the right skill / playbook / profile
   -> the agent explains the next action and the evidence boundary
-  -> coding is handed off to the selected runtime (Codex, Claude Code, or Hermes) only when accepted
+  -> coding is handed off to the selected runtime only when accepted
 ```
 
 <img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/oh-my-jeo-architecture.svg" alt="oh-my-jeo architecture and workflow map" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;" />
 
-
 <img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/omj-core-workflows.png" alt="OMJ Core Workflows — Plan and decide, Learn and gather, Create materials and visuals, Delegate coding and ship, Operate and observe" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;border-radius:8px;" />
 
-The `omj` command is not "more CLI surface" for its own sake — it's setup, repair, `doctor`, and a verifier that turns a plain chat message into a **reviewable contract** before any code changes happen. Workflows like `web-research`, `idea-to-deploy`, `ultragoal`, `loop`, and `ultraprocess` ship as ready-to-use playbooks, each declaring an explicit **evidence boundary**: what the agent is allowed to claim it verified, versus what it's only asserting.
+The `omj` CLI keeps setup, repair, `omj doctor`, `omj hud` liveness checks, and a bounded observation journal together so a plain chat message becomes a **reviewable contract** before code changes happen.
 
 <img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/oh-my-jeo-spec-pipeline.svg" alt="oh-my-jeo spec pipeline diagram" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;" />
 
-This is the direct answer to a common finding in harness research: making the *harness-authoring* model bigger barely moves the needle, but a task-solving agent that can't find the right skill, or can't hold onto an instruction across a long session, never converts good tooling into a good score. oh-my-jeo's bet is that the fix lives in the layer between the user and the model — not in the model.
-
 ```bash
-
-# Bootstrap Hermes + oh-my-jeo in one shot (plan-only by default)
+# Bootstrap Hermes + oh-my-jeo (plan-only by default)
 omj hermes install --apply
 omj doctor
 ```
 
-### 2. jeo-code — the harness engine that treats edits as evidence, not text
+### 2. jeo-code (`v1.0.30`) — the harness engine that treats edits as evidence, not text
 
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-code-hero.png" alt="jeo-code autonomous coding-agent hero illustration" style="display:block;width:100%;max-width:640px;height:auto;margin:1.25rem auto;border-radius:12px;" />
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-code-hero.png" alt="Warm cream jeo-code hero banner with Jeo the coral-red crayfish mascot and pastel helper bots" style="display:block;width:100%;max-width:680px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
-**[jeo-code](https://github.com/akillness/jeo-code)** (`jeo` on the CLI) uses content anchors such as `42ab|` for edits. Anchored edits can detect stale content and reject a change; they do not guarantee the semantic correctness of an accepted edit. See the [version-pinned README](https://github.com/akillness/jeo-code/blob/9f8d7b6dc00a9a5664229099a86326aad6d12f40/README.md) for the implementation's stated boundaries.
+**[jeo-code](https://github.com/akillness/jeo-code/tree/4b32c54248782326066a54519b893ba6340a8487)** (`jeo` on the CLI, `v1.0.30`) uses content anchors such as `42ab|` for edits. Anchored edits can detect stale content and reject a change; they do not guarantee semantic correctness. Through `v1.0.30` and commit `4b32c54`, it adds:
+
+- **Opt-in `/bots` multi-bot personas** (Orca-independent): isolated sessions, fenced `SOUL.md`/`MEMORY.md`, atomic local group rooms, per-bot MCP (`stdio` or `127.0.0.1` loopback), and a double-gated scheduler backed by persistent bots SQLite state.
+- **Default Orca-free `/orch`**: Discord-thread orchestration defaulting to `tmux` → `headless` (`orca` requires explicit opt-in).
+- **Turn-by-turn `/route` smart routing & failover** across Anthropic, OpenAI (+Codex), Gemini, Antigravity, Ollama, LM Studio, and custom `jeo provider add` endpoints.
+- **Fail-closed `/computer` desktop automation (`v1.0.29`)** with heartbeat supervision and HMAC audit redaction, plus Playwright headless `browser verify`.
+- **Compounding `.jeo/skills/<name>.md` lessons** written from stalled turns, plus Phase 1/2 prompt-caching and lazy-loading optimizations.
 
 | Principle | What it means | Why it matters for state-over-history |
 |:----------|:--------------|:---------------------------------------|
-| **Spec-First** | `deep-interview` Socratic gate before any code | Ambiguity gets resolved once, not re-litigated every turn |
-| **Reviewed Plans** | `ralplan` critic subagent's `[OKAY]` is persisted and *required* | The plan's reasoning survives as a durable artifact, not a chat message that scrolls away |
-| **Gated Execution** | `jeo approve` blocks until you explicitly confirm | Human judgment enters at the one point it changes the outcome |
+| **Spec-First** | `deep-interview` Socratic gate before code | Ambiguity gets resolved once, not re-litigated every turn |
+| **Reviewed Plans** | `ralplan` critic subagent's `[OKAY]` is persisted and *required* | The plan's reasoning survives as a durable artifact |
+| **Gated Execution** | `jeo approve` blocks until you confirm | Human judgment enters where it changes the outcome |
 | **Honest Verification** | Suite output provides a global signal | Individual requirements still need relevant evidence |
-| **Self-Correcting Loop** | Post-edit hooks (tsc/eslint/tests) feed diagnostics back to the agent | The lesson from a failed lint/test run becomes the very next action |
+| **Self-Correcting Loop** | Post-edit hooks (`tsc`/`eslint`/tests) feed diagnostics back in-loop | The lesson from a failed run becomes the very next action |
 
-It is built as a pure-TypeScript AI coding agent running on **Bun (≥ 1.3.14)** with zero native dependencies. It introduces a robust inline TUI rendered in the main terminal buffer, complete with full CJK width awareness, tmux integration, and seamless clipboard image paste (`Ctrl+V`) for true multimodal input.
+Built in pure TypeScript on **Bun (≥ 1.3.14)** with zero native dependencies, `jeo` keeps frozen specs, plans, approval gates, and hook diagnostics under `.jeo/` with atomic writes and cross-process run locks.
 
 ```bash
-
 jeo                                    # interactive agent in your repo
 jeo "refactor auth module + run tests" # one-shot
 jeo --tmux                             # isolated tmux session
 jeo doctor                             # check config + model connection
 ```
 
-All of this state — the frozen spec, the plan, the approval gate, the hook diagnostics — lives under `.jeo/` with atomic writes and crash-durable, cross-process run locks. If a task crashes mid-edit, the *next* session doesn't start from zero: it resumes from a failed-task marker with a partial-edit warning, which is exactly "carry the lesson from the failure into the next action" implemented as a file on disk instead of a slogan.
+### 3. jeopi (`v16.7.15`) — the same discipline, welded onto `oh-my-pi`
 
-### 3. jeopi — the same discipline, forked into a different engine
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeopi-hero.png" alt="Warm pastel jeopi hero banner with stitched hooded pi mascot holding a golden checkmark shield alongside Jeo the crayfish" style="display:block;width:100%;max-width:680px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/character.gif" alt="animated jeopi hooded doll mascot with split cyan and magenta pants, watched by a curious jeo-code crayfish" style="display:block;width:320px;max-width:100%;height:auto;margin:1.25rem auto;border-radius:16px;box-shadow:0 8px 32px rgba(0,0,0,0.5);" />
+**[jeopi](https://github.com/akillness/jeopi/tree/40da1c67063eb8783fee2de9c7e93064179dc45d)** (`v16.7.15`, `bun install -g jeopi-cli`) forks [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) (itself a fork of [badlogic/pi-mono](https://github.com/badlogic/pi-mono)) and welds the spec-first `/jeo` spine onto its engine: **40+** providers, **32-way parallel P2P IRC subagent mesh** (`task`, `irc`, `job`) with CoW `pi-iso` clones, outbound **Discord / Slack / Telegram messenger gateway** (no public IP or webhooks, with media delivery), and in-process **`jeopi-natives`** Rust N-API (`ripgrep`, `glob`, `brush`, `ast-grep`).
 
-**[jeopi](https://github.com/akillness/jeopi)** is proof the discipline isn't tied to one runtime — and it's a sharper proof than the repo it replaces here. It's a fork of [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) (itself a fork of [badlogic/pi-mono](https://github.com/badlogic/pi-mono) by Mario Zechner), so jeopi inherits the whole capable engine — **40+** providers, **32** built-in tools, **14** LSP ops, **28** DAP ops, **~55k** lines of Rust — and welds jeo-code's spec-first philosophy onto it rather than rewriting the engine from scratch. One command, `/jeo <what you want built>`, drives the whole spine:
-
-```
-interview        prompts for goal, constraints, out-of-scope and checkable criteria.
-    ▼
-frozen seed      local://jeo-seed.md records the intended scope for later steps.
-    │            The workflow directs the agent to reopen scope changes.
-    ▼
-plan             read-only `plan` agent; concrete files, sequencing,
-    │            per-criterion verification.
-    ▼
-critic gate      read-only `critic` agent; schema-enforced verdict
-    │            okay / iterate / reject. A non-okay verdict engages the session gate.
-    ▼
-execute          bounded `task` subagents; a failed task feeds the lesson
-    │            into the next attempt instead of retrying unchanged.
-    ▼
-verify           report command and observed result for each supported criterion;
-                 treat a suite as a global signal and name unresolved gaps.
-```
-
-Its multi-package architecture separates concerns neatly: `packages/coding-agent` for the CLI, `packages/ai` for multi-provider streaming, `packages/tui` for rendering, and `crates/pi-natives` for high-performance operations, fully embracing the **Bun ecosystem**.
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeopi-workflow.svg" alt="jeopi /jeo spec-first workflow architecture showing interview, frozen seed, read-only plan, critic gate with 3-strike circuit breaker, bounded execution, and verification" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;" />
 
 | Stage | Standing agent | Intended discipline |
 |---|---|---|
-| Plan → gate | `critic` | Soften a real, blocking gap into `iterate` just to avoid blocking — *"that softening is the signal the gap is real"* |
-| Review | `architect` | Return a verdict without the list of files it actually inspected — a clean verdict is not the absence of inspection |
-| Execute | `task` | Seek verification evidence and remove debug leftovers; runtime overrides remain possible |
+| Plan → gate | `critic` | Emits `okay` / `iterate` / `reject`; non-`okay` locks `write`/`edit`/`task` with a 3-strike circuit breaker |
+| Review | `architect` | Return a verdict with the list of files actually inspected |
+| Execute | `task` | Bounded parallel subagents using Hashline content-hash anchors; failed attempts feed lessons forward |
 
-Two mechanisms here map almost exactly onto themes this post already covers. First, `critic`'s refusal to soften a blocking gap into `iterate` is the same discipline as jeo-code's failed-task marker: a signal that something is wrong doesn't get smoothed over on the way to "done," it gets carried forward as state. Second, jeopi's **Hashline** edit format — the model points at content-hash anchors instead of retyping lines, and a stale anchor gets the patch rejected before it can corrupt the file — is the same content-anchor discipline jeo-code's own `read`/`edit` tools use, described above; Grok 4 Fast spends 61% fewer output tokens once the retry loop on bad diffs disappears. Two independent forks of two different agent engines converged on "verify the model's claimed state against the file's actual state before accepting an edit" — which is exactly the state-over-history thesis this whole post is built around.
+In goal mode, the [evidence tracker](https://github.com/akillness/jeopi/blob/5b7690dc1c10f67923cbb1eccb9be8b9b7cf43f8/packages/coding-agent/src/goals/evidence-gate.ts) orders recorded mutations and verification signals. Its first blocked completion can be followed by an unchanged retry that passes; the separate verifier is conditional and also has a bounce-once override. These are bounded guards, not unconditional proof of correctness, and a new user message can clear the session critic gate.
 
-In goal mode, the [evidence tracker](https://github.com/akillness/jeopi/blob/5b7690dc1c10f67923cbb1eccb9be8b9b7cf43f8/packages/coding-agent/src/goals/evidence-gate.ts) orders recorded mutations and verification signals. Its first blocked completion can be followed by an unchanged retry that passes; the separate verifier is conditional and also has a bounce-once override. These are bounded guards, not an unconditional proof of correctness. A new user message can clear the session critic gate.
+### 4. JeoBts (`v0.0.7` + Flutter App `0.0.7+4`) — local 8-bot orchestration with Rattle-mirrored rules
 
-### 4. jeo-claw — turning "learn from failure" into an actual state machine
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeobts-hero.webp" alt="JeoBts hero banner showing Jeo the small red crayfish and seven pastel bot companions in warm cream style" style="display:block;width:100%;max-width:720px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
+**[JeoBts](https://github.com/akillness/jeoBts/tree/f24394e86a70b06a5a7db2b95f19573e9c90c53c)** (package `jeobts`, CLI `jbs`/`jb`/`jeobts`, data stored locally under `~/.jeobts`, **[installer hub →](/jeobts/)**) replaces the retired `jeo-claw` concept with a **12-crate zero-`unsafe` Rust 2021** host workspace (including `jeo-bot-plugins`) and a **4-platform Flutter companion app** (`0.0.7+4` — Windows `.exe`, macOS `.dmg`, Android `.apk`/`.aab`, iOS TestFlight).
 
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-claw-og.png" alt="jeo-claw repository card" style="display:block;width:100%;max-width:480px;height:auto;margin:1.25rem auto;border-radius:8px;" />
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeobts-team.webp" alt="The eight JeoBts bots in a row: Pixel, Nubi, Dalkak, Tok, Jeo on a small podium, Kkom, Jaekkak, and Memo" style="display:block;width:100%;max-width:720px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
-**[jeo-claw](https://github.com/akillness/jeo-claw)** is where the "state over history" thesis gets load-bearing. It runs two agentic-PR runtimes side by side — **ZeroClaw** (`jeo-code`, for heavy refactors) and **NullClaw** (`gajae-code`, for lightweight strikes) — against the same LLM configuration, so every real task becomes a live **A/B comparison** rather than a single, unverifiable anecdote.
+Host **Jeo** routes multi-part requests across seven specialists — **Nubi** (Research), **Dalkak** (Code), **Kkom** (Review), **Tok** (Comms), **Jaekkak** (Schedule), **Memo** (Notes), and **Pixel** (Design) — with a transparent "How it was done" trace. Six interaction surfaces share one local store (`~/.jeobts/state.db` v18 + bitemporal ontology `kg.db` v2):
 
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-claw-architecture.svg" alt="jeo-claw dual-runtime hive orchestration — Discord interface, Sovereign Orchestrator, SQLite state DB, stage workers, ZeroClaw vs NullClaw A/B execution, and the target repository across an 18-step sequence" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;border-radius:12px;" />
+1. Browser Web UI (`jbs ui`) with read-only Orca parity **Workspace Inspector**
+2. 4-platform native **Flutter app** with offline Demo Mode and `#pair=` pairing
+3. **Tailscale QR** phone connect (5-min single-use code, 30-day session)
+4. Terminal CLI and **6-view TUI**
+5. **Slack & Discord** (polling + signed webhooks; strangers get no tools)
+6. OpenAI/Anthropic-compatible local API proxy (`jbs serve`)
 
-Notice where the human sits in that diagram: **PR creation and merge are action-scoped, single-use approvals**, enforced in the `glue` orchestrator, not merely "a Discord message someone read." That's judgment kept where it belongs — at the one irreversible step — instead of sprinkled everywhere or removed entirely.
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeobts-architecture.svg" alt="JeoBts architecture diagram showing six interaction surfaces, twelve zero-unsafe Rust crates, Rattle-mirrored policy rules, and dual SQLite storage" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;" />
 
-But the piece that most directly answers my opening question is the `ops/` **self-evolution doctrine**: every task is forced through one loop, *plan → verify → capture knowledge → evolve*, integrating six tools (`spec-kit`, `rtk`, `graphify`, `obsidian`, `llm-wiki`, `deepinit`) into a single state machine:
-
-0 INTAKE → 1 CONSTITUTION → 2 SPECIFY → 3 CLARIFY? → 4 PLAN → 5 TASKS
-        → 6 ANALYZE? → 7 IMPLEMENT (high-risk needs Discord approval) → 8 VERIFY (4 gates)
-        → 9 CAPTURE (knowledge) → 10 EVOLVE (feedback)
-
-Step 9, `CAPTURE`, is the literal implementation of "don't lose what a failure taught you":
+| Safety / Policy Layer | Mechanism in `v0.0.7` |
+|---|---|
+| **Rattle-mirrored policy core** | 13 Rattle specification crates mirror `jeo-bot-policy`: **336 constant checks**, **107 AnTT spec checks**, **25 body-parity checks**, and **36 task FSM transitions**. *Honest boundary:* static parity passes on macOS arm64 via `check-rattle-parity.mjs`; the upstream Rattle/AnTT compiler requires x86-64 Linux + Bazel (`rattleCompilerExecuted: false` on macOS arm64). |
+| **L0–L3 Trust Ladder & Undo** | New bots start read-only; file changes wait for explicit approval with delta cards and 1-click Undo receipts (`jbs trust undo --id <receipt_id>`). |
+| **Cross-OS Sandbox & CUA** | Sandbox modes (`Off` / `Observe` / `Enforce`) with egress limits; opt-in browser CDP CUA driver is off by default with SSRF filtering and prompt-injection screening. |
+| **Pull-only PC Companion Link** | Linked PCs pull work outbound only — no inbound listener opened on remote hosts. |
+| **Read-only Workspace Inspector** | Exposes workspace metadata, worktrees, files, diffs, PR, and Orca status while blocking `browser eval/exec/cookie`, `terminal send`, and `plugin test/check/install`. |
 
 ```bash
-
-bun run ops/scripts/capture-knowledge.ts \
-  --title "<task title>" \
-  --slug "<slug>" \
-  --summary "<what, why, result>" \
-  --tags "domain,security,glue" \
-  --runtime both \
-  --evidence "artifacts/verify-transcript.txt"
+jbs ui          # start local host server & open browser messenger
+jbs mobile      # generate 5-min Tailscale QR code for phone pairing
+jbs doctor      # inspect AI CLI / API / local model readiness
 ```
 
-The rule attached to this command is worth quoting directly because it's exactly the discipline I was gesturing at earlier: **`raw/` is immutable — it is never rewritten** (so evidence can't be quietly revised after the fact), **`wiki/` is LLM-owned** (so corrections happen in the summary layer, not by editing history), and every capture is write-if-absent, so re-running it never clobbers an existing asset. The very next task then reads `ops/vault/index.md` **before** doing anything else — literally "search the accumulated state before you re-derive it from scratch."
+### 5. jeo-skills (`v2.1.0`) — the shared vocabulary of "which tool, which condition"
 
-And verification is never theater. jeo-claw's own green bar is stated in numbers, not adjectives: `tsc` 0 errors · `bun test` pass/0 fail · `check:compose` 176/176 · `config/validate.ts` 24/24 · `smoke:glue` pass. The `smoke:glue` suite is especially telling — it boots the real orchestrator locally with injected fake secrets and GitHub calls and walks the **entire lifecycle**, including negative cases:
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-skills-hero.webp" alt="jeo-skills warm pastel hero banner with Jeo the crayfish and companion bots" style="display:block;width:100%;max-width:680px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
-| Check | Expected |
-|---|---|
-| `GET /health` | `200 {ok:true}` |
-| `POST /control-event` (missing/bad secret) | `401` |
-| `POST /webhook/github` (forged HMAC) | `401` |
-| `POST /webhook/github` (valid HMAC, no matching workflow) | `202` no-op |
-| `POST /dispatch` (missing secret, or forbidden `token` field) | `401` / `400` |
-| `approve <wf> pr.merge` before CI/review completes | merge is **not** called; stays `awaiting-approval` |
+**[jeo-skills](https://github.com/akillness/jeo-skills/tree/6b91164b9444560ff8107a2e85fe1298709853dc)** is a catalog of reusable `SKILL.md` instructions. Its [metadata at commit `6b91164b`](https://github.com/akillness/jeo-skills/blob/6b91164b9444560ff8107a2e85fe1298709853dc/.agent-skills/skills.json) (`v2.1.0`) lists **648 skills** across **10 categories**, **18 curated bundles**, and **15 supported runtimes** via a shared `hosts_registry` SSOT.
 
-That last row is a small but important detail: the verifier is deliberately tested against the case where a human tries to approve *too early*. A verifier that can't hold that line isn't verifying anything — it's rubber-stamping.
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-skills-categories.webp" alt="Ten pastel skill category tiles: Web, Infrastructure, Game, Creative Media, CLI Tools, AI and Agents, Engineering, Research, Business, and Utilities" style="display:block;width:100%;max-width:720px;height:auto;margin:1.25rem auto;border-radius:14px;" />
 
-### 5. jeo-skills — the shared vocabulary of "which tool, which condition"
-
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/jeo-skills-og.png" alt="jeo-skills repository card" style="display:block;width:100%;max-width:480px;height:auto;margin:1.25rem auto;border-radius:8px;" />
-
-**[jeo-skills](https://github.com/akillness/jeo-skills)** is a catalog of reusable `SKILL.md` instructions. Its [metadata at commit `f041a22`](https://github.com/akillness/jeo-skills/blob/f041a22a2486239b189a5425e6afc23b497a1914/.agent-skills/skills.json) lists 409 skills across ten categories. The `jeo-skill` router supports search, selection and installation; the host still controls loading and execution. The count is a dated snapshot, not a guarantee about later versions.
-
+| Category | Count |
+|---|---:|
+| `ai-agents` | 114 |
+| `web` | 98 |
+| `game` | 88 |
+| `creative-media` | 73 |
+| `business` | 73 |
+| `cli-tools` | 61 |
+| `infrastructure` | 39 |
+| `engineering` | 39 |
+| `utilities` | 34 |
+| `research` | 29 |
+| **Total (`v2.1.0`)** | **648** |
 
 ```bash
 jeo-skill search "react performance"
 jeo-skill install react-best-practices --global --dry-run
+jeo-skill usage scan
+jeo-skill prune-unused --global
 ```
 
-The [setup guide](https://github.com/akillness/jeo-skills/blob/f041a22a2486239b189a5425e6afc23b497a1914/README.md) distinguishes installing the router from installing the full catalog. A preview does not install a skill; installing a skill does not automatically install or run the external project it documents.
-
-The `ooo` (Ouroboros) entry crystallizes the whole ecosystem's philosophy in one line: *"Socratic interview → immutable seed/spec → execute against the contract → verify before done → keep looping until completion is actually verified."* Every one of the other four repos is a different runtime's implementation of that exact sentence.
+The [setup guide](https://github.com/akillness/jeo-skills/blob/6b91164b9444560ff8107a2e85fe1298709853dc/README.md) separates router installation from the full catalog and keeps `second-brain`, OpenSpace, Jev hot-index, and Jevgrep behind explicit opt-out and approval boundaries. Placement alone does not prove host loading or execution.
 
 ---
 
 ## Walking the Full Loop, End to End
 
-Put the five repos together and you get one coherent lifecycle, not five separate products:
+Put the five active repos together and you get one coherent lifecycle, not five unrelated tools:
 
-<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/innovation-lifecycle.svg" alt="The full loop across all five repos — Interview, Plan, Execute, Verify, Evolve — with a feedback arrow from Evolve back to Interview labeled new ambiguity" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;border-radius:12px;" />
-
-A worked example, using the actual commands each repo exposes:
+<img src="/assets/img/2026-06-29-jeo-ecosystem-context-engineering/innovation-lifecycle.svg" alt="The full loop across all five repos — Interview, Plan, Execute, Verify, Evolve — with feedback feeding new ambiguity back into Interview" style="display:block;width:100%;max-width:100%;height:auto;margin:1.25rem auto;border-radius:12px;" />
 
 ```bash
+# 1. Interview — freeze ambiguity before writing code
+jeo                         # or: jeopi + /jeo "add rate-limiting to the API"
 
-# 1. Interview — freeze the ambiguity before anything is written
-jeo   # inside your repo, or: pi + /clarify "add rate-limiting to the API"
+# 2. Plan — review with a critic before execution
+#    (jeo-code: ralplan · jeopi: plan + critic write-lock)
 
-# 2. Plan — review the plan with a critic before execution
-#    (jeo-code: ralplan · jeopi: plan + critic; session override noted above)
-
-#    contested calls (e.g. "token bucket vs. sliding window") are kept, not voted away
-
-# 3. Execute — bounded executor turns, or an A/B pair in jeo-claw
+# 3. Execute — bounded subagents, /bots personas, or JeoBts 8-bot team
 jeo "implement the rate limiter per the approved plan"
-#    jeo-claw: dispatches the same task to ZeroClaw AND NullClaw for comparison
+jbs team run "compare options, draft rollout plan, and prepare review notes"
 
-# 4. Verify — evidence-backed, not narrated
-#    jeo-code/jeopi: check actual test output against the acceptance criteria
+# 4. Verify — real output and explicit trust boundaries
+#    jeo-code/jeopi: test output vs acceptance criteria
+#    JeoBts: approval delta card + 1-click Undo receipt + static Rattle parity
 
-#    jeo-claw: bun test && bun run check:compose && bun run smoke:glue
-
-# 5. Evolve — the lesson survives the session
-bun run ops/scripts/capture-knowledge.ts \
-  --title "Rate limiter: token bucket chosen over sliding window" \
-  --slug "rate-limiter-token-bucket" \
-  --summary "Sliding window rejected: memory cost at our request volume. Evidence: bench-results.txt" \
-  --tags "api,performance" --runtime both \
-  --evidence "artifacts/bench-results.txt"
-# next session: search ops/vault/index.md BEFORE re-investigating the same tradeoff
+# 5. Evolve — carry verified state forward
+jeo skills eval <skill>     # review stale project-local lessons in .jeo/skills/
+jeo-skill usage scan        # inspect observed skill usage & quarantine unused
 ```
 
 ### Why this matters for reasoning data, not just agent ops
 
-The same discipline that makes an *agent* reliable is the discipline that makes **reasoning training data** trustworthy, and the parallel is worth spelling out because it's easy to miss:
+The same discipline that makes an *agent* reliable is the discipline that makes **reasoning training data** trustworthy:
 
-- A problem-answer pair with no record of *how* the answer was reached is exactly like a task marked "done" with no evidence attached — you can't tell whether the signal is real or fabricated after the fact.
-- Verification output is evidence, not a substitute for checking whether a test addresses each requirement. In jeopi goal mode, the bounce-once override described above also matters when interpreting completion.
-
-- jeopi's `critic` refusing to soften a real, blocking gap into `iterate` just to avoid blocking is the same principle as: a verifier that smooths over an inconvenient failure to keep a pipeline green stops being a verifier and starts being a rubber stamp.
-
-- jeo-claw's `raw/` (immutable) vs. `wiki/` (correctable) split is a data-provenance pattern: you always know which parts of your knowledge base are the untouched original signal and which are a later synthesis — the same separation good reasoning-trace datasets need between the teacher's raw trajectory and any downstream re-summarization.
-
-None of these five repos are training-data pipelines. But they were all built by someone solving the same underlying problem — *how do you keep a learning process honest when it's tempting to shortcut the evidence* — from the harness-engineering side. That's a stronger validation of the idea than a paper alone would be, because it shows the same principle surviving contact with five different, unrelated codebases.
+- A problem-answer pair with no record of *how* the answer was reached is like a task marked "done" with no evidence attached.
+- Verification output is evidence, not a substitute for checking whether a test addresses each requirement — including accounting for `jeopi`'s bounce-once override and `JeoBts`'s unexecuted Rattle compiler caveat on macOS arm64.
+- `jeopi`'s `critic` refusing to soften a blocking gap into `iterate` matches the data-quality principle that a verifier smoothing over failures stops being a verifier.
+- `JeoBts`'s bitemporal ontology (`kg.db` v2) and `jeo-code`'s project-local failure lessons separate *observed execution state* from later synthesis so mistakes never vanish silently between sessions.
 
 ### Key Takeaways
 
 | Insight | Where it lives | Concrete mechanism |
 |---|---|---|
-| State beats history | jeo-code | Content-anchored reads/edits; `.jeo/` atomic state; resume from failed-task markers |
-| Failures must change the next action | jeo-claw `ops/` | `CAPTURE` step writes evidence + summary; next task reads `index.md` first |
-| Tool-call count ≠ success; correction quality does | jeo-code hooks | Post-edit tsc/eslint/test diagnostics fed back in-loop, blocking `done` until green |
-| Harness quality matters more than model size alone | oh-my-jeo | Deterministic contract layer wrapped around an unmodified chat agent |
-| Skill discoverability + held constraints matter | jeo-skills | A catalog of `SKILL.md` instructions; installation and actual host execution are separate |
-| A softened verdict is a signal, not a courtesy | jeopi `critic` gate | Schema-enforced `okay`/`iterate`/`reject`; softening a real gap into `iterate` is itself evidence the gap is real |
-
-| Verifiers must resist premature or fabricated "pass" | jeo-claw `smoke:glue` | Explicit test case: approving a merge before CI/review completes must be a no-op |
-| Evidence provenance must be separable from synthesis | jeo-claw `ops/vault` | `raw/` immutable, `wiki/` LLM-owned and correctable |
+| State beats history | `jeo-code` (`v1.0.30`) | Content-anchored edits (`42ab|`), `.jeo/` atomic state, `/bots` SQLite, compounding `.jeo/skills/` lessons |
+| Harness quality matters more than model size alone | `oh-my-jeo` (`v1.3.1`) | Hermes-default wrapper contract layer, `omj hud`, bounded observation journal |
+| A softened verdict is a signal, not a courtesy | `jeopi` (`v16.7.15`) | Schema-enforced `okay`/`iterate`/`reject`, write-lock, 3-strike circuit breaker |
+| Trust should be progressive and reversible | `JeoBts` (`v0.0.7`) | 12-crate zero-`unsafe` Rust, L0–L3 trust ladder, 1-click Undo, 13-crate Rattle static parity |
+| Skill reuse needs lifecycle hygiene | `jeo-skills` (`v2.1.0`) | 648 `SKILL.md` entries, 15-runtime `hosts_registry`, `usage scan` and reversible quarantine |
 
 ### New Questions This Raises
 
-- If `raw/` vs `wiki/` separation is the right pattern for an agent's own operational memory, should reasoning-training corpora adopt the same split by default — raw teacher trajectory vs. corrected summary — rather than shipping only the final answer?
-- jeopi's `architect` verdict is invalid without the list of files it actually inspected; could a similar "show your inspected[] evidence" requirement discipline reward models that hand out a confident PASS/FAIL without citing what they checked?
-
-- jeo-claw runs two runtimes in permanent A/B. What would it take to extend that same live-comparison discipline to reasoning-data generation itself — treating "which teacher model produced this trace" as a first-class, always-on comparison instead of a one-time choice?
+- How should cross-runtime telemetry compare `jeo-code` `/bots` personas against `JeoBts` 8-bot delegations on the same acceptance criteria?
+- `jeopi`'s `architect` verdict requires listing files inspected; could a similar "show your inspected evidence" check become a standard across MCP tool gateways?
+- When a `JeoBts` skill is distilled into `kg.db` v2, what evaluation harness catches stale guidance before it propagates to another bot?
 
 ---
 
 ## References
 
-**Repositories covered:**
-- [akillness/oh-my-jeo](https://github.com/akillness/oh-my-jeo) — spec-first workflow pack for chat agents (Hermes runtime)
-- [akillness/jeo-code](https://github.com/akillness/jeo-code) — Bun-based AI coding-agent CLI, the harness engine
-- [akillness/jeopi](https://github.com/akillness/jeopi) — spec-first fork of oh-my-pi with a critic-gated plan/execute/verify spine
-
-- [akillness/jeo-claw](https://github.com/akillness/jeo-claw) — dual-runtime agentic PR orchestration with a self-evolving `ops/` doctrine
-- [akillness/jeo-skills](https://github.com/akillness/jeo-skills) — categorized skill catalog and selection router
+**Repositories covered (verified 2027-01-02):**
+- [akillness/oh-my-jeo `v1.3.1` (`199a627`)](https://github.com/akillness/oh-my-jeo/tree/199a6272b093a332800d3930aed9a6321b484fa2) — Hermes-default spec-first wrapper orchestration layer
+- [akillness/jeo-code `v1.0.30` (`4b32c54`)](https://github.com/akillness/jeo-code/tree/4b32c54248782326066a54519b893ba6340a8487) — Bun CLI coding-agent harness with `/bots`, `/orch`, `/route`, and `/computer`
+- [akillness/jeopi `v16.7.15` (`40da1c6`)](https://github.com/akillness/jeopi/tree/40da1c67063eb8783fee2de9c7e93064179dc45d) — `oh-my-pi` fork with critic-gated `/jeo` spine, 32× IRC mesh, and Rust N-API
+- [akillness/jeoBts `v0.0.7` (`f24394e`)](https://github.com/akillness/jeoBts/tree/f24394e86a70b06a5a7db2b95f19573e9c90c53c) — 12-crate zero-`unsafe` Rust 8-bot team + 4-platform Flutter app (`0.0.7+4`) · [Installer Hub](/jeobts/)
+- [akillness/jeo-skills `v2.1.0` (`6b91164b`)](https://github.com/akillness/jeo-skills/tree/6b91164b9444560ff8107a2e85fe1298709853dc) — 648-skill catalog, router CLI, and usage lifecycle
 
 **Related reading on this blog:**
 - [jeo-code Puts Skills and Approval Gates Around Coding Agents](/posts/jeo-code-ai-builder-harness/)
+- [JeoBts Product & One-Click Installers](/jeobts/)
 
 **Upstream projects referenced by the ecosystem:**
 - [Hermes Agent](https://github.com/nousresearch/hermes-agent) (Nous Research)
 - [Pi](https://github.com/badlogic/pi-mono) (Mario Zechner)
-- [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — jeopi's direct upstream fork base
-
+- [can1357/oh-my-pi](https://github.com/can1357/oh-my-pi) — `jeopi`'s upstream fork base
 - [Ouroboros](https://github.com/Q00/ouroboros) — spec-first control loop (`ooo`)
 - [semble](https://github.com/MinishLab/semble) — token-efficient code search

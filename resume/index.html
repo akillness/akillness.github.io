@@ -1550,15 +1550,15 @@
                 name: 'JeoBts',
                 image: '../portfolio/assets/brand/jeobts-brand.png',
                 alt: '로컬 우선 8봇 AI 팀 JeoBts (제오와 7 전문 봇) 브랜드 일러스트',
-                tagline: '로컬 8봇 AI 팀 · 제오(Jeo) 위임 · Rust 11-Crate',
-                href: 'https://github.com/akillness/jeo-bot',
+                tagline: '로컬 8봇 AI 팀 · v0.0.7 + 앱 0.0.7+4 · Rust 12-Crate',
+                href: 'https://github.com/akillness/jeoBts',
                 external: true
               },
               {
                 name: 'jeo',
                 image: '../portfolio/assets/brand/jeo-brand.png',
                 alt: '스펙 우선 코딩 하네스 jeo 브랜드 일러스트',
-                tagline: 'Spec-First 하네스 · 앵커 편집 · 비평 게이트',
+                tagline: 'Spec-First 하네스 · v1.0.30 · /bots · /route',
                 href: 'https://github.com/akillness/jeo-code',
                 external: true
               },
@@ -1566,7 +1566,7 @@
                 name: 'jeo-skills',
                 image: '../portfolio/assets/brand/jeo-skills-brand.png',
                 alt: '크로스플랫폼 스킬 계약 카탈로그 jeo-skills 브랜드 일러스트',
-                tagline: '크로스플랫폼 스킬 계약 · 선택적 설치 패키징',
+                tagline: '648 스킬 카탈로그 (v2.1.0) · 15 런타임 · 선택적 설치',
                 href: 'https://github.com/akillness/jeo-skills',
                 external: true
               }
@@ -1576,7 +1576,7 @@
             { value: '10년', label: 'Production AI (2016.10~ · 게임 AI → RAG → 온프레미스 에이전트)' },
             { value: '58% / 83%', label: 'MAIS 74문항 내부 PoC 검색 Top-1 / Top-5' },
             { value: '1.63% CER', label: '한국어 ASR (Whisper turbo 2.86% 대비 개선)' },
-            { value: '11 Crates', label: 'Zero-Unsafe Rust 로컬 8봇 AI 팀 (JeoBts · v0.0.5)' }
+            { value: '12 Crates', label: 'Zero-Unsafe Rust 로컬 8봇 AI 팀 (JeoBts · v0.0.7)' }
           ],
           experience: {
             index: '01',
@@ -1668,36 +1668,37 @@
             items: [
               {
                 meta: 'RUST 2021 (1.87+) · PKG jeobts · CLI jbs/jb/jeobts',
-                title: 'JeoBts (jeo-bot) · v0.0.5',
-                copy: '내 컴퓨터(~/.jeo-bot)에서 도는 로컬 우선 8봇 AI 팀. 둥근 안경의 작은 빨간 가재 호스트 제오(Jeo)가 투명한 추적 로그와 함께 7 전문 봇(누비/Nubi 리서치, 달칵/Dalkak 코딩, 꼼/Kkom 리뷰·QA, 톡/Tok 메시지, 재깍/Jaekkak 일정, 메모/Memo 노트, 픽셀/Pixel 디자인)으로 요청을 분배합니다. 단일 화면 브라우저 UI(jbs ui), 원클릭 Tailscale QR 모바일 연결(5분 일회용 코드/30일 세션), 터미널(jbs), Slack·Discord를 지원하며 로그인된 AI CLI(claude/codex/agy)·API 키·Ollama 로컬 모델 폴백으로 동작합니다. 읽기 전용 기본·파일 변경 명시 승인·외부인 도구 차단. 11-crate zero-unsafe Rust 2021 단일 바이너리(외부 에셋 0개 내장 Web UI jeo-bot-orch), 이중 로컬 SQLite(state.db + kg.db), 6-crate Rattle 정책 미러(정적 패리티 스크립트·Rust 테스트 검증, Rattle 컴파일러 미실행), 선택형 JEV 헬퍼, MCP 도구, jbs serve 프록시, 네이티브 설치본(.pkg/.exe/.deb/.tar.gz).',
-                tags: ['Rust 1.87+', '8-Bot Team', 'Tailscale QR', 'SQLite', 'MCP'],
+                title: 'JeoBts · v0.0.7 + Flutter App 0.0.7+4',
+                copy: '내 컴퓨터(~/.jeobts)에서 도는 로컬 우선 8봇 AI 팀. 둥근 안경의 작은 빨간 가재 호스트 제오(Jeo)가 투명한 추적 로그와 함께 7 전문 봇(누비/Nubi 리서치, 달칵/Dalkak 코딩, 꼼/Kkom 리뷰·QA, 톡/Tok 메시지, 재깍/Jaekkak 일정, 메모/Memo 노트, 픽셀/Pixel 디자인)으로 요청을 분배합니다. 단일 화면 브라우저 UI(jbs ui, 읽기 전용 Workspace Inspector), 4플랫폼 Flutter 앱(.exe/.dmg/.apk/TestFlight), 원클릭 Tailscale QR 모바일(5분 일회용 코드/30일 세션), 6뷰 TUI, Slack·Discord(외부인 도구 차단)를 지원합니다. 12-crate zero-unsafe Rust 2021 단일 바이너리(jeo-bot-plugins 포함), 이중 로컬 SQLite WAL(state.db v18 + kg.db v2 bitemporal ontology), 13-crate Rattle 정책 미러(336 상수·107 AnTT·25 본문 패리티 정적 검사, macOS arm64에서 컴파일러 미실행), L0–L3 신뢰 사다리·1-click Undo, 크로스 OS 샌드박스, 옵트인 CDP CUA.',
+                tags: ['Rust 1.87+', '12 Crates', 'Flutter 0.0.7+4', 'Rattle 13-Crate', 'MCP'],
                 links: [
-                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-bot' },
-                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeo-bot/releases' }
+                  { label: 'Installers ↗', href: 'https://akillness.github.io/jeobts/' },
+                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeoBts' },
+                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeoBts/releases' }
                 ]
               },
               {
-                meta: 'BUN · CODING HARNESS',
-                title: 'jeo-code',
-                copy: '멀티 프로바이더 통합 툴 루프, 앵커 기반 편집 무결성, verify-before-done 검증 계약을 갖춘 Bun 코딩 에이전트 하네스·CLI 프레임워크.',
-                tags: ['Bun', 'Multi-Provider', 'Anchored Edit', 'CLI'],
+                meta: 'BUN v1.0.30 · CODING HARNESS',
+                title: 'jeo-code · v1.0.30',
+                copy: '멀티 프로바이더 /route 페일오버, 독립형 /bots 페르소나, Orca-free /orch(tmux→headless), fail-closed /computer(v1.0.29), Playwright browser verify, 앵커 편집 무결성을 갖춘 zero-native-dep Bun 코딩 에이전트 CLI.',
+                tags: ['Bun v1.0.30', '/bots', '/route', 'Anchored Edit'],
                 links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-code' }]
               },
               {
                 meta: 'RUST · HERMES · SPEC-FIRST',
-                title: 'jeopi · oh-my-jeo',
-                copy: '비평 게이트 plan/execute/verify 스파인과 Hashline·LSP·DAP를 결합한 Rust oh-my-pi/pi-mono 스펙 우선 포크(jeopi), CodeGraph를 지원하는 Hermes 스펙 우선 워크플로우 팩(oh-my-jeo).',
-                tags: ['Rust', 'Hashline', 'Critic Gate', 'CodeGraph'],
+                title: 'jeopi (v16.7.15) · oh-my-jeo (v1.3.1)',
+                copy: '비평 게이트(3-strike 차단기)·Hashline·32-way P2P IRC 서브에이전트 메시·아웃바운드 메신저 게이트웨이·Rust jeopi-natives를 결합한 oh-my-pi 포크(jeopi v16.7.15), CodeGraph·omj hud를 지원하는 Hermes 래퍼(oh-my-jeo v1.3.1).',
+                tags: ['jeopi v16.7.15', '32× IRC Mesh', 'Critic Gate', 'CodeGraph'],
                 links: [
                   { label: 'jeopi ↗', href: 'https://github.com/akillness/jeopi' },
                   { label: 'oh-my-jeo ↗', href: 'https://github.com/akillness/oh-my-jeo' }
                 ]
               },
               {
-                meta: 'SKILL CONTRACTS',
-                title: 'jeo-skills',
-                copy: '여러 코딩 에이전트 런타임에서 하네스 엔지니어링 스킬 명세·검증 계약을 재사용하고 필요한 스킬만 선택적으로 설치·배포하는 크로스플랫폼 카탈로그.',
-                tags: ['Agent Skills', 'Cross-Runtime', 'Selective Install'],
+                meta: 'SKILL CATALOG · v2.1.0',
+                title: 'jeo-skills · 648 skills',
+                copy: '10개 카테고리·18개 번들·15개 런타임(hosts_registry SSOT)에 걸쳐 648개 SKILL.md 명세를 제공하고 usage scan·격리/복원 라이프사이클과 dry-run 미리보기를 지원하는 크로스플랫폼 카탈로그.',
+                tags: ['648 Skills', 'v2.1.0', '15 Runtimes', 'Lifecycle'],
                 links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-skills' }]
               }
             ]
@@ -1865,15 +1866,15 @@
                 name: 'JeoBts',
                 image: '../portfolio/assets/brand/jeobts-brand.png',
                 alt: 'Brand illustration for JeoBts local-first 8-bot AI team led by Jeo',
-                tagline: 'Local-First 8-Bot AI Team · Jeo + 7 Bots · 11 Crates',
-                href: 'https://github.com/akillness/jeo-bot',
+                tagline: 'Local-First 8-Bot AI Team · v0.0.7 + App 0.0.7+4 · 12 Crates',
+                href: 'https://github.com/akillness/jeoBts',
                 external: true
               },
               {
                 name: 'jeo',
                 image: '../portfolio/assets/brand/jeo-brand.png',
                 alt: 'Brand illustration for jeo spec-first coding harness',
-                tagline: 'Spec-First Coding Harnesses · Anchored Edits · Critic Gates',
+                tagline: 'Spec-First Harness · v1.0.30 · /bots · /route',
                 href: 'https://github.com/akillness/jeo-code',
                 external: true
               },
@@ -1881,7 +1882,7 @@
                 name: 'jeo-skills',
                 image: '../portfolio/assets/brand/jeo-skills-brand.png',
                 alt: 'Brand illustration for jeo-skills cross-platform skill contracts',
-                tagline: 'Cross-Platform Skill Contracts · Selective Install',
+                tagline: '648 Skills (v2.1.0) · 15 Runtimes · Selective Install',
                 href: 'https://github.com/akillness/jeo-skills',
                 external: true
               }
@@ -1891,7 +1892,7 @@
             { value: '10yr', label: 'Production AI (since Oct 2016 · Game AI → RAG → On-Prem Agents)' },
             { value: '58% / 83%', label: 'MAIS 74q RAG PoC Top-1 / Top-5' },
             { value: '1.63% CER', label: 'Korean ASR (vs 2.86% Whisper turbo)' },
-            { value: '11 Crates', label: 'Zero-Unsafe Rust 8-Bot AI Team (JeoBts · v0.0.5)' }
+            { value: '12 Crates', label: 'Zero-Unsafe Rust 8-Bot AI Team (JeoBts · v0.0.7)' }
           ],
           experience: {
             index: '01',
@@ -1984,36 +1985,37 @@
             items: [
               {
                 meta: 'RUST 2021 (1.87+) · PKG jeobts · CLI jbs/jb/jeobts',
-                title: 'JeoBts (jeo-bot) · v0.0.5',
-                copy: 'Local-first team of 8 AI bots running on your own computer (~/.jeo-bot). Host Jeo (small red crayfish with round glasses) splits and delegates requests across 7 specialists—Nubi (Research), Dalkak (Coding), Kkom (Review/QA), Tok (Messages), Jaekkak (Schedule), Memo (Notes), and Pixel (Design)—with a transparent trace. Surfaces include a one-screen browser UI (jbs ui), 1-click Tailscale QR phone connect (5-min one-time code / 30-day session), terminal (jbs), and Slack/Discord, using signed-in AI CLIs (claude/codex/agy), API keys, or local Ollama models with fallback. Read-only default + explicit file-change approval; strangers get no tools. 11-crate zero-unsafe Rust 2021 single binary with embedded zero-external-asset Web UI (jeo-bot-orch), dual local SQLite (state.db + kg.db), 6-crate Rattle policy mirror (static parity script-checked + Rust tests; Rattle compiler not executed), optional JEV helper, MCP tools, jbs serve proxy, and native installers (.pkg/.exe/.deb/.tar.gz).',
-                tags: ['Rust 1.87+', '8-Bot Team', 'Tailscale QR', 'SQLite', 'MCP'],
+                title: 'JeoBts · v0.0.7 + Flutter App 0.0.7+4',
+                copy: 'Local-first team of 8 AI bots running on your own computer (~/.jeobts). Host Jeo splits requests across 7 specialists—Nubi (Research), Dalkak (Coding), Kkom (Review/QA), Tok (Messages), Jaekkak (Schedule), Memo (Notes), and Pixel (Design)—with a transparent trace across browser UI (jbs ui + read-only Workspace Inspector), 4-platform Flutter app (.exe/.dmg/.apk/TestFlight), Tailscale QR phone connect (5-min code / 30-day session), 6-view TUI, and Slack/Discord (strangers get no tools). 12-crate zero-unsafe Rust 2021 workspace (including jeo-bot-plugins), dual local SQLite WAL (state.db v18 + kg.db v2 bitemporal ontology), 13-crate Rattle policy mirror (336 constant / 107 AnTT / 25 body-parity static checks; compiler not run on macOS arm64), L0–L3 trust ladder + 1-click Undo, cross-OS sandbox, and opt-in CDP CUA.',
+                tags: ['Rust 1.87+', '12 Crates', 'Flutter 0.0.7+4', 'Rattle 13-Crate', 'MCP'],
                 links: [
-                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-bot' },
-                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeo-bot/releases' }
+                  { label: 'Installers ↗', href: 'https://akillness.github.io/jeobts/' },
+                  { label: 'GitHub ↗', href: 'https://github.com/akillness/jeoBts' },
+                  { label: 'Releases ↗', href: 'https://github.com/akillness/jeoBts/releases' }
                 ]
               },
               {
-                meta: 'BUN · CODING HARNESS',
-                title: 'jeo-code',
-                copy: 'Bun coding-agent harness with a multi-provider tool loop, anchored-edit integrity, and a verify-before-done CLI contract.',
-                tags: ['Bun', 'Multi-Provider', 'Anchored Edit', 'CLI'],
+                meta: 'BUN v1.0.30 · CODING HARNESS',
+                title: 'jeo-code · v1.0.30',
+                copy: 'Zero-native-dep Bun coding-agent CLI with multi-provider /route failover, standalone /bots personas, Orca-free /orch (tmux→headless), fail-closed /computer (v1.0.29), Playwright browser verify, and anchored edits.',
+                tags: ['Bun v1.0.30', '/bots', '/route', 'Anchored Edit'],
                 links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-code' }]
               },
               {
                 meta: 'RUST · HERMES · SPEC-FIRST',
-                title: 'jeopi · oh-my-jeo',
-                copy: 'Rust oh-my-pi/pi-mono spec-first fork with critic-gated plan/execute/verify spine and Hashline/LSP/DAP (jeopi), plus Hermes spec-first workflow pack with CodeGraph (oh-my-jeo).',
-                tags: ['Rust', 'Hashline', 'Critic Gate', 'CodeGraph'],
+                title: 'jeopi (v16.7.15) · oh-my-jeo (v1.3.1)',
+                copy: 'oh-my-pi fork with critic-gated /jeo spine (3-strike breaker), Hashline, 32-way P2P IRC subagent mesh, outbound messenger gateway, and Rust jeopi-natives (jeopi v16.7.15), plus Hermes wrapper with omj hud and CodeGraph (oh-my-jeo v1.3.1).',
+                tags: ['jeopi v16.7.15', '32× IRC Mesh', 'Critic Gate', 'CodeGraph'],
                 links: [
                   { label: 'jeopi ↗', href: 'https://github.com/akillness/jeopi' },
                   { label: 'oh-my-jeo ↗', href: 'https://github.com/akillness/oh-my-jeo' }
                 ]
               },
               {
-                meta: 'SKILL CONTRACTS',
-                title: 'jeo-skills',
-                copy: 'Cross-platform agent-skills catalog standardizing harness engineering specifications, contract boundaries, and selective runtime installation.',
-                tags: ['Agent Skills', 'Cross-Runtime', 'Selective Install'],
+                meta: 'SKILL CATALOG · v2.1.0',
+                title: 'jeo-skills · 648 skills',
+                copy: '648 SKILL.md entries across 10 categories, 18 bundles, and 15 runtimes (hosts_registry SSOT) with dry-run previews and reversible usage scan/quarantine/restore lifecycle.',
+                tags: ['648 Skills', 'v2.1.0', '15 Runtimes', 'Lifecycle'],
                 links: [{ label: 'GitHub ↗', href: 'https://github.com/akillness/jeo-skills' }]
               }
             ]

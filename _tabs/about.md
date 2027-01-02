@@ -184,42 +184,42 @@ I build and maintain agent-tooling projects in public. Each project has a differ
 
 <div class="about-projects" aria-label="Open source projects">
   <div class="about-project about-project--featured">
-    <span>BOT FRAMEWORK</span>
+    <span>BOT FRAMEWORK · v0.0.7</span>
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-      <a href="https://github.com/akillness/jeo-bot" aria-label="JeoBts on GitHub"><img src="/portfolio/assets/brand/icons/jeobts.jpg" alt="JeoBts brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
-      <strong><a href="https://github.com/akillness/jeo-bot" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeobts">JeoBts</span> (jeo-bot) <span aria-hidden="true">↗</span></a></strong>
+      <a href="https://github.com/akillness/jeoBts" aria-label="JeoBts on GitHub"><img src="/portfolio/assets/brand/icons/jeobts.jpg" alt="JeoBts brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
+      <strong><a href="https://github.com/akillness/jeoBts" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeobts">JeoBts</span> <span aria-hidden="true">↗</span></a></strong>
     </div>
-    <p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p>
+    <p>12-crate zero-unsafe Rust 8-bot framework (CLI <code>jbs</code>) with 13-crate Rattle policy mirror, <code>state.db</code> v18 + <code>kg.db</code> v2, 4-platform Flutter app (0.0.7+4), and <a href="/jeobts/">one-click installers</a>.</p>
   </div>
   <div class="about-project">
-    <span>CODING AGENT</span>
+    <span>CODING AGENT · v1.0.30</span>
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
       <a href="https://github.com/akillness/jeo-code" aria-label="jeo-code on GitHub"><img src="/portfolio/assets/brand/icons/jeo.jpg" alt="jeo-code brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
       <strong><a href="https://github.com/akillness/jeo-code" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeo-code">jeo-code</span> <span aria-hidden="true">↗</span></a></strong>
     </div>
-    <p>Bun-based agent with multi-provider tools and anchored edits.</p>
+    <p>Zero-native-dep Bun agent with /bots personas, Orca-free /orch, /route failover, /computer, and anchored edits.</p>
   </div>
   <div class="about-project">
-    <span>AGENT RUNTIME</span>
+    <span>AGENT RUNTIME · v16.7.15</span>
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
       <strong><a href="https://github.com/akillness/jeopi" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeopi">jeopi</span> <span aria-hidden="true">↗</span></a></strong>
     </div>
-    <p>An oh-my-pi fork with a spec-first, critic-gated workflow.</p>
+    <p>oh-my-pi fork with critic-gated /jeo spine, 32-way P2P IRC subagent mesh, messenger gateway, and Rust natives.</p>
   </div>
   <div class="about-project">
-    <span>SKILL CATALOG</span>
+    <span>SKILL CATALOG · v2.1.0</span>
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
       <a href="https://github.com/akillness/jeo-skills" aria-label="jeo-skills on GitHub"><img src="/portfolio/assets/brand/icons/jeo-skills.jpg" alt="jeo-skills brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
       <strong><a href="https://github.com/akillness/jeo-skills" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeo-skills">jeo-skills</span> <span aria-hidden="true">↗</span></a></strong>
     </div>
-    <p>Discover and install reusable instructions for coding agents.</p>
+    <p>648 SKILL.md entries across 10 categories, 18 bundles, and 15 runtimes with reversible usage cleanup.</p>
   </div>
   <div class="about-project">
-    <span>WORKFLOW PACK</span>
+    <span>WORKFLOW LAYER · v1.3.1</span>
     <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
       <strong><a href="https://github.com/akillness/oh-my-jeo" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="oh-my-jeo">oh-my-jeo</span> <span aria-hidden="true">↗</span></a></strong>
     </div>
-    <p>Spec-first workflows and contracts for chat agents.</p>
+    <p>Hermes-default spec-first wrapper orchestration layer with omj hud, doctor, and CodeGraph support.</p>
   </div>
 </div>
 

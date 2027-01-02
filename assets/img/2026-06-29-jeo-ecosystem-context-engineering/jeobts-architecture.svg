@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760" role="img" aria-labelledby="t d">
+<title id="t">How JeoBts is built</title>
+<desc id="d">People and programs reach JeoBts through the terminal, web UI, 4-platform Flutter app, channels and model API, or a pull-only PC Companion Link. Twelve Rust crates without unsafe code run the bots, every action passes Rattle-mirrored rules, sandboxing, opt-in CDP CUA gates, and the L0–L3 trust ladder, and data stays in ~/.jeobts/state.db (v18) and kg.db (v2).</desc>
+<style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace}</style>
+<defs><marker id="h" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse"><path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#5B3A34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
+<rect width="1200" height="760" rx="28" fill="#FFF9F3"/>
+<text x="44" y="54" font-size="17" font-weight="700" fill="#4A332E">What you use</text>
+<rect x="40" y="68" width="206" height="92" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="58" y="102" font-size="15.5" font-weight="700" fill="#4A332E">Terminal</text>
+<text x="58" y="126" font-size="12.5" fill="#7A5F58">jbs, commands &amp; TUI</text>
+<text x="58" y="145" font-size="12" fill="#7A5F58">local control &amp; status</text>
+<rect x="262" y="68" width="216" height="92" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="280" y="102" font-size="15.5" font-weight="700" fill="#4A332E">Web UI</text>
+<text x="280" y="126" font-size="12.5" fill="#7A5F58">Workspace Inspector</text>
+<text x="280" y="145" font-size="12" fill="#7A5F58">mascot &amp; L0–L3 trust UX</text>
+<rect x="494" y="68" width="218" height="92" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="512" y="102" font-size="15.5" font-weight="700" fill="#4A332E">Native App (app/)</text>
+<text x="512" y="126" font-size="12.5" fill="#7A5F58">4-platform Flutter client</text>
+<text x="512" y="145" font-size="12" fill="#7A5F58">macOS · iOS · Win · Android</text>
+<rect x="728" y="68" width="212" height="92" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="746" y="102" font-size="15.5" font-weight="700" fill="#4A332E">Channels &amp; API</text>
+<text x="746" y="126" font-size="12.5" fill="#7A5F58">Slack · Discord webhooks</text>
+<text x="746" y="145" font-size="12" fill="#7A5F58">OpenAI / Anthropic format</text>
+<rect x="956" y="68" width="204" height="92" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="974" y="102" font-size="14.5" font-weight="700" fill="#4A332E">PC Companion Link</text>
+<text x="974" y="126" font-size="12.5" fill="#7A5F58">pull-only remote worker</text>
+<text x="974" y="145" font-size="12" fill="#7A5F58">strict boundary policy</text>
+<path d="M600 162 L600 188" fill="none" stroke="#5B3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#h)"/>
+<rect x="40" y="194" width="800" height="352" rx="26" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="64" y="227" font-size="16.5" font-weight="700" fill="#4A332E">JeoBts Core — 12 Rust crates (#![forbid(unsafe_code)])</text>
+<rect x="60" y="246" width="374" height="60" rx="16" fill="#EEE6FF" stroke="#5B3A34" stroke-width="2"/>
+<text x="76" y="272" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-orch</text>
+<text x="76" y="294" font-size="13.5" fill="#7A5F58">web server, events, hosting, inspector</text>
+<rect x="446" y="246" width="374" height="60" rx="16" fill="#EEE6FF" stroke="#5B3A34" stroke-width="2"/>
+<text x="462" y="272" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-bots</text>
+<text x="462" y="294" font-size="13.5" fill="#7A5F58">3-tier teams, tasks, rooms, PC link</text>
+<rect x="60" y="316" width="374" height="60" rx="16" fill="#DDF6EA" stroke="#5B3A34" stroke-width="2"/>
+<text x="76" y="342" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-agent</text>
+<text x="76" y="364" font-size="13.5" fill="#7A5F58">prompts, skills, tool gate, steering</text>
+<rect x="446" y="316" width="374" height="60" rx="16" fill="#DDF6EA" stroke="#5B3A34" stroke-width="2"/>
+<text x="462" y="342" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-ai</text>
+<text x="462" y="364" font-size="13.5" fill="#7A5F58">smart router and AI providers</text>
+<rect x="60" y="386" width="374" height="60" rx="16" fill="#FFE8D6" stroke="#5B3A34" stroke-width="2"/>
+<text x="76" y="412" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-mcp</text>
+<text x="76" y="434" font-size="13.5" fill="#7A5F58">scoped stdio / HTTP MCP tools</text>
+<rect x="446" y="386" width="374" height="60" rx="16" fill="#FFE8D6" stroke="#5B3A34" stroke-width="2"/>
+<text x="462" y="412" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-plugins</text>
+<text x="462" y="434" font-size="13.5" fill="#7A5F58">plugin lifecycle &amp; verified skills</text>
+<rect x="60" y="456" width="374" height="60" rx="16" fill="#E5F2FF" stroke="#5B3A34" stroke-width="2"/>
+<text x="76" y="482" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-kg · store</text>
+<text x="76" y="504" font-size="13.5" fill="#7A5F58">ontology, WAL repos, eval queue</text>
+<rect x="446" y="456" width="374" height="60" rx="16" fill="#E5F2FF" stroke="#5B3A34" stroke-width="2"/>
+<text x="462" y="482" font-size="15" font-weight="700" class="m" fill="#4A332E">jeo-bot-types · cli</text>
+<text x="462" y="504" font-size="13.5" fill="#7A5F58">shared types, jbs CLI &amp; ratatui TUI</text>
+<text x="440" y="534" text-anchor="middle" font-size="11.5" fill="#7A5F58">Cross-OS sandbox: Off / Observe / Enforce (Seatbelt · bwrap · Windows) · + policy &amp; jev at right (12 crates)</text>
+<rect x="870" y="194" width="290" height="352" rx="26" fill="#FFE1EE" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="890" y="227" font-size="16.5" font-weight="700" fill="#4A332E">Rules, policy &amp; gates</text>
+<rect x="886" y="246" width="258" height="60" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="902" y="272" font-size="14.5" font-weight="700" class="m" fill="#4A332E">jeo-bot-policy</text>
+<text x="902" y="294" font-size="12.5" fill="#7A5F58">13 Rattle crates (336 const)</text>
+<rect x="886" y="316" width="258" height="60" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="902" y="342" font-size="14.5" font-weight="700" class="m" fill="#4A332E">jeo-bot-jev</text>
+<text x="902" y="364" font-size="12.5" fill="#7A5F58">quick routing &amp; System-1 checks</text>
+<rect x="886" y="386" width="258" height="60" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="902" y="412" font-size="14.5" font-weight="700" class="m" fill="#4A332E">CDP CUA Gate</text>
+<text x="902" y="434" font-size="12.5" fill="#7A5F58">opt-in, off by default</text>
+<rect x="886" y="456" width="258" height="60" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="902" y="482" font-size="14.5" font-weight="700" fill="#4A332E">L0–L3 Trust Ladder</text>
+<text x="902" y="504" font-size="12.5" fill="#7A5F58">delta approvals &amp; sandbox</text>
+<text x="1015" y="534" text-anchor="middle" font-size="10.5" class="m" fill="#7A5F58">rattleCompilerExecuted: false</text>
+<path d="M866 370 L844 370" fill="none" stroke="#5B3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#h)"/>
+<path d="M440 548 L440 578" fill="none" stroke="#5B3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#h)"/>
+<rect x="40" y="584" width="800" height="140" rx="26" fill="#FFF3CC" stroke="#5B3A34" stroke-width="2.5"/>
+<text x="64" y="618" font-size="16.5" font-weight="700" fill="#4A332E">Stays on your computer (~/.jeobts/)</text>
+<rect x="60" y="634" width="374" height="74" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="76" y="665" font-size="15.5" font-weight="700" class="m" fill="#4A332E">state.db (v18)</text>
+<text x="76" y="690" font-size="13" fill="#7A5F58">tasks, runs, skills, PC link, trust, audit</text>
+<rect x="446" y="634" width="374" height="74" rx="16" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+<text x="462" y="665" font-size="15.5" font-weight="700" class="m" fill="#4A332E">kg.db (v2)</text>
+<text x="462" y="690" font-size="13" fill="#7A5F58">bitemporal central ontology &amp; code index</text>
+<g transform="translate(958 656) scale(1.35)" stroke="#5B3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-28 -24L16 -24L28 -12L28 34L-28 34ZM-12 34L-12 44M12 34L12 44M16 -24L16 -12L28 -12" fill="#FFF6DC"/><g stroke="none"><circle cx="-10" cy="2" r="3.4" fill="#5B3A34"/><circle cx="10" cy="2" r="3.4" fill="#5B3A34"/><circle cx="-9" cy="1" r="1.1" fill="#fff"/><circle cx="11" cy="1" r="1.1" fill="#fff"/><ellipse cx="-17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity=".75"/><ellipse cx="17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity=".75"/></g><path d="M-4 7C-2 10 2 10 4 7" fill="none" stroke-width="2"/></g>
+<g transform="translate(1070 656) scale(1.35)" stroke="#5B3A34" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-9 -20C-12 -34 -18 -38 -24 -38M9 -20C12 -34 18 -38 24 -38" fill="none"/><circle cx="-24" cy="-38" r="4" fill="#FF7468"/><circle cx="24" cy="-38" r="4" fill="#FF7468"/><path d="M-27 20C-38 18 -44 10 -40 2C-36 4 -36 7 -34 8C-34 4 -32 2 -29 2C-28 10 -28 14 -27 20ZM27 20C38 18 44 10 40 2C36 4 36 7 34 8C34 4 32 2 29 2C28 10 28 14 27 20Z" fill="#FF7468"/><path d="M-26 18C-34 -30 34 -30 26 18C30 34 24 44 14 44L10 44L8 38L-8 38L-10 44L-14 44C-24 44 -30 34 -26 18Z" fill="#FF7468"/><g stroke="none"><circle cx="-10" cy="2" r="3.4" fill="#5B3A34"/><circle cx="10" cy="2" r="3.4" fill="#5B3A34"/><circle cx="-9" cy="1" r="1.1" fill="#fff"/><circle cx="11" cy="1" r="1.1" fill="#fff"/><ellipse cx="-17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity=".75"/><ellipse cx="17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity=".75"/></g><circle cx="-10" cy="2" r="9" fill="none" stroke-width="2"/><circle cx="10" cy="2" r="9" fill="none" stroke-width="2"/><path d="M-4 7C-2 10 2 10 4 7" fill="none" stroke-width="2"/></g>
+</svg>

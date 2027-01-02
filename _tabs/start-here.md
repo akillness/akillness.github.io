@@ -258,7 +258,7 @@ Six curated tracks grouped by the engineering problem you are trying to solve ra
 <h3 class="visual-split-feature__title">Start from something I built instead of a topic label</h3>
 <p class="visual-split-feature__body" markdown="1">Use [Portfolio](/projects/) to connect production AI products, public agent tooling, multimodal QA research, and game automation to the articles and repositories that provide the technical trail. The separate [visual portfolio](/portfolio/) provides the full bilingual gallery and career timeline.</p>
 <div class="oss-neon-row" aria-label="Public open-source agent tools">
-<a class="oss-neon-inline" data-product="jeobts" href="https://github.com/akillness/jeo-bot" target="_blank" rel="noopener noreferrer">JeoBts</a>
+<a class="oss-neon-inline" data-product="jeobts" href="https://github.com/akillness/jeoBts" target="_blank" rel="noopener noreferrer">JeoBts</a>
 <a class="oss-neon-inline" data-product="jeo-code" href="https://github.com/akillness/jeo-code" target="_blank" rel="noopener noreferrer">jeo-code</a>
 <a class="oss-neon-inline" data-product="jeopi" href="https://github.com/akillness/jeopi" target="_blank" rel="noopener noreferrer">jeopi</a>
 <a class="oss-neon-inline" data-product="jeo-skills" href="https://github.com/akillness/jeo-skills" target="_blank" rel="noopener noreferrer">jeo-skills</a>

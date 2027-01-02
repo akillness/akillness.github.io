@@ -227,45 +227,45 @@ The practical lesson is that retrieval quality, permissions, observability, and 
 <div class="visual-product-grid" aria-label="Open-source agent tooling">
   <article class="visual-product-card">
     <div class="visual-product-card__thumb">
-      <img src="/portfolio/assets/projects/jeo-bot.webp" alt="JeoBts mascot orchestrating specialized helper agents at a shared console" width="1344" height="756" loading="lazy" decoding="async">
+      <img src="/portfolio/assets/projects/jeo-bot.webp" alt="JeoBts warm pastel hero banner with Jeo and seven companion bots" width="1280" height="580" loading="lazy" decoding="async">
     </div>
-    <span class="visual-product-card__kicker">BOT FRAMEWORK · v0.5.0</span>
+    <span class="visual-product-card__kicker">BOT FRAMEWORK · v0.0.7 + APP 0.0.7+4</span>
     <h3><span class="oss-neon-inline" data-product="jeobts">JeoBts</span></h3>
-    <p>11-crate zero-<code>unsafe</code> Rust 2021 SuperAgent secretary bot framework (CLI <code>jbs</code>) with a Rattle policy-core mirror, dual SQLite WAL (<code>state.db</code> + <code>kg.db</code> continuous ontology and Ring-16 rollback), unified OAuth/API/local Smart Router, Jev System-1 gating and RTK compression, embedded 3-zone Web UI, 6-view TUI, Multi-Bot Rooms, Slack/Discord connectors, and scoped MCP stdio transport.</p>
+    <p>12-crate zero-<code>unsafe</code> Rust 2021 SuperAgent secretary bot framework (CLI <code>jbs</code>, <code>~/.jeobts</code>) with a 13-crate Rattle policy mirror (336 constant checks; compiler not run on macOS arm64), dual SQLite WAL (<code>state.db</code> v18 + <code>kg.db</code> v2), L0–L3 trust ladder with 1-click Undo, cross-OS sandbox, opt-in CDP CUA, read-only Workspace Inspector, and 4-platform Flutter app.</p>
     <div class="visual-product-card__meta">
-      <a href="https://github.com/akillness/jeo-bot">GitHub ↗</a>
-      <a href="https://www.npmjs.com/package/jeo-bot">npm ↗</a>
+      <a href="/jeobts/">Installers ↗</a>
+      <a href="https://github.com/akillness/jeoBts">GitHub ↗</a>
     </div>
   </article>
   <article class="visual-product-card">
     <div class="visual-product-card__thumb">
-      <img src="/portfolio/assets/projects/jeo-code.png" alt="jeo-code coding-agent harness overview diagram" width="1200" height="750" loading="lazy" decoding="async">
+      <img src="/portfolio/assets/projects/jeo-code.png" alt="Warm cream jeo-code hero banner with Jeo crayfish mascot and helper bots" width="1600" height="900" loading="lazy" decoding="async">
     </div>
-    <span class="visual-product-card__kicker">CODING HARNESS · BUN</span>
+    <span class="visual-product-card__kicker">CODING HARNESS · BUN v1.0.30</span>
     <h3><span class="oss-neon-inline" data-product="jeo-code">jeo-code</span></h3>
-    <p>A Bun-based coding-agent harness with a multi-provider tool loop, anchored-edit integrity, and a verify-before-done contract.</p>
+    <p>Zero-native-dep Bun coding-agent CLI with multi-provider <code>/route</code> failover, standalone <code>/bots</code> personas, Orca-free <code>/orch</code>, fail-closed <code>/computer</code>, anchored edits, and Playwright <code>browser verify</code>.</p>
     <div class="visual-product-card__meta">
       <a href="https://github.com/akillness/jeo-code">GitHub ↗</a>
     </div>
   </article>
   <article class="visual-product-card">
     <div class="visual-product-card__thumb">
-      <img src="/portfolio/assets/projects/jeopi.png" alt="Spec-first coding agent harness showing planner, critic, and verification loop" width="1693" height="929" loading="lazy" decoding="async">
+      <img src="/portfolio/assets/projects/jeopi.png" alt="Warm pastel jeopi hero banner with stitched hooded pi mascot and Jeo" width="1600" height="900" loading="lazy" decoding="async">
     </div>
-    <span class="visual-product-card__kicker">AGENT RUNTIME</span>
+    <span class="visual-product-card__kicker">AGENT RUNTIME · v16.7.15</span>
     <h3><span class="oss-neon-inline" data-product="jeopi">jeopi</span></h3>
-    <p>Explores a critic-gated plan, execute, and verify spine.</p>
+    <p>Fork of <code>oh-my-pi</code> with runtime-enforced <code>/jeo</code> critic gates (3-strike breaker), Hashline edits, 32-way P2P IRC subagent mesh, outbound messenger gateway, and Rust <code>jeopi-natives</code>.</p>
     <div class="visual-product-card__meta">
       <a href="https://github.com/akillness/jeopi">GitHub ↗</a>
     </div>
   </article>
   <article class="visual-product-card">
     <div class="visual-product-card__thumb">
-      <img src="/portfolio/assets/projects/jeo-skills.png" alt="jeo-skills reusable agent skill catalog visual overview" width="1200" height="750" loading="lazy" decoding="async">
+      <img src="/portfolio/assets/projects/jeo-skills.png" alt="Warm pastel jeo-skills hero banner with Jeo and companion bots" width="1600" height="900" loading="lazy" decoding="async">
     </div>
-    <span class="visual-product-card__kicker">SKILL CATALOG</span>
+    <span class="visual-product-card__kicker">SKILL CATALOG · v2.1.0 · 648 SKILLS</span>
     <h3><span class="oss-neon-inline" data-product="jeo-skills">jeo-skills</span></h3>
-    <p>Packages reusable workflows across agent runtimes.</p>
+    <p>648 <code>SKILL.md</code> entries across 10 categories, 18 bundles, and 15 runtimes via shared <code>hosts_registry</code> SSOT, with dry-run previews and reversible usage cleanup.</p>
     <div class="visual-product-card__meta">
       <a href="https://github.com/akillness/jeo-skills">GitHub ↗</a>
     </div>
@@ -274,9 +274,9 @@ The practical lesson is that retrieval quality, permissions, observability, and 
     <div class="visual-product-card__thumb">
       <img src="/portfolio/assets/projects/oh-my-jeo.png" alt="oh-my-jeo AI agent wrapper orchestration layer diagram" width="1693" height="929" loading="lazy" decoding="async">
     </div>
-    <span class="visual-product-card__kicker">WORKFLOW LAYER</span>
+    <span class="visual-product-card__kicker">WORKFLOW LAYER · v1.3.1</span>
     <h3><span class="oss-neon-inline" data-product="oh-my-jeo">oh-my-jeo</span></h3>
-    <p>Provides a spec-first workflow layer around chat agents.</p>
+    <p>Hermes-default spec-first wrapper orchestration layer with <code>omj hud</code>, <code>omj doctor</code>, CodeGraph, and Pi adapters.</p>
     <div class="visual-product-card__meta">
       <a href="https://github.com/akillness/oh-my-jeo">GitHub ↗</a>
     </div>

@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 516" width="1200" height="516" role="img" aria-labelledby="t d">
+  <title id="t">jeo Spec-First Spine &amp; Verification Pipeline</title>
+  <desc id="d">Six-stage runtime-gated /jeo workflow: Socratic interview, frozen seed contract, read-only plan DAG, hard critic gate with 3-strike circuit breaker, bounded subagent execution, and artifact-backed single-suite verification.</desc>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}.m{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"D2Coding",monospace}</style>
+  <defs>
+    <marker id="h" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#5B3A34" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="h-coral" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#D8554A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="h-teal" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="4.6" markerHeight="4.6" orient="auto-start-reverse">
+      <path d="M2 1.5L10 6L2 10.5" fill="none" stroke="#1F7A72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Warm cream rounded canvas -->
+  <rect width="1200" height="516" rx="28" fill="#FFF9F3" stroke="#E8D8C9" stroke-width="2"/>
+
+  <!-- Header -->
+  <text x="44" y="50" font-size="21" font-weight="800" fill="#4A332E">jeo Spec-First Spine &amp; Verification Pipeline</text>
+  <text x="44" y="74" font-size="13.5" fill="#7A5F58">Socratic interview, immutable seed, runtime-enforced critic gate, and artifact-backed proof</text>
+
+  <!-- Status badge pill -->
+  <rect x="996" y="34" width="164" height="32" rx="16" fill="#DDF6EA" stroke="#5B3A34" stroke-width="2"/>
+  <circle cx="1018" cy="50" r="5" fill="#1F7A72"/>
+  <text x="1032" y="55" font-size="13" font-weight="700" fill="#4A332E">Runtime Gated</text>
+
+  <!-- Iterate / Reject loop-back arrow (04 -> 03) -->
+  <path d="M690 116 C690 88, 489 88, 489 124" fill="none" stroke="#D8554A" stroke-width="2.3" stroke-dasharray="6 5" stroke-linecap="round" marker-end="url(#h-coral)"/>
+  <rect x="540" y="84" width="102" height="24" rx="12" fill="#FFE1EE" stroke="#D8554A" stroke-width="1.8"/>
+  <text x="591" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#4A332E">Iterate (≤2x)</text>
+
+  <!-- Step 01: Interview -->
+  <g transform="translate(40 130)">
+    <rect width="162" height="222" rx="20" fill="#DDF0FF" stroke="#5B3A34" stroke-width="2.4"/>
+    <rect x="14" y="16" width="38" height="24" rx="10" fill="#FFFFFF" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="33" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#4A332E">01</text>
+    <text x="14" y="66" font-size="17" font-weight="800" fill="#4A332E">Interview</text>
+    <text x="14" y="86" font-size="12" font-weight="700" fill="#1F7A72">Ambiguity Gate</text>
+    <path d="M14 100 L148 100" stroke="#5B3A34" stroke-width="1.2" opacity="0.25"/>
+    <text x="14" y="122" font-size="12.5" fill="#4A332E">• Socratic inquiry</text>
+    <text x="14" y="144" font-size="12.5" fill="#4A332E">• Goal &amp; constraints</text>
+    <text x="14" y="166" font-size="12.5" fill="#4A332E">• Checkable criteria</text>
+    <text x="14" y="200" font-size="11.5" font-style="italic" fill="#7A5F58">Vague asks refused</text>
+  </g>
+
+  <!-- Arrow 01 -> 02 -->
+  <path d="M202 241 L220 241" fill="none" stroke="#5B3A34" stroke-width="2.6" stroke-linecap="round" marker-end="url(#h)"/>
+
+  <!-- Step 02: Frozen Seed -->
+  <g transform="translate(224 130)">
+    <rect width="162" height="222" rx="20" fill="#EEE6FF" stroke="#5B3A34" stroke-width="2.4"/>
+    <rect x="14" y="16" width="38" height="24" rx="10" fill="#FFFFFF" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="33" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#4A332E">02</text>
+    <text x="14" y="66" font-size="17" font-weight="800" fill="#4A332E">Frozen Seed</text>
+    <text x="14" y="86" font-size="12" font-weight="700" fill="#5B3A34">Contract Lock</text>
+    <path d="M14 100 L148 100" stroke="#5B3A34" stroke-width="1.2" opacity="0.25"/>
+    <text x="14" y="122" font-size="9.9" class="m" font-weight="700" fill="#4A332E">• local://jeo-seed.md</text>
+    <text x="14" y="144" font-size="12.5" fill="#4A332E">• Strict immutability</text>
+    <text x="14" y="166" font-size="12.5" fill="#4A332E">• Zero silent drift</text>
+    <text x="14" y="200" font-size="11.5" font-style="italic" fill="#7A5F58">Reopens on scope shift</text>
+  </g>
+
+  <!-- Arrow 02 -> 03 -->
+  <path d="M386 241 L404 241" fill="none" stroke="#5B3A34" stroke-width="2.6" stroke-linecap="round" marker-end="url(#h)"/>
+
+  <!-- Step 03: Plan Agent -->
+  <g transform="translate(408 130)">
+    <rect width="162" height="222" rx="20" fill="#FFE8D6" stroke="#5B3A34" stroke-width="2.4"/>
+    <rect x="14" y="16" width="38" height="24" rx="10" fill="#FFFFFF" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="33" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#4A332E">03</text>
+    <text x="14" y="66" font-size="17" font-weight="800" fill="#4A332E">Plan Agent</text>
+    <text x="14" y="86" font-size="12" font-weight="700" fill="#E7692E">Read-Only DAG</text>
+    <path d="M14 100 L148 100" stroke="#5B3A34" stroke-width="1.2" opacity="0.25"/>
+    <text x="14" y="122" font-size="12.5" fill="#4A332E">• Concrete file targets</text>
+    <text x="14" y="144" font-size="12.5" fill="#4A332E">• Execution order</text>
+    <text x="14" y="166" font-size="12.5" fill="#4A332E">• Evidence mapping</text>
+    <text x="14" y="200" font-size="11.5" font-style="italic" fill="#7A5F58">No disk mutations</text>
+  </g>
+
+  <!-- Arrow 03 -> 04 -->
+  <path d="M570 241 L588 241" fill="none" stroke="#5B3A34" stroke-width="2.6" stroke-linecap="round" marker-end="url(#h)"/>
+
+  <!-- Step 04: Critic Gate (Hard Code Blocker) -->
+  <g transform="translate(592 118)">
+    <rect width="196" height="246" rx="22" fill="#FFE1EE" stroke="#5B3A34" stroke-width="2.8"/>
+    <rect x="16" y="16" width="40" height="24" rx="10" fill="#FF7468" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="36" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">04</text>
+    <text x="16" y="68" font-size="19" font-weight="800" fill="#4A332E">Critic Gate</text>
+    <text x="16" y="88" font-size="12.5" font-weight="700" fill="#C9413A">Hard Code Blocker</text>
+    <path d="M16 102 L180 102" stroke="#5B3A34" stroke-width="1.3" opacity="0.3"/>
+    <text x="16" y="124" font-size="10.8" font-weight="700" fill="#4A332E">Verdict: okay / iterate / reject</text>
+    <text x="16" y="148" font-size="12.5" fill="#4A332E">• Locks write/edit tools</text>
+    <text x="16" y="170" font-size="12.5" fill="#4A332E">• Refuses task spawns</text>
+    <text x="16" y="192" font-size="12.5" fill="#4A332E">• 3-strike circuit breaker</text>
+    <rect x="16" y="206" width="164" height="26" rx="10" fill="#FFFFFF" stroke="#D8554A" stroke-width="1.8"/>
+    <text x="98" y="223" text-anchor="middle" font-size="10.5" font-weight="800" fill="#C9413A">NO VIBES · CODE ONLY</text>
+  </g>
+
+  <!-- Arrow 04 -> 05 (Passed Okay) -->
+  <path d="M788 241 L816 241" fill="none" stroke="#1F7A72" stroke-width="3" stroke-linecap="round" marker-end="url(#h-teal)"/>
+  <rect x="789" y="212" width="30" height="16" rx="6" fill="#FFF9F3"/>
+  <text x="804" y="224" text-anchor="middle" font-size="10.5" font-weight="800" fill="#1F7A72">okay</text>
+
+  <!-- Step 05: Execute -->
+  <g transform="translate(820 130)">
+    <rect width="160" height="222" rx="20" fill="#FFF3CC" stroke="#5B3A34" stroke-width="2.4"/>
+    <rect x="14" y="16" width="38" height="24" rx="10" fill="#FFFFFF" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="33" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#4A332E">05</text>
+    <text x="14" y="66" font-size="17" font-weight="800" fill="#4A332E">Execute</text>
+    <text x="14" y="86" font-size="12" font-weight="700" fill="#C98A2C">Subagent Tasks</text>
+    <path d="M14 100 L146 100" stroke="#5B3A34" stroke-width="1.2" opacity="0.25"/>
+    <text x="14" y="122" font-size="12.5" fill="#4A332E">• Bounded task scope</text>
+    <text x="14" y="144" font-size="12.5" fill="#4A332E">• Failure-lesson loop</text>
+    <text x="14" y="166" font-size="12.5" fill="#4A332E">• State transitions</text>
+    <text x="14" y="200" font-size="11.5" font-style="italic" fill="#7A5F58">No apology loops</text>
+  </g>
+
+  <!-- Arrow 05 -> 06 -->
+  <path d="M980 241 L998 241" fill="none" stroke="#5B3A34" stroke-width="2.6" stroke-linecap="round" marker-end="url(#h)"/>
+
+  <!-- Step 06: Verify -->
+  <g transform="translate(1002 130)">
+    <rect width="158" height="222" rx="20" fill="#DDF6EA" stroke="#5B3A34" stroke-width="2.4"/>
+    <rect x="14" y="16" width="38" height="24" rx="10" fill="#FFFFFF" stroke="#5B3A34" stroke-width="1.8"/>
+    <text x="33" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#4A332E">06</text>
+    <text x="14" y="66" font-size="17" font-weight="800" fill="#4A332E">Verify</text>
+    <text x="14" y="86" font-size="12" font-weight="700" fill="#1F7A72">Proof Gate</text>
+    <path d="M14 100 L144 100" stroke="#5B3A34" stroke-width="1.2" opacity="0.25"/>
+    <text x="14" y="122" font-size="12.5" fill="#4A332E">• Single suite run</text>
+    <text x="14" y="144" font-size="12.5" fill="#4A332E">• Exact command</text>
+    <text x="14" y="166" font-size="12.5" fill="#4A332E">• Observed output</text>
+    <text x="14" y="200" font-size="12" font-weight="800" fill="#1F7A72">Done Contract</text>
+  </g>
+
+  <!-- Bottom Runtime Guarantee Bar -->
+  <rect x="40" y="392" width="908" height="92" rx="22" fill="#FFF3CC" stroke="#5B3A34" stroke-width="2.4"/>
+  <text x="64" y="420" font-size="15" font-weight="800" fill="#4A332E">Runtime Guarantee</text>
+  <text x="64" y="443" font-size="12.2" fill="#4A332E">Critic verdicts are recorded in session state. On iterate/reject, task tool refuses execution spawns</text>
+  <text x="64" y="462" font-size="12.2" fill="#4A332E">and file tools lock the working tree. <tspan fill="#7A5F58">Clears ONLY when critic returns okay or explicit human override.</tspan></text>
+
+  <!-- Command pill -->
+  <rect x="758" y="418" width="168" height="40" rx="14" fill="#FFFFFF" stroke="#5B3A34" stroke-width="2"/>
+  <text x="842" y="443" text-anchor="middle" font-size="12.5" font-weight="700" class="m" fill="#1F7A72">/jeo &lt;objective&gt;</text>
+
+  <!-- Cute stitched hooded pi + coral crayfish Jeo charm duo (bottom right) -->
+  <g transform="translate(1018 438) scale(1.06)" stroke="#5B3A34" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-24 14C-28 -26 28 -26 24 14C24 28 20 35 13 35L11 41C11 44 6 44 5 41L4 34L-4 34L-5 41C-6 44 -11 44 -11 41L-13 35C-20 35 -24 28 -24 14Z" fill="#FFF6DC"/>
+    <path d="M0 -18C-2 -11 -2 -4 0 0" fill="none" stroke="#8F7569" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
+    <path d="M-19 2C-20 -18 20 -18 19 2C19 14 11 19 0 19C-11 19 -19 14 -19 2Z" fill="#7ABDB8"/>
+    <path d="M-14 3C-14 -11 14 -11 14 3C14 12 8 15 0 15C-8 15 -14 12 -14 3Z" fill="#FFFAF0" stroke-width="2"/>
+    <path d="M-10 23L10 23L12 31L-12 31Z" fill="#7ABDB8" stroke-width="2"/>
+    <path d="M-4 18L-5 25M4 18L5 25" fill="none" stroke-width="1.6"/>
+    <g stroke="none">
+      <circle cx="-6" cy="2" r="2.6" fill="#5B3A34"/>
+      <circle cx="6" cy="2" r="2.6" fill="#5B3A34"/>
+      <circle cx="-5.2" cy="1.1" r="0.9" fill="#FFFFFF"/>
+      <circle cx="6.8" cy="1.1" r="0.9" fill="#FFFFFF"/>
+      <ellipse cx="-10" cy="7" rx="3" ry="1.9" fill="#FF9DA0" opacity="0.8"/>
+      <ellipse cx="10" cy="7" rx="3" ry="1.9" fill="#FF9DA0" opacity="0.8"/>
+    </g>
+    <path d="M-3 6C-1.5 8.2 1.5 8.2 3 6" fill="none" stroke-width="1.7"/>
+    <g transform="translate(-24 18)">
+      <path d="M0 -13L11 -9C11 2 7 9 0 13C-7 9 -11 2 -11 -9Z" fill="#FFE27B" stroke="#5B3A34" stroke-width="2.2"/>
+      <path d="M-4.5 -0.5L-1.2 3L5 -4" fill="none" stroke="#1F7A72" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g transform="translate(1110 438) scale(0.95)" stroke="#5B3A34" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-9 -20C-12 -34 -18 -38 -24 -38M9 -20C12 -34 18 -38 24 -38" fill="none"/>
+    <circle cx="-24" cy="-38" r="4" fill="#FF7468"/>
+    <circle cx="24" cy="-38" r="4" fill="#FF7468"/>
+    <path d="M-27 20C-38 18 -44 10 -40 2C-36 4 -36 7 -34 8C-34 4 -32 2 -29 2C-28 10 -28 14 -27 20ZM27 20C38 18 44 10 40 2C36 4 36 7 34 8C34 4 32 2 29 2C28 10 28 14 27 20Z" fill="#FF7468"/>
+    <path d="M-26 18C-34 -30 34 -30 26 18C30 34 24 44 14 44L10 44L8 38L-8 38L-10 44L-14 44C-24 44 -30 34 -26 18Z" fill="#FF7468"/>
+    <g stroke="none">
+      <circle cx="-10" cy="2" r="3.4" fill="#5B3A34"/>
+      <circle cx="10" cy="2" r="3.4" fill="#5B3A34"/>
+      <circle cx="-9" cy="1" r="1.1" fill="#FFFFFF"/>
+      <circle cx="11" cy="1" r="1.1" fill="#FFFFFF"/>
+      <ellipse cx="-17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity="0.75"/>
+      <ellipse cx="17" cy="8" rx="4" ry="2.6" fill="#FF9DA0" opacity="0.75"/>
+    </g>
+    <circle cx="-10" cy="2" r="9" fill="none" stroke-width="2"/>
+    <circle cx="10" cy="2" r="9" fill="none" stroke-width="2"/>
+    <path d="M-1 2L1 2" fill="none" stroke-width="2"/>
+    <path d="M-4 7C-2 10 2 10 4 7" fill="none" stroke-width="2"/>
+  </g>
+</svg>
