@@ -356,6 +356,10 @@
         page-break-inside: avoid;
       }
 
+      .oss-card--featured {
+        grid-column: 1 / -1;
+      }
+
       .oss-head {
         display: flex;
         align-items: center;
@@ -635,7 +639,7 @@
         <section class="section">
           <h2 class="section-title">오픈소스 프로젝트 (Open Source)</h2>
           <div class="oss-grid">
-            <div class="oss-card">
+            <div class="oss-card oss-card--featured">
               <div class="oss-head">
                 <img
                   class="oss-icon pos-jeobts"
@@ -704,23 +708,6 @@
                 </div>
               </div>
               <p>챗 에이전트(Hermes 런타임)를 감싸는 스펙 기반 워크플로우 팩·결정론적 계약 레이어 및 CodeGraph 지원.</p>
-            </div>
-            <div class="oss-card">
-              <div class="oss-head">
-                <div class="oss-monogram" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
-                    <path d="M4 12L8 4L12 12" stroke="#1f7a72" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                    <circle cx="4" cy="12" r="1.7" fill="#a6461e"/>
-                    <circle cx="12" cy="12" r="1.7" fill="#a6461e"/>
-                    <circle cx="8" cy="4" r="1.7" fill="#1f7a72"/>
-                  </svg>
-                </div>
-                <div class="oss-title-wrap">
-                  <strong>jeo-claw</strong>
-                  <span class="oss-url">github.com/akillness/jeo-claw</span>
-                </div>
-              </div>
-              <p>Discord 명령으로 저장소를 안전하게 업데이트하는 듀얼 런타임 agentic 자동화 에이전트.</p>
             </div>
           </div>
         </section>

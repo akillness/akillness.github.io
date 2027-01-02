@@ -6,10 +6,9 @@
 
 %heading {
   color: var(--heading-color);
-  font-weight: 400;
+  font-weight: 700;
   font-family: $font-family-heading;
-  // Pixel text shadow - using CSS variable directly
-  text-shadow: 1px 1px 0 var(--heading-color);
+  letter-spacing: -0.02em;
 }
 
 %section {
@@ -57,8 +56,8 @@
 }
 
 %link-hover {
-  color: #d2603a !important;
-  border-bottom: 1px solid #d2603a;
+  color: var(--link-hover-color) !important;
+  border-bottom: 1px solid var(--link-hover-color);
   text-decoration: none;
 }
 
@@ -100,7 +99,7 @@
 }
 
 %rounded {
-  border-radius: 0; // Pixel style - no rounded corners
+  border-radius: $base-radius;
 }
 
 %img-caption {
@@ -110,7 +109,7 @@
     font-style: normal;
     font-size: 80%;
     padding: 0;
-    color: #6d6c6c;
+    color: var(--text-muted-color);
   }
 }
 

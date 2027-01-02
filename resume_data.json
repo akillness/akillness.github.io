@@ -204,12 +204,20 @@
           ]
         },
         {
-          "meta": "BUN · RUST · SPEC-FIRST",
-          "title": "jeo-code · jeopi · oh-my-jeo",
-          "copy": "멀티 프로바이더 통합 툴 루프·앵커 편집 무결성 기반 Bun 코딩 하네스(jeo-code), 비평 게이트 plan/execute/verify 스파인 기반 oh-my-pi 포크(jeopi), Hermes 챗 에이전트용 스펙 우선 래퍼 팩(oh-my-jeo).",
-          "tags": ["Bun", "Hashline", "Critic Gate", "MCP"],
+          "meta": "BUN · CODING HARNESS",
+          "title": "jeo-code",
+          "copy": "멀티 프로바이더 통합 툴 루프, 앵커 기반 편집 무결성, verify-before-done 검증 계약을 갖춘 Bun 코딩 에이전트 하네스·CLI 프레임워크.",
+          "tags": ["Bun", "Multi-Provider", "Anchored Edit", "CLI"],
           "links": [
-            { "label": "jeo-code ↗", "href": "https://github.com/akillness/jeo-code" },
+            { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-code" }
+          ]
+        },
+        {
+          "meta": "RUST · HERMES · SPEC-FIRST",
+          "title": "jeopi · oh-my-jeo",
+          "copy": "비평 게이트 plan/execute/verify 스파인과 Hashline·LSP·DAP를 결합한 Rust oh-my-pi/pi-mono 스펙 우선 포크(jeopi), CodeGraph를 지원하는 Hermes 스펙 우선 워크플로우 팩(oh-my-jeo).",
+          "tags": ["Rust", "Hashline", "Critic Gate", "CodeGraph"],
+          "links": [
             { "label": "jeopi ↗", "href": "https://github.com/akillness/jeopi" },
             { "label": "oh-my-jeo ↗", "href": "https://github.com/akillness/oh-my-jeo" }
           ]
@@ -221,15 +229,6 @@
           "tags": ["Agent Skills", "Cross-Runtime", "Selective Install"],
           "links": [
             { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-skills" }
-          ]
-        },
-        {
-          "meta": "DUAL-RUNTIME AGENT",
-          "title": "jeo-claw",
-          "copy": "Discord 제어 명령을 통해 명시적 실행 경계 안에서 저장소 업데이트를 수행하는 이중 런타임 에이전틱 자동화 에이전트.",
-          "tags": ["Discord", "Dual-Runtime", "Repo Ops"],
-          "links": [
-            { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-claw" }
           ]
         }
       ]
@@ -523,12 +522,20 @@
           ]
         },
         {
-          "meta": "BUN · RUST · SPEC-FIRST",
-          "title": "jeo-code · jeopi · oh-my-jeo",
-          "copy": "Bun coding-agent harness with multi-provider tool loop and anchored edits (jeo-code); spec-first oh-my-pi/pi-mono fork with critic-gated plan/execute/verify spine (jeopi); spec-first Hermes chat-agent workflow pack (oh-my-jeo).",
-          "tags": ["Bun", "Hashline", "Critic Gate", "MCP"],
+          "meta": "BUN · CODING HARNESS",
+          "title": "jeo-code",
+          "copy": "Bun coding-agent harness with a multi-provider tool loop, anchored-edit integrity, and a verify-before-done CLI contract.",
+          "tags": ["Bun", "Multi-Provider", "Anchored Edit", "CLI"],
           "links": [
-            { "label": "jeo-code ↗", "href": "https://github.com/akillness/jeo-code" },
+            { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-code" }
+          ]
+        },
+        {
+          "meta": "RUST · HERMES · SPEC-FIRST",
+          "title": "jeopi · oh-my-jeo",
+          "copy": "Rust oh-my-pi/pi-mono spec-first fork with critic-gated plan/execute/verify spine and Hashline/LSP/DAP (jeopi), plus Hermes spec-first workflow pack with CodeGraph (oh-my-jeo).",
+          "tags": ["Rust", "Hashline", "Critic Gate", "CodeGraph"],
+          "links": [
             { "label": "jeopi ↗", "href": "https://github.com/akillness/jeopi" },
             { "label": "oh-my-jeo ↗", "href": "https://github.com/akillness/oh-my-jeo" }
           ]
@@ -540,15 +547,6 @@
           "tags": ["Agent Skills", "Cross-Runtime", "Selective Install"],
           "links": [
             { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-skills" }
-          ]
-        },
-        {
-          "meta": "DUAL-RUNTIME AGENT",
-          "title": "jeo-claw",
-          "copy": "Discord-controlled, dual-runtime agentic repository-update agent enforcing explicit execution and approval boundaries.",
-          "tags": ["Discord", "Dual-Runtime", "Repo Ops"],
-          "links": [
-            { "label": "GitHub ↗", "href": "https://github.com/akillness/jeo-claw" }
           ]
         }
       ]

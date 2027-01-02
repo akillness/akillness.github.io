@@ -55,6 +55,7 @@ html {
   }
 
   overflow: auto;
+  padding-top: 0.45rem;
   padding-bottom: 0.75rem;
 
   pre {
@@ -101,10 +102,12 @@ code {
   color: var(--code-color);
 
   &.highlighter-rouge {
+    font-family: $font-family-mono;
     font-size: $code-font-size;
-    padding: 3px 5px;
+    padding: 0.12rem 0.4rem;
     word-break: break-word;
-    border-radius: 4px;
+    border: 1px solid var(--language-border-color);
+    border-radius: 0.35rem;
     background-color: var(--inline-code-bg);
   }
 
@@ -145,12 +148,15 @@ td.rouge-code {
 
 div[class^='language-'] {
   @extend %code-snippet-bg;
-  border-radius: 0;
-  @include voxel-block(4px, #000, var(--highlight-bg-color));
-  
-  /* Increase readability */
-  font-size: 1.1em;
+
+  background-color: var(--highlight-bg-color);
+  border: 1px solid var(--language-border-color);
+  border-radius: $base-radius;
+  box-shadow: var(--card-shadow);
+  font-family: $font-family-mono;
+  font-size: 0.96em;
   line-height: 1.6;
+  overflow: hidden;
 
   .content > & {
     @include ml-mr(-1rem);
@@ -188,8 +194,9 @@ div {
   justify-content: space-between;
   align-items: center;
   height: $code-header-height;
-  margin-left: 0.75rem;
-  margin-right: 0.25rem;
+  padding-left: 0.75rem;
+  padding-right: 0.25rem;
+  border-bottom: 1px solid var(--language-border-color);
 
   /* the label block */
   span {
@@ -250,10 +257,10 @@ div {
     }
 
     &:not([timeout]):hover {
-      background-color: rgba(128, 128, 128, 0.37);
+      background-color: rgba(140, 110, 86, 0.18);
 
       i {
-        color: white;
+        color: var(--text-color);
       }
     }
   }
@@ -279,11 +286,10 @@ div {
         width: $code-dot-size;
         height: $code-dot-size;
         border-radius: 50%;
-        background-color: var(--code-header-muted-color);
-        box-shadow: ($code-dot-size + $code-dot-gap) 0 0
-            var(--code-header-muted-color),
-          ($code-dot-size + $code-dot-gap) * 2 0 0
-            var(--code-header-muted-color);
+        background-color: #e0735a;
+        box-shadow:
+          ($code-dot-size + $code-dot-gap) 0 0 #e0b05c,
+          ($code-dot-size + $code-dot-gap) * 2 0 0 #68b5a7;
       }
 
       span {

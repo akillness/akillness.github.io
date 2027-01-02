@@ -3,43 +3,48 @@
 */
 
 %category-icon-color {
-  color: gray;
+  color: var(--accent-secondary);
 }
 
 .categories {
-  margin-bottom: 2rem;
-  border-color: var(--categories-border);
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--categories-border);
+  border-radius: $card-radius;
+  background-color: var(--card-bg);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
 
   &.card,
   .list-group {
-    @extend %rounded;
+    border-radius: $card-radius;
   }
 
   .card-header {
-    $radius: calc($base-radius - 1px);
-
-    padding: 0.75rem;
-    border-radius: $radius;
-    border-bottom: 0;
+    padding: 0.85rem 1.15rem;
+    background-color: var(--card-header-bg);
+    border-radius: 0;
+    border-bottom: 1px solid var(--categories-border);
 
     &.hide-border-bottom {
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
+      border-bottom: 0;
     }
   }
 
   i {
     @extend %category-icon-color;
 
-    font-size: 86%; /* fontawesome icons */
+    font-size: 88%; /* fontawesome icons */
   }
 
   .list-group-item {
     border-left: none;
     border-right: none;
-    padding-left: 2rem;
+    border-color: var(--categories-border);
+    background-color: var(--card-bg);
+    padding: 0.65rem 1.15rem 0.65rem 2.1rem;
 
     &:first-child {
+      border-top: 0;
       border-top-left-radius: 0;
       border-top-right-radius: 0;
     }
@@ -51,11 +56,14 @@
 } /* .categories */
 
 .category-trigger {
-  width: 1.7rem;
-  height: 1.7rem;
+  width: 1.85rem;
+  height: 1.85rem;
   border-radius: 50%;
   text-align: center;
-  color: #6c757d !important;
+  color: var(--text-muted-color) !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
 
   i {
     position: relative;

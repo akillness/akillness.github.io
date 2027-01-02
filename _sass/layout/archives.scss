@@ -49,7 +49,7 @@
       border: 3px solid;
       background-color: var(--timeline-year-dot-color);
       border-color: var(--timeline-node-bg);
-      box-shadow: 0 0 2px 0 #c2c6cc;
+      box-shadow: 0 0 0 2px var(--main-bg);
       z-index: 1;
     }
   }
@@ -63,15 +63,8 @@
       text-overflow: ellipsis;
 
       &:nth-child(odd) {
-        background-color: var(--main-bg, #ffffff);
-        background-image: linear-gradient(
-          to left,
-          #ffffff,
-          #fbfbfb,
-          #fbfbfb,
-          #fbfbfb,
-          #ffffff
-        );
+        background: var(--archive-stripe-bg);
+        border-radius: 0.65rem;
       }
 
       &::before {
@@ -127,7 +120,7 @@
       top: 1.35rem;
       left: 71px;
       background-color: var(--timeline-node-bg);
-      box-shadow: 0 0 3px 0 #c2c6cc;
+      box-shadow: 0 1px 4px rgba(68, 44, 28, 0.16);
       z-index: 1;
     }
   }

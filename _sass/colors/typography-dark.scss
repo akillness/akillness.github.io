@@ -1,103 +1,122 @@
 /*
- * The main dark mode styles
+ * JeoBts roasted espresso brown dark mode styles
  */
 
 @mixin dark-scheme {
-  /* Framework color - Retro Game Dark Mode */
-  --main-bg: #1A1A2E;
-  --mask-bg: rgb(68, 69, 70);
-  --main-border-color: #00D9FF;
+  /* Framework color */
+  --main-bg: #1e1612;
+  --mask-bg: rgba(12, 8, 6, 0.62);
+  --main-border-color: #413229;
 
-  /* Common color - Neon Pixel Palette */
-  --text-color: #EEEEEE;
-  --text-muted-color: #AAAAAA;
-  --text-muted-hightlight-color: #FFFFFF;
-  --heading-color: #00D9FF;
-  --label-color: #CCCCCC;
-  --blockquote-border-color: #00D9FF;
-  --blockquote-text-color: #CCCCCC;
-  --link-color: #00D9FF;
-  --link-underline-color: #00D9FF;
-  --button-bg: #16213E;
-  --btn-border-color: #00D9FF;
-  --btn-backtotop-color: #00D9FF;
-  --btn-backtotop-border-color: #00D9FF;
-  --btn-box-shadow: #00D9FF;
-  --card-header-bg: #292929;
-  --checkbox-color: rgb(118, 120, 121);
-  --checkbox-checked-color: var(--link-color);
-  --img-bg: radial-gradient(circle, rgb(22, 22, 24) 0%, rgb(32, 32, 32) 100%);
+  /* Common color */
+  --text-color: #f1e6d8;
+  --text-muted-color: #bfa994;
+  --text-muted-hightlight-color: #f5ebdf;
+  --heading-color: #fbf3e8;
+  --label-color: #d8c5b1;
+  --blockquote-border-color: #f28e72;
+  --blockquote-text-color: #d8c5b1;
+  --link-color: #f28e72;
+  --link-hover-color: #ffaa91;
+  --link-underline-color: #8c5240;
+
+  /* JeoBts accents */
+  --accent-primary: #f28e72;
+  --accent-secondary: #76cbbd;
+  --accent-honey: #e8b86d;
+  --accent-soft-coral-bg: rgba(242, 142, 114, 0.15);
+  --accent-soft-sage-bg: rgba(118, 203, 189, 0.15);
+  --accent-soft-honey-bg: rgba(232, 184, 109, 0.16);
+  --hero-surface-bg: linear-gradient(135deg, #2d211b 0%, #231914 100%);
+
+  /* Controls & media */
+  --button-bg: #291f1a;
+  --btn-border-color: #4d3b30;
+  --btn-backtotop-color: #f1e6d8;
+  --btn-backtotop-border-color: #4d3b30;
+  --btn-box-shadow: rgba(8, 4, 2, 0.45);
+  --card-header-bg: #2f231d;
+  --checkbox-color: #7c6758;
+  --checkbox-checked-color: #76cbbd;
+  --img-bg: radial-gradient(circle, #2d211b 0%, #1c1410 100%);
   --shimmer-bg: linear-gradient(
     90deg,
-    rgba(255, 255, 255, 0) 0%,
-    rgba(58, 55, 55, 0.4) 50%,
-    rgba(255, 255, 255, 0) 100%
+    rgba(30, 22, 18, 0) 0%,
+    rgba(77, 59, 48, 0.45) 50%,
+    rgba(30, 22, 18, 0) 100%
   );
 
-  /* Sidebar - Dark Game Menu */
-  --site-title-color: #00D9FF;
-  --site-subtitle-color: #AAAAAA;
-  --sidebar-bg: #16213E;
-  --sidebar-border-color: #00D9FF;
-  --sidebar-muted-color: #888888;
-  --sidebar-active-color: #00D9FF;
-  --sidebar-hover-bg: #0F3460;
-  --sidebar-btn-bg: #1A1A2E;
-  --sidebar-btn-color: #00D9FF;
-  --avatar-border-color: #00D9FF;
+  /* Sidebar */
+  --site-title-color: #fbf3e8;
+  --site-subtitle-color: #bfa994;
+  --sidebar-bg: #18110e;
+  --sidebar-border-color: #382a22;
+  --sidebar-muted-color: #b79f89;
+  --sidebar-active-color: #f28e72;
+  --sidebar-active-bg: rgba(242, 142, 114, 0.14);
+  --sidebar-hover-bg: #2a1f19;
+  --sidebar-btn-bg: #261c17;
+  --sidebar-btn-color: #e6d4c0;
+  --avatar-border-color: #6b4938;
 
-  /* Topbar - Dark Game HUD */
-  --topbar-bg: rgba(22, 33, 62, 0.95);
-  --topbar-text-color: #00D9FF;
-  --search-border-color: #00D9FF;
-  --search-icon-color: #888888;
-  --input-focus-border-color: #FF6B6B;
+  /* Topbar */
+  --topbar-bg: rgba(30, 22, 18, 0.88);
+  --topbar-text-color: #fbf3e8;
+  --search-bg: #261c17;
+  --search-border-color: #43332a;
+  --search-icon-color: #a9927e;
+  --input-focus-border-color: #f28e72;
 
   /* Home page */
-  --post-list-text-color: rgb(175, 176, 177);
-  --btn-patinator-text-color: var(--text-color);
-  --btn-paginator-hover-color: #2e2e2e;
+  --post-list-text-color: #f1e6d8;
+  --btn-patinator-text-color: #e6d4c0;
+  --btn-paginator-hover-color: #352720;
 
-  /* Posts - Dark Pixel Cards */
-  --toc-highlight: #FF6B6B;
-  --tag-hover: #0F3460;
-  --tb-odd-bg: #16213E; /* odd rows of the posts' table */
-  --tb-even-bg: #1A1A2E; /* even rows of the posts' table */
-  --tb-border-color: #00D9FF;
-  --footnote-target-bg: #0F3460;
-  --btn-share-color: #00D9FF;
-  --btn-share-hover-color: #FF6B6B;
-  --card-bg: #16213E;
-  --card-hovor-bg: #0F3460;
-  --card-shadow: 4px 4px 0 rgba(0, 217, 255, 0.3);
-  --kbd-wrap-color: #6a6a6a;
-  --kbd-text-color: #d3d3d3;
-  --kbd-bg-color: #242424;
-  --prompt-text-color: rgb(216, 212, 212, 0.75);
-  --prompt-tip-bg: rgb(22, 60, 36, 0.64);
-  --prompt-tip-icon-color: rgb(15, 164, 15, 0.81);
-  --prompt-info-bg: rgb(7, 59, 104, 0.8);
-  --prompt-info-icon-color: #0075d1;
-  --prompt-warning-bg: rgb(90, 69, 3, 0.88);
-  --prompt-warning-icon-color: rgb(255, 165, 0, 0.8);
-  --prompt-danger-bg: rgb(86, 28, 8, 0.8);
-  --prompt-danger-icon-color: #cd0202;
+  /* Posts */
+  --toc-highlight: #f28e72;
+  --tag-border: #4b392e;
+  --tag-bg: #2a1f1a;
+  --tag-shadow: rgba(8, 4, 2, 0.35);
+  --tag-hover: #3b2b22;
+  --search-tag-bg: #2e221c;
+  --tb-odd-bg: #251b16;
+  --tb-even-bg: #2c211b;
+  --tb-border-color: #413229;
+  --footnote-target-bg: #3f2f23;
+  --btn-share-color: #c8b29d;
+  --btn-share-hover-color: #f28e72;
+  --card-bg: #291f1a;
+  --card-hovor-bg: #332620;
+  --card-shadow:
+    0 4px 16px rgba(8, 4, 2, 0.35),
+    0 1px 2px rgba(8, 4, 2, 0.25);
+  --card-shadow-hover:
+    0 14px 28px rgba(8, 4, 2, 0.48),
+    0 3px 8px rgba(8, 4, 2, 0.3);
+  --kbd-wrap-color: #5b4639;
+  --kbd-text-color: #f1e6d8;
+  --kbd-bg-color: #30241d;
+  --prompt-text-color: #f1e6d8;
+  --prompt-tip-bg: rgba(118, 203, 189, 0.14);
+  --prompt-tip-icon-color: #76cbbd;
+  --prompt-info-bg: rgba(139, 193, 214, 0.14);
+  --prompt-info-icon-color: #8bc1d6;
+  --prompt-warning-bg: rgba(232, 184, 109, 0.15);
+  --prompt-warning-icon-color: #e8b86d;
+  --prompt-danger-bg: rgba(242, 142, 114, 0.15);
+  --prompt-danger-icon-color: #f28e72;
+  --dash-color: #513e33;
 
-  /* tags */
-  --tag-border: rgb(59, 79, 88);
-  --tag-shadow: rgb(32, 33, 33);
-  --dash-color: rgb(63, 65, 68);
-  --search-tag-bg: #292828;
+  /* Categories */
+  --categories-border: #413229;
+  --categories-hover-bg: #352720;
+  --categories-icon-hover-color: #fbf3e8;
 
-  /* categories */
-  --categories-border: rgb(64, 66, 69, 0.5);
-  --categories-hover-bg: rgb(73, 75, 76);
-  --categories-icon-hover-color: white;
-
-  /* archives */
-  --timeline-node-bg: rgb(150, 152, 156);
-  --timeline-color: rgb(63, 65, 68);
-  --timeline-year-dot-color: var(--timeline-color);
+  /* Archives */
+  --timeline-node-bg: #c99c7c;
+  --timeline-color: #46352c;
+  --timeline-year-dot-color: #1e1612;
+  --archive-stripe-bg: rgba(46, 34, 27, 0.65);
 
   .light {
     display: none;
@@ -133,11 +152,11 @@
   #archives li:nth-child(odd) {
     background-image: linear-gradient(
       to left,
-      rgb(26, 26, 30),
-      rgb(39, 39, 45),
-      rgb(39, 39, 45),
-      rgb(39, 39, 45),
-      rgb(26, 26, 30)
+      #1e1612,
+      #261c17,
+      #261c17,
+      #261c17,
+      #1e1612
     );
   }
 

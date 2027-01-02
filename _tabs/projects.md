@@ -111,7 +111,6 @@ My open-source agent work is public enough to inspect directly:
 - [jeopi](https://github.com/akillness/jeopi) explores a critic-gated plan, execute, and verify spine.
 - [jeo-skills](https://github.com/akillness/jeo-skills) packages reusable workflows across agent runtimes.
 - [oh-my-jeo](https://github.com/akillness/oh-my-jeo) provides a spec-first workflow layer around chat agents.
-- [jeo-claw](https://github.com/akillness/jeo-claw) connects Discord commands to bounded repository work.
 
 The associated articles are not release announcements. They document design pressure and failure boundaries:
 

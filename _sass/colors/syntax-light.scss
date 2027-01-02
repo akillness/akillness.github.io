@@ -1,25 +1,26 @@
 /*
- * The syntax light mode code snippet colors.
+ * JeoBts warm parchment light mode syntax highlight colors
  */
 
 @mixin light-syntax {
   /* --- custom light colors --- */
-  --language-border-color: #ececec;
-  --highlight-bg-color: #f6f8fa;
-  --highlighter-rouge-color: #3f596f;
-  --highlight-lineno-color: #9e9e9e;
-  --inline-code-bg: #f6f6f7;
-  --code-color: #3a3a3a;
-  --code-header-text-color: #a3a3a3;
-  --code-header-muted-color: #e5e5e5;
-  --code-header-icon-color: #c9c8c8;
-  --clipboard-checked-color: #43c743;
+  --language-border-color: #e4d6c2;
+  --highlight-bg-color: #f4ece0;
+  --highlighter-rouge-color: #4a352a;
+  --highlight-lineno-color: #9e8a7a;
+  --inline-code-bg: #efe5d6;
+  --code-color: #3f2d23;
+  --code-header-text-color: #7c6758;
+  --code-header-muted-color: #d9c8b4;
+  --code-header-icon-color: #8c7566;
+  --clipboard-checked-color: #1f7a6f;
+  --filepath-text-color: #3f2d23;
 
   [class^='prompt-'] {
-    --inline-code-bg: #fbfafa;
+    --inline-code-bg: #fffaf2;
   }
 
-  /* --- Syntax highlight theme from `rougify style github` --- */
+  /* --- Warm editorial Rouge token palette --- */
 
   .highlight table td {
     padding: 5px;
@@ -31,8 +32,8 @@
 
   .highlight,
   .highlight .w {
-    color: #24292f;
-    background-color: #f6f8fa;
+    color: #2c211b;
+    background-color: #f4ece0;
   }
 
   .highlight .k,
@@ -42,55 +43,37 @@
   .highlight .kr,
   .highlight .kt,
   .highlight .kv {
-    color: #cf222e;
+    color: #b83c24;
   }
 
   .highlight .gr {
-    color: #f6f8fa;
+    color: #9b2c20;
   }
 
   .highlight .gd {
-    color: #82071e;
-    background-color: #ffebe9;
+    color: #9b2c20;
+    background-color: #fcece7;
   }
 
-  .highlight .nb {
-    color: #953800;
-  }
-
-  .highlight .nc {
-    color: #953800;
-  }
-
-  .highlight .no {
-    color: #953800;
-  }
-
+  .highlight .nb,
+  .highlight .nc,
+  .highlight .no,
   .highlight .nn {
-    color: #953800;
+    color: #944a14;
   }
 
-  .highlight .sr {
-    color: #116329;
-  }
-
-  .highlight .na {
-    color: #116329;
-  }
-
+  .highlight .sr,
+  .highlight .na,
   .highlight .nt {
-    color: #116329;
+    color: #1e6b52;
   }
 
   .highlight .gi {
-    color: #116329;
-    background-color: #dafbe1;
+    color: #1e6b52;
+    background-color: #e7f4f1;
   }
 
-  .highlight .kc {
-    color: #0550ae;
-  }
-
+  .highlight .kc,
   .highlight .l,
   .highlight .ld,
   .highlight .m,
@@ -100,50 +83,23 @@
   .highlight .mi,
   .highlight .il,
   .highlight .mo,
-  .highlight .mx {
-    color: #0550ae;
-  }
-
-  .highlight .sb {
-    color: #0550ae;
-  }
-
-  .highlight .bp {
-    color: #0550ae;
-  }
-
-  .highlight .ne {
-    color: #0550ae;
-  }
-
-  .highlight .nl {
-    color: #0550ae;
-  }
-
-  .highlight .py {
-    color: #0550ae;
-  }
-
+  .highlight .mx,
+  .highlight .sb,
+  .highlight .bp,
+  .highlight .ne,
+  .highlight .nl,
+  .highlight .py,
   .highlight .nv,
   .highlight .vc,
   .highlight .vg,
   .highlight .vi,
   .highlight .vm {
-    color: #0550ae;
+    color: #28598a;
   }
 
-  .highlight .o,
-  .highlight .ow {
-    color: #0550ae;
-  }
-
-  .highlight .gh {
-    color: #0550ae;
-    font-weight: bold;
-  }
-
+  .highlight .gh,
   .highlight .gu {
-    color: #0550ae;
+    color: #28598a;
     font-weight: bold;
   }
 
@@ -158,21 +114,18 @@
   .highlight .sx,
   .highlight .s1,
   .highlight .ss {
-    color: #0a3069;
+    color: #1e6b52;
   }
 
-  .highlight .nd {
-    color: #8250df;
-  }
-
+  .highlight .nd,
   .highlight .nf,
   .highlight .fm {
-    color: #8250df;
+    color: #7a3ea1;
   }
 
   .highlight .err {
-    color: #f6f8fa;
-    background-color: #82071e;
+    color: #f4ece0;
+    background-color: #9b2c20;
   }
 
   .highlight .c,
@@ -182,33 +135,29 @@
   .highlight .cp,
   .highlight .cpf,
   .highlight .c1,
-  .highlight .cs {
-    color: #68717a;
+  .highlight .cs,
+  .highlight .gl,
+  .highlight .gt,
+  .highlight .gp {
+    color: #7d6a5c;
   }
 
-  .highlight .gl {
-    color: #68717a;
-  }
-
-  .highlight .gt {
-    color: #68717a;
-  }
-
-  .highlight .ni {
-    color: #24292f;
-  }
-
+  .highlight .o,
+  .highlight .ow,
+  .highlight .p,
+  .highlight .pi,
+  .highlight .ni,
   .highlight .si {
-    color: #24292f;
+    color: #2c211b;
   }
 
   .highlight .ge {
-    color: #24292f;
+    color: #2c211b;
     font-style: italic;
   }
 
   .highlight .gs {
-    color: #24292f;
+    color: #2c211b;
     font-weight: bold;
   }
 } /* light-syntax */

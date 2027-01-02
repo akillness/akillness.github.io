@@ -17,8 +17,8 @@ mermaid: false
     </div>
   </div>
   <figure class="about-hero__art">
-    <img src="/assets/img/about-ai-product-hero.png" alt="AI-generated illustration of a workspace connecting games, research, agent networks and evaluation dashboards" width="1672" height="941" fetchpriority="high">
-    <figcaption>Concept illustration generated with GTI; not an actual workspace.</figcaption>
+    <img src="/assets/img/about-ai-product-hero.png" alt="AI-generated illustration of a workspace connecting games, research, agent networks and evaluation dashboards" width="1280" height="720" fetchpriority="high">
+    <figcaption>Concept illustration generated with AGY; not an actual workspace.</figcaption>
   </figure>
 </section>
 
@@ -103,12 +103,11 @@ I prefer starting with one capable agent and adding orchestration only when the 
 I build and maintain agent-tooling projects in public. Each project has a different role; installing a skill or using a gate is not a guarantee of a correct outcome.
 
 <div class="about-projects" aria-label="Open source projects">
-  <a class="about-project" href="https://github.com/akillness/jeo-bot"><span>BOT FRAMEWORK</span><strong>JeoBts (jeo-bot) <span aria-hidden="true">↗</span></strong><p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p></a>
+  <a class="about-project about-project--featured" href="https://github.com/akillness/jeo-bot"><span>BOT FRAMEWORK</span><strong>JeoBts (jeo-bot) <span aria-hidden="true">↗</span></strong><p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeo-code"><span>CODING AGENT</span><strong>jeo-code <span aria-hidden="true">↗</span></strong><p>Bun-based agent with multi-provider tools and anchored edits.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeopi"><span>AGENT RUNTIME</span><strong>jeopi <span aria-hidden="true">↗</span></strong><p>An oh-my-pi fork with a spec-first, critic-gated workflow.</p></a>
   <a class="about-project" href="https://github.com/akillness/jeo-skills"><span>SKILL CATALOG</span><strong>jeo-skills <span aria-hidden="true">↗</span></strong><p>Discover and install reusable instructions for coding agents.</p></a>
   <a class="about-project" href="https://github.com/akillness/oh-my-jeo"><span>WORKFLOW PACK</span><strong>oh-my-jeo <span aria-hidden="true">↗</span></strong><p>Spec-first workflows and contracts for chat agents.</p></a>
-  <a class="about-project" href="https://github.com/akillness/jeo-claw"><span>ORCHESTRATION</span><strong>jeo-claw <span aria-hidden="true">↗</span></strong><p>Discord-controlled agentic repository workflows.</p></a>
 </div>
 
 ---

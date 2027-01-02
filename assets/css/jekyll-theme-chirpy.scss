@@ -8,10 +8,10 @@ body {
   font-size: 1rem;
 }
 
-/* Ensure headings are readable with pixel fonts */
+/* Keep headings tight and readable with Space Grotesk */
 h1, h2, h3, h4, h5, h6 {
-  line-height: 1.4;
-  letter-spacing: 0.05em;
+  line-height: 1.32;
+  letter-spacing: -0.02em;
 }
 
 /* Improve button readability */
@@ -21,15 +21,14 @@ button, .btn {
   min-height: 2.5rem;
 }
 
-/* Code stays legible in long technical audits without another network font. */
+/* Code stays legible in long technical audits with IBM Plex Mono fallback stack. */
 code, pre {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 1.05em;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.92em;
 }
 
-/* Pixel rendering is opt-in on decorative assets; diagrams and source images stay smooth. */
-.pixel-art,
-#avatar {
+/* Pixel rendering is opt-in on decorative assets only; avatars, diagrams, and photos stay smooth. */
+.pixel-art {
   image-rendering: -webkit-optimize-contrast;
   image-rendering: crisp-edges;
 }
@@ -55,7 +54,8 @@ code, pre {
    wrapping anchor after content refactoring, so both shapes are covered. */
 img[src$='.svg'],
 a.preview-img[href$='.svg'] {
-  background-color: #f8fafc;
+  background-color: #faf5ec;
+  border-radius: 0.75rem;
 }
 
 /* Legacy .light illustrations often have no dark counterpart. Keep those visible,
@@ -65,54 +65,139 @@ a.preview-img[href$='.svg'] {
 }
 
 .home-reading-paths {
-  margin: 0 auto 2rem;
-  max-width: 47rem;
+  margin: 0 0 2.5rem;
 }
 
 .home-reading-paths h2 {
+  margin: 0;
   font-size: 1.15rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.015em;
 }
 
 .home-reading-paths ul {
   display: grid;
-  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
   list-style: none;
   padding: 0;
-  margin: 1rem 0 0;
+  margin: 0.9rem 0 0;
+}
+
+@media all and (min-width: 768px) {
+  .home-reading-paths ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .home-reading-paths a {
-  display: block;
+  display: flex;
+  align-items: center;
+  height: 100%;
   border: 1px solid var(--main-border-color);
-  border-left: 3px solid #4ecdc4;
-  border-radius: 0.3rem;
-  padding: 0.65rem 0.85rem;
+  border-top: 3px solid var(--accent-primary);
+  border-radius: 0.95rem;
+  padding: 0.9rem 1rem;
+  background: var(--card-bg);
+  color: var(--text-color);
+  box-shadow: var(--card-shadow);
   text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.home-reading-paths li:nth-child(2) a {
+  border-top-color: var(--accent-secondary);
+}
+
+.home-reading-paths li:nth-child(3) a {
+  border-top-color: var(--accent-honey);
 }
 
 .home-reading-paths a:hover,
 .home-reading-paths a:focus-visible {
   background: var(--card-bg);
+  color: var(--accent-primary);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(-2px);
 }
 
 .article-correction {
-  padding: 1rem 1.2rem;
+  padding: 1rem 1.25rem;
   margin: 1.5rem 0;
-  border-left: 3px solid #4ecdc4;
+  border: 1px solid var(--main-border-color);
+  border-left: 4px solid var(--accent-secondary);
+  border-radius: 1rem;
   background: var(--card-bg);
+  box-shadow: var(--card-shadow);
 }
 
 .article-correction p {
   margin: 0;
-  font-size: 1rem !important;
+  font-size: 0.98rem;
   line-height: 1.6;
 }
 
 .article-correction .correction-scope {
   margin-top: 0.5rem;
   color: var(--text-muted-color);
-  font-size: 0.9rem !important;
+  font-size: 0.88rem;
+}
+
+.post-cta.card {
+  border: 1px solid var(--main-border-color);
+  border-left: 4px solid var(--accent-primary);
+  border-radius: 1.125rem;
+  background: var(--hero-surface-bg);
+  box-shadow: var(--card-shadow);
+}
+
+.post-cta .card-body {
+  padding: 1.35rem 1.5rem;
+}
+
+.post-cta .card-title {
+  color: var(--heading-color);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.post-cta .card-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.post-cta .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background: var(--card-bg);
+  font-weight: 600;
+}
+
+.post-cta .btn:hover,
+.post-cta .btn:focus-visible {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fffdf9;
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-mode='light']) .post-cta .btn:hover,
+  html:not([data-mode='light']) .post-cta .btn:focus-visible {
+    color: #1e1612;
+  }
+}
+
+html[data-mode='dark'] .post-cta .btn:hover,
+html[data-mode='dark'] .post-cta .btn:focus-visible {
+  color: #1e1612;
 }
 
 #search-status {
@@ -139,12 +224,14 @@ main article:has(.project-evidence-intro) .content > p.project-evidence-intro {
 }
 
 main article:has(.project-evidence-intro) .content > p.project-evidence-note {
-  padding: 0.75rem 0.9rem;
-  border-left: 3px solid #4ecdc4;
+  padding: 0.85rem 1.05rem;
+  border: 1px solid var(--main-border-color);
+  border-left: 4px solid var(--accent-secondary);
+  border-radius: 1rem;
   background: var(--card-bg);
-  font-size: 1.1rem !important;
-  line-height: 1.45;
-  margin: 0.65rem 0 1rem;
+  font-size: 1.05rem !important;
+  line-height: 1.5;
+  margin: 0.75rem 0 1rem;
 }
 
 main article:has(.project-evidence-intro) .content h2 {
@@ -186,23 +273,33 @@ main article:has(.project-evidence-intro) .content > p.project-image-caption {
   display: inline-flex;
   align-items: center;
   border: 1px solid var(--main-border-color);
-  border-left: 3px solid #4ecdc4;
-  border-radius: 0.3rem;
-  padding: 0.55rem 0.75rem;
-  font-size: 1rem;
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text-color);
+  padding: 0.5rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
   line-height: 1.25;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .project-quick-links a:hover,
 .project-more-links a:hover {
   background: var(--card-bg);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 .project-quick-links a:focus-visible,
 .project-more-links a:focus-visible {
-  outline: 2px solid var(--link-color);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
   background: var(--card-bg);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
 }
 
 main article:has(.project-evidence-intro) .content table.project-evidence-table {

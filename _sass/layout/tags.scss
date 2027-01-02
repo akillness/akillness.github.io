@@ -3,17 +3,30 @@
 */
 
 .tag {
-  border-radius: 0.7em;
-  padding: 6px 8px 7px;
-  margin-right: 0.8rem;
-  line-height: 3rem;
+  display: inline-flex;
+  align-items: center;
+  border-radius: $pill-radius;
+  padding: 0.35rem 0.75rem;
+  margin: 0 0.5rem 0.6rem 0;
+  line-height: 1.4;
   letter-spacing: 0;
+  background: var(--tag-bg);
   border: 1px solid var(--tag-border) !important;
-  box-shadow: 0 0 3px 0 var(--tag-shadow);
+  box-shadow: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    border-color: var(--accent-primary) !important;
+    transform: translateY(-1px);
+  }
 
   span {
-    margin-left: 0.6em;
-    font-size: 0.7em;
-    font-family: Oswald, sans-serif;
+    margin-left: 0.5em;
+    font-size: 0.78em;
+    font-family: $font-family-mono;
+    color: var(--text-muted-color);
   }
 }

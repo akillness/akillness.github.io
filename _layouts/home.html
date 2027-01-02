@@ -25,10 +25,18 @@ refactor: true
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% if paginator.page == 1 %}
     <header class="home-intro">
-      <p class="home-kicker">FODEV JEO / FIELD NOTES</p>
-      <h1>{{ site.tagline }}</h1>
-      <p>{{ site.description }}</p>
-      <p><a href="{{ '/archives/' | relative_url }}">Browse all {{ visible_posts.size }} articles</a></p>
+      <div class="home-intro-copy">
+        <p class="home-kicker">FODEV JEO · AI AGENTS &amp; FIELD NOTES</p>
+        <h1>{{ site.tagline }}</h1>
+        <p class="home-intro-desc">{{ site.description }}</p>
+        <div class="home-intro-actions">
+          <a class="home-cta-primary" href="{{ '/start-here/' | relative_url }}">Start Here <span aria-hidden="true">→</span></a>
+          <a class="home-cta-secondary" href="{{ '/archives/' | relative_url }}">Browse all {{ visible_posts.size }} articles</a>
+        </div>
+      </div>
+      <figure class="home-intro-visual">
+        <img src="{{ '/assets/img/home-banner-jeobts.webp' | relative_url }}" alt="JeoBts mascot crayfish Jeo and pastel companion bots exploring field notes" width="1200" height="640" loading="eager" decoding="async">
+      </figure>
     </header>
     <nav class="home-reading-paths" aria-labelledby="reading-paths-heading">
       <h2 id="reading-paths-heading">Start with a decision</h2>

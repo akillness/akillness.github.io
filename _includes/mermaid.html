@@ -35,8 +35,42 @@
       diagrams.push(diagram);
     });
 
+    function mermaidConfig(isDark) {
+      if (isDark) {
+        return {
+          theme: 'base',
+          themeVariables: {
+            darkMode: true,
+            background: '#291f1a',
+            primaryColor: '#3a2b22',
+            primaryTextColor: '#f1e6d8',
+            primaryBorderColor: '#f28e72',
+            secondaryColor: '#2d3a37',
+            tertiaryColor: '#3b3123',
+            lineColor: '#bfa994',
+            textColor: '#f1e6d8'
+          }
+        };
+      }
+
+      return {
+        theme: 'base',
+        themeVariables: {
+          darkMode: false,
+          background: '#fffdf9',
+          primaryColor: '#f5ecdf',
+          primaryTextColor: '#2c211b',
+          primaryBorderColor: '#d9583b',
+          secondaryColor: '#e7f4f1',
+          tertiaryColor: '#fbf3de',
+          lineColor: '#6b584b',
+          textColor: '#2c211b'
+        }
+      };
+    }
+
     function renderMermaid() {
-      window.mermaid.initialize({ theme: currentTheme });
+      window.mermaid.initialize(mermaidConfig(currentTheme === 'dark'));
       window.mermaid.init(undefined, '.mermaid');
     }
 

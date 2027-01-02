@@ -4,35 +4,39 @@
 
 /* sidebar */
 
-$sidebar-width: 260px !default; /* the basic width */
+$sidebar-width: 268px !default; /* the basic width */
 $sidebar-width-large: 300px !default; /* screen width: >= 1650px */
-$sb-btn-gap: 0.8rem !default;
-$sb-btn-gap-lg: 1rem !default;
+$sb-btn-gap: 0.5rem !default;
+$sb-btn-gap-lg: 0.6rem !default;
 
 /* other framework sizes */
 
-$topbar-height: 3rem !default;
-$search-max-width: 200px !default;
+$topbar-height: 3.5rem !default;
+$search-max-width: 240px !default;
 $footer-height: 5rem !default;
 $footer-height-large: 6rem !default; /* screen width: < 850px */
 $main-content-max-width: 1250px !default;
-$base-radius: 0.625rem !default;
+$base-radius: 1rem !default;
+$card-radius: 1.125rem !default;
+$pill-radius: 999px !default;
 $back2top-size: 2.75rem !default;
 
 /* syntax highlight */
 
 $code-font-size: 0.85rem !default;
 $code-header-height: 2.25rem !default;
-$code-dot-size: 0.75rem !default;
-$code-dot-gap: 0.5rem !default;
+$code-dot-size: 0.7rem !default;
+$code-dot-gap: 0.45rem !default;
 $code-icon-width: 1.75rem !default;
 
 /* fonts */
 
-// Long-form reading uses local system type to avoid a multi-megabyte font download.
-// Galmuri remains the single display face, preserving the game-engineer signature for
-// headings, labels, and navigation without competing with body copy.
 $font-family-base:
-  -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto,
-  'Helvetica Neue', Arial, sans-serif !default;
-$font-family-heading: 'Galmuri14', ui-rounded, 'Apple SD Gothic Neo', system-ui, sans-serif;
+  -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+  'Pretendard Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !default;
+$font-family-heading:
+  'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+  'Pretendard Variable', 'Segoe UI', sans-serif !default;
+$font-family-mono:
+  'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+  monospace !default;

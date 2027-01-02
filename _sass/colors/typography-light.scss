@@ -1,111 +1,132 @@
 /*
- * The syntax light mode typography colors
+ * JeoBts warm cream light mode typography colors
  */
 
 @mixin light-scheme {
-  /* Framework color - Retro Game Light Mode */
-  --main-bg: #F0F0F0;
-  --mask-bg: #c1c3c5;
-  --main-border-color: #000000;
+  /* Framework color */
+  --main-bg: #faf5ec;
+  --mask-bg: rgba(44, 33, 27, 0.32);
+  --main-border-color: #e4d6c2;
 
-  /* Common color - Pixel Game Palette */
-  --text-color: #000000;
-  --text-muted-color: #555555;
-  --text-muted-hightlight-color: #000000;
-  --heading-color: #000000;
-  --label-color: #333333;
-  --blockquote-border-color: #000000;
-  --blockquote-text-color: #444444;
-  --link-color: #FF6B6B;
-  --link-underline-color: #FF6B6B;
-  --button-bg: #FFFFFF;
-  --btn-border-color: #000000;
-  --btn-backtotop-color: #000000;
-  --btn-backtotop-border-color: #000000;
-  --btn-box-shadow: #000000;
-  --checkbox-color: #999999;
-  --checkbox-checked-color: #4ECDC4;
-  --img-bg: radial-gradient(
-    circle,
-    rgb(255, 255, 255) 0%,
-    rgb(239, 239, 239) 100%
-  );
+  /* Common color */
+  --text-color: #2c211b;
+  --text-muted-color: #6b584b;
+  --text-muted-hightlight-color: #3a2a21;
+  --heading-color: #1f1611;
+  --label-color: #4f3d32;
+  --blockquote-border-color: #d9583b;
+  --blockquote-text-color: #5c493d;
+  --link-color: #c74b2f;
+  --link-hover-color: #a63b22;
+  --link-underline-color: #e6b8a8;
+
+  /* JeoBts accents */
+  --accent-primary: #d9583b;
+  --accent-secondary: #2a867c;
+  --accent-honey: #c8872b;
+  --accent-soft-coral-bg: #fcece7;
+  --accent-soft-sage-bg: #e7f4f1;
+  --accent-soft-honey-bg: #fbf3de;
+  --hero-surface-bg: linear-gradient(135deg, #fffdf9 0%, #f6ecdd 100%);
+
+  /* Controls & media */
+  --button-bg: #fffdf9;
+  --btn-border-color: #d9c8b4;
+  --btn-backtotop-color: #4f3d32;
+  --btn-backtotop-border-color: #d9c8b4;
+  --btn-box-shadow: rgba(68, 44, 28, 0.14);
+  --checkbox-color: #b7a28e;
+  --checkbox-checked-color: #2a867c;
+  --img-bg: radial-gradient(circle, #fffdf9 0%, #f1e7d7 100%);
   --shimmer-bg: linear-gradient(
     90deg,
-    rgba(250, 250, 250, 0) 0%,
-    rgba(232, 230, 230, 1) 50%,
-    rgba(250, 250, 250, 0) 100%
+    rgba(250, 245, 236, 0) 0%,
+    rgba(228, 214, 194, 0.85) 50%,
+    rgba(250, 245, 236, 0) 100%
   );
 
-  /* Sidebar - Game Menu Style */
-  --site-title-color: #000000;
-  --site-subtitle-color: #444444;
-  --sidebar-bg: #E8E8E8;
-  --sidebar-border-color: #000000;
-  --sidebar-muted-color: #666666;
-  --sidebar-active-color: #000000;
-  --sidebar-hover-bg: #D0D0D0;
-  --sidebar-btn-bg: #FFFFFF;
-  --sidebar-btn-color: #000000;
-  --avatar-border-color: #000000;
+  /* Sidebar */
+  --site-title-color: #1f1611;
+  --site-subtitle-color: #6b584b;
+  --sidebar-bg: #f3eadc;
+  --sidebar-border-color: #e4d6c2;
+  --sidebar-muted-color: #6b584b;
+  --sidebar-active-color: #b83c24;
+  --sidebar-active-bg: #fcece7;
+  --sidebar-hover-bg: #ebe0ce;
+  --sidebar-btn-bg: #fffdf9;
+  --sidebar-btn-color: #4f3d32;
+  --avatar-border-color: #e2b8a3;
 
-  /* Topbar - Game HUD Style */
-  --topbar-bg: rgba(232, 232, 232, 0.95);
-  --topbar-text-color: #000000;
-  --search-border-color: #000000;
-  --search-icon-color: #666666;
-  --input-focus-border-color: #FF6B6B;
+  /* Topbar */
+  --topbar-bg: rgba(250, 245, 236, 0.88);
+  --topbar-text-color: #2c211b;
+  --search-bg: #fffdf9;
+  --search-border-color: #dfd0ba;
+  --search-icon-color: #846f60;
+  --input-focus-border-color: #d9583b;
 
   /* Home page */
-  --post-list-text-color: #000000;
-  --btn-patinator-text-color: #000000;
-  --btn-paginator-hover-color: #D0D0D0;
+  --post-list-text-color: #2c211b;
+  --btn-patinator-text-color: #4f3d32;
+  --btn-paginator-hover-color: #efe3d0;
 
-  /* Posts - Pixel Card Style */
-  --toc-highlight: #4ECDC4;
-  --btn-share-color: #000000;
-  --btn-share-hover-color: #FF6B6B;
-  --card-bg: #FFFFFF;
-  --card-hovor-bg: #F5F5F5;
-  --card-shadow: 4px 4px 0 rgba(0, 0, 0, 0.2);
-  --footnote-target-bg: lightcyan;
-  --tb-odd-bg: #fbfcfd;
-  --tb-border-color: #eaeaea;
-  --dash-color: silver;
-  --kbd-wrap-color: #bdbdbd;
-  --kbd-text-color: var(--text-color);
-  --kbd-bg-color: white;
-  --prompt-text-color: rgb(46, 46, 46, 0.77);
-  --prompt-tip-bg: rgb(123, 247, 144, 0.2);
-  --prompt-tip-icon-color: #03b303;
-  --prompt-info-bg: #e1f5fe;
-  --prompt-info-icon-color: #0070cb;
-  --prompt-warning-bg: rgb(255, 243, 205);
-  --prompt-warning-icon-color: #ef9c03;
-  --prompt-danger-bg: rgb(248, 215, 218, 0.56);
-  --prompt-danger-icon-color: #df3c30;
+  /* Posts */
+  --toc-highlight: #c74b2f;
+  --btn-share-color: #6b584b;
+  --btn-share-hover-color: #c74b2f;
+  --card-bg: #fffdf9;
+  --card-hovor-bg: #f7efe2;
+  --card-header-bg: #f4ebdc;
+  --card-shadow:
+    0 2px 10px rgba(68, 44, 28, 0.06),
+    0 1px 2px rgba(68, 44, 28, 0.04);
+  --card-shadow-hover:
+    0 12px 26px rgba(68, 44, 28, 0.1),
+    0 3px 8px rgba(68, 44, 28, 0.05);
+  --footnote-target-bg: #fbf3de;
+  --tb-odd-bg: #f7f0e4;
+  --tb-even-bg: #fffdf9;
+  --tb-border-color: #e4d6c2;
+  --dash-color: #d2bfaa;
+  --kbd-wrap-color: #d2bfaa;
+  --kbd-text-color: #3a2a21;
+  --kbd-bg-color: #fffdf9;
+  --prompt-text-color: #3a2a21;
+  --prompt-tip-bg: #e7f4f1;
+  --prompt-tip-icon-color: #1f7a6f;
+  --prompt-info-bg: #eef2f7;
+  --prompt-info-icon-color: #35608c;
+  --prompt-warning-bg: #fbf3de;
+  --prompt-warning-icon-color: #a96d18;
+  --prompt-danger-bg: #fcece7;
+  --prompt-danger-icon-color: #be3e26;
 
   /* Tags */
-  --tag-border: #dee2e6;
-  --tag-shadow: var(--btn-border-color);
-  --tag-hover: rgb(222, 226, 230);
-  --search-tag-bg: #f8f9fa;
+  --tag-border: #dfd0ba;
+  --tag-bg: #f6ede0;
+  --tag-shadow: rgba(68, 44, 28, 0.06);
+  --tag-hover: #fcece7;
+  --search-tag-bg: #f4ebdc;
+
+  /* Categories */
+  --categories-border: #e4d6c2;
+  --categories-hover-bg: #ebe0ce;
+  --categories-icon-hover-color: #2c211b;
+
+  /* Archive */
+  --timeline-color: #e2d2bc;
+  --timeline-node-bg: #c9a88b;
+  --timeline-year-dot-color: #faf5ec;
+  --archive-stripe-bg: rgba(243, 234, 220, 0.52);
 
   [class^='prompt-'] {
-    --link-underline-color: rgb(219, 216, 216);
+    --link-underline-color: #d4bfa9;
   }
 
   .dark {
     display: none;
   }
 
-  /* Categories */
-  --categories-border: rgba(0, 0, 0, 0.125);
-  --categories-hover-bg: var(--btn-border-color);
-  --categories-icon-hover-color: darkslategray;
-
-  /* Archive */
-  --timeline-color: rgba(0, 0, 0, 0.075);
-  --timeline-node-bg: #c2c6cc;
-  --timeline-year-dot-color: #ffffff;
+  color-scheme: light;
 } /* light-scheme */

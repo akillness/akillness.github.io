@@ -1,25 +1,22 @@
 /*
- * The syntax dark mode styles.
+ * JeoBts roasted espresso brown dark mode syntax highlight colors
  */
 
 @mixin dark-syntax {
-  --language-border-color: #2d2d2d;
-  --highlight-bg-color: #151515;
-  --highlighter-rouge-color: #c9def1;
-  --highlight-lineno-color: #808080;
-  --inline-code-bg: #323238;
-  --code-color: #b0b0b0;
-  --code-header-text-color: #6a6a6a;
-  --code-header-muted-color: #353535;
-  --code-header-icon-color: #565656;
-  --clipboard-checked-color: #2bcc2b;
-  --filepath-text-color: #cacaca;
+  /* --- custom dark colors --- */
+  --language-border-color: #3d2e26;
+  --highlight-bg-color: #16100d;
+  --highlighter-rouge-color: #f1e6d8;
+  --highlight-lineno-color: #7c6758;
+  --inline-code-bg: #352720;
+  --code-color: #eddcc9;
+  --code-header-text-color: #a9927e;
+  --code-header-muted-color: #4a392f;
+  --code-header-icon-color: #9e8875;
+  --clipboard-checked-color: #76cbbd;
+  --filepath-text-color: #f1e6d8;
 
-  .highlight .gp {
-    color: #87939d;
-  }
-
-  /* --- Syntax highlight theme from `rougify style base16.dark` --- */
+  /* --- Warm Gruvbox-cocoa Rouge token palette --- */
 
   .highlight table td {
     padding: 5px;
@@ -31,13 +28,17 @@
 
   .highlight,
   .highlight .w {
-    color: #d0d0d0;
-    background-color: #151515;
+    color: #eadbc8;
+    background-color: #16100d;
   }
 
   .highlight .err {
-    color: #151515;
-    background-color: #ac4142;
+    color: #16100d;
+    background-color: #f28e72;
+  }
+
+  .highlight .gr {
+    color: #f28e72;
   }
 
   .highlight .c,
@@ -46,61 +47,63 @@
   .highlight .cm,
   .highlight .cpf,
   .highlight .c1,
-  .highlight .cs {
-    color: #848484;
+  .highlight .cs,
+  .highlight .gp,
+  .highlight .gl,
+  .highlight .gt {
+    color: #9c8573;
   }
 
-  .highlight .cp {
-    color: #f4bf75;
-  }
-
-  .highlight .nt {
-    color: #f4bf75;
+  .highlight .cp,
+  .highlight .nt,
+  .highlight .nb,
+  .highlight .nn,
+  .highlight .nc,
+  .highlight .no,
+  .highlight .kc,
+  .highlight .si,
+  .highlight .se {
+    color: #e8b86d;
   }
 
   .highlight .o,
-  .highlight .ow {
-    color: #d0d0d0;
-  }
-
+  .highlight .ow,
   .highlight .p,
-  .highlight .pi {
-    color: #d0d0d0;
+  .highlight .pi,
+  .highlight .ni {
+    color: #eadbc8;
   }
 
   .highlight .gi {
-    color: #90a959;
+    color: #97cf9e;
+    background-color: #1a2b20;
   }
 
   .highlight .gd {
-    color: #f08a8b;
-    background-color: #320000;
+    color: #f28e72;
+    background-color: #351b16;
   }
 
   .highlight .gh {
-    color: #6a9fb5;
-    background-color: #151515;
+    color: #8bc1d6;
+    background-color: #16100d;
+    font-weight: bold;
+  }
+
+  .highlight .gu {
+    color: #8bc1d6;
     font-weight: bold;
   }
 
   .highlight .k,
+  .highlight .kd,
   .highlight .kn,
   .highlight .kp,
   .highlight .kr,
-  .highlight .kv {
-    color: #aa759f;
-  }
-
-  .highlight .kc {
-    color: #d28445;
-  }
-
-  .highlight .kt {
-    color: #d28445;
-  }
-
-  .highlight .kd {
-    color: #d28445;
+  .highlight .kt,
+  .highlight .kv,
+  .highlight .sa {
+    color: #f28e72;
   }
 
   .highlight .s,
@@ -111,42 +114,15 @@
   .highlight .s2,
   .highlight .sh,
   .highlight .sx,
-  .highlight .s1 {
-    color: #90a959;
-  }
-
-  .highlight .sa {
-    color: #aa759f;
-  }
-
+  .highlight .s1,
+  .highlight .ss,
   .highlight .sr {
-    color: #75b5aa;
+    color: #97cf9e;
   }
 
-  .highlight .si {
-    color: #b76d45;
-  }
-
-  .highlight .se {
-    color: #b76d45;
-  }
-
-  .highlight .nn {
-    color: #f4bf75;
-  }
-
-  .highlight .nc {
-    color: #f4bf75;
-  }
-
-  .highlight .no {
-    color: #f4bf75;
-  }
-
-  .highlight .na {
-    color: #6a9fb5;
-  }
-
+  .highlight .na,
+  .highlight .l,
+  .highlight .ld,
   .highlight .m,
   .highlight .mb,
   .highlight .mf,
@@ -154,11 +130,32 @@
   .highlight .mi,
   .highlight .il,
   .highlight .mo,
-  .highlight .mx {
-    color: #90a959;
+  .highlight .mx,
+  .highlight .bp,
+  .highlight .ne,
+  .highlight .nl,
+  .highlight .py,
+  .highlight .nv,
+  .highlight .vc,
+  .highlight .vg,
+  .highlight .vi,
+  .highlight .vm {
+    color: #8bc1d6;
   }
 
-  .highlight .ss {
-    color: #90a959;
+  .highlight .nd,
+  .highlight .nf,
+  .highlight .fm {
+    color: #cda6e0;
   }
-}
+
+  .highlight .ge {
+    color: #eadbc8;
+    font-style: italic;
+  }
+
+  .highlight .gs {
+    color: #eadbc8;
+    font-weight: bold;
+  }
+} /* dark-syntax */

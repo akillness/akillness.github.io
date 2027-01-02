@@ -33,6 +33,14 @@
 
       let self = this;
 
+      this.syncUI();
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => self.syncUI(), {
+          once: true
+        });
+      }
+
       /* always follow the system prefers */
       this.sysDarkPrefers.addEventListener('change', () => {
         if (self.hasMode) {
@@ -49,6 +57,7 @@
           self.clearMode();
         }
 
+        self.syncUI();
         self.notify();
       });
     } /* constructor() */
@@ -101,6 +110,58 @@
       sessionStorage.removeItem(ModeToggle.MODE_KEY);
     }
 
+    /* Synchronize toggle pill state and mobile theme-color meta */
+    syncUI() {
+      const isDark = this.modeStatus === ModeToggle.DARK_MODE;
+      const isManual = this.hasMode;
+      const activeTheme = isDark ? 'brown' : 'light';
+      const themeLabel = isDark ? 'Brown' : 'Light';
+      const nextLabel = isDark ? 'Light' : 'Brown';
+      const sourceText = isManual ? '' : 'Auto';
+      const sourceLabel = isManual ? 'Manual' : 'System';
+
+      document.querySelectorAll('.mode-toggle').forEach((btn) => {
+        btn.setAttribute('data-active-theme', activeTheme);
+        btn.setAttribute('data-theme-source', isManual ? 'manual' : 'system');
+        btn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        btn.setAttribute(
+          'aria-label',
+          `Theme: ${themeLabel} (${sourceLabel}) — Switch to ${nextLabel} mode`
+        );
+        btn.setAttribute(
+          'title',
+          `Theme: ${themeLabel} (${sourceLabel}) — Switch to ${nextLabel} mode`
+        );
+
+        const labelEl = btn.querySelector('.mode-label');
+        if (labelEl) {
+          labelEl.textContent = themeLabel;
+        }
+
+        const sourceEl = btn.querySelector('.mode-source');
+        if (sourceEl) {
+          sourceEl.textContent = sourceText;
+          sourceEl.hidden = isManual;
+        }
+      });
+
+      const metaSelector =
+        'meta[name="theme-color"][data-dynamic-theme-color="true"]';
+      let dynamicMeta = document.head.querySelector(metaSelector);
+
+      if (isManual) {
+        if (!dynamicMeta) {
+          dynamicMeta = document.createElement('meta');
+          dynamicMeta.setAttribute('name', 'theme-color');
+          dynamicMeta.setAttribute('data-dynamic-theme-color', 'true');
+          document.head.appendChild(dynamicMeta);
+        }
+        dynamicMeta.setAttribute('content', isDark ? '#1e1612' : '#faf5ec');
+      } else if (dynamicMeta) {
+        dynamicMeta.remove();
+      }
+    }
+
     /* Notify another plugins that the theme mode has changed */
     notify() {
       window.postMessage(
@@ -135,6 +196,7 @@
         }
       }
 
+      this.syncUI();
       this.notify();
     } /* flipMode() */
   } /* ModeToggle */
