@@ -829,8 +829,3 @@ html[data-mode='dark'] .jb-page {
     flex: 1 1 auto;
   }
 }
-
-/* Keep Chirpy's PWA update toast above glass cards and command blocks. */
-#notification.toast.show {
-  z-index: 1090;
-}
