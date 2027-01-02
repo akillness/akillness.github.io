@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2027-01-02T04:08:30.709Z",
+  "syncedAt": "2027-01-02T04:17:28.118Z",
   "sourceRepo": "akillness/jeoBts",
   "productPage": "https://akillness.github.io/jeobts/",
   "source": "live",
@@ -8,7 +8,8 @@
     "version": "0.0.7",
     "tag": "v0.0.7",
     "publishedAt": "2027-01-02T01:47:07Z",
-    "npmPackage": "https://github.com/akillness/jeoBts/releases/download/v0.0.7/jeobts-0.0.7.tgz",
+    "npmPackage": "jeobts",
+    "npmTarballUrl": "https://github.com/akillness/jeoBts/releases/download/v0.0.7/jeobts-0.0.7.tgz",
     "releaseUrl": "https://github.com/akillness/jeoBts/releases/tag/v0.0.7",
     "latestReleaseUrl": "https://github.com/akillness/jeoBts/releases/latest",
     "sha256SumsUrl": "https://github.com/akillness/jeoBts/releases/latest/download/SHA256SUMS",

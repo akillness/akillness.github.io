@@ -110,7 +110,8 @@ function defaultSeed() {
       version: '',
       tag: '',
       publishedAt: '',
-      npmPackage: '',
+      npmPackage: 'jeobts',
+      npmTarballUrl: '',
       releaseUrl: `https://github.com/${REPO}/releases/latest`,
       latestReleaseUrl: `https://github.com/${REPO}/releases/latest`,
       sha256SumsUrl: `https://github.com/${REPO}/releases/latest/download/SHA256SUMS`,
@@ -232,8 +233,16 @@ function applyDownloadsJson(merged, payload) {
     if (typeof h.version === 'string' && h.version.trim()) merged.host.version = h.version.trim();
     if (typeof h.tag === 'string' && h.tag.trim()) merged.host.tag = h.tag.trim();
     if (typeof h.publishedAt === 'string' && h.publishedAt.trim()) merged.host.publishedAt = h.publishedAt.trim();
-    const npmUrl = safeHttpsUrl(h.npmPackage);
-    if (npmUrl) merged.host.npmPackage = npmUrl;
+    if (typeof h.npmPackage === 'string') {
+      const pkg = h.npmPackage.trim();
+      if (pkg && !pkg.includes('://') && /^[a-z0-9@/_.-]+$/i.test(pkg)) {
+        merged.host.npmPackage = pkg;
+      } else {
+        merged.host.npmPackage = 'jeobts';
+      }
+    } else if (!merged.host.npmPackage || merged.host.npmPackage.includes('://')) {
+      merged.host.npmPackage = 'jeobts';
+    }
     const relUrl = safeHttpsUrl(h.releaseUrl);
     if (relUrl) merged.host.releaseUrl = relUrl;
     const latestUrl = safeHttpsUrl(h.latestReleaseUrl);
@@ -333,7 +342,7 @@ function applyReleases(merged, releases) {
     }
     const tgzName = `jeobts-${merged.host.version}.tgz`;
     if (assetsByName.has(tgzName)) {
-      merged.host.npmPackage = safeHttpsUrl(assetsByName.get(tgzName).browser_download_url) || merged.host.npmPackage;
+      merged.host.npmTarballUrl = safeHttpsUrl(assetsByName.get(tgzName).browser_download_url) || merged.host.npmTarballUrl;
     }
     for (const [key, name] of Object.entries(HOST_ASSET_NAMES)) {
       if (assetsByName.has(name)) {
