@@ -15,7 +15,7 @@
 
     /* dot */
     &::before {
-      background: #c99c7c;
+      background: var(--accent-primary);
       width: 5px;
       height: 5px;
       border-radius: 50%;
@@ -38,10 +38,12 @@
 /* tag icon */
 #page-tag h1 > i {
   font-size: 1.2rem;
+  color: var(--accent-primary);
 }
 
 #page-category h1 > i {
   font-size: 1.25rem;
+  color: var(--accent-secondary);
 }
 
 #page-category,

@@ -1,0 +1,418 @@
+/*
+ * ReactBits.dev-inspired CSS atmosphere and micro-interactions.
+ * Uses legacy rgba(), 6-digit hex fallbacks, and no @property at-rules.
+ */
+
+/* --- Portfolio architectural paper-grid background + ambient orbs --- */
+
+body {
+  background-color: var(--main-bg);
+  background-image: var(--body-bg-gradient, none);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(
+      var(--grid-line-color, rgba(31, 36, 48, 0.036)) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      var(--grid-line-color, rgba(31, 36, 48, 0.036)) 1px,
+      transparent 1px
+    );
+  background-size: 46px 46px;
+  -webkit-mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.28) 65%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.85),
+    rgba(0, 0, 0, 0.28) 65%,
+    transparent 96%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rb-ambient-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.rb-ambient-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(46px);
+  opacity: 0.55;
+  animation: rb-drift 18s ease-in-out infinite alternate;
+  will-change: transform;
+
+  &--one {
+    width: 360px;
+    height: 360px;
+    top: 90px;
+    right: -90px;
+    background: var(--ambient-orb-1, rgba(231, 105, 46, 0.14));
+  }
+
+  &--two {
+    width: 320px;
+    height: 320px;
+    bottom: 60px;
+    left: -70px;
+    background: var(--ambient-orb-2, rgba(31, 122, 114, 0.14));
+    animation-duration: 21s;
+    animation-delay: -5s;
+  }
+}
+
+#main-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- SpotlightCard (uses ::before so .post-new::after badge never collides) --- */
+
+[data-rb-spotlight] {
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spotlight-color, rgba(231, 105, 46, 0.13)),
+      transparent 62%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  &[data-spot-active='true']::before {
+    opacity: 1;
+  }
+}
+
+/* --- TiltedCard --- */
+
+.universe-stage-perspective {
+  perspective: 1100px;
+}
+
+[data-rb-tilt],
+.universe-stage,
+/* stylelint-disable-next-line selector-class-pattern */
+.about-hero__art {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease;
+  will-change: transform;
+}
+
+.universe-frame {
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      115deg,
+      transparent 36%,
+      rgba(255, 255, 255, 0.28) 50%,
+      transparent 64%
+    );
+    transform: translateX(-115%);
+    animation: rb-stage-sheen 9s ease-in-out infinite;
+    pointer-events: none;
+  }
+}
+
+/* --- ShinyText --- */
+
+.rb-shiny {
+  color: var(--accent-deep, var(--link-color));
+}
+
+@supports (background-clip: text) {
+  .rb-shiny {
+    background-image: linear-gradient(
+      110deg,
+      var(--accent-deep, var(--link-color)) 0%,
+      var(--accent-primary) 35%,
+      var(--accent-secondary) 65%,
+      var(--accent-deep, var(--link-color)) 100%
+    );
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rb-shiny-sweep 5.5s linear infinite;
+  }
+}
+
+/* --- BlurText --- */
+
+.rb-blur-in {
+  animation: rb-blur-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* --- Magnet --- */
+
+[data-rb-magnet] {
+  transform: translate3d(var(--mag-x, 0), var(--mag-y, 0), 0);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 220ms ease;
+}
+
+#back-to-top[data-rb-magnet] {
+  transition:
+    opacity 0.18s ease-out,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease-out,
+    visibility 0.18s;
+
+  &:hover {
+    transform: translate3d(
+      var(--mag-x, 0),
+      /* stylelint-disable-next-line length-zero-no-unit */
+      calc(var(--mag-y, 0px) - 3px),
+      0
+    );
+  }
+}
+
+/* --- BorderBeam --- */
+
+.rb-beam-card {
+  position: relative;
+  overflow: hidden;
+
+  &:not(.post-new)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      var(--accent-primary),
+      var(--accent-secondary),
+      var(--accent-primary)
+    );
+    background-size: 200% 100%;
+    animation: rb-beam-slide 6s linear infinite;
+    pointer-events: none;
+    z-index: 2;
+  }
+}
+
+/* --- Staggered Scroll Reveal --- */
+
+html.rb-fx-ready [data-rb-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 480ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--rb-delay, 0ms);
+
+  &.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* --- Reading Progress Bar --- */
+
+#rb-reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  transform-origin: left center;
+  transform: scaleX(var(--rb-progress, 0));
+  background: linear-gradient(
+    90deg,
+    var(--accent-primary),
+    var(--accent-secondary)
+  );
+  z-index: 120;
+  pointer-events: none;
+}
+
+/* --- Live Pulse Dot --- */
+
+.live-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent-secondary);
+  box-shadow: 0 0 0 0 rgba(31, 122, 114, 0.45);
+  flex-shrink: 0;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    border: 1.5px solid var(--accent-secondary);
+    opacity: 0.65;
+    animation: rb-live-pulse 2.4s ease-out infinite;
+  }
+}
+
+/* --- Keyframes --- */
+
+@keyframes rb-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  to {
+    transform: translate3d(14px, -20px, 0) scale(1.07);
+  }
+}
+
+@keyframes rb-live-pulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.85;
+  }
+
+  70% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@keyframes rb-stage-sheen {
+  0%,
+  72% {
+    transform: translateX(-115%);
+  }
+
+  88%,
+  100% {
+    transform: translateX(115%);
+  }
+}
+
+@keyframes rb-shiny-sweep {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 220% center;
+  }
+}
+
+@keyframes rb-blur-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rb-beam-slide {
+  from {
+    background-position: 0% 0%;
+  }
+
+  to {
+    background-position: 200% 0%;
+  }
+}
+
+/* --- Reduced Motion & Print --- */
+
+@media (prefers-reduced-motion: reduce) {
+  .rb-ambient-orb,
+  .universe-frame::after,
+  .rb-shiny,
+  .rb-blur-in,
+  .rb-beam-card:not(.post-new)::after,
+  .live-dot::after {
+    animation: none;
+  }
+
+  .rb-shiny {
+    background-image: none;
+    -webkit-text-fill-color: currentcolor;
+  }
+
+  .rb-blur-in {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  [data-rb-tilt],
+  .universe-stage,
+  /* stylelint-disable-next-line selector-class-pattern */
+  .about-hero__art,
+  [data-rb-magnet],
+  [data-rb-spotlight]::before {
+    transition: none;
+  }
+
+  html.rb-fx-ready [data-rb-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  body::before,
+  .rb-ambient-layer,
+  #rb-reading-progress,
+  #rb-click-spark {
+    display: none !important;
+  }
+
+  html.rb-fx-ready [data-rb-reveal],
+  .rb-blur-in {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}

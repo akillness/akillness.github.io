@@ -24,19 +24,51 @@ refactor: true
 
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% if paginator.page == 1 %}
-    <header class="home-intro">
+    <header class="home-intro rb-beam-card">
       <div class="home-intro-copy">
-        <p class="home-kicker">FODEV JEO · AI AGENTS &amp; FIELD NOTES</p>
-        <h1>{{ site.tagline }}</h1>
+        <p class="home-kicker"><span class="rb-shiny">CURIOSITY → RETRIEVE → INNOVATION</span></p>
+        <h1 class="rb-blur-in">{{ site.tagline }}</h1>
         <p class="home-intro-desc">{{ site.description }}</p>
+        <div class="home-pillar-chips" aria-label="Core topics">
+          <span class="home-pillar-chip">Agent Harnesses</span>
+          <span class="home-pillar-chip">On-Prem Agentic RAG</span>
+          <span class="home-pillar-chip">Multimodal Game AI</span>
+        </div>
         <div class="home-intro-actions">
-          <a class="home-cta-primary" href="{{ '/start-here/' | relative_url }}">Start Here <span aria-hidden="true">→</span></a>
-          <a class="home-cta-secondary" href="{{ '/archives/' | relative_url }}">Browse all {{ visible_posts.size }} articles</a>
+          <a class="home-cta-primary" href="{{ '/start-here/' | relative_url }}" data-rb-magnet>Start Here <span aria-hidden="true">→</span></a>
+          <a class="home-cta-secondary" href="{{ '/portfolio/' | relative_url }}" data-rb-magnet>Visual Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="home-utility-links">
+          <a class="home-cta-utility" href="{{ '/archives/' | relative_url }}">Browse all {{ visible_posts.size }} articles</a>
+          <a class="home-cta-utility" href="{{ '/projects/' | relative_url }}">Evidence map</a>
         </div>
       </div>
-      <figure class="home-intro-visual">
-        <img src="{{ '/assets/img/home-banner-jeobts.webp' | relative_url }}" alt="JeoBts mascot crayfish Jeo and pastel companion bots exploring field notes" width="1200" height="640" loading="eager" decoding="async">
-      </figure>
+      <div class="home-intro-stage">
+        <div class="universe-stage-perspective">
+          <figure class="universe-stage mb-0" data-rb-tilt>
+            <div class="universe-frame">
+              <img src="{{ '/assets/img/home-banner-jeobts.webp' | relative_url }}" alt="JeoBts mascot crayfish Jeo and pastel companion bots exploring field notes" width="1200" height="640" loading="eager" decoding="async">
+              <span class="stage-caption" aria-hidden="true"><span class="stage-caption-dot"></span>JEOBTS · FIELD NOTES</span>
+            </div>
+          </figure>
+        </div>
+        <div class="home-signal-grid" aria-label="Blog overview">
+          <div class="home-signal-card">
+            <div class="signal-top">
+              <span class="signal-value" data-rb-count="{{ visible_posts.size }}">{{ visible_posts.size }}</span>
+              <span class="signal-suffix">NOTES</span>
+            </div>
+            <div class="signal-label">Source audits &amp; field notes</div>
+          </div>
+          <div class="home-signal-card">
+            <div class="signal-top">
+              <span class="signal-value" data-rb-count="3">3</span>
+              <span class="signal-suffix">TRACKS</span>
+            </div>
+            <div class="signal-label">Agents · RAG · Game AI</div>
+          </div>
+        </div>
+      </div>
     </header>
     <nav class="home-reading-paths" aria-labelledby="reading-paths-heading">
       <h2 id="reading-paths-heading">Start with a decision</h2>

@@ -95,11 +95,13 @@ a.preview-img[href$='.svg'] {
   height: 100%;
   border: 1px solid var(--main-border-color);
   border-top: 3px solid var(--accent-primary);
-  border-radius: 0.95rem;
-  padding: 0.9rem 1rem;
-  background: var(--card-bg);
+  border-radius: 1.05rem;
+  padding: 1rem 1.1rem;
+  background: var(--surface-glass-strong);
   color: var(--text-color);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   text-decoration: none;
   transition:
     border-color 0.2s ease,
@@ -118,10 +120,24 @@ a.preview-img[href$='.svg'] {
 
 .home-reading-paths a:hover,
 .home-reading-paths a:focus-visible {
-  background: var(--card-bg);
+  background: var(--surface-glass-strong);
+  border-color: var(--border-strong);
+  border-top-color: var(--accent-primary);
   color: var(--accent-primary);
   box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.home-reading-paths li:nth-child(2) a:hover,
+.home-reading-paths li:nth-child(2) a:focus-visible {
+  border-top-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+
+.home-reading-paths li:nth-child(3) a:hover,
+.home-reading-paths li:nth-child(3) a:focus-visible {
+  border-top-color: var(--accent-honey);
+  color: var(--accent-honey);
 }
 
 .article-correction {
@@ -130,8 +146,10 @@ a.preview-img[href$='.svg'] {
   border: 1px solid var(--main-border-color);
   border-left: 4px solid var(--accent-secondary);
   border-radius: 1rem;
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .article-correction p {
@@ -150,8 +168,10 @@ a.preview-img[href$='.svg'] {
   border: 1px solid var(--main-border-color);
   border-left: 4px solid var(--accent-primary);
   border-radius: 1.125rem;
-  background: var(--hero-surface-bg);
-  box-shadow: var(--card-shadow);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .post-cta .card-body {
@@ -228,7 +248,10 @@ main article:has(.project-evidence-intro) .content > p.project-evidence-note {
   border: 1px solid var(--main-border-color);
   border-left: 4px solid var(--accent-secondary);
   border-radius: 1rem;
-  background: var(--card-bg);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
   font-size: 1.05rem !important;
   line-height: 1.5;
   margin: 0.75rem 0 1rem;

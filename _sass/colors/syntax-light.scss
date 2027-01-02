@@ -1,23 +1,23 @@
 /*
- * JeoBts warm parchment light mode syntax highlight colors
+ * Portfolio-aligned warm paper light mode syntax highlight colors
  */
 
 @mixin light-syntax {
   /* --- custom light colors --- */
-  --language-border-color: #e4d6c2;
-  --highlight-bg-color: #f4ece0;
-  --highlighter-rouge-color: #4a352a;
-  --highlight-lineno-color: #9e8a7a;
-  --inline-code-bg: #efe5d6;
-  --code-color: #3f2d23;
-  --code-header-text-color: #7c6758;
-  --code-header-muted-color: #d9c8b4;
-  --code-header-icon-color: #8c7566;
-  --clipboard-checked-color: #1f7a6f;
-  --filepath-text-color: #3f2d23;
+  --language-border-color: rgba(31, 36, 48, 0.11);
+  --highlight-bg-color: #f3ece0;
+  --highlighter-rouge-color: #2b3446;
+  --highlight-lineno-color: #7c7468;
+  --inline-code-bg: #ece3d4;
+  --code-color: #2b3446;
+  --code-header-text-color: #5c6370;
+  --code-header-muted-color: rgba(31, 36, 48, 0.2);
+  --code-header-icon-color: #5c6370;
+  --clipboard-checked-color: #1f7a72;
+  --filepath-text-color: #2b3446;
 
   [class^='prompt-'] {
-    --inline-code-bg: #fffaf2;
+    --inline-code-bg: #fffaf1;
   }
 
   /* --- Warm editorial Rouge token palette --- */
@@ -32,8 +32,8 @@
 
   .highlight,
   .highlight .w {
-    color: #2c211b;
-    background-color: #f4ece0;
+    color: #1a1f2b;
+    background-color: #f3ece0;
   }
 
   .highlight .k,
@@ -43,7 +43,7 @@
   .highlight .kr,
   .highlight .kt,
   .highlight .kv {
-    color: #b83c24;
+    color: #b84b1a;
   }
 
   .highlight .gr {
@@ -65,11 +65,11 @@
   .highlight .sr,
   .highlight .na,
   .highlight .nt {
-    color: #1e6b52;
+    color: #1f7a72;
   }
 
   .highlight .gi {
-    color: #1e6b52;
+    color: #1f7a72;
     background-color: #e7f4f1;
   }
 
@@ -114,17 +114,17 @@
   .highlight .sx,
   .highlight .s1,
   .highlight .ss {
-    color: #1e6b52;
+    color: #1f7a72;
   }
 
   .highlight .nd,
   .highlight .nf,
   .highlight .fm {
-    color: #7a3ea1;
+    color: #6c4094;
   }
 
   .highlight .err {
-    color: #f4ece0;
+    color: #f3ece0;
     background-color: #9b2c20;
   }
 
@@ -139,7 +139,7 @@
   .highlight .gl,
   .highlight .gt,
   .highlight .gp {
-    color: #7d6a5c;
+    color: #6f665a;
   }
 
   .highlight .o,
@@ -148,16 +148,16 @@
   .highlight .pi,
   .highlight .ni,
   .highlight .si {
-    color: #2c211b;
+    color: #1a1f2b;
   }
 
   .highlight .ge {
-    color: #2c211b;
+    color: #1a1f2b;
     font-style: italic;
   }
 
   .highlight .gs {
-    color: #2c211b;
+    color: #1a1f2b;
     font-weight: bold;
   }
 } /* light-syntax */

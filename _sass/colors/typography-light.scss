@@ -1,127 +1,143 @@
 /*
- * JeoBts warm cream light mode typography colors
+ * Portfolio-aligned warm paper + glass light mode typography colors
  */
 
 @mixin light-scheme {
   /* Framework color */
-  --main-bg: #faf5ec;
-  --mask-bg: rgba(44, 33, 27, 0.32);
-  --main-border-color: #e4d6c2;
+  --main-bg: #f5efe3;
+  --body-bg-gradient:
+    radial-gradient(circle at 8% 4%, rgba(231, 105, 46, 0.14), transparent 34%),
+    radial-gradient(circle at 92% 6%, rgba(31, 122, 114, 0.14), transparent 30%),
+    linear-gradient(180deg, #efe5d3 0%, #f5efe3 38%, #f8f4ec 100%);
+  --grid-line-color: rgba(31, 36, 48, 0.038);
+  --ambient-orb-1: rgba(231, 105, 46, 0.15);
+  --ambient-orb-2: rgba(31, 122, 114, 0.15);
+  --surface-glass: rgba(255, 250, 241, 0.8);
+  --surface-glass-strong: rgba(255, 252, 246, 0.94);
+  --glass-rim: rgba(255, 255, 255, 0.72);
+  --mask-bg: rgba(26, 31, 43, 0.34);
+  --main-border-color: rgba(31, 36, 48, 0.11);
+  --border-strong: rgba(31, 36, 48, 0.19);
 
   /* Common color */
-  --text-color: #2c211b;
-  --text-muted-color: #6b584b;
-  --text-muted-hightlight-color: #3a2a21;
-  --heading-color: #1f1611;
-  --label-color: #4f3d32;
-  --blockquote-border-color: #d9583b;
-  --blockquote-text-color: #5c493d;
-  --link-color: #c74b2f;
-  --link-hover-color: #a63b22;
-  --link-underline-color: #e6b8a8;
+  --text-color: #1a1f2b;
+  --heading-color: #1a1f2b;
+  --text-muted-color: #474d59;
+  --text-muted-hightlight-color: #1a1f2b;
+  --label-color: #2b3446;
+  --blockquote-border-color: #e7692e;
+  --blockquote-text-color: #474d59;
+  --link-color: #b84b1a;
+  --link-hover-color: #8f3812;
+  --link-underline-color: rgba(231, 105, 46, 0.42);
 
-  /* JeoBts accents */
-  --accent-primary: #d9583b;
-  --accent-secondary: #2a867c;
-  --accent-honey: #c8872b;
-  --accent-soft-coral-bg: #fcece7;
-  --accent-soft-sage-bg: #e7f4f1;
-  --accent-soft-honey-bg: #fbf3de;
-  --hero-surface-bg: linear-gradient(135deg, #fffdf9 0%, #f6ecdd 100%);
+  /* Portfolio accents & interactive effects */
+  --accent-primary: #e7692e;
+  --accent-deep: #a6461e;
+  --accent-secondary: #1f7a72;
+  --accent-honey: #c98a2c;
+  --accent-soft-coral-bg: rgba(231, 105, 46, 0.11);
+  --accent-soft-sage-bg: rgba(31, 122, 114, 0.1);
+  --accent-soft-honey-bg: rgba(201, 138, 44, 0.12);
+  --spotlight-color: rgba(231, 105, 46, 0.13);
+  --spotlight-alt-color: rgba(31, 122, 114, 0.12);
+  --beam-color-1: #e7692e;
+  --beam-color-2: #1f7a72;
+  --hero-surface-bg:
+    radial-gradient(circle at 86% 18%, rgba(31, 122, 114, 0.08), transparent 44%),
+    radial-gradient(circle at 12% 90%, rgba(231, 105, 46, 0.08), transparent 42%),
+    rgba(255, 250, 241, 0.86);
 
   /* Controls & media */
-  --button-bg: #fffdf9;
-  --btn-border-color: #d9c8b4;
-  --btn-backtotop-color: #4f3d32;
-  --btn-backtotop-border-color: #d9c8b4;
-  --btn-box-shadow: rgba(68, 44, 28, 0.14);
-  --checkbox-color: #b7a28e;
-  --checkbox-checked-color: #2a867c;
-  --img-bg: radial-gradient(circle, #fffdf9 0%, #f1e7d7 100%);
+  --button-bg: #fffcf6;
+  --btn-border-color: rgba(31, 36, 48, 0.14);
+  --btn-backtotop-color: #2b3446;
+  --btn-backtotop-border-color: rgba(31, 36, 48, 0.14);
+  --btn-box-shadow: rgba(31, 36, 48, 0.14);
+  --checkbox-color: #8f96a3;
+  --checkbox-checked-color: #1f7a72;
+  --img-bg: radial-gradient(circle, #fffcf6 0%, #efe5d3 100%);
   --shimmer-bg: linear-gradient(
     90deg,
-    rgba(250, 245, 236, 0) 0%,
-    rgba(228, 214, 194, 0.85) 50%,
-    rgba(250, 245, 236, 0) 100%
+    rgba(245, 239, 227, 0) 0%,
+    rgba(232, 221, 203, 0.85) 50%,
+    rgba(245, 239, 227, 0) 100%
   );
 
   /* Sidebar */
-  --site-title-color: #1f1611;
-  --site-subtitle-color: #6b584b;
-  --sidebar-bg: #f3eadc;
-  --sidebar-border-color: #e4d6c2;
-  --sidebar-muted-color: #6b584b;
-  --sidebar-active-color: #b83c24;
-  --sidebar-active-bg: #fcece7;
-  --sidebar-hover-bg: #ebe0ce;
-  --sidebar-btn-bg: #fffdf9;
-  --sidebar-btn-color: #4f3d32;
-  --avatar-border-color: #e2b8a3;
+  --site-title-color: #1a1f2b;
+  --site-subtitle-color: #474d59;
+  --sidebar-bg: rgba(255, 250, 241, 0.78);
+  --sidebar-border-color: rgba(31, 36, 48, 0.11);
+  --sidebar-muted-color: #474d59;
+  --sidebar-active-color: #a6461e;
+  --sidebar-active-bg: rgba(231, 105, 46, 0.12);
+  --sidebar-hover-bg: rgba(31, 36, 48, 0.055);
+  --sidebar-btn-bg: rgba(255, 252, 246, 0.9);
+  --sidebar-btn-color: #2b3446;
+  --avatar-border-color: rgba(231, 105, 46, 0.34);
 
   /* Topbar */
-  --topbar-bg: rgba(250, 245, 236, 0.88);
-  --topbar-text-color: #2c211b;
-  --search-bg: #fffdf9;
-  --search-border-color: #dfd0ba;
-  --search-icon-color: #846f60;
-  --input-focus-border-color: #d9583b;
+  --topbar-bg: rgba(255, 250, 241, 0.8);
+  --topbar-text-color: #1a1f2b;
+  --search-bg: rgba(255, 255, 255, 0.76);
+  --search-border-color: rgba(31, 36, 48, 0.12);
+  --search-icon-color: #5c6370;
+  --input-focus-border-color: #e7692e;
 
   /* Home page */
-  --post-list-text-color: #2c211b;
-  --btn-patinator-text-color: #4f3d32;
-  --btn-paginator-hover-color: #efe3d0;
+  --post-list-text-color: #1a1f2b;
+  --btn-patinator-text-color: #2b3446;
+  --btn-paginator-hover-color: rgba(31, 36, 48, 0.06);
 
   /* Posts */
-  --toc-highlight: #c74b2f;
-  --btn-share-color: #6b584b;
-  --btn-share-hover-color: #c74b2f;
-  --card-bg: #fffdf9;
-  --card-hovor-bg: #f7efe2;
-  --card-header-bg: #f4ebdc;
-  --card-shadow:
-    0 2px 10px rgba(68, 44, 28, 0.06),
-    0 1px 2px rgba(68, 44, 28, 0.04);
-  --card-shadow-hover:
-    0 12px 26px rgba(68, 44, 28, 0.1),
-    0 3px 8px rgba(68, 44, 28, 0.05);
-  --footnote-target-bg: #fbf3de;
-  --tb-odd-bg: #f7f0e4;
-  --tb-even-bg: #fffdf9;
-  --tb-border-color: #e4d6c2;
-  --dash-color: #d2bfaa;
-  --kbd-wrap-color: #d2bfaa;
-  --kbd-text-color: #3a2a21;
-  --kbd-bg-color: #fffdf9;
-  --prompt-text-color: #3a2a21;
-  --prompt-tip-bg: #e7f4f1;
-  --prompt-tip-icon-color: #1f7a6f;
-  --prompt-info-bg: #eef2f7;
-  --prompt-info-icon-color: #35608c;
-  --prompt-warning-bg: #fbf3de;
-  --prompt-warning-icon-color: #a96d18;
-  --prompt-danger-bg: #fcece7;
-  --prompt-danger-icon-color: #be3e26;
+  --toc-highlight: #b84b1a;
+  --btn-share-color: #474d59;
+  --btn-share-hover-color: #b84b1a;
+  --card-bg: #fffcf6;
+  --card-hovor-bg: #fffaf1;
+  --card-header-bg: #f5efe3;
+  --card-shadow: 0 12px 32px rgba(31, 36, 48, 0.07);
+  --card-shadow-hover: 0 22px 48px rgba(31, 36, 48, 0.13);
+  --shell-shadow: 0 24px 72px rgba(31, 36, 48, 0.1);
+  --footnote-target-bg: rgba(201, 138, 44, 0.16);
+  --tb-odd-bg: #f5efe3;
+  --tb-even-bg: #fffcf6;
+  --tb-border-color: rgba(31, 36, 48, 0.11);
+  --dash-color: rgba(31, 36, 48, 0.19);
+  --kbd-wrap-color: rgba(31, 36, 48, 0.19);
+  --kbd-text-color: #1a1f2b;
+  --kbd-bg-color: #fffcf6;
+  --prompt-text-color: #1a1f2b;
+  --prompt-tip-bg: rgba(31, 122, 114, 0.1);
+  --prompt-tip-icon-color: #1f7a72;
+  --prompt-info-bg: rgba(43, 52, 70, 0.07);
+  --prompt-info-icon-color: #2b3446;
+  --prompt-warning-bg: rgba(201, 138, 44, 0.12);
+  --prompt-warning-icon-color: #966418;
+  --prompt-danger-bg: rgba(231, 105, 46, 0.11);
+  --prompt-danger-icon-color: #b84b1a;
 
   /* Tags */
-  --tag-border: #dfd0ba;
-  --tag-bg: #f6ede0;
-  --tag-shadow: rgba(68, 44, 28, 0.06);
-  --tag-hover: #fcece7;
-  --search-tag-bg: #f4ebdc;
+  --tag-border: rgba(31, 36, 48, 0.12);
+  --tag-bg: rgba(255, 250, 241, 0.85);
+  --tag-shadow: rgba(31, 36, 48, 0.05);
+  --tag-hover: rgba(231, 105, 46, 0.11);
+  --search-tag-bg: #f3ece0;
 
   /* Categories */
-  --categories-border: #e4d6c2;
-  --categories-hover-bg: #ebe0ce;
-  --categories-icon-hover-color: #2c211b;
+  --categories-border: rgba(31, 36, 48, 0.11);
+  --categories-hover-bg: rgba(31, 36, 48, 0.055);
+  --categories-icon-hover-color: #1a1f2b;
 
   /* Archive */
-  --timeline-color: #e2d2bc;
-  --timeline-node-bg: #c9a88b;
-  --timeline-year-dot-color: #faf5ec;
-  --archive-stripe-bg: rgba(243, 234, 220, 0.52);
+  --timeline-color: rgba(31, 36, 48, 0.14);
+  --timeline-node-bg: #b84b1a;
+  --timeline-year-dot-color: #f5efe3;
+  --archive-stripe-bg: rgba(255, 250, 241, 0.56);
 
   [class^='prompt-'] {
-    --link-underline-color: #d4bfa9;
+    --link-underline-color: rgba(31, 36, 48, 0.28);
   }
 
   .dark {

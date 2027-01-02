@@ -16,8 +16,9 @@ $search-max-width: 240px !default;
 $footer-height: 5rem !default;
 $footer-height-large: 6rem !default; /* screen width: < 850px */
 $main-content-max-width: 1250px !default;
+$shell-radius: 1.75rem !default;
+$card-radius: 1.25rem !default;
 $base-radius: 1rem !default;
-$card-radius: 1.125rem !default;
 $pill-radius: 999px !default;
 $back2top-size: 2.75rem !default;
 
@@ -32,11 +33,11 @@ $code-icon-width: 1.75rem !default;
 /* fonts */
 
 $font-family-base:
-  -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
-  'Pretendard Variable', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif !default;
+  'Manrope', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+  'Pretendard Variable', 'Segoe UI', Roboto, sans-serif !default;
 $font-family-heading:
-  'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
-  'Pretendard Variable', 'Segoe UI', sans-serif !default;
+  'Space Grotesk', 'Manrope', -apple-system, BlinkMacSystemFont,
+  'Apple SD Gothic Neo', 'Pretendard Variable', sans-serif !default;
 $font-family-mono:
   'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
   monospace !default;

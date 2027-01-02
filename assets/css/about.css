@@ -6,10 +6,12 @@
   align-items: center;
   padding: clamp(1.5rem, 4vw, 2.75rem);
   border: 1px solid var(--main-border-color);
-  border-radius: 1.35rem;
+  border-radius: 1.75rem;
   background: var(--hero-surface-bg);
   color: var(--text-color);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--shell-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
   overflow: hidden;
 }
 
@@ -26,11 +28,23 @@
 }
 
 .content .about-eyebrow {
-  color: var(--accent-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-deep);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.12em;
+}
+
+.content .about-eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  border-radius: 99px;
+  flex-shrink: 0;
 }
 
 .content .about-hero__lead {
@@ -65,47 +79,80 @@
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     color 0.2s ease,
     transform 0.2s ease;
 }
 
 .content .about-button--primary {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #fffdf9;
+  background: linear-gradient(135deg, #e7692e 0%, #c9521e 100%);
+  border-color: rgba(166, 70, 30, 0.25);
+  box-shadow: 0 10px 24px rgba(231, 105, 46, 0.28);
+  color: #fffaf1;
 }
 
 .content .about-button--secondary {
-  background: var(--card-bg);
-  border-color: var(--btn-border-color);
-  color: var(--text-color);
+  background: var(--accent-soft-sage-bg);
+  border-color: rgba(31, 122, 114, 0.3);
+  color: var(--accent-secondary);
 }
 
 .content .about-button--primary:hover {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
-  color: #fffdf9;
-  filter: brightness(0.95);
-  transform: translateY(-1px);
+  background: linear-gradient(135deg, #e7692e 0%, #c9521e 100%);
+  border-color: rgba(166, 70, 30, 0.35);
+  box-shadow: 0 14px 30px rgba(231, 105, 46, 0.36);
+  color: #fffaf1;
+  transform: translateY(-2px);
 }
 
 .content .about-button--secondary:hover {
-  background: var(--card-bg);
-  border-color: var(--accent-primary);
-  color: var(--accent-primary);
-  transform: translateY(-1px);
+  background: var(--accent-soft-sage-bg);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 8px 20px rgba(31, 122, 114, 0.14);
+  color: var(--accent-secondary);
+  transform: translateY(-2px);
 }
 
 @media (prefers-color-scheme: dark) {
-  html:not([data-mode='light']) .content .about-button--primary,
-  html:not([data-mode='light']) .content .about-button--primary:hover,
+  html:not([data-mode='light']) .content .about-button--primary {
+    background: #f28859;
+    border-color: rgba(242, 136, 89, 0.45);
+    box-shadow: 0 10px 24px rgba(8, 4, 2, 0.4);
+    color: #1e1612;
+  }
+
+  html:not([data-mode='light']) .content .about-button--primary:hover {
+    background: #f69d73;
+    border-color: rgba(246, 157, 115, 0.55);
+    color: #1e1612;
+  }
+
+  html:not([data-mode='light']) .content .about-button--secondary {
+    border-color: rgba(118, 203, 189, 0.36);
+  }
+
   html:not([data-mode='light']) .about-roadmap__stop--current .about-roadmap__marker {
     color: #1e1612;
   }
 }
 
-html[data-mode='dark'] .content .about-button--primary,
-html[data-mode='dark'] .content .about-button--primary:hover,
+html[data-mode='dark'] .content .about-button--primary {
+  background: #f28859;
+  border-color: rgba(242, 136, 89, 0.45);
+  box-shadow: 0 10px 24px rgba(8, 4, 2, 0.4);
+  color: #1e1612;
+}
+
+html[data-mode='dark'] .content .about-button--primary:hover {
+  background: #f69d73;
+  border-color: rgba(246, 157, 115, 0.55);
+  color: #1e1612;
+}
+
+html[data-mode='dark'] .content .about-button--secondary {
+  border-color: rgba(118, 203, 189, 0.36);
+}
+
 html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
   color: #1e1612;
 }
@@ -113,19 +160,26 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
 .about-hero__art {
   margin: 0;
   min-width: 0;
+  padding: 0.6rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--main-border-color);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .about-hero__art img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 1rem;
+  border-radius: 1.05rem;
   border: 1px solid var(--main-border-color);
-  box-shadow: var(--card-shadow);
 }
 
 .content .about-hero__art figcaption {
   margin-top: 0.55rem;
+  padding: 0 0.35rem 0.15rem;
   color: var(--text-muted-color);
   font-size: 0.78rem;
   line-height: 1.45;
@@ -135,20 +189,25 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
 .about-snapshot {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
   margin: 1.25rem 0;
   border: 1px solid var(--main-border-color);
-  border-radius: 1rem;
+  border-radius: 1.15rem;
   overflow: hidden;
-  background: var(--main-border-color);
-  box-shadow: var(--card-shadow);
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .about-snapshot > div {
   display: grid;
   gap: 0.25rem;
   padding: 1.15rem 1.25rem;
-  background: var(--card-bg);
+  background: transparent;
+}
+
+.about-snapshot > div + div {
+  border-left: 1px solid var(--main-border-color);
 }
 
 .about-snapshot span,
@@ -191,7 +250,10 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
   border: 1px solid var(--main-border-color);
   border-radius: 999px;
   color: var(--text-color);
-  background: var(--card-bg);
+  background: var(--surface-glass-strong);
+  box-shadow: inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   font-size: 0.85rem;
   font-weight: 600;
   text-decoration: none;
@@ -216,21 +278,41 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
 }
 
 .content .about-project {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
   min-width: 0;
   padding: 1.2rem;
   border: 1px solid var(--main-border-color);
-  border-radius: 1rem;
-  background: var(--card-bg);
+  border-radius: 1.125rem;
+  background: var(--surface-glass-strong);
   color: var(--text-color);
-  box-shadow: var(--card-shadow);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
   text-decoration: none;
   transition:
-    border-color 0.2s ease,
-    box-shadow 0.2s ease,
-    transform 0.2s ease;
+    border-color 0.22s ease,
+    box-shadow 0.22s ease,
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.content .about-project::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.content .about-project--featured::before {
+  opacity: 0.9;
 }
 
 .content .about-project--featured {
@@ -258,9 +340,13 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
 }
 
 .content .about-project:hover {
-  border-color: var(--accent-primary);
+  border-color: var(--border-strong);
   box-shadow: var(--card-shadow-hover);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+}
+
+.content .about-project:hover::before {
+  opacity: 1;
 }
 
 .content .about-button:focus-visible,
@@ -319,9 +405,11 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
   min-width: 0;
   padding: 1.2rem 1.35rem;
   border: 1px solid var(--main-border-color);
-  border-radius: 1rem;
-  background: var(--card-bg);
-  box-shadow: var(--card-shadow);
+  border-radius: 1.125rem;
+  background: var(--surface-glass-strong);
+  box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .about-roadmap__date {
@@ -386,6 +474,11 @@ html[data-mode='dark'] .about-roadmap__stop--current .about-roadmap__marker {
 
   .about-snapshot {
     grid-template-columns: 1fr;
+  }
+
+  .about-snapshot > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--main-border-color);
   }
 
   .about-projects {

@@ -1,6 +1,6 @@
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5efe3">
   <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1e1612">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -131,19 +131,19 @@
     {% endfor %}
   {% endunless %}
 
-  <!-- Space Grotesk for headings/UI and IBM Plex Mono for metadata/code; body uses fast native stacks. -->
+  <!-- Space Grotesk for display, Manrope for body/UI, and IBM Plex Mono for metadata/code. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     rel="preload"
     as="style"
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     onload="this.onload=null;this.rel='stylesheet'"
   >
   <noscript>
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap"
     >
   </noscript>
 
@@ -183,9 +183,9 @@
     <link rel="stylesheet" href="{{ site.data.origin[type].fontawesome.css | relative_url }}">
   </noscript>
 
-  <link rel="stylesheet" href="{{ '/assets/css/jekyll-theme-chirpy.css' | relative_url }}?v=20270102-jeobts-brown">
+  <link rel="stylesheet" href="{{ '/assets/css/jekyll-theme-chirpy.css' | relative_url }}?v=20270102-portfolio-rb">
   {% if page.url == '/about/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}?v=20270102-jeobts-brown">
+    <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}?v=20270102-portfolio-rb">
   {% endif %}
 
   {% if site.toc and page.toc %}
