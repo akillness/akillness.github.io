@@ -2,35 +2,75 @@
   <title id="title">Conformance is not a player study</title>
   <desc id="desc">A transparent three-step diagram separating deterministic checks, presentation wiring, and human experience evidence.</desc>
   <defs>
-    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
-      <path d="M0,0 L12,6 L0,12 z" fill="#ff8a65"/>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
     </marker>
   </defs>
-  <text x="60" y="62" fill="#ff8a65" font-family="system-ui, sans-serif" font-size="28" font-weight="700">THE EVIDENCE BOUNDARY</text>
-  <text x="60" y="101" fill="#e7edf5" font-family="system-ui, sans-serif" font-size="18">Green engineering receipts do not become player outcomes by implication.</text>
-  <g fill="none" stroke="#8aa4bf" stroke-width="2">
-    <rect x="60" y="160" width="300" height="230" rx="18"/>
-    <rect x="450" y="160" width="300" height="230" rx="18"/>
-    <rect x="840" y="160" width="300" height="230" rx="18"/>
+  <text x="60" y="62" fill="#a84114" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="28" font-weight="700" letter-spacing="0.03em">THE EVIDENCE BOUNDARY</text>
+  <text x="60" y="101" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5">Green engineering receipts do not become player outcomes by implication.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="160" width="300" height="230" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="450" y="160" width="300" height="230" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8"/>
+    <rect x="840" y="160" width="300" height="230" rx="14" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.8" stroke-dasharray="7 5"/>
   </g>
-  <g font-family="system-ui, sans-serif">
-    <text x="90" y="207" fill="#7dd3fc" font-size="20" font-weight="700">1 · ENGINE</text>
-    <text x="90" y="251" fill="#e7edf5" font-size="18">52/52 core</text>
-    <text x="90" y="283" fill="#e7edf5" font-size="18">+ 4/4 extension</text>
-    <text x="90" y="326" fill="#aab9c8" font-size="16">replay, state, UI contracts</text>
-    <text x="90" y="355" fill="#aab9c8" font-size="16">deterministic evidence</text>
-    <text x="480" y="207" fill="#86efac" font-size="20" font-weight="700">2 · RELEASE</text>
-    <text x="480" y="251" fill="#e7edf5" font-size="18">8/8 smoke</text>
-    <text x="480" y="283" fill="#e7edf5" font-size="18">5/5 scripted rotations</text>
-    <text x="480" y="326" fill="#aab9c8" font-size="16">current artifact and receipt</text>
-    <text x="480" y="355" fill="#aab9c8" font-size="16">still not a human study</text>
-    <text x="870" y="207" fill="#fca5a5" font-size="20" font-weight="700">3 · PLAYER</text>
-    <text x="870" y="251" fill="#e7edf5" font-size="18">fun / usability</text>
-    <text x="870" y="283" fill="#e7edf5" font-size="18">agency / immersion</text>
-    <text x="870" y="326" fill="#fca5a5" font-size="16" font-weight="700">not measured</text>
-    <text x="870" y="355" fill="#aab9c8" font-size="16">needs participants</text>
+  <g font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif">
+    <text x="90" y="207" fill="#165e58" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700">1 · ENGINE</text>
+    <line x1="90" y1="222" x2="330" y2="222" stroke="#b9d8d2" stroke-width="1"/>
+    <text x="90" y="254" fill="#1a1f2b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16.5" font-weight="600">52/52 core</text>
+    <text x="90" y="286" fill="#1a1f2b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16.5" font-weight="600">+ 4/4 extension</text>
+    <text x="90" y="328" fill="#474d59" font-size="15.5">replay, state, UI contracts</text>
+    <text x="90" y="356" fill="#474d59" font-size="15.5">deterministic evidence</text>
+
+    <text x="480" y="207" fill="#7d5211" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700">2 · RELEASE</text>
+    <line x1="480" y1="222" x2="720" y2="222" stroke="#e4d2aa" stroke-width="1"/>
+    <text x="480" y="254" fill="#1a1f2b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16.5" font-weight="600">8/8 smoke</text>
+    <text x="480" y="286" fill="#1a1f2b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16.5" font-weight="600">5/5 scripted rotations</text>
+    <text x="480" y="328" fill="#474d59" font-size="15.5">current artifact and receipt</text>
+    <text x="480" y="356" fill="#474d59" font-size="15.5">still not a human study</text>
+
+    <text x="870" y="207" fill="#9c3121" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20" font-weight="700">3 · PLAYER</text>
+    <line x1="870" y1="222" x2="1110" y2="222" stroke="#e6c4bc" stroke-width="1"/>
+    <text x="870" y="254" fill="#1a1f2b" font-size="18" font-weight="600">fun / usability</text>
+    <text x="870" y="286" fill="#1a1f2b" font-size="18" font-weight="600">agency / immersion</text>
+    <text x="870" y="328" fill="#9c3121" font-size="16" font-weight="700">not measured</text>
+    <text x="870" y="356" fill="#474d59" font-size="15.5">needs participants</text>
   </g>
-  <path d="M365 275 H440" stroke="#ff8a65" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M755 275 H830" stroke="#ff8a65" stroke-width="3" marker-end="url(#arrow)"/>
-  <text x="60" y="470" fill="#aab9c8" font-family="system-ui, sans-serif" font-size="17">D-074 keeps the third box deliberately open.</text>
+  <path d="M365 275 H442" stroke="#e7692e" stroke-width="3" marker-end="url(#arr-persimmon)"/>
+  <path d="M755 275 H832" stroke="#e7692e" stroke-width="3" marker-end="url(#arr-persimmon)"/>
+  <text x="60" y="470" fill="#474d59" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15">D-074 keeps the third box deliberately open.</text>
 </svg>

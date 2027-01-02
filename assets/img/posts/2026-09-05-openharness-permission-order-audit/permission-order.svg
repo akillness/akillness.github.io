@@ -1,64 +1,109 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" role="img" aria-label="Order of checks inside the OpenHarness permission checker, showing the allow list returning before user command and path deny rules">
   <defs>
-    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#B45309"/>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
     </marker>
     <style>
-      .s{fill:none;stroke:#24324A;stroke-width:1.6}
-      .t{font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;fill:#24324A}
-      .n{font-size:14px}.m{font-size:12.5px;fill:#4A5568}.h{font-size:15px;font-weight:600}
-      .stop{fill:#FDE8E4;stroke:#C2410C}
-      .go{fill:#E6F4EA;stroke:#2F855A}
-      .skip{fill:#F4F5F7;stroke:#A0AEC0;stroke-dasharray:5 4}
-      .amber{stroke:#B45309;stroke-width:2.2;fill:none}
+      .t{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;fill:#1a1f2b}
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:16px;font-weight:700;fill:#1a1f2b}
+      .n{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13px;font-weight:600;fill:#1a1f2b}
+      .m{font-size:12px;fill:#474d59}
+      .stop{fill:url(#grad-rust);stroke:#b8402e;stroke-width:1.6}
+      .go{fill:url(#grad-teal);stroke:#1f7a72;stroke-width:1.8}
+      .skip{fill:url(#grad-ivory);stroke:#b9aa96;stroke-width:1.4;stroke-dasharray:5 4}
+      .base{fill:url(#grad-ivory);stroke:#d8cab8;stroke-width:1.5}
+      .arc{stroke:#e7692e;stroke-width:2.4;fill:none}
     </style>
   </defs>
-
-  <text class="t h" x="20" y="26">PermissionChecker.evaluate() — order of checks at commit 9b2efd7</text>
+  <text class="h" x="24" y="28">PermissionChecker.evaluate() — order of checks at commit 9b2efd7</text>
 
   <!-- step boxes -->
-  <g>
-    <rect class="s stop" x="20" y="48" width="470" height="42" rx="6"/>
-    <text class="t n" x="34" y="66">1. Built-in SENSITIVE_PATH_PATTERNS</text>
-    <text class="t m" x="34" y="82">hard-coded credential paths — cannot be overridden</text>
+  <g filter="url(#card-shadow)">
+    <rect class="stop" x="24" y="48" width="470" height="44" rx="12"/>
+    <text class="t n" x="40" y="67">1. Built-in SENSITIVE_PATH_PATTERNS</text>
+    <text class="t m" x="40" y="84">hard-coded credential paths — cannot be overridden</text>
 
-    <rect class="s stop" x="20" y="102" width="470" height="42" rx="6"/>
-    <text class="t n" x="34" y="120">2. denied_tools (tool name)</text>
-    <text class="t m" x="34" y="136">explicit deny still wins</text>
+    <rect class="stop" x="24" y="104" width="470" height="44" rx="12"/>
+    <text class="t n" x="40" y="123">2. denied_tools (tool name)</text>
+    <text class="t m" x="40" y="140">explicit deny still wins</text>
 
-    <rect class="s go" x="20" y="156" width="470" height="46" rx="6"/>
-    <text class="t n" x="34" y="175">3. allowed_tools (tool name)</text>
-    <text class="t m" x="34" y="191">returns allowed = true and stops here</text>
+    <rect class="go" x="24" y="160" width="470" height="46" rx="12"/>
+    <text class="t n" x="40" y="179" fill="#165e58">3. allowed_tools (tool name)</text>
+    <text class="t m" x="40" y="196">returns allowed = true and stops here</text>
 
-    <rect class="s skip" x="20" y="216" width="470" height="42" rx="6"/>
-    <text class="t n" x="34" y="234">4. path_rules — your deny globs</text>
-    <text class="t m" x="34" y="250">never reached once step 3 matches</text>
+    <rect class="skip" x="24" y="218" width="470" height="44" rx="12"/>
+    <text class="t n" x="40" y="237" fill="#474d59">4. path_rules — your deny globs</text>
+    <text class="t m" x="40" y="254">never reached once step 3 matches</text>
 
-    <rect class="s skip" x="20" y="270" width="470" height="42" rx="6"/>
-    <text class="t n" x="34" y="288">5. denied_commands — your command globs</text>
-    <text class="t m" x="34" y="304">never reached once step 3 matches</text>
+    <rect class="skip" x="24" y="274" width="470" height="44" rx="12"/>
+    <text class="t n" x="40" y="293" fill="#474d59">5. denied_commands — your command globs</text>
+    <text class="t m" x="40" y="310">never reached once step 3 matches</text>
 
-    <rect class="s" x="20" y="324" width="470" height="42" rx="6"/>
-    <text class="t n" x="34" y="342">6-9. full_auto / read-only / plan / confirm</text>
-    <text class="t m" x="34" y="358">mode-based fallbacks</text>
+    <rect class="base" x="24" y="330" width="470" height="44" rx="12"/>
+    <text class="t n" x="40" y="349">6-9. full_auto / read-only / plan / confirm</text>
+    <text class="t m" x="40" y="366">mode-based fallbacks</text>
   </g>
 
   <!-- short circuit arc -->
-  <path class="amber" d="M500 179 C 610 179, 610 345, 500 345" marker-end="url(#a)"/>
-  <text class="t n" x="620" y="252" fill="#B45309">short-circuit</text>
-  <text class="t m" x="620" y="270">steps 4 and 5 are skipped</text>
-
-  <!-- outcome panel -->
-  <g>
-    <text class="t h" x="620" y="70">What still holds</text>
-    <text class="t m" x="620" y="92">• credential paths (step 1)</text>
-    <text class="t m" x="620" y="110">• tool-name denies (step 2)</text>
-    <text class="t h" x="620" y="146">What is bypassed</text>
-    <text class="t m" x="620" y="168">• your path deny globs</text>
-    <text class="t m" x="620" y="186">• your command deny globs</text>
+  <path class="arc" d="M500 183 C 606 183, 606 352, 500 352" marker-end="url(#arr-persimmon)"/>
+  <g filter="url(#card-shadow)">
+    <rect x="614" y="240" width="260" height="62" rx="12" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.5"/>
+    <text class="t" x="632" y="266" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14.5" font-weight="700" fill="#a84114">short-circuit</text>
+    <text class="t m" x="632" y="286">steps 4 and 5 are skipped</text>
   </g>
 
-  <text class="t m" x="20" y="396">Reproduced 2026-09-05 by executing the pinned evaluate() directly.</text>
-  <text class="t m" x="20" y="416">allowed_tools = ["bash"], denied_commands = ["rm -rf /*", "rm -rf /"]  →  allowed = true</text>
-  <text class="t m" x="20" y="436">without allowed_tools, the same command  →  allowed = false ("Command matches deny pattern")</text>
+  <!-- outcome panel -->
+  <g filter="url(#card-shadow)">
+    <rect x="614" y="48" width="260" height="162" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.5"/>
+    <text class="t h" x="632" y="76" font-size="14.5" fill="#165e58">What still holds</text>
+    <text class="t m" x="632" y="98" fill="#1a1f2b">• credential paths (step 1)</text>
+    <text class="t m" x="632" y="117" fill="#1a1f2b">• tool-name denies (step 2)</text>
+    <line x1="632" y1="132" x2="854" y2="132" stroke="#d8cab8" stroke-width="1"/>
+    <text class="t h" x="632" y="156" font-size="14.5" fill="#9c3121">What is bypassed</text>
+    <text class="t m" x="632" y="178" fill="#1a1f2b">• your path deny globs</text>
+    <text class="t m" x="632" y="197" fill="#1a1f2b">• your command deny globs</text>
+  </g>
+
+  <!-- reproduction receipt footer -->
+  <g filter="url(#card-shadow)">
+    <rect x="24" y="398" width="850" height="92" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.5"/>
+    <text class="t m" x="42" y="424">Reproduced 2026-09-05 by executing the pinned evaluate() directly.</text>
+    <text font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#165e58" x="42" y="449">allowed_tools = ["bash"], denied_commands = ["rm -rf /*", "rm -rf /"]  →  allowed = true</text>
+    <text font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#9c3121" x="42" y="472">without allowed_tools, the same command  →  allowed = false ("Command matches deny pattern")</text>
+  </g>
 </svg>

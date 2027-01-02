@@ -1,32 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="Helvetica, Arial, sans-serif" role="img" aria-label="Diagram contrasting what mjlab's continuous integration verifies with the GPU training path the project requires">
-  <text x="60" y="56" fill="#111827" font-size="29" font-weight="bold">What the green badge actually verifies</text>
-  <text x="60" y="86" fill="#4b5563" font-size="16">mjlab at commit 8ee51fb: every CI job runs on ubuntu-latest and none touches a GPU, while training requires an NVIDIA GPU.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" role="img" aria-label="Diagram contrasting what mjlab's continuous integration verifies with the GPU training path the project requires">
+  <defs>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+  </defs>
 
-  <rect x="60" y="126" width="500" height="330" rx="12" fill="none" stroke="#15803d" stroke-width="2"/>
-  <text x="86" y="158" fill="#15803d" font-size="15" font-weight="bold">COVERED BY CI</text>
-  <text x="86" y="192" fill="#111827" font-size="16">ruff lint and format</text>
-  <text x="86" y="220" fill="#111827" font-size="16">pytest on Python 3.10 to 3.13</text>
-  <text x="86" y="248" fill="#111827" font-size="16">unlocked latest-dependency resolve</text>
-  <text x="86" y="276" fill="#111827" font-size="16">pyright and ty, four runs each</text>
-  <text x="86" y="304" fill="#111827" font-size="16">MuJoCo stub freshness check</text>
-  <text x="86" y="332" fill="#111827" font-size="16">wheel and sdist smoke tests</text>
-  <text x="86" y="360" fill="#111827" font-size="16">nightly dependency canary (nightly.yml)</text>
-  <text x="86" y="404" fill="#15803d" font-size="15" font-weight="bold">runs-on: ubuntu-latest</text>
-  <text x="86" y="428" fill="#15803d" font-size="15" font-weight="bold">uv run --extra cpu</text>
+  <text x="60" y="56" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="29" font-weight="700">What the green badge actually verifies</text>
+  <text x="60" y="86" fill="#474d59" font-size="15.5">mjlab at commit 8ee51fb: every CI job runs on ubuntu-latest and none touches a GPU, while training requires an NVIDIA GPU.</text>
 
-  <rect x="640" y="126" width="500" height="330" rx="12" fill="none" stroke="#b91c1c" stroke-width="2"/>
-  <text x="666" y="158" fill="#b91c1c" font-size="15" font-weight="bold">NOT COVERED BY CI</text>
-  <text x="666" y="192" fill="#111827" font-size="16">MuJoCo Warp GPU execution</text>
-  <text x="666" y="220" fill="#111827" font-size="16">CUDA 12.4+ kernel paths</text>
-  <text x="666" y="248" fill="#111827" font-size="16">4096-world parallel training</text>
-  <text x="666" y="276" fill="#111827" font-size="16">throughput and SPS numbers</text>
-  <text x="666" y="304" fill="#111827" font-size="16">RSL-RL training convergence</text>
-  <text x="666" y="332" fill="#111827" font-size="16">the forked BSD-3-Clause directory</text>
-  <text x="666" y="360" fill="#111827" font-size="16">Windows and WSL workflows</text>
-  <text x="666" y="404" fill="#b91c1c" font-size="15" font-weight="bold">"requires an NVIDIA GPU for training"</text>
-  <text x="666" y="428" fill="#b91c1c" font-size="15" font-weight="bold">benchmarks excluded via paths-ignore</text>
+  <g filter="url(#ed-shadow)">
+    <rect x="60" y="126" width="500" height="330" rx="14" fill="url(#ed-teal)" stroke="#1f7a72" stroke-width="2"/>
+    <rect x="640" y="126" width="500" height="330" rx="14" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="2"/>
+  </g>
 
-  <text x="60" y="512" fill="#374151" font-size="17">The badge is honest about what it runs. It is the reader who assumes it covers the product.</text>
-  <text x="60" y="546" fill="#6b7280" font-size="14">Evidence: ci.yml runs-on lines 28, 43, 80, 96, 112, 135 and --extra cpu lines 72, 77, 93, 109, 121; paths-ignore 12, 21 · README.md line 19 · pyproject.toml 139, 151, 159</text>
-  <text x="60" y="572" fill="#6b7280" font-size="14">Original diagram · Fodev JEO Source Audit · no GPU run was performed for this audit</text>
+  <text x="86" y="160" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="1.2">COVERED BY CI</text>
+  <line x1="86" y1="172" x2="534" y2="172" stroke="#b3d3cd" stroke-width="1.25"/>
+  <text x="86" y="196" fill="#1a1f2b" font-size="15.5">ruff lint and format</text>
+  <text x="86" y="224" fill="#1a1f2b" font-size="15.5">pytest on Python 3.10 to 3.13</text>
+  <text x="86" y="252" fill="#1a1f2b" font-size="15.5">unlocked latest-dependency resolve</text>
+  <text x="86" y="280" fill="#1a1f2b" font-size="15.5">pyright and ty, four runs each</text>
+  <text x="86" y="308" fill="#1a1f2b" font-size="15.5">MuJoCo stub freshness check</text>
+  <text x="86" y="336" fill="#1a1f2b" font-size="15.5">wheel and sdist smoke tests</text>
+  <text x="86" y="364" fill="#1a1f2b" font-size="15.5">nightly dependency canary (nightly.yml)</text>
+  <text x="86" y="406" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14" font-weight="700">runs-on: ubuntu-latest</text>
+  <text x="86" y="430" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14" font-weight="700">uv run --extra cpu</text>
+
+  <text x="666" y="160" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14" font-weight="700" letter-spacing="1.2">NOT COVERED BY CI</text>
+  <line x1="666" y1="172" x2="1114" y2="172" stroke="#e2bdb4" stroke-width="1.25"/>
+  <text x="666" y="196" fill="#1a1f2b" font-size="15.5">MuJoCo Warp GPU execution</text>
+  <text x="666" y="224" fill="#1a1f2b" font-size="15.5">CUDA 12.4+ kernel paths</text>
+  <text x="666" y="252" fill="#1a1f2b" font-size="15.5">4096-world parallel training</text>
+  <text x="666" y="280" fill="#1a1f2b" font-size="15.5">throughput and SPS numbers</text>
+  <text x="666" y="308" fill="#1a1f2b" font-size="15.5">RSL-RL training convergence</text>
+  <text x="666" y="336" fill="#1a1f2b" font-size="15.5">the forked BSD-3-Clause directory</text>
+  <text x="666" y="364" fill="#1a1f2b" font-size="15.5">Windows and WSL workflows</text>
+  <text x="666" y="406" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13.5" font-weight="700">"requires an NVIDIA GPU for training"</text>
+  <text x="666" y="430" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13.5" font-weight="700">benchmarks excluded via paths-ignore</text>
+
+  <text x="60" y="512" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="700">The badge is honest about what it runs. It is the reader who assumes it covers the product.</text>
+  <text x="60" y="546" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="12.5">Evidence: ci.yml runs-on lines 28, 43, 80, 96, 112, 135 and --extra cpu lines 72, 77, 93, 109, 121; paths-ignore 12, 21 · README.md line 19 · pyproject.toml 139, 151, 159</text>
+  <text x="60" y="572" fill="#474d59" font-size="13.5">Original diagram · Fodev JEO Source Audit · no GPU run was performed for this audit</text>
 </svg>

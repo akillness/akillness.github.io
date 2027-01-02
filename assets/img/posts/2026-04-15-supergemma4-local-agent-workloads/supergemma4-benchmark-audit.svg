@@ -2,38 +2,74 @@
   <title id="title">A perfect quick-bench code score fails a syntax check</title>
   <desc id="desc">The pinned result contains 20 prompts. The code_01_algorithm response scores 10 out of 10, but Python's syntax parser reports an error at line 92.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0 10 5 0 10z" fill="#9bd8ff"/>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
     </marker>
   </defs>
-  <g font-family="system-ui, -apple-system, Segoe UI, sans-serif" text-anchor="middle">
-    <text x="600" y="48" fill="#102a43" font-size="27" font-weight="700">A score is only as strong as its check</text>
-    <rect x="45" y="100" width="240" height="170" rx="18" fill="#17324d"/>
-    <text x="165" y="150" fill="#9bd8ff" font-size="18" font-weight="700">PINNED BENCH</text>
-    <text x="165" y="198" fill="#ffffff" font-size="36" font-weight="700">20 prompts</text>
-    <text x="165" y="235" fill="#d8e7f3" font-size="17">one candidate response set</text>
+  <g font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" text-anchor="middle">
+    <text x="600" y="50" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#1a1f2b" font-size="28" font-weight="700">A score is only as strong as its check</text>
 
-    <path d="M292 185h62" stroke="#4b6f8e" stroke-width="4" marker-end="url(#arrow)"/>
+    <g filter="url(#ed-shadow)">
+      <rect x="45" y="100" width="240" height="170" rx="14" fill="url(#ed-ivory)" stroke="#d8cab8" stroke-width="1.5"/>
+      <rect x="365" y="100" width="240" height="170" rx="14" fill="url(#ed-teal)" stroke="#1f7a72" stroke-width="1.75"/>
+      <rect x="685" y="100" width="220" height="170" rx="14" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="1.75"/>
+      <rect x="985" y="100" width="170" height="170" rx="14" fill="url(#ed-honey)" stroke="#c98a2c" stroke-width="1.75"/>
+    </g>
 
-    <rect x="365" y="100" width="240" height="170" rx="18" fill="#17324d"/>
-    <text x="485" y="150" fill="#9bd8ff" font-size="18" font-weight="700">CODE_01_ALGORITHM</text>
-    <text x="485" y="201" fill="#ffffff" font-size="42" font-weight="700">10 / 10</text>
-    <text x="485" y="238" fill="#d8e7f3" font-size="17">length · keywords · rubric</text>
+    <text x="165" y="148" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#5c5349" font-size="14" font-weight="700" letter-spacing="1.2">PINNED BENCH</text>
+    <text x="165" y="198" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#1a1f2b" font-size="31" font-weight="700">20 prompts</text>
+    <text x="165" y="235" fill="#474d59" font-size="15.5">one candidate response set</text>
 
-    <path d="M612 185h62" stroke="#4b6f8e" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M293 185h62" stroke="#5c5349" stroke-width="2.5" marker-end="url(#arrow-ink)"/>
 
-    <rect x="685" y="100" width="220" height="170" rx="18" fill="#7a2e2e"/>
-    <text x="795" y="150" fill="#ffcfbf" font-size="18" font-weight="700">PYTHON 3 AST.PARSE</text>
-    <text x="795" y="201" fill="#ffffff" font-size="35" font-weight="700">SyntaxError</text>
-    <text x="795" y="238" fill="#ffe6de" font-size="17">generated-code line 92</text>
+    <text x="485" y="148" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#165e58" font-size="13.5" font-weight="700" letter-spacing="0.4">CODE_01_ALGORITHM</text>
+    <text x="485" y="201" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#1a1f2b" font-size="38" font-weight="700">10 / 10</text>
+    <text x="485" y="238" fill="#474d59" font-size="15.5">length · keywords · rubric</text>
 
-    <path d="M912 185h62" stroke="#4b6f8e" stroke-width="4" marker-end="url(#arrow)"/>
+    <path d="M613 185h62" stroke="#1f7a72" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
 
-    <rect x="985" y="100" width="170" height="170" rx="18" fill="#17324d"/>
-    <text x="1070" y="153" fill="#9bd8ff" font-size="18" font-weight="700">WHAT IT MEANS</text>
-    <text x="1070" y="198" fill="#ffffff" font-size="23" font-weight="700">score ≠</text>
-    <text x="1070" y="230" fill="#ffffff" font-size="23" font-weight="700">runnable code</text>
+    <text x="795" y="148" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#962f20" font-size="13.5" font-weight="700" letter-spacing="0.5">PYTHON 3 AST.PARSE</text>
+    <text x="795" y="200" font-family="'IBM Plex Mono', ui-monospace, monospace" fill="#962f20" font-size="27" font-weight="700">SyntaxError</text>
+    <text x="795" y="238" fill="#474d59" font-size="15.5">generated-code line 92</text>
 
-    <text x="600" y="330" fill="#334e68" font-size="18">One answer disproves a syntax-quality inference; it does not rank the model.</text>
+    <path d="M913 185h62" stroke="#c98a2c" stroke-width="2.5" marker-end="url(#arrow-honey)"/>
+
+    <text x="1070" y="150" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#80520d" font-size="13.5" font-weight="700" letter-spacing="0.8">WHAT IT MEANS</text>
+    <text x="1070" y="198" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#1a1f2b" font-size="21" font-weight="700">score ≠</text>
+    <text x="1070" y="228" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#1a1f2b" font-size="20" font-weight="700">runnable code</text>
+
+    <text x="600" y="330" fill="#474d59" font-size="17">One answer disproves a syntax-quality inference; it does not rank the model.</text>
   </g>
 </svg>

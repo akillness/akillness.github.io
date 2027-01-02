@@ -2,39 +2,77 @@
   <title id="title">Obsidian Second Brain rewrite paths</title>
   <desc id="desc">Ingest asks for confirmation by default. Reconcile directs automatic rewrites. The MCP replace_text helper writes without reading rewrite_policy. These paths do not share one enforced approval gate.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
-      <path d="M0 0L10 5L0 10z" fill="#475569"/>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
     </marker>
     <style>
-      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
-      .title { font-size: 30px; font-weight: 700; }
-      .head { font-size: 20px; font-weight: 700; }
-      .body { font-size: 17px; }
-      .note { font-size: 17px; font-weight: 650; }
+      text { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; fill: #1a1f2b; }
+      .title { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 30px; font-weight: 700; fill: #1a1f2b; }
+      .head { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 20px; font-weight: 700; }
+      .body { font-size: 16.5px; fill: #474d59; }
+      .note { font-size: 16.5px; font-weight: 600; fill: #474d59; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 15.5px; fill: #1a1f2b; }
     </style>
   </defs>
   <text class="title" x="36" y="48">Three routes can change an existing note</text>
 
-  <rect x="36" y="90" width="300" height="150" rx="16" fill="#e0f2fe" stroke="#0369a1" stroke-width="3"/>
-  <text class="head" x="60" y="130">Ingest command</text>
-  <text class="body" x="60" y="168">Default: propose, then wait</text>
-  <text class="body" x="60" y="196">`unattended` opts out</text>
+  <g filter="url(#ed-shadow)">
+    <rect x="36" y="90" width="300" height="150" rx="14" fill="url(#ed-teal)" stroke="#1f7a72" stroke-width="2"/>
+    <rect x="390" y="90" width="300" height="150" rx="14" fill="url(#ed-honey)" stroke="#c98a2c" stroke-width="2"/>
+    <rect x="744" y="90" width="300" height="150" rx="14" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="2"/>
+  </g>
 
-  <rect x="390" y="90" width="300" height="150" rx="16" fill="#fef3c7" stroke="#b45309" stroke-width="3"/>
-  <text class="head" x="414" y="130">Reconcile command</text>
+  <text class="head" x="60" y="130" fill="#165e58">Ingest command</text>
+  <text class="body" x="60" y="168">Default: propose, then wait</text>
+  <text class="mono" x="60" y="198">`unattended` opts out</text>
+
+  <text class="head" x="414" y="130" fill="#80520d">Reconcile command</text>
   <text class="body" x="414" y="168">Clear winner: rewrite</text>
   <text class="body" x="414" y="196">No stated policy check</text>
 
-  <rect x="744" y="90" width="300" height="150" rx="16" fill="#fee2e2" stroke="#b91c1c" stroke-width="3"/>
-  <text class="head" x="768" y="130">MCP replace_text</text>
+  <text class="head" x="768" y="130" fill="#962f20">MCP replace_text</text>
   <text class="body" x="768" y="168">Exact atomic replacement</text>
   <text class="body" x="768" y="196">Does not read the setting</text>
 
-  <path d="M186 250V302H470" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M540 250V302" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
-  <path d="M894 250V302H610" fill="none" stroke="#475569" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M186 244V302H470" fill="none" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+  <path d="M540 244V322" fill="none" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+  <path d="M894 244V302H610" fill="none" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
 
-  <rect x="215" y="330" width="650" height="112" rx="16" fill="#f8fafc" stroke="#334155" stroke-width="3"/>
-  <text class="head" x="540" y="372" text-anchor="middle">One vault, separate write policies</text>
+  <g filter="url(#ed-shadow)">
+    <rect x="215" y="330" width="650" height="112" rx="14" fill="url(#ed-ivory)" stroke="#1a1f2b" stroke-width="1.75"/>
+  </g>
+  <text class="head" x="540" y="372" text-anchor="middle" fill="#1a1f2b">One vault, separate write policies</text>
   <text class="note" x="540" y="408" text-anchor="middle">A prompt rule is not a shared authorization gate.</text>
 </svg>

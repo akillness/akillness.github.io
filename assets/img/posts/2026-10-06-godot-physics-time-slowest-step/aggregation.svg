@@ -1,1 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="t d"><title id="t">Maximum versus sum of illustrative physics timing windows</title><desc id="d">Three synthetic timing windows of 2, 4 and 3 milliseconds. Maximum is 4 milliseconds and sum is 9 milliseconds. These are not runtime data.</desc><g fill="#24324a" font-family="sans-serif"><text x="35" y="42" font-size="25">Same samples. Different questions.</text><text x="35" y="75" font-size="16">Illustrative arithmetic only, not a Godot capture</text><text x="35" y="135" font-size="18">Window A</text><text x="35" y="187" font-size="18">Window B</text><text x="35" y="239" font-size="18">Window C</text></g><rect x="160" y="110" width="160" height="33" rx="4" fill="#6099b7"/><rect x="160" y="162" width="320" height="33" rx="4" fill="#c68537"/><rect x="160" y="214" width="240" height="33" rx="4" fill="#6099b7"/><g fill="#24324a" font-family="sans-serif" font-size="18"><text x="335" y="134">2 ms</text><text x="495" y="186">4 ms</text><text x="415" y="238">3 ms</text><text x="620" y="142">MAX: 4 ms</text><text x="620" y="196">SUM: 9 ms</text><text x="35" y="305">Physics Frame % at a 60 Hz interval: 4 / (1000 / 60) × 100 = 24%</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 350" role="img" aria-labelledby="t d">
+  <title id="t">Maximum versus sum of illustrative physics timing windows</title>
+  <desc id="d">Three synthetic timing windows of 2, 4 and 3 milliseconds. Maximum is 4 milliseconds and sum is 9 milliseconds. These are not runtime data.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:25px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.3px}
+      .sub{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:15px;font-weight:500;fill:#474d59}
+      .lbl{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:16.5px;font-weight:600;fill:#1a1f2b}
+      .val{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:16px;font-weight:700;fill:#1a1f2b}
+      .kpi{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:19px;font-weight:700}
+      .foot{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:14.5px;font-weight:600;fill:#1a1f2b}
+    </style>
+  </defs>
+  <text x="35" y="42" class="h">Same samples. Different questions.</text>
+  <text x="35" y="70" class="sub">Illustrative arithmetic only, not a Godot capture</text>
+
+  <rect x="28" y="90" width="844" height="178" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.4" filter="url(#card-shadow)"/>
+  <rect x="42" y="91" width="816" height="4" rx="2" fill="#e7692e"/>
+
+  <line x1="160" y1="106" x2="160" y2="254" stroke="#d8cab8" stroke-width="1.4"/>
+  <text x="50" y="135" class="lbl">Window A</text>
+  <text x="50" y="187" class="lbl">Window B</text>
+  <text x="50" y="239" class="lbl">Window C</text>
+
+  <rect x="160" y="112" width="160" height="34" rx="7" fill="#1f7a72"/>
+  <rect x="160" y="164" width="320" height="34" rx="7" fill="#e7692e"/>
+  <rect x="160" y="216" width="240" height="34" rx="7" fill="#1f7a72"/>
+
+  <text x="334" y="135" class="val">2 ms</text>
+  <text x="494" y="187" class="val" fill="#b04416">4 ms</text>
+  <text x="414" y="239" class="val">3 ms</text>
+
+  <rect x="606" y="112" width="234" height="58" rx="12" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.6"/>
+  <text x="723" y="148" text-anchor="middle" class="kpi" fill="#b04416">MAX: 4 ms</text>
+
+  <rect x="606" y="188" width="234" height="58" rx="12" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+  <text x="723" y="224" text-anchor="middle" class="kpi" fill="#165e58">SUM: 9 ms</text>
+
+  <rect x="28" y="282" width="844" height="46" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.2" filter="url(#card-shadow-sm)"/>
+  <text x="450" y="311" text-anchor="middle" class="foot">Physics Frame % at a 60 Hz interval: 4 / (1000 / 60) × 100 = 24%</text>
+</svg>

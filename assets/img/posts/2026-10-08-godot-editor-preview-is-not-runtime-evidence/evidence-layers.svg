@@ -1,1 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc"><title id="title">A proposed scene-review evidence packet</title><desc id="desc">Four distinct evidence layers. This is an authored explanation of a proposed QA packet, not a Godot runtime result.</desc><style>text{font-family:system-ui,sans-serif}.heading{fill:#26394b}@media(prefers-color-scheme:dark){.heading{fill:#e5edf5}}</style><text class="heading" x="36" y="48" font-size="32" font-weight="700">One viewport is not every evidence layer</text><text class="heading" x="36" y="80" font-size="20">Proposed review packet. Static source audit. No Godot execution.</text><g transform="translate(36,105)"><rect width="928" height="74" rx="12" fill="#26394b"/><text x="20" y="30" fill="#e5edf5" font-size="24" font-weight="700">1. Editor presentation</text><text x="20" y="57" fill="#c9d6e2" font-size="20">What this viewport showed</text></g><g transform="translate(36,196)"><rect width="928" height="74" rx="12" fill="#26394b"/><text x="20" y="30" fill="#e5edf5" font-size="24" font-weight="700">2. Scene resources</text><text x="20" y="57" fill="#c9d6e2" font-size="20">Which nodes and resource references are configured</text></g><g transform="translate(36,287)"><rect width="928" height="74" rx="12" fill="#26394b"/><text x="20" y="30" fill="#e5edf5" font-size="24" font-weight="700">3. Saved project revision</text><text x="20" y="57" fill="#c9d6e2" font-size="20">Which saved artifact the review identifies</text></g><g transform="translate(36,378)"><rect width="928" height="74" rx="12" fill="#26394b"/><text x="20" y="30" fill="#e5edf5" font-size="24" font-weight="700">4. Runtime capture</text><text x="20" y="57" fill="#c9d6e2" font-size="20">What the separately identified run rendered</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">A proposed scene-review evidence packet</title>
+  <desc id="desc">Four distinct evidence layers. This is an authored explanation of a proposed QA packet, not a Godot runtime result.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:31px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.4px}
+      .sub{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:18px;font-weight:500;fill:#474d59}
+      .ct{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:22px;font-weight:700;fill:#1a1f2b}
+      .num{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:19px;font-weight:700;fill:#474d59}
+      .cd{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:17.5px;font-weight:500;fill:#474d59}
+    </style>
+  </defs>
+  <text class="h" x="36" y="48">One viewport is not every evidence layer</text>
+  <text class="sub" x="36" y="79">Proposed review packet. Static source audit. No Godot execution.</text>
+
+  <g transform="translate(36,108)" filter="url(#card-shadow)">
+    <rect width="928" height="82" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="0" y="14" width="6" height="54" rx="3" fill="#5c5349"/>
+    <text x="28" y="36" class="ct"><tspan class="num">1. </tspan>Editor presentation</text>
+    <text x="28" y="64" class="cd">What this viewport showed</text>
+  </g>
+  <g transform="translate(36,204)" filter="url(#card-shadow)">
+    <rect width="928" height="82" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.6"/>
+    <rect x="0" y="14" width="6" height="54" rx="3" fill="#c98a2c"/>
+    <text x="28" y="36" class="ct"><tspan class="num" fill="#8a5912">2. </tspan>Scene resources</text>
+    <text x="28" y="64" class="cd">Which nodes and resource references are configured</text>
+  </g>
+  <g transform="translate(36,300)" filter="url(#card-shadow)">
+    <rect width="928" height="82" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.6"/>
+    <rect x="0" y="14" width="6" height="54" rx="3" fill="#e7692e"/>
+    <text x="28" y="36" class="ct"><tspan class="num" fill="#b04416">3. </tspan>Saved project revision</text>
+    <text x="28" y="64" class="cd">Which saved artifact the review identifies</text>
+  </g>
+  <g transform="translate(36,396)" filter="url(#card-shadow)">
+    <rect width="928" height="82" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="0" y="14" width="6" height="54" rx="3" fill="#1f7a72"/>
+    <text x="28" y="36" class="ct" fill="#165e58"><tspan class="num" fill="#165e58">4. </tspan>Runtime capture</text>
+    <text x="28" y="64" class="cd">What the separately identified run rendered</text>
+  </g>
+</svg>

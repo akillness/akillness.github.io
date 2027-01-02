@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 480" width="880" height="480" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Reader journey across Fodev JEO</title>
+  <desc id="map-desc">A three-stage map starting at the 5-Minute Fast Lane, branching into Agents and Harnesses, Retrieval and Memory, and Multimodal and Game AI, and converging on the Portfolio Evidence Map.</desc>
+  <defs>
+    <filter id="card-shadow" x="-6%" y="-8%" width="112%" height="122%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="blur"/>
+      <feOffset dx="0" dy="6" result="offset"/>
+      <feFlood flood-color="#3b281a" flood-opacity="0.1" result="color"/>
+      <feComposite in="color" in2="offset" operator="in" result="shadow"/>
+      <feMerge>
+        <feMergeNode in="shadow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="accent-bar-flow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e7692e"/>
+      <stop offset="50%" stop-color="#1f7a72"/>
+      <stop offset="100%" stop-color="#c98a2c"/>
+    </linearGradient>
+    <marker id="arrow-persimmon" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-teal" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-honey" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 1 L7 4 L0 7 Z" fill="#c98a2c"/>
+    </marker>
+    <clipPath id="clip-fast-lane">
+      <rect x="44" y="54" width="792" height="106" rx="14"/>
+    </clipPath>
+    <clipPath id="clip-track-1">
+      <rect x="44" y="206" width="248" height="122" rx="14"/>
+    </clipPath>
+    <clipPath id="clip-track-2">
+      <rect x="316" y="206" width="248" height="122" rx="14"/>
+    </clipPath>
+    <clipPath id="clip-track-3">
+      <rect x="588" y="206" width="248" height="122" rx="14"/>
+    </clipPath>
+    <clipPath id="clip-evidence">
+      <rect x="44" y="372" width="792" height="88" rx="14"/>
+    </clipPath>
+  </defs>
+
+  <!-- Subtle eyebrow header -->
+  <text x="44" y="30" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.6" fill="#a6461e">READER ROUTE</text>
+  <line x1="158" y1="26" x2="210" y2="26" stroke="url(#accent-bar-flow)" stroke-width="2" stroke-linecap="round"/>
+  <text x="836" y="30" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="500" fill="#474d59">SOURCE-PINNED &#183; 164 INDEXED</text>
+
+  <!-- Stage 01: 5-Minute Fast Lane -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="54" width="792" height="106" rx="14" fill="#fffcf6" stroke="#dfd3c2" stroke-width="1.25"/>
+    <rect x="44" y="54" width="792" height="4" fill="#e7692e" clip-path="url(#clip-fast-lane)"/>
+  </g>
+  <rect x="66" y="72" width="166" height="22" rx="11" fill="#fdf1ea" stroke="#f0c8b2" stroke-width="1"/>
+  <text x="149" y="87" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#9e3f16">01 &#183; 5-MINUTE FAST LANE</text>
+  <text x="248" y="88" font-family="'Space Grotesk', 'Manrope', sans-serif" font-size="16.5" font-weight="700" fill="#1a1f2b">Four audits that show how this blog checks claims</text>
+
+  <!-- Fast-lane chips -->
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#1a1f2b">
+    <rect x="66" y="108" width="176" height="34" rx="9" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <circle cx="84" cy="125" r="4" fill="#e7692e"/>
+    <text x="96" y="129">Ouroboros OS</text>
+
+    <rect x="256" y="108" width="176" height="34" rx="9" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <circle cx="274" cy="125" r="4" fill="#1f7a72"/>
+    <text x="286" y="129">Durable Execution</text>
+
+    <rect x="446" y="108" width="176" height="34" rx="9" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <circle cx="464" cy="125" r="4" fill="#c98a2c"/>
+    <text x="476" y="129">Headroom 0-token</text>
+
+    <rect x="636" y="108" width="178" height="34" rx="9" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <circle cx="654" cy="125" r="4" fill="#e7692e"/>
+    <text x="666" y="129">diagram-design</text>
+  </g>
+
+  <!-- Connectors: Stage 01 -> 3 Tracks -->
+  <path d="M290 160 C290 183, 168 176, 168 198" fill="none" stroke="#e7692e" stroke-width="2" marker-end="url(#arrow-persimmon)"/>
+  <path d="M440 160 L440 198" fill="none" stroke="#1f7a72" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M590 160 C590 183, 712 176, 712 198" fill="none" stroke="#c98a2c" stroke-width="2" marker-end="url(#arrow-honey)"/>
+
+  <!-- Stage 02: Track 1 - Agents & Harnesses -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="206" width="248" height="122" rx="14" fill="#fffcf6" stroke="#dfd3c2" stroke-width="1.25"/>
+    <rect x="44" y="206" width="248" height="4" fill="#e7692e" clip-path="url(#clip-track-1)"/>
+  </g>
+  <rect x="64" y="224" width="82" height="20" rx="10" fill="#fdf1ea" stroke="#f0c8b2" stroke-width="1"/>
+  <text x="105" y="238" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#9e3f16">TRACK 01</text>
+  <text x="64" y="269" font-family="'Space Grotesk', 'Manrope', sans-serif" font-size="17" font-weight="700" fill="#1a1f2b">Agents &amp; Harnesses</text>
+  <text x="64" y="290" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">Tool loops, permission order,</text>
+  <text x="64" y="307" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">and CI/harness drift audits</text>
+
+  <!-- Stage 02: Track 2 - Retrieval & Memory -->
+  <g filter="url(#card-shadow)">
+    <rect x="316" y="206" width="248" height="122" rx="14" fill="#fffcf6" stroke="#dfd3c2" stroke-width="1.25"/>
+    <rect x="316" y="206" width="248" height="4" fill="#1f7a72" clip-path="url(#clip-track-2)"/>
+  </g>
+  <rect x="336" y="224" width="82" height="20" rx="10" fill="#eaf5f3" stroke="#b9dcd6" stroke-width="1"/>
+  <text x="377" y="238" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#155c56">TRACK 02</text>
+  <text x="336" y="269" font-family="'Space Grotesk', 'Manrope', sans-serif" font-size="17" font-weight="700" fill="#1a1f2b">Retrieval &amp; Memory</text>
+  <text x="336" y="290" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">Shared agent state, graph RAG,</text>
+  <text x="336" y="307" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">and embedding paper checks</text>
+
+  <!-- Stage 02: Track 3 - Multimodal & Game AI -->
+  <g filter="url(#card-shadow)">
+    <rect x="588" y="206" width="248" height="122" rx="14" fill="#fffcf6" stroke="#dfd3c2" stroke-width="1.25"/>
+    <rect x="588" y="206" width="248" height="4" fill="#c98a2c" clip-path="url(#clip-track-3)"/>
+  </g>
+  <rect x="608" y="224" width="82" height="20" rx="10" fill="#fcf5e3" stroke="#ead3a2" stroke-width="1"/>
+  <text x="649" y="238" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="0.7" fill="#8b5b10">TRACK 03</text>
+  <text x="608" y="269" font-family="'Space Grotesk', 'Manrope', sans-serif" font-size="17" font-weight="700" fill="#1a1f2b">Multimodal &amp; Game AI</text>
+  <text x="608" y="290" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">Video shot contracts, LoRA matrices,</text>
+  <text x="608" y="307" font-family="'Manrope', sans-serif" font-size="12" fill="#474d59">and Unity / runtime QA</text>
+
+  <!-- Connectors: 3 Tracks -> Portfolio Evidence Map -->
+  <path d="M168 328 C168 350, 290 344, 290 364" fill="none" stroke="#e7692e" stroke-width="2" marker-end="url(#arrow-persimmon)"/>
+  <path d="M440 328 L440 364" fill="none" stroke="#1f7a72" stroke-width="2" marker-end="url(#arrow-teal)"/>
+  <path d="M712 328 C712 350, 590 344, 590 364" fill="none" stroke="#c98a2c" stroke-width="2" marker-end="url(#arrow-honey)"/>
+
+  <!-- Stage 03: Portfolio Evidence Map -->
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="372" width="792" height="88" rx="14" fill="#fffcf6" stroke="#dfd3c2" stroke-width="1.25"/>
+    <rect x="44" y="372" width="792" height="4" fill="url(#accent-bar-flow)" clip-path="url(#clip-evidence)"/>
+  </g>
+  <rect x="66" y="390" width="186" height="22" rx="11" fill="#eaf5f3" stroke="#b9dcd6" stroke-width="1"/>
+  <text x="159" y="405" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" letter-spacing="0.8" fill="#155c56">03 &#183; PORTFOLIO EVIDENCE MAP</text>
+  <text x="66" y="438" font-family="'Space Grotesk', 'Manrope', sans-serif" font-size="16" font-weight="700" fill="#1a1f2b">Connect audits to shipped systems &amp; public repos</text>
+
+  <!-- Evidence chips -->
+  <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#474d59">
+    <rect x="470" y="416" width="58" height="26" rx="13" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <text x="499" y="433" text-anchor="middle">MAIS</text>
+
+    <rect x="536" y="416" width="58" height="26" rx="13" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <text x="565" y="433" text-anchor="middle">SAGA</text>
+
+    <rect x="602" y="416" width="68" height="26" rx="13" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <text x="636" y="433" text-anchor="middle">JeoBts</text>
+
+    <rect x="678" y="416" width="76" height="26" rx="13" fill="#f5efe3" stroke="#dfd3c2" stroke-width="1"/>
+    <text x="716" y="433" text-anchor="middle">jeo-code</text>
+  </g>
+  <rect x="762" y="416" width="56" height="26" rx="13" fill="#1f7a72"/>
+  <text x="790" y="433" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.5" font-weight="600" fill="#fffcf6">Map &#8594;</text>
+</svg>

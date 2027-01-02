@@ -1,61 +1,111 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif">
   <!-- Transparent canvas; ink tuned for light surfaces per repo visual policy -->
-  <text x="480" y="34" text-anchor="middle" font-size="22" font-weight="bold" fill="#1f2937">MetaHarness witness signing at d5833dc6: implementation vs. reachability</text>
-
-  <!-- Column 1: real crypto -->
-  <rect x="30" y="70" width="270" height="180" rx="10" fill="none" stroke="#15803d" stroke-width="2.5"/>
-  <text x="165" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#15803d">Rust kernel (real Ed25519)</text>
-  <text x="48" y="126" font-size="13" fill="#1f2937">crates/kernel/src/witness.rs &#8212; 272 lines</text>
-  <text x="48" y="148" font-size="13" fill="#1f2937">sign_manifest / verify_manifest</text>
-  <text x="48" y="170" font-size="13" fill="#1f2937">ed25519-dalek + canonicaliser</text>
-  <text x="48" y="192" font-size="13" fill="#1f2937">Criterion benches: witness_sign,</text>
-  <text x="48" y="210" font-size="13" fill="#1f2937">witness_canon</text>
-  <text x="48" y="236" font-size="12" font-style="italic" fill="#4b5563">The cryptography exists and is tested.</text>
-
-  <!-- Column 2: bridges -->
-  <rect x="345" y="70" width="270" height="180" rx="10" fill="none" stroke="#b45309" stroke-width="2.5"/>
-  <text x="480" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#b45309">Shipped bridges</text>
-  <text x="363" y="126" font-size="13" fill="#1f2937">kernel-wasm: 7 exports, 0 witness</text>
-  <text x="363" y="148" font-size="13" fill="#1f2937">kernel-napi: 0 witness references</text>
-  <text x="363" y="170" font-size="13" fill="#1f2937">@metaharness/kernel (TS): 0 witness</text>
-  <text x="363" y="192" font-size="13" fill="#1f2937">code in its backend surface</text>
-  <text x="363" y="236" font-size="12" font-style="italic" fill="#4b5563">No export carries the signer across.</text>
-
-  <!-- Column 3: user-visible behaviour -->
-  <rect x="660" y="70" width="270" height="180" rx="10" fill="none" stroke="#b91c1c" stroke-width="2.5"/>
-  <text x="795" y="98" text-anchor="middle" font-size="16" font-weight="bold" fill="#b91c1c">What CLI paths do instead</text>
-  <text x="678" y="126" font-size="13" fill="#1f2937">sign: public_key = 'a' &#215; 64,</text>
-  <text x="678" y="144" font-size="13" fill="#1f2937">signature = 'b' &#215; 128 (placeholder)</text>
-  <text x="678" y="166" font-size="13" fill="#1f2937">verify: valid:true + unverified:true</text>
-  <text x="678" y="188" font-size="13" fill="#1f2937">validate: missing witness = exit 0</text>
-  <text x="678" y="210" font-size="13" fill="#1f2937">publish: missing witness accepted</text>
-  <text x="678" y="236" font-size="12" font-style="italic" fill="#4b5563">Shape checks stand in for signatures.</text>
-
-  <!-- Arrows -->
-  <line x1="300" y1="160" x2="345" y2="160" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="615" y1="160" x2="660" y2="160" stroke="#6b7280" stroke-width="2" marker-end="url(#arr)"/>
   <defs>
-    <marker id="arr" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
-      <path d="M0,0 L10,4 L0,8 z" fill="#6b7280"/>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
     </marker>
   </defs>
+  <text x="480" y="34" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="22" font-weight="700" fill="#1a1f2b">MetaHarness witness signing at d5833dc6: implementation vs. reachability</text>
+
+  <!-- Column 1: real crypto -->
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="68" width="276" height="190" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <text x="168" y="98" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="15.5" font-weight="700" fill="#165e58">Rust kernel (real Ed25519)</text>
+    <line x1="48" y1="110" x2="288" y2="110" stroke="#b9d8d2" stroke-width="1"/>
+    <text x="45" y="133" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.6" fill="#1a1f2b">crates/kernel/src/witness.rs &#8212; 272 lines</text>
+    <text x="48" y="156" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">sign_manifest / verify_manifest</text>
+    <text x="48" y="179" font-size="12.5" fill="#1a1f2b">ed25519-dalek + canonicaliser</text>
+    <text x="48" y="202" font-size="12.5" fill="#474d59">Criterion benches: witness_sign,</text>
+    <text x="48" y="219" font-size="12.5" fill="#474d59">witness_canon</text>
+    <text x="48" y="244" font-size="11.5" font-style="italic" font-weight="600" fill="#165e58">The cryptography exists and is tested.</text>
+  </g>
+
+  <!-- Column 2: bridges -->
+  <g filter="url(#card-shadow)">
+    <rect x="342" y="68" width="276" height="190" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8"/>
+    <text x="480" y="98" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="15.5" font-weight="700" fill="#7d5211">Shipped bridges</text>
+    <line x1="360" y1="110" x2="600" y2="110" stroke="#e4d2aa" stroke-width="1"/>
+    <text x="360" y="133" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#1a1f2b">kernel-wasm: 7 exports, 0 witness</text>
+    <text x="360" y="156" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" fill="#1a1f2b">kernel-napi: 0 witness references</text>
+    <text x="360" y="179" font-size="12.5" fill="#1a1f2b">@metaharness/kernel (TS): 0 witness</text>
+    <text x="360" y="200" font-size="12.5" fill="#474d59">code in its backend surface</text>
+    <text x="360" y="244" font-size="11.5" font-style="italic" font-weight="600" fill="#7d5211">No export carries the signer across.</text>
+  </g>
+
+  <!-- Column 3: user-visible behaviour -->
+  <g filter="url(#card-shadow)">
+    <rect x="654" y="68" width="276" height="190" rx="14" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.8"/>
+    <text x="792" y="98" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="15.5" font-weight="700" fill="#9c3121">What CLI paths do instead</text>
+    <line x1="672" y1="110" x2="912" y2="110" stroke="#e6c4bc" stroke-width="1"/>
+    <text x="672" y="133" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">sign: public_key = 'a' &#215; 64,</text>
+    <text x="672" y="151" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.8" fill="#1a1f2b">signature = 'b' &#215; 128 (placeholder)</text>
+    <text x="672" y="174" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.8" fill="#1a1f2b">verify: valid:true + unverified:true</text>
+    <text x="672" y="196" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.8" fill="#1a1f2b">validate: missing witness = exit 0</text>
+    <text x="672" y="218" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.8" fill="#474d59">publish: missing witness accepted</text>
+    <text x="672" y="244" font-size="11.5" font-style="italic" font-weight="600" fill="#9c3121">Shape checks stand in for signatures.</text>
+  </g>
+
+  <!-- Arrows -->
+  <line x1="306" y1="163" x2="338" y2="163" stroke="#5c5349" stroke-width="2" marker-end="url(#arr-muted)"/>
+  <line x1="618" y1="163" x2="650" y2="163" stroke="#5c5349" stroke-width="2" marker-end="url(#arr-muted)"/>
 
   <!-- Bottom band: spec vs shipped -->
-  <rect x="30" y="290" width="440" height="210" rx="10" fill="none" stroke="#4b5563" stroke-width="2"/>
-  <text x="250" y="318" text-anchor="middle" font-size="15" font-weight="bold" fill="#374151">ADR-011 spec (Status: Proposed) &#8594; hits in shipped code</text>
-  <text x="52" y="348" font-size="13" fill="#1f2937">package.json harnessWitnessKey countersign &#8212; 0</text>
-  <text x="52" y="372" font-size="13" fill="#1f2937">.harness/witness-pubkey.json &#8212; 0</text>
-  <text x="52" y="396" font-size="13" fill="#1f2937">witness rotate-key (dual-sign rotation) &#8212; 0</text>
-  <text x="52" y="420" font-size="13" fill="#1f2937">verification-history.jsonl temporal log &#8212; 0</text>
-  <text x="52" y="444" font-size="13" fill="#1f2937">RFC 8785 canonicalisation &#8212; 0 (serde_json order)</text>
-  <text x="52" y="478" font-size="12" font-style="italic" fill="#4b5563">Counted by grep over ts/rs sources, node_modules excluded</text>
+  <g filter="url(#card-shadow)">
+    <rect x="30" y="294" width="440" height="212" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+    <text x="250" y="324" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14.5" font-weight="700" fill="#1a1f2b">ADR-011 spec (Status: Proposed) &#8594; hits in shipped code</text>
+    <line x1="50" y1="336" x2="450" y2="336" stroke="#d8cab8" stroke-width="1"/>
+    <text x="50" y="359" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">package.json harnessWitnessKey countersign &#8212; 0</text>
+    <text x="50" y="383" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">.harness/witness-pubkey.json &#8212; 0</text>
+    <text x="50" y="407" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">witness rotate-key (dual-sign rotation) &#8212; 0</text>
+    <text x="50" y="431" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">verification-history.jsonl temporal log &#8212; 0</text>
+    <text x="50" y="455" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11.2" fill="#1a1f2b">RFC 8785 canonicalisation &#8212; 0 (serde_json order)</text>
+    <text x="50" y="487" font-size="11.5" font-style="italic" fill="#474d59">Counted by grep over ts/rs sources, node_modules excluded</text>
+  </g>
 
-  <rect x="500" y="290" width="430" height="210" rx="10" fill="none" stroke="#15803d" stroke-width="2"/>
-  <text x="715" y="318" text-anchor="middle" font-size="15" font-weight="bold" fill="#15803d">The contrast: meta-proxy install</text>
-  <text x="522" y="348" font-size="13" fill="#1f2937">MetaHarness's own separately-shipped binary is</text>
-  <text x="522" y="372" font-size="13" fill="#1f2937">verified against an Ed25519 public key pinned</text>
-  <text x="522" y="396" font-size="13" fill="#1f2937">in the client before installation.</text>
-  <text x="522" y="430" font-size="13" fill="#374151">A real trust anchor exists in this codebase &#8212;</text>
-  <text x="522" y="454" font-size="13" fill="#374151">it protects the vendor's binary, not the</text>
-  <text x="522" y="478" font-size="13" fill="#374151">user's generated harness.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="496" y="294" width="434" height="212" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+    <text x="713" y="324" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="15" font-weight="700" fill="#165e58">The contrast: meta-proxy install</text>
+    <line x1="518" y1="336" x2="908" y2="336" stroke="#b9d8d2" stroke-width="1"/>
+    <text x="520" y="362" font-size="13" fill="#1a1f2b">MetaHarness's own separately-shipped binary is</text>
+    <text x="520" y="385" font-size="13" fill="#1a1f2b">verified against an Ed25519 public key pinned</text>
+    <text x="520" y="408" font-size="13" fill="#1a1f2b">in the client before installation.</text>
+    <text x="520" y="442" font-size="13" font-weight="600" fill="#165e58">A real trust anchor exists in this codebase &#8212;</text>
+    <text x="520" y="465" font-size="13" fill="#474d59">it protects the vendor's binary, not the</text>
+    <text x="520" y="487" font-size="13" fill="#474d59">user's generated harness.</text>
+  </g>
 </svg>

@@ -1,13 +1,86 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">Decision-model baseline before fine-tuning</title><desc id="desc">A decision model is benchmarked before optional fine-tuning; its output then passes through deterministic permission checks and an independent verifier.</desc>
-<defs><linearGradient id="panel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4efe7"/><stop offset="1" stop-color="#e8f0ee"/></linearGradient><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#243b53"/></marker></defs>
-<rect x="0" y="0" width="1200" height="630" fill="url(#panel)"/>
-<text x="72" y="88" fill="#243b53" font-family="Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3">SOURCE AUDIT / DECISION MODELS</text>
-<text x="72" y="153" fill="#142a3b" font-family="Arial, sans-serif" font-size="45" font-weight="700">Measure first. Fine-tune only</text><text x="72" y="207" fill="#142a3b" font-family="Arial, sans-serif" font-size="45" font-weight="700">when the baseline falls short.</text>
-<g font-family="Arial, sans-serif"><rect x="74" y="285" width="214" height="130" rx="16" fill="#fff" stroke="#b9c9c4" stroke-width="2"/><text x="105" y="333" fill="#42645d" font-size="18" font-weight="700">1 / EVALUATE</text><text x="105" y="375" fill="#142a3b" font-size="25" font-weight="700">Base model</text>
-<rect x="363" y="285" width="214" height="130" rx="16" fill="#fff" stroke="#b9c9c4" stroke-width="2"/><text x="394" y="333" fill="#42645d" font-size="18" font-weight="700">2 / COMPARE</text><text x="394" y="375" fill="#142a3b" font-size="25" font-weight="700">Fine-tune</text>
-<rect x="652" y="285" width="214" height="130" rx="16" fill="#fff" stroke="#e3b35a" stroke-width="2"/><text x="683" y="333" fill="#9a6416" font-size="18" font-weight="700">3 / CONTROL</text><text x="683" y="375" fill="#142a3b" font-size="25" font-weight="700">Permissions</text>
-<rect x="941" y="285" width="214" height="130" rx="16" fill="#fff" stroke="#b9c9c4" stroke-width="2"/><text x="972" y="333" fill="#42645d" font-size="18" font-weight="700">4 / VERIFY</text><text x="972" y="375" fill="#142a3b" font-size="25" font-weight="700">Completion</text></g>
-<path d="M 294 350 L 353 350" stroke="#243b53" stroke-width="3" marker-end="url(#arrow)"/><path d="M 583 350 L 642 350" stroke="#243b53" stroke-width="3" marker-end="url(#arrow)"/><path d="M 872 350 L 931 350" stroke="#243b53" stroke-width="3" marker-end="url(#arrow)"/>
-<text x="74" y="500" fill="#42645d" font-family="Arial, sans-serif" font-size="21">A model score can rank options. It cannot grant authority or verify its own side effects.</text>
+  <title id="title">Decision-model baseline before fine-tuning</title>
+  <desc id="desc">A decision model is benchmarked before optional fine-tuning; its output then passes through deterministic permission checks and an independent verifier.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .eyebrow{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:15px;font-weight:700;letter-spacing:2.4px;fill:#c8521c}
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:44px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.8px}
+      .step{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13.5px;font-weight:700;letter-spacing:1.2px}
+      .ct{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:24px;font-weight:700;fill:#1a1f2b}
+      .foot{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:19px;font-weight:600;fill:#474d59}
+    </style>
+  </defs>
+
+  <text x="72" y="92" class="eyebrow">SOURCE AUDIT / DECISION MODELS</text>
+  <text x="72" y="158" class="h">Measure first. Fine-tune only</text>
+  <text x="72" y="212" class="h">when the baseline falls short.</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="74" y="285" width="214" height="136" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="88" y="286" width="186" height="4.5" rx="2.25" fill="#1f7a72"/>
+    <rect x="363" y="285" width="214" height="136" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+    <rect x="377" y="286" width="186" height="4.5" rx="2.25" fill="#1f7a72"/>
+    <rect x="652" y="285" width="214" height="136" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8"/>
+    <rect x="666" y="286" width="186" height="4.5" rx="2.25" fill="#c98a2c"/>
+    <rect x="941" y="285" width="214" height="136" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <rect x="955" y="286" width="186" height="4.5" rx="2.25" fill="#e7692e"/>
+  </g>
+
+  <text x="102" y="336" class="step" fill="#165e58">1 / EVALUATE</text>
+  <text x="102" y="378" class="ct">Base model</text>
+  <text x="391" y="336" class="step" fill="#165e58">2 / COMPARE</text>
+  <text x="391" y="378" class="ct">Fine-tune</text>
+  <text x="680" y="336" class="step" fill="#8a5912">3 / CONTROL</text>
+  <text x="680" y="378" class="ct">Permissions</text>
+  <text x="969" y="336" class="step" fill="#b04416">4 / VERIFY</text>
+  <text x="969" y="378" class="ct">Completion</text>
+
+  <path d="M 294 353 L 354 353" fill="none" stroke="#1f7a72" stroke-width="2.8" marker-end="url(#arrow-teal)"/>
+  <path d="M 583 353 L 643 353" fill="none" stroke="#c98a2c" stroke-width="2.8" marker-end="url(#arrow-honey)"/>
+  <path d="M 872 353 L 932 353" fill="none" stroke="#e7692e" stroke-width="2.8" marker-end="url(#arrow-persimmon)"/>
+
+  <rect x="74" y="468" width="1081" height="58" rx="12" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.3" filter="url(#card-shadow-sm)"/>
+  <rect x="88" y="469" width="1053" height="3" rx="1.5" fill="#1f7a72"/>
+  <text x="102" y="504" class="foot">A model score can rank options. It cannot grant authority or verify its own side effects.</text>
 </svg>

@@ -1,73 +1,105 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
   <title id="title">Claude Code rewind eligibility map</title>
   <desc id="desc">A decision map comparing change provenance with the conditions for session-level file recovery and the controls that remain separate.</desc>
-  <style>
-    .ink{fill:#1f2933;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .muted{fill:#52606d;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    .label{font-size:16px;font-weight:700;letter-spacing:.04em}
-    .body{font-size:18px}
-    .small{font-size:14px}
-    .line{stroke:#8a9ba8;stroke-width:2}
-    .yes{fill:#e7f5ed;stroke:#6ea78a;stroke-width:2}
-    .maybe{fill:#fff5d6;stroke:#d6a84f;stroke-width:2}
-    .no{fill:#fbe9e7;stroke:#cc766e;stroke-width:2}
-    .separate{fill:#edf1f5;stroke:#8091a0;stroke-width:2}
-  </style>
-  <text x="48" y="54" class="ink" font-size="30" font-weight="750">Rewind eligibility follows provenance</text>
+  <defs>
+    <linearGradient id="jeo-card-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-honey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-rust" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dad3"/>
+    </linearGradient>
+    <filter id="jeo-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .ink { fill: #1a1f2b; font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; }
+      .muted { fill: #474d59; font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; }
+      .label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; }
+      .body { font-size: 17.5px; }
+      .small { font-size: 13.5px; }
+      .line { stroke: #d8cab8; stroke-width: 2; }
+      .yes { fill: url(#jeo-card-teal); stroke: #1f7a72; stroke-width: 1.6; }
+      .maybe { fill: url(#jeo-card-honey); stroke: #c98a2c; stroke-width: 1.6; }
+      .no { fill: url(#jeo-card-rust); stroke: #b8402e; stroke-width: 1.6; }
+      .separate { fill: url(#jeo-card-neutral); stroke: #d8cab8; stroke-width: 1.6; }
+    </style>
+  </defs>
+
+  <text x="48" y="54" class="ink" font-size="30" font-weight="700">Rewind eligibility follows provenance</text>
   <text x="48" y="82" class="muted body">Session recovery is conditional; authorization and external rollback stay separate.</text>
 
   <text x="60" y="132" class="muted label">CHANGE SURFACE</text>
-  <text x="500" y="132" class="muted label">DOCUMENTED RECOVERY READING</text>
-  <text x="930" y="132" class="muted label">NEXT CONTROL</text>
+  <text x="490" y="132" class="muted label">DOCUMENTED RECOVERY READING</text>
+  <text x="910" y="132" class="muted label">NEXT CONTROL</text>
   <line x1="48" y1="148" x2="1152" y2="148" class="line"/>
 
-  <rect x="48" y="170" width="400" height="70" rx="12" class="yes"/>
+  <g filter="url(#jeo-shadow)">
+    <rect x="48" y="170" width="400" height="70" rx="12" class="yes"/>
+    <rect x="476" y="170" width="390" height="70" rx="12" class="maybe"/>
+    <rect x="894" y="170" width="258" height="70" rx="12" class="separate"/>
+  </g>
   <text x="72" y="201" class="ink body" font-weight="700">Native edit in current session</text>
   <text x="72" y="226" class="muted small">Eligible surface, still subject to path and snapshot checks</text>
-  <rect x="476" y="170" width="390" height="70" rx="12" class="maybe"/>
   <text x="500" y="201" class="ink body" font-weight="700">Conditionally recoverable</text>
   <text x="500" y="226" class="muted small">Verify the actual restore result</text>
-  <rect x="894" y="170" width="258" height="70" rx="12" class="separate"/>
   <text x="918" y="201" class="ink body" font-weight="700">Git history</text>
   <text x="918" y="226" class="muted small">Durable collaboration</text>
 
-  <rect x="48" y="260" width="400" height="70" rx="12" class="yes"/>
+  <g filter="url(#jeo-shadow)">
+    <rect x="48" y="260" width="400" height="70" rx="12" class="yes"/>
+    <rect x="476" y="260" width="390" height="70" rx="12" class="maybe"/>
+    <rect x="894" y="260" width="258" height="70" rx="12" class="separate"/>
+  </g>
   <text x="72" y="291" class="ink body" font-weight="700">Foreground context: fork skill</text>
   <text x="72" y="316" class="muted small">The documented forked-skill exception</text>
-  <rect x="476" y="260" width="390" height="70" rx="12" class="maybe"/>
   <text x="500" y="291" class="ink body" font-weight="700">Can join invoking turn</text>
   <text x="500" y="316" class="muted small">Confirm execution mode and path safety</text>
-  <rect x="894" y="260" width="258" height="70" rx="12" class="separate"/>
   <text x="918" y="291" class="ink body" font-weight="700">Review boundary</text>
   <text x="918" y="316" class="muted small">Do not infer from “agent”</text>
 
-  <rect x="48" y="350" width="400" height="70" rx="12" class="no"/>
+  <g filter="url(#jeo-shadow)">
+    <rect x="48" y="350" width="400" height="70" rx="12" class="no"/>
+    <rect x="476" y="350" width="390" height="70" rx="12" class="no"/>
+    <rect x="894" y="350" width="258" height="70" rx="12" class="separate"/>
+  </g>
   <text x="72" y="381" class="ink body" font-weight="700">Bash file mutation</text>
   <text x="72" y="406" class="muted small">Diff visibility is not checkpoint recovery</text>
-  <rect x="476" y="350" width="390" height="70" rx="12" class="no"/>
   <text x="500" y="381" class="ink body" font-weight="700">Outside tracking boundary</text>
   <text x="500" y="406" class="muted small">No native file snapshot promise</text>
-  <rect x="894" y="350" width="258" height="70" rx="12" class="separate"/>
   <text x="918" y="381" class="ink body" font-weight="700">Sandbox + review</text>
   <text x="918" y="406" class="muted small">Prevent or compensate separately</text>
 
-  <rect x="48" y="440" width="400" height="70" rx="12" class="no"/>
+  <g filter="url(#jeo-shadow)">
+    <rect x="48" y="440" width="400" height="70" rx="12" class="no"/>
+    <rect x="476" y="440" width="390" height="70" rx="12" class="no"/>
+    <rect x="894" y="440" width="258" height="70" rx="12" class="separate"/>
+  </g>
   <text x="72" y="471" class="ink body" font-weight="700">Database, API, deployment</text>
   <text x="72" y="496" class="muted small">Remote-system effects</text>
-  <rect x="476" y="440" width="390" height="70" rx="12" class="no"/>
   <text x="500" y="471" class="ink body" font-weight="700">Cannot be checkpointed</text>
   <text x="500" y="496" class="muted small">No claim of atomic rollback</text>
-  <rect x="894" y="440" width="258" height="70" rx="12" class="separate"/>
   <text x="918" y="471" class="ink body" font-weight="700">Compensation</text>
   <text x="918" y="496" class="muted small">Application/provider rollback</text>
 
-  <rect x="48" y="530" width="400" height="70" rx="12" class="maybe"/>
+  <g filter="url(#jeo-shadow)">
+    <rect x="48" y="530" width="400" height="70" rx="12" class="maybe"/>
+    <rect x="476" y="530" width="390" height="70" rx="12" class="maybe"/>
+    <rect x="894" y="530" width="258" height="70" rx="12" class="separate"/>
+  </g>
   <text x="72" y="561" class="ink body" font-weight="700">Concurrent same-file edit</text>
   <text x="72" y="586" class="muted small">The docs include a same-file exception</text>
-  <rect x="476" y="530" width="390" height="70" rx="12" class="maybe"/>
   <text x="500" y="561" class="ink body" font-weight="700">Not transaction isolation</text>
   <text x="500" y="586" class="muted small">Interleaving was not exercised</text>
-  <rect x="894" y="530" width="258" height="70" rx="12" class="separate"/>
   <text x="918" y="561" class="ink body" font-weight="700">Branch + review</text>
   <text x="918" y="586" class="muted small">Resolve the resulting file</text>
 

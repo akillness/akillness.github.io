@@ -2,99 +2,151 @@
   <title id="title">Four viral UI effects under a source audit</title>
   <desc id="desc">An original cover showing Liquid Gooey, Border Beam, Metal FX, and Thinking Orbs as four visual systems passing through package, runtime, and license checks.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#07111f"/>
-      <stop offset="0.55" stop-color="#0b1728"/>
-      <stop offset="1" stop-color="#17122b"/>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
     </linearGradient>
-    <radialGradient id="haloA"><stop stop-color="#5af0d1" stop-opacity=".35"/><stop offset="1" stop-color="#5af0d1" stop-opacity="0"/></radialGradient>
-    <radialGradient id="haloB"><stop stop-color="#8c7cff" stop-opacity=".38"/><stop offset="1" stop-color="#8c7cff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
+    </marker>
     <linearGradient id="beam" x1="0" y1="0" x2="1" y2="1">
-      <stop stop-color="#ff6fb7"/><stop offset=".32" stop-color="#ffd36f"/><stop offset=".64" stop-color="#59e8ff"/><stop offset="1" stop-color="#a879ff"/>
+      <stop offset="0%" stop-color="#e7692e"/>
+      <stop offset="50%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#1f7a72"/>
     </linearGradient>
     <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0">
-      <stop stop-color="#ececff"/><stop offset=".18" stop-color="#62dfff"/><stop offset=".42" stop-color="#f9aeff"/><stop offset=".68" stop-color="#fff6bd"/><stop offset="1" stop-color="#7ca6ff"/>
+      <stop offset="0%" stop-color="#c9b8a3"/>
+      <stop offset="28%" stop-color="#1f7a72"/>
+      <stop offset="58%" stop-color="#e7692e"/>
+      <stop offset="82%" stop-color="#c98a2c"/>
+      <stop offset="100%" stop-color="#165e58"/>
     </linearGradient>
-    <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#000" flood-opacity=".38"/></filter>
-    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#c9d7ff" stroke-opacity=".045"/></pattern>
   </defs>
-  <rect width="1600" height="900" fill="url(#bg)"/>
-  <rect width="1600" height="900" fill="url(#grid)"/>
-  <circle cx="210" cy="150" r="320" fill="url(#haloA)"/>
-  <circle cx="1440" cy="760" r="380" fill="url(#haloB)"/>
 
   <g transform="translate(88 72)">
-    <rect width="192" height="34" rx="17" fill="#5af0d1" fill-opacity=".12" stroke="#5af0d1" stroke-opacity=".48"/>
-    <text x="96" y="23" text-anchor="middle" fill="#8ff6df" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="15" letter-spacing="2.2">SOURCE AUDIT</text>
-    <text y="104" fill="#f6f8ff" font-family="Inter, Arial, sans-serif" font-weight="760" font-size="66" letter-spacing="-2">Four UI effects</text>
-    <text y="165" fill="#b6c3db" font-family="Inter, Arial, sans-serif" font-weight="480" font-size="31">from viral demo to runtime truth</text>
+    <rect width="192" height="34" rx="17" fill="url(#ed-teal)" stroke="#1f7a72" stroke-width="1.5"/>
+    <text x="96" y="22.5" text-anchor="middle" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-weight="700" font-size="13.5" letter-spacing="1.8">SOURCE AUDIT</text>
+    <text y="106" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="700" font-size="64" letter-spacing="-1.6">Four UI effects</text>
+    <text y="164" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="500" font-size="29">from viral demo to runtime truth</text>
   </g>
 
-  <g transform="translate(88 286)" filter="url(#shadow)">
-    <rect width="686" height="222" rx="34" fill="#101f30" stroke="#8cb7c8" stroke-opacity=".18"/>
-    <text x="32" y="45" fill="#90f2dd" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.4">LIQUID GOOEY</text>
-    <g transform="translate(88 120)" filter="url(#glow)">
-      <circle cx="0" cy="0" r="51" fill="#74ebd5"/>
-      <circle cx="72" cy="0" r="51" fill="#74ebd5"/>
-      <rect x="0" y="-35" width="72" height="70" fill="#74ebd5"/>
+  <!-- Card 1: Liquid Gooey -->
+  <g transform="translate(88 286)">
+    <g filter="url(#ed-shadow)">
+      <rect width="686" height="222" rx="14" fill="url(#ed-ivory)" stroke="#1f7a72" stroke-width="1.75"/>
     </g>
-    <text x="222" y="105" fill="#f4f7ff" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="650">SVG silhouette</text>
-    <text x="222" y="141" fill="#a8b6cc" font-family="Inter, Arial, sans-serif" font-size="20">crisp live DOM above</text>
-    <text x="222" y="177" fill="#6f829d" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16">filter + geometry engine</text>
-    <g transform="translate(580 32)"><circle r="17" fill="#192f3b" stroke="#5af0d1"/><path d="M-7 0l5 5L8-7" fill="none" stroke="#5af0d1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="32" y="45" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="1.4">LIQUID GOOEY</text>
+    <g transform="translate(84 128)" filter="url(#ed-shadow)">
+      <circle cx="0" cy="0" r="44" fill="#1f7a72"/>
+      <circle cx="64" cy="0" r="44" fill="#1f7a72"/>
+      <rect x="0" y="-29" width="64" height="58" fill="#1f7a72"/>
+    </g>
+    <text x="232" y="106" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="700">SVG silhouette</text>
+    <text x="232" y="141" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="19.5">crisp live DOM above</text>
+    <text x="232" y="177" fill="#5c5349" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5">filter + geometry engine</text>
+    <g transform="translate(632 42)"><circle r="17" fill="#eaf5f3" stroke="#1f7a72" stroke-width="1.5"/><path d="M-6.5 0l4.5 4.5L7.5-6" fill="none" stroke="#1f7a72" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 
-  <g transform="translate(826 286)" filter="url(#shadow)">
-    <rect width="686" height="222" rx="34" fill="#151b32" stroke="#a998ff" stroke-opacity=".2"/>
-    <text x="32" y="45" fill="#c1b7ff" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.4">BORDER BEAM</text>
+  <!-- Card 2: Border Beam -->
+  <g transform="translate(826 286)">
+    <g filter="url(#ed-shadow)">
+      <rect width="686" height="222" rx="14" fill="url(#ed-ivory)" stroke="#c98a2c" stroke-width="1.75"/>
+    </g>
+    <text x="32" y="45" fill="#80520d" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="1.4">BORDER BEAM</text>
     <g transform="translate(36 88)">
-      <rect width="154" height="86" rx="24" fill="none" stroke="url(#beam)" stroke-width="5" filter="url(#glow)"/>
-      <rect x="8" y="8" width="138" height="70" rx="18" fill="#0d1225"/>
-      <circle cx="119" cy="17" r="6" fill="#fff5a9"/>
+      <rect width="154" height="86" rx="16" fill="none" stroke="url(#beam)" stroke-width="5"/>
+      <rect x="7" y="7" width="140" height="72" rx="12" fill="#fcf6e6" stroke="#e4d6bb" stroke-width="1"/>
+      <circle cx="121" cy="17" r="6" fill="#e7692e"/>
     </g>
-    <text x="222" y="105" fill="#f4f7ff" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="650">Generated CSS</text>
-    <text x="222" y="141" fill="#a8b6cc" font-family="Inter, Arial, sans-serif" font-size="20">gradient mask + pulse RAF</text>
-    <text x="222" y="177" fill="#6f829d" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16">one style block per mount</text>
-    <g transform="translate(580 32)"><circle r="17" fill="#272145" stroke="#a998ff"/><path d="M-7 0l5 5L8-7" fill="none" stroke="#c9c1ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="232" y="106" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="700">Generated CSS</text>
+    <text x="232" y="141" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="19.5">gradient mask + pulse RAF</text>
+    <text x="232" y="177" fill="#5c5349" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5">one style block per mount</text>
+    <g transform="translate(632 42)"><circle r="17" fill="#fcf5e3" stroke="#c98a2c" stroke-width="1.5"/><path d="M-6.5 0l4.5 4.5L7.5-6" fill="none" stroke="#80520d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 
-  <g transform="translate(88 548)" filter="url(#shadow)">
-    <rect width="686" height="222" rx="34" fill="#191b27" stroke="#f1bce7" stroke-opacity=".19"/>
-    <text x="32" y="45" fill="#ffd0f3" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.4">METAL FX</text>
+  <!-- Card 3: Metal FX -->
+  <g transform="translate(88 548)">
+    <g filter="url(#ed-shadow)">
+      <rect width="686" height="222" rx="14" fill="url(#ed-ivory)" stroke="#e7692e" stroke-width="1.75"/>
+    </g>
+    <text x="32" y="45" fill="#a63f10" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="1.4">METAL FX</text>
     <g transform="translate(36 89)">
-      <rect width="154" height="84" rx="42" fill="none" stroke="url(#metal)" stroke-width="7" filter="url(#glow)"/>
-      <rect x="8" y="8" width="138" height="68" rx="34" fill="#10111a"/>
-      <text x="77" y="50" text-anchor="middle" fill="#e9ebf5" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="650">Upgrade</text>
+      <rect width="154" height="84" rx="42" fill="none" stroke="url(#metal)" stroke-width="6.5"/>
+      <rect x="8" y="8" width="138" height="68" rx="34" fill="#fffcf6"/>
+      <text x="77" y="49" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="17" font-weight="700">Upgrade</text>
     </g>
-    <text x="222" y="105" fill="#f4f7ff" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="650">Shared WebGL</text>
-    <text x="222" y="141" fill="#a8b6cc" font-family="Inter, Arial, sans-serif" font-size="20">copied into 2D canvases</text>
-    <text x="222" y="177" fill="#6f829d" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16">one global shader palette</text>
-    <g transform="translate(580 32)"><circle r="17" fill="#3a263a" stroke="#f0a8df"/><path d="M-7 0l5 5L8-7" fill="none" stroke="#ffd0f3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="232" y="106" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="700">Shared WebGL</text>
+    <text x="232" y="141" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="19.5">copied into 2D canvases</text>
+    <text x="232" y="177" fill="#5c5349" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5">one global shader palette</text>
+    <g transform="translate(632 42)"><circle r="17" fill="#fdf1ea" stroke="#e7692e" stroke-width="1.5"/><path d="M-6.5 0l4.5 4.5L7.5-6" fill="none" stroke="#a63f10" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 
-  <g transform="translate(826 548)" filter="url(#shadow)">
-    <rect width="686" height="222" rx="34" fill="#121f2a" stroke="#79d9ff" stroke-opacity=".2"/>
-    <text x="32" y="45" fill="#a8eaff" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.4">THINKING ORBS</text>
-    <g transform="translate(112 132)" fill="#9ee7ff" filter="url(#glow)">
-      <circle cx="0" cy="-52" r="5"/><circle cx="35" cy="-39" r="6"/><circle cx="54" cy="-7" r="5"/><circle cx="46" cy="29" r="7"/><circle cx="16" cy="50" r="5"/><circle cx="-20" cy="47" r="7"/><circle cx="-48" cy="22" r="5"/><circle cx="-53" cy="-13" r="7"/><circle cx="-31" cy="-43" r="5"/><circle cx="0" cy="-27" r="4"/><circle cx="24" cy="-8" r="5"/><circle cx="13" cy="18" r="4"/><circle cx="-16" cy="17" r="5"/><circle cx="-24" cy="-8" r="4"/>
+  <!-- Card 4: Thinking Orbs -->
+  <g transform="translate(826 548)">
+    <g filter="url(#ed-shadow)">
+      <rect width="686" height="222" rx="14" fill="url(#ed-ivory)" stroke="#165e58" stroke-width="1.75"/>
     </g>
-    <text x="222" y="105" fill="#f4f7ff" font-family="Inter, Arial, sans-serif" font-size="27" font-weight="650">2D canvas geometry</text>
-    <text x="222" y="141" fill="#a8b6cc" font-family="Inter, Arial, sans-serif" font-size="20">nine semantic states</text>
-    <text x="222" y="177" fill="#6f829d" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16">phase clock, per-orb RAF</text>
-    <g transform="translate(580 32)"><circle r="17" fill="#183241" stroke="#73d8ff"/><path d="M-7 0l5 5L8-7" fill="none" stroke="#a8eaff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <text x="32" y="45" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15" font-weight="700" letter-spacing="1.4">THINKING ORBS</text>
+    <g transform="translate(114 132)">
+      <circle cx="0" cy="-50" r="5" fill="#1f7a72" opacity="0.88"/>
+      <circle cx="34" cy="-38" r="6" fill="#165e58"/>
+      <circle cx="52" cy="-7" r="5" fill="#e7692e" opacity="0.85"/>
+      <circle cx="44" cy="28" r="7" fill="#1f7a72"/>
+      <circle cx="15" cy="48" r="5" fill="#c98a2c" opacity="0.85"/>
+      <circle cx="-19" cy="45" r="7" fill="#165e58" opacity="0.9"/>
+      <circle cx="-46" cy="21" r="5" fill="#1f7a72" opacity="0.72"/>
+      <circle cx="-51" cy="-13" r="7" fill="#1f7a72"/>
+      <circle cx="-30" cy="-41" r="5" fill="#c98a2c" opacity="0.8"/>
+      <circle cx="0" cy="-26" r="4" fill="#165e58" opacity="0.6"/>
+      <circle cx="23" cy="-8" r="5" fill="#1f7a72" opacity="0.92"/>
+      <circle cx="13" cy="17" r="4.5" fill="#e7692e" opacity="0.75"/>
+      <circle cx="-15" cy="16" r="5" fill="#165e58" opacity="0.7"/>
+      <circle cx="-23" cy="-8" r="4" fill="#1f7a72" opacity="0.55"/>
+    </g>
+    <text x="232" y="106" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="26" font-weight="700">2D canvas geometry</text>
+    <text x="232" y="141" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="19.5">nine semantic states</text>
+    <text x="232" y="177" fill="#5c5349" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5">phase clock, per-orb RAF</text>
+    <g transform="translate(632 42)"><circle r="17" fill="#eaf5f3" stroke="#165e58" stroke-width="1.5"/><path d="M-6.5 0l4.5 4.5L7.5-6" fill="none" stroke="#165e58" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>
   </g>
 
-  <g transform="translate(88 830)">
-    <text fill="#7688a4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1">DEMO</text>
-    <path d="M72 -6h44" stroke="#4a607a" stroke-width="2"/><path d="m109 -12 9 6-9 6" fill="none" stroke="#4a607a" stroke-width="2"/>
-    <text x="132" fill="#7688a4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1">NPM</text>
-    <path d="M185 -6h44" stroke="#4a607a" stroke-width="2"/><path d="m222 -12 9 6-9 6" fill="none" stroke="#4a607a" stroke-width="2"/>
-    <text x="245" fill="#7688a4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1">SOURCE</text>
-    <path d="M326 -6h44" stroke="#4a607a" stroke-width="2"/><path d="m363 -12 9 6-9 6" fill="none" stroke="#4a607a" stroke-width="2"/>
-    <text x="386" fill="#7688a4" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1">RUNTIME</text>
-    <path d="M487 -6h44" stroke="#4a607a" stroke-width="2"/><path d="m524 -12 9 6-9 6" fill="none" stroke="#4a607a" stroke-width="2"/>
-    <text x="547" fill="#8ff6df" font-family="ui-monospace, SFMono-Regular, monospace" font-size="16" letter-spacing="1">SHIP?</text>
-    <text x="1424" text-anchor="end" fill="#5f718d" font-family="Inter, Arial, sans-serif" font-size="15">Original visual by Fodev JEO</text>
+  <g transform="translate(88 832)">
+    <text fill="#474d59" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5" font-weight="600" letter-spacing="1">DEMO</text>
+    <path d="M62 -5h44" stroke="#5c5349" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <text x="122" fill="#474d59" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5" font-weight="600" letter-spacing="1">NPM</text>
+    <path d="M170 -5h44" stroke="#5c5349" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <text x="230" fill="#474d59" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5" font-weight="600" letter-spacing="1">SOURCE</text>
+    <path d="M312 -5h44" stroke="#5c5349" stroke-width="2" marker-end="url(#arrow-ink)"/>
+    <text x="372" fill="#474d59" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5" font-weight="600" letter-spacing="1">RUNTIME</text>
+    <path d="M468 -5h44" stroke="#1f7a72" stroke-width="2" marker-end="url(#arrow-teal)"/>
+    <text x="528" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15.5" font-weight="700" letter-spacing="1">SHIP?</text>
+    <text x="1424" text-anchor="end" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="15">Original visual by Fodev JEO</text>
   </g>
 </svg>

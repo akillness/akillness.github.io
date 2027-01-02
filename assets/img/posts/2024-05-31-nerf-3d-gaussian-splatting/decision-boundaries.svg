@@ -1,22 +1,58 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="350" viewBox="0 0 960 350" role="img" aria-labelledby="title desc">
   <title id="title">Three gates for deploying a captured scene</title>
   <desc id="desc">Representation, runtime integration, and rights require separate evidence. Rendering a convincing image does not establish all three.</desc>
-  <style>text{font-family:system-ui,sans-serif;fill:#182d45}.heading{font-size:24px;font-weight:700}.body{font-size:19px}.small{font-size:17px}.box{fill:none;stroke:#516d88;stroke-width:2}</style>
-  <text x="34" y="45" class="heading">A captured scene has three separate deployment gates</text>
-  <rect x="34" y="80" width="280" height="198" rx="14" class="box"/>
-  <rect x="340" y="80" width="280" height="198" rx="14" class="box"/>
-  <rect x="646" y="80" width="280" height="198" rx="14" class="box"/>
-  <text x="54" y="118" class="heading">Representation</text>
-  <text x="54" y="159" class="body">Radiance and visibility</text>
-  <text x="54" y="193" class="body">Capture and cameras</text>
-  <text x="54" y="227" class="body">Model and export</text>
-  <text x="360" y="118" class="heading">Runtime</text>
-  <text x="360" y="159" class="body">Depth and transparency</text>
-  <text x="360" y="193" class="body">Lighting and overlap</text>
-  <text x="360" y="227" class="body">Target-scene tests</text>
-  <text x="666" y="118" class="heading">Rights</text>
-  <text x="666" y="159" class="body">Trainer license</text>
-  <text x="666" y="193" class="body">Renderer license</text>
-  <text x="666" y="227" class="body">Asset provenance</text>
+  <defs>
+    <linearGradient id="jeo-card-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-persimmon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-honey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <filter id="jeo-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .heading { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 23px; font-weight: 700; fill: #1a1f2b; }
+      .body { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 18px; fill: #474d59; }
+      .small { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 15.5px; fill: #474d59; }
+    </style>
+  </defs>
+
+  <text x="34" y="46" class="heading" font-size="24">A captured scene has three separate deployment gates</text>
+
+  <g filter="url(#jeo-shadow)">
+    <rect x="34" y="80" width="280" height="198" rx="14" fill="url(#jeo-card-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+    <rect x="34" y="80" width="280" height="8" rx="4" fill="#1f7a72"/>
+    <rect x="340" y="80" width="280" height="198" rx="14" fill="url(#jeo-card-persimmon)" stroke="#e7692e" stroke-width="1.6"/>
+    <rect x="340" y="80" width="280" height="8" rx="4" fill="#e7692e"/>
+    <rect x="646" y="80" width="280" height="198" rx="14" fill="url(#jeo-card-honey)" stroke="#c98a2c" stroke-width="1.6"/>
+    <rect x="646" y="80" width="280" height="8" rx="4" fill="#c98a2c"/>
+  </g>
+
+  <text x="56" y="122" class="heading" fill="#165e58">Representation</text>
+  <text x="56" y="162" class="body">Radiance and visibility</text>
+  <text x="56" y="196" class="body">Capture and cameras</text>
+  <text x="56" y="230" class="body">Model and export</text>
+
+  <text x="362" y="122" class="heading" fill="#c8521c">Runtime</text>
+  <text x="362" y="162" class="body">Depth and transparency</text>
+  <text x="362" y="196" class="body">Lighting and overlap</text>
+  <text x="362" y="230" class="body">Target-scene tests</text>
+
+  <text x="668" y="122" class="heading" fill="#9f6a1b">Rights</text>
+  <text x="668" y="162" class="body">Trainer license</text>
+  <text x="668" y="196" class="body">Renderer license</text>
+  <text x="668" y="230" class="body">Asset provenance</text>
+
   <text x="34" y="320" class="small">Original source-derived decision framework. No performance ranking or license equivalence implied.</text>
 </svg>

@@ -1,25 +1,94 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1100" height="470" viewBox="0 0 1100 470" role="img" aria-labelledby="title desc">
-<title id="title">A tuned-only precomputed result and a proposed custom-reward evidence chain</title>
-<desc id="desc">The inspected Lab3b default points to tuned_benchmark_results.json under a lab3a prefix and displays no base result. A dashed row proposes custom-scorer-to-checkpoint paired evaluation. That row was not executed.</desc>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#52647c"/></marker></defs>
-<style>text{font-family:Arial,sans-serif;fill:#24344e}.label{font-size:19px;font-weight:700}.small{font-size:16px}.box{fill:#f2f5fa;stroke:#bac7da;stroke-width:1.5}.route{fill:none;stroke:#52647c;stroke-width:2;marker-end:url(#arrow)}.proposal{stroke-dasharray:7 6}</style>
-<text x="38" y="38" class="label">Observed default, pinned source inspection</text>
-<rect x="38" y="65" width="300" height="108" rx="10" class="box"/>
-<text x="58" y="102" class="label">Lab3b evaluation</text><text x="58" y="137" class="small">RUN_EVALUATIONS = False</text>
-<path d="M338 118H389" class="route"/>
-<rect x="399" y="65" width="300" height="108" rx="10" class="box"/>
-<text x="419" y="102" class="label">Precomputed tuned result</text><text x="419" y="137" class="small">S3 prefix includes lab3a</text>
-<path d="M699 118H750" class="route"/>
-<rect x="760" y="65" width="300" height="108" rx="10" class="box"/>
-<text x="780" y="102" class="label">Tuned-only display</text><text x="780" y="137" class="small">base = None</text>
-<text x="38" y="235" class="label">Recommended evidence chain, not executed</text>
-<rect x="38" y="262" width="300" height="108" rx="10" class="box"/>
-<text x="58" y="300" class="label">Versioned custom scorer</text><text x="58" y="335" class="small">Tests + scorer hash</text>
-<path d="M338 316H389" class="route proposal"/>
-<rect x="399" y="262" width="300" height="108" rx="10" class="box"/>
-<text x="419" y="300" class="label">Identified training run</text><text x="419" y="335" class="small">Job + checkpoint revision</text>
-<path d="M699 316H750" class="route proposal"/>
-<rect x="760" y="262" width="300" height="108" rx="10" class="box"/>
-<text x="780" y="300" class="label">Paired evaluation</text><text x="780" y="335" class="small">Dataset + decode settings</text>
-<text x="38" y="430" class="small">Original explanatory diagram. Solid arrows: inspected default. Dashed arrows: proposed verification.</text>
+  <title id="title">A tuned-only precomputed result and a proposed custom-reward evidence chain</title>
+  <desc id="desc">The inspected Lab3b default points to tuned_benchmark_results.json under a lab3a prefix and displays no base result. A dashed row proposes custom-scorer-to-checkpoint paired evaluation. That row was not executed.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .sec{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:19px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.2px}
+      .label{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:18.5px;font-weight:700;fill:#1a1f2b}
+      .small{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:14.5px;font-weight:500;fill:#474d59}
+      .mono{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:14px;font-weight:600;fill:#1a1f2b}
+      .box-obs{fill:url(#grad-honey);stroke:#c98a2c;stroke-width:1.6}
+      .box-prop{fill:url(#grad-teal);stroke:#1f7a72;stroke-width:1.6;stroke-dasharray:7 5}
+      .route{fill:none;stroke:#5c5349;stroke-width:2.4;marker-end:url(#arrow-muted)}
+      .proposal{fill:none;stroke:#1f7a72;stroke-width:2.4;stroke-dasharray:7 5;marker-end:url(#arrow-teal)}
+    </style>
+  </defs>
+  <text x="38" y="38" class="sec">Observed default, pinned source inspection</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="65" width="300" height="108" rx="14" class="box-obs"/>
+    <rect x="52" y="66" width="272" height="4" rx="2" fill="#c98a2c"/>
+    <rect x="399" y="65" width="300" height="108" rx="14" class="box-obs"/>
+    <rect x="413" y="66" width="272" height="4" rx="2" fill="#c98a2c"/>
+    <rect x="760" y="65" width="300" height="108" rx="14" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.6"/>
+    <rect x="774" y="66" width="272" height="4" rx="2" fill="#b8402e"/>
+  </g>
+  <text x="58" y="106" class="label">Lab3b evaluation</text>
+  <text x="58" y="140" class="mono">RUN_EVALUATIONS = False</text>
+  <path d="M338 119H391" class="route"/>
+  <text x="419" y="106" class="label">Precomputed tuned result</text>
+  <text x="419" y="140" class="small">S3 prefix includes lab3a</text>
+  <path d="M699 119H752" class="route"/>
+  <text x="780" y="106" class="label" fill="#8f2e20">Tuned-only display</text>
+  <text x="780" y="140" class="mono" fill="#8f2e20">base = None</text>
+
+  <text x="38" y="235" class="sec" fill="#165e58">Recommended evidence chain, not executed</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="38" y="262" width="300" height="108" rx="14" class="box-prop"/>
+    <rect x="399" y="262" width="300" height="108" rx="14" class="box-prop"/>
+    <rect x="760" y="262" width="300" height="108" rx="14" class="box-prop"/>
+  </g>
+  <text x="58" y="303" class="label" fill="#165e58">Versioned custom scorer</text>
+  <text x="58" y="337" class="small">Tests + scorer hash</text>
+  <path d="M338 316H391" class="proposal"/>
+  <text x="419" y="303" class="label" fill="#165e58">Identified training run</text>
+  <text x="419" y="337" class="small">Job + checkpoint revision</text>
+  <path d="M699 316H752" class="proposal"/>
+  <text x="780" y="303" class="label" fill="#165e58">Paired evaluation</text>
+  <text x="780" y="337" class="small">Dataset + decode settings</text>
+
+  <rect x="38" y="402" width="1022" height="44" rx="12" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.2" filter="url(#card-shadow-sm)"/>
+  <text x="58" y="429" class="small">Original explanatory diagram. Solid arrows: inspected default. Dashed arrows: proposed verification.</text>
 </svg>

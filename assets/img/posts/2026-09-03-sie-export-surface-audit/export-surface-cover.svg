@@ -1,32 +1,63 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Two-zone diagram of the SIE repository: an examples zone developed through public pull requests, and an engine zone delivered as a 300-file sync commit; the changelog cites PR #478 while the public sequence ends at #248, and no .github directory exists at v0.7.2">
+  <defs>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+  </defs>
   <style>
-    .h { font: 700 44px 'Helvetica Neue', Arial, sans-serif; fill: #d95f02; }
-    .sub { font: 400 22px 'Helvetica Neue', Arial, sans-serif; fill: #7f7f7f; }
-    .zone { font: 700 26px 'Helvetica Neue', Arial, sans-serif; fill: #1b9e77; }
-    .zone2 { font: 700 26px 'Helvetica Neue', Arial, sans-serif; fill: #d95f02; }
-    .t { font: 400 21px 'Menlo', 'Courier New', monospace; fill: #666666; }
-    .f { font: 400 20px 'Helvetica Neue', Arial, sans-serif; fill: #666666; }
-    .box1 { fill: none; stroke: #1b9e77; stroke-width: 2.5; rx: 12; }
-    .box2 { fill: none; stroke: #d95f02; stroke-width: 2.5; }
+    .h { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 42px; font-weight: 700; fill: #a63f10; }
+    .sub { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16.5px; font-weight: 500; fill: #474d59; }
+    .zone { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 24px; font-weight: 700; fill: #165e58; }
+    .zone2 { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 24px; font-weight: 700; fill: #a63f10; }
+    .t { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 19px; font-weight: 600; fill: #1a1f2b; }
+    .f { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 19px; fill: #1a1f2b; }
+    .foot { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 18px; fill: #474d59; }
+    .box1 { fill: url(#ed-teal); stroke: #1f7a72; stroke-width: 2; }
+    .box2 { fill: url(#ed-persimmon); stroke: #e7692e; stroke-width: 2; }
   </style>
   <text class="h" x="60" y="80">SIE's public repo is an export surface</text>
   <text class="sub" x="60" y="120">superlinked/sie audited at the v0.7.2 tag, commit 9a7e8d35</text>
 
-  <rect class="box1" x="60" y="170" width="500" height="270" rx="12"/>
-  <text class="zone" x="90" y="215">examples/ — developed in public</text>
-  <text class="f" x="90" y="260">PR #209 merged 2026-07-31</text>
-  <text class="f" x="90" y="295">PR #239 merged 2026-08-21</text>
-  <text class="f" x="90" y="330">retrieval ablation with published losers</text>
-  <text class="f" x="90" y="365">the v0.7.2 sync touched 0 files here</text>
+  <g filter="url(#ed-shadow)">
+    <rect class="box1" x="60" y="170" width="500" height="270" rx="14"/>
+    <rect class="box2" x="640" y="170" width="500" height="270" rx="14"/>
+  </g>
 
-  <rect class="box2" x="640" y="170" width="500" height="270" rx="12"/>
-  <text class="zone2" x="670" y="215">packages/ — delivered by export</text>
-  <text class="t" x="670" y="260">"sync source: v0.7.2"</text>
-  <text class="f" x="670" y="295">1 commit, 1 parent, 300 files</text>
-  <text class="f" x="670" y="330">231 files under packages/</text>
-  <text class="f" x="670" y="365">changelog still headed v0.7.1</text>
+  <text class="zone" x="90" y="216">examples/ — developed in public</text>
+  <line x1="90" y1="232" x2="530" y2="232" stroke="#b3d3cd" stroke-width="1.25"/>
+  <text class="f" x="90" y="266">PR #209 merged 2026-07-31</text>
+  <text class="f" x="90" y="302">PR #239 merged 2026-08-21</text>
+  <text class="f" x="90" y="338">retrieval ablation with published losers</text>
+  <text class="f" x="90" y="374">the v0.7.2 sync touched 0 files here</text>
 
-  <text class="f" x="60" y="500">CHANGELOG cites PR #478 — the public issue/PR sequence ends at #248</text>
-  <text class="f" x="60" y="540">No .github/ directory at v0.7.2: no workflow, no template, no CODEOWNERS</text>
+  <text class="zone2" x="670" y="216">packages/ — delivered by export</text>
+  <line x1="670" y1="232" x2="1110" y2="232" stroke="#e5c3af" stroke-width="1.25"/>
+  <text class="t" x="670" y="266">"sync source: v0.7.2"</text>
+  <text class="f" x="670" y="302">1 commit, 1 parent, 300 files</text>
+  <text class="f" x="670" y="338">231 files under packages/</text>
+  <text class="f" x="670" y="374">changelog still headed v0.7.1</text>
+
+  <text class="foot" x="60" y="500">CHANGELOG cites PR #478 — the public issue/PR sequence ends at #248</text>
+  <text class="foot" x="60" y="540">No .github/ directory at v0.7.2: no workflow, no template, no CODEOWNERS</text>
   <text class="sub" x="60" y="595">akillness.github.io — Source Audit, 2026-09-03</text>
 </svg>

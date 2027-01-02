@@ -33,6 +33,7 @@ mermaid: false
   <a href="#selected-work">Roadmap</a>
   <a href="#what-i-build-now">What I build</a>
   <a href="#open-source">Open source</a>
+  <a href="#tech-i-reach-for">Stack</a>
   <a href="#editorial-method-and-ai-assistance">Editorial method</a>
 </nav>
 
@@ -55,13 +56,92 @@ The loop is **question → evidence → build → evaluate**. Evaluation feeds t
 
 I am currently focused on AI products that need more than a good demo. I care about systems that can use tools, work with multimodal inputs, stay inspectable under failure, and improve through evaluation rather than intuition alone.
 
+<div class="visual-metric-strip" aria-label="MAIS on-premises A100 stack metrics">
+  <div class="visual-metric-card">
+    <strong data-rb-count="6">6</strong>
+    <span>LOCAL MODELS</span>
+    <small>1× A100 80GB · ~50GB active</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong data-rb-count="87.5%">87.5%</strong>
+    <span>MAISOURCE TOP-3</span>
+    <small>21/24 · 44→120/120 exact file</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong><span data-rb-count="58%">58%</span> / <span data-rb-count="83%">83%</span></strong>
+    <span>POC TOP-1 / TOP-5</span>
+    <small>74 internal eval queries</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong data-rb-count="1.63%">1.63%</strong>
+    <span>KOREAN CER</span>
+    <small>Cohere Transcribe 2 vs 2.86%</small>
+  </div>
+</div>
+
+<div class="visual-product-grid" aria-label="MAIS internal AI workspace modules">
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/mais-maisearch.webp" alt="maiSearch teal comma mascot connected to retrieved source cards" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">MAIS · HYBRID RAG</span>
+    <h4>maiSearch</h4>
+    <p>4-step ACL-first hybrid search with code-verified PDF, Word, Excel, PPT, and HWP document generation.</p>
+    <div class="visual-product-card__meta"><span>jeo 1.0.30</span><span>58% / 83% PoC</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/mais-maisiri.webp" alt="maiSiri teal comma mascot assisting with schedules, drafts, and voice input" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">MAIS · HITL ASSISTANT</span>
+    <h4>maiSiri</h4>
+    <p>Task, schedule, and OKR CRUD, drafts, voice-to-input-box transcription, and 30-min TTL idempotent HITL confirmation.</p>
+    <div class="visual-product-card__meta"><span>Fail-closed</span><span>1.63% CER</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/mais-maisource.webp" alt="maiSource teal comma mascot indexing repository code via MCP" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">MAIS · CODEBASE RAG</span>
+    <h4>maiSource</h4>
+    <p><code>cocoindex-code</code> 5-min incremental read-only codebase RAG with per-repo ACL and MCP integration.</p>
+    <div class="visual-product-card__meta"><span>21/24 Top-3</span><span>44→120/120 exact</span></div>
+  </article>
+</div>
+
 Since Dec 14, 2026, I lead AI service development at **MAIS Co., Ltd.** (a Megastudy Education subsidiary), architecting the internal **Work Progress Dashboard & Agentic Workspace** ([architecture note](/portfolio/mais-agentic-workspace/)) and publishing our engineering notes openly on the [MAIS Tech Blog](https://blog.mais-ai.com/en/). In the first two weeks, the system moved onto a single on-premises **A100 80GB** server running **6 local models** (~50GB active within a 60GB budget: `Qwen4-35B-A3B` 4-bit and `Cohere Transcribe 2` via `vLLM`; `Jev` / H2O Lightning 4B, `EmbeddingGemma 2` image and text, and `bge-reranker-v2-m3` via `llama.cpp`) behind a unified API gateway and 6-step trust pipeline. Local **`jeo 1.0.30`** bots drive **`maiSearch`** (4-step ACL-first hybrid search plus code-verified PDF/Word/Excel/PPT/HWP generation), **`maiSiri`** (task/schedule/OKR CRUD, drafts, voice-to-input-box, and 30-min TTL idempotent HITL confirmation with fail-closed restart safety), and **`maiSource`** (`cocoindex-code` 5-min incremental read-only codebase RAG with per-repo ACL and **MCP** integration, **21/24 = 87.5% Top-3** and **44 → 120/120** exact-filename Top-1). On 74 internal PoC evaluation queries, line-level matching plus `bge-reranker-v2-m3` reached **Top-1 58% / Top-5 83%** (up from `36% / 65%` on the initial `EmbeddingGemma 2` switch and `54% / 77%` on `bge-m3`), while we also documented dropped methods (2:1 rank fusion `51 → 48/60`, reranker swap within noise, `0.97` semantic collision) and factored all three lab tools into standalone internal packages verified by blind AI-agent independent install testing. `Cohere Transcribe 2` achieved **1.63% Korean CER** (vs Whisper turbo `2.86%`). `CocoIndex` runs 30-second incremental refresh solely for task deduplication (134 items: `0.9s -> 0.5s`); chatbot task search and 3x daily auto-triage across collaboration tools, work email, and GitHub apply the incremental principle independently.
 
 Previously, in my Supercent role (Dec 2025 - Sep 30, 2026), I designed and shipped end-to-end AI products on top of multimodal-embedding RAG and agentic workflows:
 
-- **SAGA** — a game-studio "AI brain": a RAG search engine over game design docs using RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and a Grounding-Guardian generation pattern, indexing 594 documents / 1,563 vectors across 15 games.
-- **Millie** — a per-user RAG assistant plus a Slack-bot-driven, local-LLM "ClawTeam" autonomous-agent system, with an admin control hub for knowledge sources (Notion/Drive/Calendar), credentials, agent assignment, and LLM call-quality monitoring.
-- **Brain** — a GCP VM-hosted multimodal Knowledge Ops RAG service pairing a `CocoIndex` incremental pipeline (`Gemini Embedding`) with a citation-first wiki and human-approved delta sync.
+<div class="visual-product-grid" aria-label="Supercent shipped AI products">
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/saga.png" alt="SAGA game-studio AI brain search interface showing 15 games, 594 documents, and 1,563 vectors" width="1200" height="678" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · STUDIO RAG</span>
+    <h4>SAGA</h4>
+    <p>A game-studio "AI brain" over game design docs using RAG-Fusion, CRAG, hybrid search, Cross-Encoder reranking, and a Grounding-Guardian generation pattern.</p>
+    <div class="visual-product-card__meta"><span>594 docs</span><span>1,563 vectors · 15 games</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/millie.png" alt="Millie per-user RAG assistant and Slack-bot autonomous agent interface" width="1200" height="678" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · AGENT HUB</span>
+    <h4>Millie</h4>
+    <p>Per-user RAG assistant plus a Slack-bot-driven, local-LLM "ClawTeam" autonomous-agent system with an admin control hub for knowledge sources (Notion/Drive/Calendar), credentials, agent assignment, and LLM call-quality monitoring.</p>
+    <div class="visual-product-card__meta"><span>ClawTeam</span><span>Admin control hub</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/brain.png" alt="Brain multimodal Knowledge Ops RAG interface with citation-first wiki" width="1200" height="750" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · KNOWLEDGE OPS</span>
+    <h4>Brain</h4>
+    <p>GCP VM-hosted multimodal Knowledge Ops RAG service pairing a <code>CocoIndex</code> incremental pipeline (<code>Gemini Embedding</code>) with a citation-first wiki and human-approved delta sync.</p>
+    <div class="visual-product-card__meta"><span>CocoIndex</span><span>Human-approved sync</span></div>
+  </article>
+</div>
 
 Beyond shipped products, I spend time on problems like:
 
@@ -103,11 +183,44 @@ I prefer starting with one capable agent and adding orchestration only when the 
 I build and maintain agent-tooling projects in public. Each project has a different role; installing a skill or using a gate is not a guarantee of a correct outcome.
 
 <div class="about-projects" aria-label="Open source projects">
-  <a class="about-project about-project--featured" href="https://github.com/akillness/jeo-bot"><span>BOT FRAMEWORK</span><strong>JeoBts (jeo-bot) <span aria-hidden="true">↗</span></strong><p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p></a>
-  <a class="about-project" href="https://github.com/akillness/jeo-code"><span>CODING AGENT</span><strong>jeo-code <span aria-hidden="true">↗</span></strong><p>Bun-based agent with multi-provider tools and anchored edits.</p></a>
-  <a class="about-project" href="https://github.com/akillness/jeopi"><span>AGENT RUNTIME</span><strong>jeopi <span aria-hidden="true">↗</span></strong><p>An oh-my-pi fork with a spec-first, critic-gated workflow.</p></a>
-  <a class="about-project" href="https://github.com/akillness/jeo-skills"><span>SKILL CATALOG</span><strong>jeo-skills <span aria-hidden="true">↗</span></strong><p>Discover and install reusable instructions for coding agents.</p></a>
-  <a class="about-project" href="https://github.com/akillness/oh-my-jeo"><span>WORKFLOW PACK</span><strong>oh-my-jeo <span aria-hidden="true">↗</span></strong><p>Spec-first workflows and contracts for chat agents.</p></a>
+  <div class="about-project about-project--featured">
+    <span>BOT FRAMEWORK</span>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <a href="https://github.com/akillness/jeo-bot" aria-label="JeoBts on GitHub"><img src="/portfolio/assets/brand/icons/jeobts.jpg" alt="JeoBts brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
+      <strong><a href="https://github.com/akillness/jeo-bot" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeobts">JeoBts</span> (jeo-bot) <span aria-hidden="true">↗</span></a></strong>
+    </div>
+    <p>11-crate zero-unsafe Rust SuperAgent secretary bot framework with Rattle policy core, SQLite WAL + kg.db ontology, Smart Router, Web UI, and TUI.</p>
+  </div>
+  <div class="about-project">
+    <span>CODING AGENT</span>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <a href="https://github.com/akillness/jeo-code" aria-label="jeo-code on GitHub"><img src="/portfolio/assets/brand/icons/jeo.jpg" alt="jeo-code brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
+      <strong><a href="https://github.com/akillness/jeo-code" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeo-code">jeo-code</span> <span aria-hidden="true">↗</span></a></strong>
+    </div>
+    <p>Bun-based agent with multi-provider tools and anchored edits.</p>
+  </div>
+  <div class="about-project">
+    <span>AGENT RUNTIME</span>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <strong><a href="https://github.com/akillness/jeopi" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeopi">jeopi</span> <span aria-hidden="true">↗</span></a></strong>
+    </div>
+    <p>An oh-my-pi fork with a spec-first, critic-gated workflow.</p>
+  </div>
+  <div class="about-project">
+    <span>SKILL CATALOG</span>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <a href="https://github.com/akillness/jeo-skills" aria-label="jeo-skills on GitHub"><img src="/portfolio/assets/brand/icons/jeo-skills.jpg" alt="jeo-skills brand icon" width="36" height="36" loading="lazy" decoding="async" style="width:36px;height:36px;border-radius:0.55rem;object-fit:cover;display:block;"></a>
+      <strong><a href="https://github.com/akillness/jeo-skills" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="jeo-skills">jeo-skills</span> <span aria-hidden="true">↗</span></a></strong>
+    </div>
+    <p>Discover and install reusable instructions for coding agents.</p>
+  </div>
+  <div class="about-project">
+    <span>WORKFLOW PACK</span>
+    <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
+      <strong><a href="https://github.com/akillness/oh-my-jeo" style="color:inherit;text-decoration:none;"><span class="oss-neon-inline" data-product="oh-my-jeo">oh-my-jeo</span> <span aria-hidden="true">↗</span></a></strong>
+    </div>
+    <p>Spec-first workflows and contracts for chat agents.</p>
+  </div>
 </div>
 
 ---
@@ -196,25 +309,88 @@ This site is where those threads come together.
 
 ### Tech I Reach For
 
-| Area | Tools and themes |
-|:--|:--|
-| Languages and ML | Python, Rust, C, C++, C#, Dart, PyTorch, TensorFlow, Transformers, OpenCV |
-| AI stack | LangGraph, LlamaIndex, RAG, pgvector, BM25, CocoIndex, cocoindex-code, Qdrant, ColBERT, PEFT/LoRA, ONNX, MCP |
-| Product and infrastructure | vLLM, llama.cpp, Docker, Kubernetes, Linux, GCP, AWS, Firebase, Genkit, Next.js, SQLite WAL, WebSocket, PyQt, Flutter |
-| Current themes | Agents, MCP, A2A, evals, tracing, multimodal QA, tool use, trust pipelines, product engineering |
+<div class="visual-stack-grid" aria-label="Core technical stack">
+  <div class="visual-stack-card">
+    <h4>Languages &amp; ML</h4>
+    <ul class="visual-chip-list">
+      <li>Python</li>
+      <li>Rust</li>
+      <li>C</li>
+      <li>C++</li>
+      <li>C#</li>
+      <li>Dart</li>
+      <li>PyTorch</li>
+      <li>TensorFlow</li>
+      <li>Transformers</li>
+      <li>OpenCV</li>
+    </ul>
+  </div>
+  <div class="visual-stack-card">
+    <h4>AI Stack</h4>
+    <ul class="visual-chip-list">
+      <li>LangGraph</li>
+      <li>LlamaIndex</li>
+      <li>RAG</li>
+      <li>pgvector</li>
+      <li>BM25</li>
+      <li>CocoIndex</li>
+      <li>cocoindex-code</li>
+      <li>Qdrant</li>
+      <li>ColBERT</li>
+      <li>PEFT/LoRA</li>
+      <li>ONNX</li>
+      <li>MCP</li>
+    </ul>
+  </div>
+  <div class="visual-stack-card">
+    <h4>Product &amp; Infrastructure</h4>
+    <ul class="visual-chip-list">
+      <li>vLLM</li>
+      <li>llama.cpp</li>
+      <li>Docker</li>
+      <li>Kubernetes</li>
+      <li>Linux</li>
+      <li>GCP</li>
+      <li>AWS</li>
+      <li>Firebase</li>
+      <li>Genkit</li>
+      <li>Next.js</li>
+      <li>SQLite WAL</li>
+      <li>WebSocket</li>
+      <li>PyQt</li>
+      <li>Flutter</li>
+    </ul>
+  </div>
+  <div class="visual-stack-card">
+    <h4>Current Themes</h4>
+    <ul class="visual-chip-list">
+      <li>Agents</li>
+      <li>MCP</li>
+      <li>A2A</li>
+      <li>evals</li>
+      <li>tracing</li>
+      <li>multimodal QA</li>
+      <li>tool use</li>
+      <li>trust pipelines</li>
+      <li>product engineering</li>
+    </ul>
+  </div>
+</div>
 
 ---
 
 ### Links
 
-- [Portfolio guide](/projects/)
-- [Contact](/contact/)
-- [Visual portfolio](/portfolio/)
-- [Resume](/resume_eng/)
-- [LinkedIn](https://www.linkedin.com/in/akillness38/)
-- [GitHub](https://github.com/akillness)
-- [AI Tech Blog](https://akillness.github.io)
-- [MAIS Tech Blog](https://blog.mais-ai.com/en/)
-- [Naver Blog (Korean edition)](https://blog.naver.com/akillness)
+<div class="visual-link-tiles" aria-label="External and internal links">
+  <a class="visual-link-tile" href="/projects/"><span>GUIDE</span><strong>Portfolio guide ↗</strong></a>
+  <a class="visual-link-tile" href="/contact/"><span>DIRECT</span><strong>Contact ↗</strong></a>
+  <a class="visual-link-tile" href="/portfolio/"><span>GALLERY</span><strong>Visual portfolio ↗</strong></a>
+  <a class="visual-link-tile" href="/resume_eng/"><span>CV</span><strong>Resume ↗</strong></a>
+  <a class="visual-link-tile" href="https://www.linkedin.com/in/akillness38/"><span>PROFILE</span><strong>LinkedIn ↗</strong></a>
+  <a class="visual-link-tile" href="https://github.com/akillness"><span>CODE</span><strong>GitHub ↗</strong></a>
+  <a class="visual-link-tile" href="https://akillness.github.io"><span>PUBLICATION</span><strong>AI Tech Blog ↗</strong></a>
+  <a class="visual-link-tile" href="https://blog.mais-ai.com/en/"><span>ENGINEERING</span><strong>MAIS Tech Blog ↗</strong></a>
+  <a class="visual-link-tile" href="https://blog.naver.com/akillness"><span>KOREAN</span><strong>Naver Blog (Korean edition) ↗</strong></a>
+</div>
 
 If you are building AI products that need to be grounded in real workflows, multimodal inputs, or interactive systems, I am always interested in comparing notes.

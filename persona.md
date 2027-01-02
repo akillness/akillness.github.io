@@ -367,6 +367,46 @@ graph TB
 
 ## 🎨 Visual Elements
 
+All new articles enforce the **Portfolio + JeoBts Visual Brand Standard** (`visual_brand_policy` in `.claude/editorial-policy.yml`, detailed in `.claude/skills/editorial-publishing-harness/references/image-selection.md`). Legacy bright-primary or dark-neon Mermaid `style` examples earlier in this file are superseded by the tokens and directive below.
+
+### Canonical Brand Tokens
+
+| Role | Token / Value |
+|:-----|:--------------|
+| Warm paper canvas / Secondary / SVG backdrop | `#f5efe3` / `#f3ebdc` / `#faf5ec` |
+| Frosted ivory card | `#fffcf6` |
+| Brown mode espresso surface (elevated card) | `#1d1512` / `#241a16` (`#2b201b`) |
+| Primary ink / Muted ink | `#1a1f2b` / `#474d59` |
+| Warm hairline border | `#dfd3c2` / `rgba(26, 31, 43, 0.14)` |
+| Persimmon coral accent (deep / soft) | `#e7692e` (`#c8521c` / `#fdf1ea`) |
+| Deep teal accent (soft) | `#1f7a72` (`#eaf5f3`) |
+| Honey amber accent (soft) | `#c98a2c` (`#fcf5e3`) |
+| Error / warning burgundy-rust | `#b8402e` |
+| Display / headings font | `'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif` |
+| Body / UI font | `'Manrope', 'Apple SD Gothic Neo', sans-serif` |
+| Technical / mono / metrics / badges font | `'IBM Plex Mono', ui-monospace, monospace` |
+
+### Layered Visual Standard
+
+- **Authored SVGs**: Draw on a transparent canvas — **no** full-canvas dark or stark-white `<rect>`. Use rounded glass cards (`rx="12"` to `rx="14"`), warm subtle card drop-shadows, semantic top accent strips, pill badges, and high-contrast `#1a1f2b` ink that remains legible on the `#faf5ec` SVG backdrop in both Light and Brown modes.
+- **Programmatic diagram/card PNGs**: Compose on a warm `#f5efe3` paper-grid canvas with frosted ivory `#fffcf6` glass surfaces. Strip all EXIF/XMP/tEXt/iTXt/zTXt metadata (`metadataSegments === 0`) via Pillow pixel rebuild.
+- **AI cover/hero illustrations**: Use warm matte-ceramic tactile editorial studio dioramas (`#f5efe3` cream/plaster tabletop, terracotta `#e7692e`, brushed deep teal `#1f7a72`, honey amber `#c98a2c`, sunlit directional studio shadows, strictly zero text, zero watermarks).
+- **Forbidden legacy styles**: Bare flat wireframes (`flat-wireframe`), cold purple-indigo `#5046e5` template cards with truncated text (`indigo-template-card`), dark-navy `#0a0f1d` neon-cyan slides and dark cyber-navy neon stock scenes (`dark-navy-neon-slide`), and watermarked or text-baked AI covers (`watermarked-ai-cover`).
+
+### Mermaid Theme Directive
+
+Use this baseline `%%{init}%%` directive on new Mermaid blocks instead of ad-hoc dark/neon fills (`#fffcf6` primary fill, `#1a1f2b` ink, `#e7692e` / `#1f7a72` / `#c98a2c` borders and accents):
+
+```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'background': 'transparent', 'primaryColor': '#fffcf6', 'primaryTextColor': '#1a1f2b', 'primaryBorderColor': '#e7692e', 'secondaryColor': '#eaf5f3', 'secondaryTextColor': '#1a1f2b', 'secondaryBorderColor': '#1f7a72', 'tertiaryColor': '#fcf5e3', 'tertiaryTextColor': '#1a1f2b', 'tertiaryBorderColor': '#c98a2c', 'lineColor': '#474d59', 'fontFamily': "'Manrope', 'Apple SD Gothic Neo', sans-serif"}}}%%
+graph LR
+    A["Primary source"] --> B["Verified finding"]
+    B --> C["Production check"]
+    style A fill:#fffcf6,stroke:#e7692e,stroke-width:2px,color:#1a1f2b
+    style B fill:#eaf5f3,stroke:#1f7a72,stroke-width:2px,color:#1a1f2b
+    style C fill:#fcf5e3,stroke:#c98a2c,stroke-width:2px,color:#1a1f2b
+```
+
 ### Images
 
 ```markdown

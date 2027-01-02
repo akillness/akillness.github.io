@@ -2,50 +2,93 @@
   <title id="diagram-title">Superlog findings are not a resolution receipt</title>
   <desc id="diagram-desc">An original source-reading diagram separates the external-data wrapper, four findings-gated outcome tools and an uncaptured server executor. The arrow to server effects is a declared contract, not a measured execution result.</desc>
   <defs>
-    <marker id="arrow" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 1 1 L 11 6 L 1 11 Z" fill="#356087"/></marker>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
+    </marker>
   </defs>
-  <g font-family="Arial, Helvetica, sans-serif" fill="#192b3e">
-    <text x="60" y="72" font-size="23" font-weight="700" letter-spacing="2">SOURCE AUDIT · SUPERLOG</text>
-    <text x="60" y="128" font-size="45" font-weight="700">Findings are not a resolution receipt</text>
-    <text x="60" y="171" font-size="23" fill="#465d73">Three distinct boundaries in the inspected worker contracts</text>
-    <rect x="60" y="225" width="440" height="490" rx="18" fill="#edf4fa" stroke="#91adc6" stroke-width="2"/>
-    <rect x="560" y="225" width="440" height="490" rx="18" fill="#f5f7fa" stroke="#91adc6" stroke-width="2"/>
-    <rect x="1060" y="225" width="480" height="490" rx="18" fill="#fff8ed" stroke="#9b7540" stroke-width="2" stroke-dasharray="10 7"/>
-    <text x="88" y="273" font-size="25" font-weight="700">1 · Model context</text>
-    <text x="88" y="310" font-size="21">Caller identifies external data</text>
-    <rect x="88" y="344" width="384" height="160" rx="10" fill="#ffffff" stroke="#b7c9d9"/>
-    <text x="111" y="383" font-size="22">Telemetry</text>
-    <text x="111" y="425" font-size="22">Repository text</text>
-    <text x="111" y="467" font-size="22">Human messages</text>
-    <text x="88" y="548" font-size="20" font-family="Menlo, Consolas, monospace">&lt;untrusted_content&gt;</text>
-    <text x="88" y="589" font-size="21">Escaped wrapper syntax</text>
-    <text x="88" y="628" font-size="21">Data, not permission</text>
-    <text x="88" y="674" font-size="19" fill="#465d73">No injection-resistance test was run</text>
-    <text x="588" y="273" font-size="25" font-weight="700">2 · Outcome validation</text>
-    <text x="588" y="310" font-size="21">Findings required for four tools</text>
-    <g font-family="Menlo, Consolas, monospace" font-size="19">
-      <text x="588" y="369">propose_pr</text>
-      <text x="588" y="408">resolve_incident</text>
-      <text x="588" y="447">complete_investigation</text>
-      <text x="588" y="486">report_external_cause</text>
+  <g font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" fill="#1a1f2b">
+    <text x="60" y="72" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18" font-weight="700" letter-spacing="2" fill="#a63f10">SOURCE AUDIT · SUPERLOG</text>
+    <text x="60" y="128" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="44" font-weight="700" fill="#1a1f2b">Findings are not a resolution receipt</text>
+    <text x="60" y="171" font-size="22" fill="#474d59">Three distinct boundaries in the inspected worker contracts</text>
+
+    <g filter="url(#ed-shadow)">
+      <rect x="60" y="225" width="440" height="490" rx="14" fill="url(#ed-teal)" stroke="#1f7a72" stroke-width="2"/>
+      <rect x="560" y="225" width="440" height="490" rx="14" fill="url(#ed-ivory)" stroke="#5c5349" stroke-width="1.75"/>
+      <rect x="1060" y="225" width="480" height="490" rx="14" fill="url(#ed-honey)" stroke="#c98a2c" stroke-width="2" stroke-dasharray="10 7"/>
     </g>
-    <path d="M 588 519 H 972" stroke="#b7c9d9"/>
-    <text x="588" y="557" font-size="21">ask_human is outside that gate</text>
-    <text x="588" y="601" font-size="21">Visible resolve checks:</text>
-    <text x="588" y="636" font-size="20">entry shape + duplicate issue IDs</text>
-    <text x="588" y="674" font-size="19" fill="#465d73">Not a complete linked-Issue inventory</text>
-    <text x="1088" y="273" font-size="25" font-weight="700">3 · Server effect</text>
-    <text x="1088" y="310" font-size="21">Declared callback before success ack</text>
-    <text x="1088" y="380" font-size="24" font-weight="700">Executor not captured</text>
-    <text x="1088" y="431" font-size="22">Pull-request creation</text>
-    <text x="1088" y="478" font-size="22">Linked-Issue outcome application</text>
-    <text x="1088" y="525" font-size="22">Atomic transaction result</text>
-    <path d="M 1088 560 H 1512" stroke="#d4c1a5"/>
-    <text x="1088" y="603" font-size="21">None was observed in this audit</text>
-    <text x="1088" y="645" font-size="20">No provider, database or worker run</text>
-    <path d="M 505 445 H 548" stroke="#356087" stroke-width="3" marker-end="url(#arrow)"/>
-    <path d="M 1005 445 H 1048" stroke="#356087" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
-    <text x="60" y="780" font-size="24" font-weight="700">Read the validation result and the operation receipt separately.</text>
-    <text x="60" y="825" font-size="20" fill="#465d73">Static source at 2fdc51d · Original explanatory diagram · Not source evidence</text>
+
+    <text x="88" y="273" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700" fill="#165e58">1 · Model context</text>
+    <text x="88" y="310" font-size="20" fill="#474d59">Caller identifies external data</text>
+    <rect x="88" y="344" width="384" height="160" rx="10" fill="#fffcf6" stroke="#b3d3cd" stroke-width="1.25"/>
+    <text x="111" y="383" font-size="21" font-weight="600" fill="#1a1f2b">Telemetry</text>
+    <text x="111" y="425" font-size="21" font-weight="600" fill="#1a1f2b">Repository text</text>
+    <text x="111" y="467" font-size="21" font-weight="600" fill="#1a1f2b">Human messages</text>
+    <text x="88" y="548" font-size="19" font-family="'IBM Plex Mono', ui-monospace, monospace" font-weight="600" fill="#165e58">&lt;untrusted_content&gt;</text>
+    <text x="88" y="589" font-size="20" fill="#1a1f2b">Escaped wrapper syntax</text>
+    <text x="88" y="628" font-size="20" fill="#1a1f2b">Data, not permission</text>
+    <text x="88" y="674" font-size="18" fill="#474d59">No injection-resistance test was run</text>
+
+    <text x="588" y="273" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700" fill="#1a1f2b">2 · Outcome validation</text>
+    <text x="588" y="310" font-size="20" fill="#474d59">Findings required for four tools</text>
+    <rect x="588" y="336" width="384" height="170" rx="10" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+    <g font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="18.5" fill="#1a1f2b">
+      <text x="610" y="374">propose_pr</text>
+      <text x="610" y="411">resolve_incident</text>
+      <text x="610" y="448">complete_investigation</text>
+      <text x="610" y="485">report_external_cause</text>
+    </g>
+    <path d="M 588 524 H 972" stroke="#d8cab8" stroke-width="1.25"/>
+    <text x="588" y="560" font-size="20" fill="#1a1f2b">ask_human is outside that gate</text>
+    <text x="588" y="601" font-size="20" font-weight="600" fill="#1a1f2b">Visible resolve checks:</text>
+    <text x="588" y="636" font-size="19" fill="#1a1f2b">entry shape + duplicate issue IDs</text>
+    <text x="588" y="674" font-size="18" fill="#474d59">Not a complete linked-Issue inventory</text>
+
+    <text x="1088" y="273" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700" fill="#80520d">3 · Server effect</text>
+    <text x="1088" y="310" font-size="20" fill="#474d59">Declared callback before success ack</text>
+    <text x="1088" y="380" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="24" font-weight="700" fill="#962f20">Executor not captured</text>
+    <text x="1088" y="431" font-size="21" fill="#1a1f2b">Pull-request creation</text>
+    <text x="1088" y="478" font-size="21" fill="#1a1f2b">Linked-Issue outcome application</text>
+    <text x="1088" y="525" font-size="21" fill="#1a1f2b">Atomic transaction result</text>
+    <path d="M 1088 560 H 1512" stroke="#dcc69a" stroke-width="1.5"/>
+    <text x="1088" y="603" font-size="20" fill="#1a1f2b">None was observed in this audit</text>
+    <text x="1088" y="645" font-size="19" fill="#474d59">No provider, database or worker run</text>
+
+    <path d="M 505 445 H 550" stroke="#1f7a72" stroke-width="3" marker-end="url(#arrow-teal)"/>
+    <path d="M 1005 445 H 1050" stroke="#c98a2c" stroke-width="3" stroke-dasharray="6 5" marker-end="url(#arrow-honey)"/>
+
+    <text x="60" y="782" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="24" font-weight="700" fill="#1a1f2b">Read the validation result and the operation receipt separately.</text>
+    <text x="60" y="825" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16" fill="#474d59">Static source at 2fdc51d · Original explanatory diagram · Not source evidence</text>
   </g>
 </svg>

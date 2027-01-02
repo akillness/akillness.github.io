@@ -164,3 +164,65 @@ archive_development_schedule_days:
   - Friday
   - Saturday
   - Sunday
+visual_brand_policy:
+  standard: portfolio-jeobts-warm-paper-glass
+  reference: .claude/skills/editorial-publishing-harness/references/image-selection.md
+  palette:
+    paper_canvas: "#f5efe3"
+    frosted_ivory_card: "#fffcf6"
+    secondary_surface: "#f3ebdc"
+    svg_backdrop: "#faf5ec"
+    brown_mode_surface: "#1d1512"
+    brown_mode_surface_alt: "#241a16"
+    brown_mode_elevated_card: "#2b201b"
+    ink_primary: "#1a1f2b"
+    ink_muted: "#474d59"
+    border_hairline: "#dfd3c2"
+    border_hairline_rgba: "rgba(26, 31, 43, 0.14)"
+    accent_persimmon: "#e7692e"
+    accent_persimmon_deep: "#c8521c"
+    accent_persimmon_soft: "#fdf1ea"
+    accent_teal: "#1f7a72"
+    accent_teal_soft: "#eaf5f3"
+    accent_honey: "#c98a2c"
+    accent_honey_soft: "#fcf5e3"
+    error_burgundy_rust: "#b8402e"
+  typography:
+    display: "'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif"
+    body: "'Manrope', 'Apple SD Gothic Neo', sans-serif"
+    mono: "'IBM Plex Mono', ui-monospace, monospace"
+  svg_rules:
+    transparent_canvas_required: true
+    forbid_full_canvas_rect_fill: true
+    card_radius_range_px: [12, 14]
+    require_warm_drop_shadow: true
+    require_semantic_top_accent_strip: true
+    require_pill_badges: true
+    ink_on_backdrop: "#1a1f2b on #faf5ec (Light and Brown modes)"
+  diagram_png_rules:
+    canvas: "#f5efe3 paper-grid"
+    surface: "#fffcf6 frosted ivory glass"
+    strip_metadata_segments: 0
+    strip_method: pillow-pixel-rebuild
+  mermaid_theme_directive:
+    primary_fill: "#fffcf6"
+    ink: "#1a1f2b"
+    accents:
+      - "#e7692e"
+      - "#1f7a72"
+      - "#c98a2c"
+  cover_style:
+    aesthetic: warm-matte-ceramic-tactile-editorial-studio-diorama
+    tabletop: "#f5efe3 cream/plaster"
+    palette:
+      - "#e7692e"
+      - "#1f7a72"
+      - "#c98a2c"
+    lighting: sunlit-directional-studio-shadows
+    zero_text: true
+    zero_watermarks: true
+  forbidden_legacy_styles:
+    - flat-wireframe
+    - indigo-template-card
+    - dark-navy-neon-slide
+    - watermarked-ai-cover

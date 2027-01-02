@@ -1,13 +1,101 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1280" height="430" viewBox="0 0 1280 430" role="img" aria-labelledby="title desc">
-<title id="title">Godot desired velocity reaches avoidance through a target-submission gate</title>
-<desc id="desc">Original static control-flow diagram, not a runtime trace. The NavigationAgent3D setter stores velocity. Internal physics forwards it only with a parent, a submitted target and enabled avoidance. The solver output is emitted by velocity_computed and the user's controller applies movement. Navigation completion clears the target flag and, when avoidance is enabled, zeros normal and forced avoidance velocity; assigning the same target again requests repathing.</desc>
-<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8" fill="#246c72"/></marker></defs>
-<g font-family="Arial,sans-serif" fill="#20343b"><text x="42" y="48" font-size="26" font-weight="700">Desired velocity is an input, not movement</text><text x="42" y="78" font-size="17">NavigationAgent3D at ed1daf0b. Source-derived flow; no engine run performed.</text></g>
-<g stroke="#246c72" stroke-width="2" fill="#f1f8f7"><rect x="42" y="116" width="204" height="130" rx="12"/><rect x="286" y="116" width="204" height="130" rx="12"/><rect x="530" y="116" width="204" height="130" rx="12"/><rect x="774" y="116" width="204" height="130" rx="12"/><rect x="1018" y="116" width="220" height="130" rx="12"/></g>
-<g font-family="Arial,sans-serif" fill="#20343b" text-anchor="middle"><text x="144" y="148" font-size="19" font-weight="700">set_velocity</text><text x="144" y="179" font-size="16">Store desired vector</text><text x="144" y="205" font-size="16">Mark submitted</text><text x="388" y="148" font-size="19" font-weight="700">Physics gate</text><text x="388" y="176" font-size="15">Parent + submitted target</text><text x="388" y="202" font-size="15">+ avoidance enabled</text><text x="632" y="148" font-size="19" font-weight="700">Avoidance server</text><text x="632" y="179" font-size="16">Preferred velocity</text><text x="632" y="205" font-size="16">Compute steering</text><text x="876" y="148" font-size="19" font-weight="700">velocity_computed</text><text x="876" y="179" font-size="16">Emit safe_velocity</text><text x="876" y="205" font-size="16">to your callback</text><text x="1128" y="148" font-size="19" font-weight="700">Your controller</text><text x="1128" y="179" font-size="16">Assign body velocity</text><text x="1128" y="205" font-size="16">move_and_slide()</text></g>
-<g stroke="#246c72" stroke-width="2.5" marker-end="url(#arrow)"><path d="M248 181H278"/><path d="M492 181H522"/><path d="M736 181H766"/><path d="M980 181H1010"/></g>
-<path d="M388 246V282" fill="none" stroke="#a86b23" stroke-width="2"/>
-<rect x="42" y="288" width="1196" height="88" rx="12" fill="#fff7e9" stroke="#a86b23" stroke-width="1.5"/>
-<g font-family="Arial,sans-serif" fill="#65401a"><text x="64" y="319" font-size="19" font-weight="700">On completion: target flag = false; enabled avoidance gets zero normal and forced velocity.</text><text x="64" y="350" font-size="17">A later setter call alone does not reopen the gate. A new target submission does, but also requests repathing.</text></g>
-<text x="42" y="411" font-family="Arial,sans-serif" font-size="15" fill="#52646a">Route-query layers, avoidance-object masks and physical collision remain separate responsibilities.</text>
+  <title id="title">Godot desired velocity reaches avoidance through a target-submission gate</title>
+  <desc id="desc">Original static control-flow diagram, not a runtime trace. The NavigationAgent3D setter stores velocity. Internal physics forwards it only with a parent, a submitted target and enabled avoidance. The solver output is emitted by velocity_computed and the user's controller applies movement. Navigation completion clears the target flag and, when avoidance is enabled, zeros normal and forced avoidance velocity; assigning the same target again requests repathing.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:26px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.3px}
+      .sub{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:16px;font-weight:500;fill:#474d59}
+      .ct{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:15.5px;font-weight:700;fill:#1a1f2b}
+      .cb{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:14.5px;font-weight:500;fill:#474d59}
+    </style>
+  </defs>
+  <text x="42" y="48" class="h">Desired velocity is an input, not movement</text>
+  <text x="42" y="76" class="sub">NavigationAgent3D at ed1daf0b. Source-derived flow; no engine run performed.</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="116" width="204" height="130" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="56" y="117" width="176" height="4" rx="2" fill="#1f7a72"/>
+    <rect x="286" y="116" width="204" height="130" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <rect x="300" y="117" width="176" height="4" rx="2" fill="#e7692e"/>
+    <rect x="530" y="116" width="204" height="130" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="544" y="117" width="176" height="4" rx="2" fill="#1f7a72"/>
+    <rect x="774" y="116" width="204" height="130" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="788" y="117" width="176" height="4" rx="2" fill="#1f7a72"/>
+    <rect x="1018" y="116" width="220" height="130" rx="14" fill="url(#grad-ivory)" stroke="#5c5349" stroke-width="1.8"/>
+    <rect x="1032" y="117" width="192" height="4" rx="2" fill="#1a1f2b"/>
+  </g>
+
+  <g text-anchor="middle">
+    <text x="144" y="152" class="ct">set_velocity</text>
+    <text x="144" y="182" class="cb">Store desired vector</text>
+    <text x="144" y="208" class="cb">Mark submitted</text>
+    <text x="388" y="152" class="ct" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5">Physics gate</text>
+    <text x="388" y="179" class="cb" font-size="14">Parent + submitted target</text>
+    <text x="388" y="205" class="cb" font-size="14">+ avoidance enabled</text>
+    <text x="632" y="152" class="ct" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5">Avoidance server</text>
+    <text x="632" y="182" class="cb">Preferred velocity</text>
+    <text x="632" y="208" class="cb">Compute steering</text>
+    <text x="876" y="152" class="ct">velocity_computed</text>
+    <text x="876" y="182" class="cb">Emit safe_velocity</text>
+    <text x="876" y="208" class="cb">to your callback</text>
+    <text x="1128" y="152" class="ct" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5">Your controller</text>
+    <text x="1128" y="182" class="cb">Assign body velocity</text>
+    <text x="1128" y="208" class="cb" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14">move_and_slide()</text>
+  </g>
+
+  <path d="M248 181H280" fill="none" stroke="#1f7a72" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <path d="M492 181H524" fill="none" stroke="#e7692e" stroke-width="2.5" marker-end="url(#arrow-persimmon)"/>
+  <path d="M736 181H768" fill="none" stroke="#1f7a72" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+  <path d="M980 181H1012" fill="none" stroke="#1f7a72" stroke-width="2.5" marker-end="url(#arrow-teal)"/>
+
+  <path d="M388 246V282" fill="none" stroke="#c98a2c" stroke-width="2.4" marker-end="url(#arrow-honey)"/>
+  <g filter="url(#card-shadow)">
+    <rect x="42" y="288" width="1196" height="88" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8"/>
+    <rect x="56" y="289" width="1168" height="4" rx="2" fill="#c98a2c"/>
+  </g>
+  <text x="68" y="322" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700" fill="#8a5912">On completion: target flag = false; enabled avoidance gets zero normal and forced velocity.</text>
+  <text x="68" y="352" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="16" font-weight="500" fill="#474d59">A later setter call alone does not reopen the gate. A new target submission does, but also requests repathing.</text>
+
+  <text x="42" y="411" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14.5" font-weight="500" fill="#474d59">Route-query layers, avoidance-object masks and physical collision remain separate responsibilities.</text>
 </svg>

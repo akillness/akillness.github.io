@@ -6,6 +6,18 @@ permalink: /projects/
 description: A compact evidence map of AI products, agent tooling, multimodal QA, and game AI, with clear links to inspectable work and a visual portfolio.
 ---
 
+<section class="page-visual-hero" aria-label="Portfolio overview pillars">
+  <p>FOUR TRACKS · INSPECTABLE EVIDENCE</p>
+  <h2>AI systems, agent harnesses, multimodal QA, and game automation.</h2>
+  <div class="page-visual-pills">
+    <a href="#project-ai-products">AI Products &amp; RAG</a>
+    <a href="#project-agent-harness">Agent Harnesses</a>
+    <a href="#project-multimodal-qa">Multimodal QA</a>
+    <a href="#project-game-ai">Game AI &amp; Automation</a>
+    <a href="#project-side-projects">Side Projects</a>
+  </div>
+</section>
+
 The [visual portfolio](/portfolio/) is the gallery; this page is the evidence map. Each thread connects the problem, what I built, and evidence readers can inspect. Private data and unpublished work are clearly separated from public evidence.
 {: .project-evidence-intro }
 
@@ -53,32 +65,144 @@ The [visual portfolio](/portfolio/) is the gallery; this page is the evidence ma
 
 These five separate projects share a development-system context: **jeo** and **jeopi** explore spec-first planning and verification harnesses, while **jeo-skills** packages reusable skill contracts. That shared practice does not mean every runtime or provider is connected, or that every project is production-verified. The [visual portfolio](/portfolio/) includes their images and captured demonstrations.
 
-### FrameForge Studio
-
-A local/admin video-production hub carrying source-backed research through versioned storyboards, layout, optional generation, rendering, and human review. Its bounded workflows include version and paid-generation guards, output hashing, and approval tied to the reviewed output. The visual portfolio shows fixture-data UI captures; no public deployment is claimed.
-
-### Ttoktak Brain (Echo Turn)
-
-A portrait Unity puzzle where P follows the current command and Q repeats the previous accepted command; A/B plates open the exit. I built the turn-based puzzle with undo, restart, and optional guidance. Its visual portfolio image is a Unity Editor capture, not evidence of a device build.
-
-### Wonder Scanner
-
-A browser camera collection game that runs object recognition locally and turns everyday objects into 80 collectible Wonders. The scan, resonance, and capture loop includes a codex, album, quests, and a mobile-friendly fallback. [Open Wonder Scanner](https://wonderscanner.vercel.app/); the visual portfolio's UI sequence does not show a live camera scan.
-
-### TRACE-RPG — The Sealed Lighthouse
-
-A Godot turn-based investigation micro-RPG where generated events are proposals and deterministic symbolic commit gates decide canonical state. The work includes parsing, validation, bounded repair, and hash-linked receipts. The [dashboard](https://sealed-lighthouse-trace-rpg.vercel.app/dashboard/) and [repository](https://github.com/akillness/neural_symbolic_in_game) provide public engineering evidence, not player efficacy or usability results.
-
-### Notchima (놓치마)
-
-A Korea-wide family-event discovery service with map search, five-axis filters, and source-backed listings. Its file-first pipeline ingests public APIs and web search, normalizes events, and builds JSON and SQLite indexes for a static UI. Explore the [app](https://happy-our-planning.vercel.app/) and [repository](https://github.com/akillness/happy-our-planning).
+<div class="visual-side-grid" aria-label="Recent side projects gallery">
+  <article class="visual-side-card">
+    <div class="visual-side-card__thumb">
+      <img src="/portfolio/assets/side-projects/frameforge.png" alt="FrameForge Studio local video-production hub interface shown with fixture data" width="1280" height="720" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-side-card__badge">FIXTURE-DATA UI</span>
+    <h3>FrameForge Studio</h3>
+    <p>A local/admin video-production hub carrying source-backed research through versioned storyboards, layout, optional generation, rendering, and human review. Its bounded workflows include version and paid-generation guards, output hashing, and approval tied to the reviewed output. No public deployment is claimed.</p>
+    <div class="visual-side-card__actions">
+      <a href="/portfolio/">Visual portfolio ↗</a>
+    </div>
+  </article>
+  <article class="visual-side-card">
+    <div class="visual-side-card__thumb">
+      <img src="/portfolio/assets/side-projects/echo-turn.png" alt="Ttoktak Brain (Echo Turn) portrait Unity puzzle game captured in the Unity Editor" width="960" height="1958" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-side-card__badge">UNITY EDITOR CAPTURE</span>
+    <h3>Ttoktak Brain (Echo Turn)</h3>
+    <p>A portrait Unity puzzle where P follows the current command and Q repeats the previous accepted command; A/B plates open the exit. Turn-based puzzle with undo, restart, and optional guidance. The captured image is a Unity Editor capture, not evidence of a device build.</p>
+    <div class="visual-side-card__actions">
+      <a href="/portfolio/">Visual portfolio ↗</a>
+    </div>
+  </article>
+  <article class="visual-side-card">
+    <div class="visual-side-card__thumb">
+      <img src="/portfolio/assets/side-projects/wonder-scanner.png" alt="Wonder Scanner browser camera collection game UI sequence" width="1280" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-side-card__badge">LIVE APP · UI SEQUENCE</span>
+    <h3>Wonder Scanner</h3>
+    <p>A browser camera collection game that runs object recognition locally and turns everyday objects into 80 collectible Wonders. The scan, resonance, and capture loop includes a codex, album, quests, and a mobile-friendly fallback. The portfolio UI sequence does not show a live camera scan.</p>
+    <div class="visual-side-card__actions">
+      <a href="https://wonderscanner.vercel.app/">Open Wonder Scanner ↗</a>
+      <a href="/portfolio/">Gallery</a>
+    </div>
+  </article>
+  <article class="visual-side-card">
+    <div class="visual-side-card__thumb">
+      <img src="/portfolio/assets/side-projects/trace-rpg-gameplay.png" alt="TRACE-RPG The Sealed Lighthouse turn-based investigation micro-RPG gameplay" width="1280" height="720" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-side-card__badge">PUBLIC DASHBOARD &amp; REPO</span>
+    <h3>TRACE-RPG — The Sealed Lighthouse</h3>
+    <p>A Godot turn-based investigation micro-RPG where generated events are proposals and deterministic symbolic commit gates decide canonical state. Includes parsing, validation, bounded repair, and hash-linked receipts. Public engineering evidence, not player efficacy or usability results.</p>
+    <div class="visual-side-card__actions">
+      <a href="https://sealed-lighthouse-trace-rpg.vercel.app/dashboard/">Dashboard ↗</a>
+      <a href="https://github.com/akillness/neural_symbolic_in_game">Repository ↗</a>
+    </div>
+  </article>
+  <article class="visual-side-card">
+    <div class="visual-side-card__thumb">
+      <img src="/portfolio/assets/side-projects/notchima.png" alt="Notchima family-event discovery map and five-axis filter interface" width="1280" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-side-card__badge">LIVE APP &amp; REPO</span>
+    <h3>Notchima (놓치마)</h3>
+    <p>A Korea-wide family-event discovery service with map search, five-axis filters, and source-backed listings. Its file-first pipeline ingests public APIs and web search, normalizes events, and builds JSON and SQLite indexes for a static UI.</p>
+    <div class="visual-side-card__actions">
+      <a href="https://happy-our-planning.vercel.app/">Open app ↗</a>
+      <a href="https://github.com/akillness/happy-our-planning">Repository ↗</a>
+    </div>
+  </article>
+</div>
 
 ## AI products: retrieval in real workflows
 {: #project-ai-products }
 
-![MAIS Tech Blog brand illustration of the teal comma surrounded by reading, video, audio waveform, and verification cards](/assets/img/pages/portfolio/mais-tech-blog.webp){: .w-100 .shadow .rounded-10 }
-_MAIS publishes transparent engineering notes on retrieval evaluation, dropped experiments, and lab services (`maiSearch`, `maiSiri`, `maiSource`) at [blog.mais-ai.com](https://blog.mais-ai.com/en/). Illustration source: MAIS Tech Blog._
-{: .project-image-caption }
+<div class="visual-metric-strip" aria-label="MAIS on-premises A100 evaluation metrics">
+  <div class="visual-metric-card">
+    <strong data-rb-count="6">6</strong>
+    <span>LOCAL MODELS</span>
+    <small>1× A100 80GB · ~50GB active</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong data-rb-count="87.5%">87.5%</strong>
+    <span>MAISOURCE TOP-3</span>
+    <small>21/24 · 44→120/120 exact file</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong><span data-rb-count="58%">58%</span> / <span data-rb-count="83%">83%</span></strong>
+    <span>POC TOP-1 / TOP-5</span>
+    <small>74 internal eval queries</small>
+  </div>
+  <div class="visual-metric-card">
+    <strong data-rb-count="1.63%">1.63%</strong>
+    <span>KOREAN CER</span>
+    <small>Cohere Transcribe 2 vs 2.86%</small>
+  </div>
+</div>
+
+<div class="visual-product-grid" aria-label="AI products and MAIS surfaces">
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/mais-workspace.svg" alt="MAIS Agentic Workspace architecture diagram showing the A100 80GB server, 6 local models, gateway, and 6-step trust pipeline" width="1200" height="750" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">MAIS · ARCHITECTURE</span>
+    <h3>MAIS Workspace</h3>
+    <p>On-premises single A100 80GB stack running 6 local models behind a unified gateway, 6-step trust pipeline, and <code>jeo 1.0.30</code> lab services (<code>maiSearch</code>, <code>maiSiri</code>, <code>maiSource</code>).</p>
+    <div class="visual-product-card__meta">
+      <a href="/portfolio/mais-agentic-workspace/">Architecture note ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/assets/img/pages/portfolio/mais-tech-blog.webp" alt="MAIS Tech Blog brand illustration of the teal comma surrounded by reading, video, audio waveform, and verification cards" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">MAIS · PUBLIC NOTES</span>
+    <h3>MAIS Tech Blog</h3>
+    <p>Transparent engineering notes covering retrieval evaluations, dropped experiments, and blind AI-agent independent install QA.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://blog.mais-ai.com/en/">blog.mais-ai.com ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/saga.png" alt="SAGA game-studio AI brain search interface across 15 games and 594 documents" width="1200" height="678" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · RAG ENGINE</span>
+    <h3>SAGA</h3>
+    <p>Indexes 594 game-design documents and 1,563 vectors across 15 games with RAG-Fusion, CRAG, hybrid search, cross-encoder reranking, and Grounding-Guardian generation.</p>
+    <div class="visual-product-card__meta"><span>594 docs</span><span>1,563 vectors</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/millie.png" alt="Millie per-user RAG assistant and Slack-driven local-agent control hub" width="1200" height="678" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · AGENT HUB</span>
+    <h3>Millie</h3>
+    <p>Per-user knowledge operations paired with a Slack-driven local-LLM ClawTeam agent system and admin control hub.</p>
+    <div class="visual-product-card__meta"><span>ClawTeam</span><span>Admin hub</span></div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/brain.png" alt="Brain multimodal Knowledge Ops RAG service with citation-first wiki" width="1200" height="750" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SUPERCENT · KNOWLEDGE OPS</span>
+    <h3>Brain</h3>
+    <p>Citation-first Knowledge Ops RAG with incremental <code>CocoIndex</code> ingestion and connected editing workflows.</p>
+    <div class="visual-product-card__meta"><span>CocoIndex</span><span>Citation-first</span></div>
+  </article>
+</div>
 
 At **MAIS** (Megastudy Education subsidiary, Dec 14, 2026 - Present), I lead AI service development for the internal **Work Progress Dashboard & Agentic Workspace** ([MAIS Agentic Workspace architecture note](/portfolio/mais-agentic-workspace/)) and share public engineering write-ups on the [MAIS Tech Blog](https://blog.mais-ai.com/en/). The system runs 6 local models on a single on-premises A100 80GB GPU (~50GB active within a 60GB budget: `Qwen4-35B-A3B` 4-bit and `Cohere Transcribe 2` on `vLLM`; `Jev` / H2O Lightning 4B, `EmbeddingGemma 2` image and text, and `bge-reranker-v2-m3` on `llama.cpp`) behind a unified API gateway and 6-step trust pipeline (network isolation + server proxy, pre-retrieval ACL, name pseudonymization to numeric IDs, `pgvector` vectors-only storage with BM25 fallback, post-generation code guard with clickable citations and document number/date checks, and `maiSiri` 30-min TTL idempotent HITL confirmation with fail-closed restart safety). Internal PoC evaluations measured **Top-1 58% / Top-5 83%** on 74 Qwen4-generated queries (vs `36% / 65%` initial `EmbeddingGemma 2` switch and `54% / 77%` `bge-m3`), **21/24 (87.5%) Top-3** on **`maiSource`** (`cocoindex-code`, 5-min incremental, read-only per-repo ACL, **MCP** integration, **44 → 120/120** exact-filename Top-1 prioritization, selecting semantic `EmbeddingGemma 2` over hybrid in a 4-way 24-query eval), and **1.63% Korean CER** on `Cohere Transcribe 2` (vs Whisper turbo `2.86%`). We also logged dropped experiments (2:1 rank fusion `51 → 48/60`, reranker swap noise across 80/224 queries, `0.97` semantic collision on `"this week"` vs `"next week"`) and factored `maiSearch`, `maiSiri`, and `maiSource` into standalone internal packages verified by blind AI-agent independent install testing. `CocoIndex` runs 30-second incremental refresh solely for task deduplication (134 items: `0.9s -> 0.5s`); chatbot task search and 3x daily auto-triage across collaboration tools, work email, and GitHub implement the incremental principle independently. Because the internal work board is an employer R&D system, private records, staging URLs, and internal screenshots remain excluded from public evidence.
 
@@ -100,17 +224,64 @@ The practical lesson is that retrieval quality, permissions, observability, and 
 ## Agent tooling: verification is part of the product
 {: #project-agent-harness }
 
-![jeo-code coding-agent harness](/assets/img/pages/portfolio/jeo-code.jpg){: .w-100 .shadow .rounded-10 }
-_jeo-code is one part of a public tool family built around bounded execution and verification._
-{: .project-image-caption }
-
-My open-source agent work is public enough to inspect directly:
-
-- [JeoBts (jeo-bot)](https://github.com/akillness/jeo-bot) (`v0.5.0`, CLI `jbs`, [npm](https://www.npmjs.com/package/jeo-bot)) is an 11-crate zero-`unsafe` Rust 2021 SuperAgent secretary bot framework with a Rattle policy-core mirror, dual SQLite WAL (`state.db` + `kg.db` continuous ontology and Ring-16 rollback), unified OAuth/API/local Smart Router, Jev System-1 gating and RTK compression, embedded 3-zone Web UI, 6-view TUI, Multi-Bot Rooms, Slack/Discord connectors, and scoped MCP stdio transport.
-- [jeo-code](https://github.com/akillness/jeo-code) is a Bun-based coding-agent harness with a multi-provider tool loop, anchored-edit integrity, and a verify-before-done contract.
-- [jeopi](https://github.com/akillness/jeopi) explores a critic-gated plan, execute, and verify spine.
-- [jeo-skills](https://github.com/akillness/jeo-skills) packages reusable workflows across agent runtimes.
-- [oh-my-jeo](https://github.com/akillness/oh-my-jeo) provides a spec-first workflow layer around chat agents.
+<div class="visual-product-grid" aria-label="Open-source agent tooling">
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/jeo-bot.webp" alt="JeoBts mascot orchestrating specialized helper agents at a shared console" width="1344" height="756" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">BOT FRAMEWORK · v0.5.0</span>
+    <h3><span class="oss-neon-inline" data-product="jeobts">JeoBts</span></h3>
+    <p>11-crate zero-<code>unsafe</code> Rust 2021 SuperAgent secretary bot framework (CLI <code>jbs</code>) with a Rattle policy-core mirror, dual SQLite WAL (<code>state.db</code> + <code>kg.db</code> continuous ontology and Ring-16 rollback), unified OAuth/API/local Smart Router, Jev System-1 gating and RTK compression, embedded 3-zone Web UI, 6-view TUI, Multi-Bot Rooms, Slack/Discord connectors, and scoped MCP stdio transport.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://github.com/akillness/jeo-bot">GitHub ↗</a>
+      <a href="https://www.npmjs.com/package/jeo-bot">npm ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/jeo-code.png" alt="jeo-code coding-agent harness overview diagram" width="1200" height="750" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">CODING HARNESS · BUN</span>
+    <h3><span class="oss-neon-inline" data-product="jeo-code">jeo-code</span></h3>
+    <p>A Bun-based coding-agent harness with a multi-provider tool loop, anchored-edit integrity, and a verify-before-done contract.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://github.com/akillness/jeo-code">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/jeopi.png" alt="Spec-first coding agent harness showing planner, critic, and verification loop" width="1693" height="929" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">AGENT RUNTIME</span>
+    <h3><span class="oss-neon-inline" data-product="jeopi">jeopi</span></h3>
+    <p>Explores a critic-gated plan, execute, and verify spine.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://github.com/akillness/jeopi">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/jeo-skills.png" alt="jeo-skills reusable agent skill catalog visual overview" width="1200" height="750" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">SKILL CATALOG</span>
+    <h3><span class="oss-neon-inline" data-product="jeo-skills">jeo-skills</span></h3>
+    <p>Packages reusable workflows across agent runtimes.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://github.com/akillness/jeo-skills">GitHub ↗</a>
+    </div>
+  </article>
+  <article class="visual-product-card">
+    <div class="visual-product-card__thumb">
+      <img src="/portfolio/assets/projects/oh-my-jeo.png" alt="oh-my-jeo AI agent wrapper orchestration layer diagram" width="1693" height="929" loading="lazy" decoding="async">
+    </div>
+    <span class="visual-product-card__kicker">WORKFLOW LAYER</span>
+    <h3><span class="oss-neon-inline" data-product="oh-my-jeo">oh-my-jeo</span></h3>
+    <p>Provides a spec-first workflow layer around chat agents.</p>
+    <div class="visual-product-card__meta">
+      <a href="https://github.com/akillness/oh-my-jeo">GitHub ↗</a>
+    </div>
+  </article>
+</div>
 
 The associated articles are not release announcements. They document design pressure and failure boundaries:
 
@@ -122,13 +293,17 @@ I treat agent orchestration as earned complexity. One capable agent with clear t
 ## Multimodal QA: evidence, not verdict
 {: #project-multimodal-qa }
 
-![AutoQA tooling running against a game screen](/assets/img/pages/portfolio/autoqa.jpg){: .w-100 .shadow .rounded-10 }
-_AutoQA work combines classical vision, learned detectors, and language-based reporting rather than assuming one model can own the whole verdict._
-{: .project-image-caption }
-
+<div class="visual-split-feature">
+  <figure>
+    <img src="/assets/img/pages/portfolio/autoqa.jpg" alt="AutoQA tooling running against a game screen" width="1200" height="414" loading="lazy" decoding="async">
+    <figcaption>AutoQA work combines classical vision, learned detectors, and language-based reporting rather than assuming one model can own the whole verdict.</figcaption>
+  </figure>
+  <div markdown="1">
 My graduate research and personal tooling connect image-based QA, OCR, multi-scale template matching, fine-tuned detection models, video context, and VLM-assisted bug reporting. The interesting problem is not whether a model can describe a frame. It is whether a team can turn visual observations into a reproducible QA workflow with known false negatives and reviewable evidence.
 
 This thread includes an IEEE RAAI 2024 poster on image-based game QA automation and a 2025 publication on automated QA reporting from natural-language captions. The [multimodal, video and game AI section of Start Here](/start-here/#multimodal-video--game-ai) provides the wider technical context behind that work.
+  </div>
+</div>
 
 Internal data and unpublished research artifacts are not public evidence. Where I cannot share a dataset, customer document, or source repository, I state the boundary instead of replacing it with a stronger claim.
 {: .prompt-warning }
@@ -136,10 +311,12 @@ Internal data and unpublished research artifacts are not public evidence. Where 
 ## Game AI and automation: repeatable production
 {: #project-game-ai }
 
-![Castle War physics siege gameplay](/assets/img/pages/portfolio/castle-war.jpg){: .w-100 .shadow .rounded-10 }
-_Castle War is a playable project, but the main experiment was the coding-agent-driven production workflow behind it._
-{: .project-image-caption }
-
+<div class="visual-split-feature">
+  <figure>
+    <img src="/assets/img/pages/portfolio/castle-war.jpg" alt="Castle War physics siege gameplay" width="1200" height="675" loading="lazy" decoding="async">
+    <figcaption>Castle War is a playable project, but the main experiment was the coding-agent-driven production workflow behind it.</figcaption>
+  </figure>
+  <div markdown="1">
 At NCSOFT and Com2uS, I worked on simulation-based difficulty evaluation, cellular-automata and GAN-based generation, reinforcement-learning prototypes, Unity-to-Python systems, and internal production tools. That experience shaped a simple bias: an AI feature is unfinished until the surrounding workflow is measurable and reproducible.
 
 Recent public work carries that idea into build automation and agent-driven game production:
@@ -149,6 +326,8 @@ Recent public work carries that idea into build automation and agent-driven game
 - [Abyssal Lantern, playable build](https://akillness.github.io/hongT/)
 
 The games matter, but so does the method: explicit build contracts, generated assets with review boundaries, repeatable verification, and honest reporting when the environment cannot complete a native build.
+  </div>
+</div>
 
 ## How I make the writing inspectable
 

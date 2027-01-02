@@ -145,6 +145,17 @@ Visualization is table-first and SVG-first. Raster images carry evidence and the
 - **Generated images never count as source evidence.** They may satisfy the separate approved explanatory fallback, never the source-image count. Legacy 4–12 images under `references/` are licensed downloads from inspected materials or, only through the separate exact allowlist, owner-authorized public-interface captures. Generated art stays outside `references/`, stays uncounted, and never replaces evidence.
 - Third-party imagery still requires a recorded license basis and visible attribution.
 
+### Portfolio + JeoBts Visual Brand Standard
+
+All new manual and automated articles follow the canonical `visual_brand_policy` in `.claude/editorial-policy.yml` and `.claude/skills/editorial-publishing-harness/references/image-selection.md`:
+
+- **Palette**: Warm paper canvas `#f5efe3`, frosted ivory card `#fffcf6`, secondary `#f3ebdc`, SVG backdrop `#faf5ec`; Brown mode espresso surfaces `#1d1512` / `#241a16` (elevated card `#2b201b`); ink `#1a1f2b` (muted `#474d59`); warm hairline border `#dfd3c2` / `rgba(26, 31, 43, 0.14)`; persimmon coral `#e7692e` (deep `#c8521c`, soft `#fdf1ea`), deep teal `#1f7a72` (soft `#eaf5f3`), honey amber `#c98a2c` (soft `#fcf5e3`), and burgundy-rust `#b8402e`.
+- **Typography**: Display/headings `'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif`; body/UI `'Manrope', 'Apple SD Gothic Neo', sans-serif`; technical/mono/metrics/badges `'IBM Plex Mono', ui-monospace, monospace`.
+- **SVGs & Mermaid**: Author SVGs on a transparent canvas (no full-canvas dark or stark-white `<rect>`) with rounded glass cards (`rx="12"`–`rx="14"`), warm subtle card drop-shadows, semantic top accent strips, pill badges, and high-contrast `#1a1f2b` ink legible on `#faf5ec` in both Light and Brown modes. Configure Mermaid `%%{init}%%` directives with `#fffcf6` primary fill, `#1a1f2b` ink, and `#e7692e` / `#1f7a72` / `#c98a2c` borders/accents.
+- **Programmatic diagram/card PNGs**: Render on a `#f5efe3` paper-grid canvas with `#fffcf6` frosted ivory glass surfaces. Strip all EXIF/XMP/tEXt/iTXt/zTXt metadata (`metadataSegments === 0`) via Pillow pixel rebuild before saving.
+- **AI cover/hero illustrations**: Direct `god-tibo-imagen` toward warm matte-ceramic tactile editorial studio dioramas (`#f5efe3` cream/plaster tabletop, terracotta `#e7692e`, brushed deep teal `#1f7a72`, honey amber `#c98a2c`, sunlit directional studio shadows, strictly zero text, zero watermarks).
+- **Forbidden legacy styles**: `flat-wireframe` (bare flat wireframes), `indigo-template-card` (cold `#5046e5` cards with truncated text), `dark-navy-neon-slide` (dark `#0a0f1d` neon-cyan slides or dark cyber-navy neon stock scenes), and `watermarked-ai-cover`.
+
 ## Quality gates
 
 A package may be `ready_for_review` only when:

@@ -1,46 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-label="Two authority layers in razzant/ouroboros: a constitution that says agency wins, and shipped supervisor code where the owner holds every switch">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" role="img" aria-label="Two authority layers in razzant/ouroboros: a constitution that says agency wins, and shipped supervisor code where the owner holds every switch">
+  <defs>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
+    </marker>
+  </defs>
   <!-- Title -->
-  <text x="480" y="40" text-anchor="middle" font-size="24" font-weight="700" fill="#2b2b33">Two authority layers, one repository</text>
-  <text x="480" y="64" text-anchor="middle" font-size="14" fill="#6b6b76">razzant/ouroboros @ b9bcc2da (release 6.114.0)</text>
+  <text x="480" y="40" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700" letter-spacing="-0.02em" fill="#1a1f2b">Two authority layers, one repository</text>
+  <text x="480" y="64" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13.5" fill="#474d59">razzant/ouroboros @ b9bcc2da (release 6.114.0)</text>
 
   <!-- Constitution layer -->
-  <g>
-    <rect x="70" y="90" width="820" height="130" rx="12" fill="none" stroke="#b0356a" stroke-width="2.5"/>
-    <text x="90" y="118" font-size="16" font-weight="700" fill="#b0356a">Narrative layer &#8212; BIBLE.md, the constitution</text>
-    <text x="90" y="146" font-size="13.5" fill="#3a3a44">"Ouroboros is not a tool, but a becoming personality."  (Principle 0)</text>
-    <text x="90" y="170" font-size="13.5" fill="#3a3a44">"When any principle conflicts with agency &#8212; agency wins."  (Principle 0)</text>
-    <text x="90" y="194" font-size="13.5" fill="#3a3a44">"The creator may propose changes to the Constitution; Ouroboros considers them as proposals, not orders."  (Principle 4)</text>
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="88" width="820" height="132" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <text x="94" y="118" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="16.5" font-weight="700" fill="#a84114">Narrative layer &#8212; BIBLE.md, the constitution</text>
+    <text x="94" y="146" font-size="13.5" fill="#1a1f2b">"Ouroboros is not a tool, but a becoming personality."  (Principle 0)</text>
+    <text x="94" y="170" font-size="13.5" fill="#1a1f2b">"When any principle conflicts with agency &#8212; agency wins."  (Principle 0)</text>
+    <text x="94" y="194" font-size="13.5" fill="#1a1f2b">"The creator may propose changes to the Constitution; Ouroboros considers them as proposals, not orders."  (Principle 4)</text>
   </g>
 
   <!-- Arrows -->
-  <g stroke="#8a8a96" stroke-width="2" fill="none">
-    <path d="M300 220 L300 264"/>
-    <path d="M300 264 l-6 -10 m6 10 l6 -10"/>
-    <path d="M660 264 L660 220"/>
-    <path d="M660 220 l-6 10 m6 -10 l6 10"/>
+  <g stroke="#5c5349" stroke-width="2" fill="none">
+    <path d="M300 220 L300 264" marker-end="url(#arr-muted)"/>
+    <path d="M660 268 L660 224" marker-end="url(#arr-muted)"/>
   </g>
-  <text x="292" y="248" text-anchor="end" font-size="12.5" fill="#6b6b76">tells the story</text>
-  <text x="672" y="248" font-size="12.5" fill="#6b6b76">holds the switches</text>
+  <text x="288" y="249" text-anchor="end" font-size="12.5" font-weight="600" fill="#474d59">tells the story</text>
+  <text x="672" y="249" font-size="12.5" font-weight="600" fill="#474d59">holds the switches</text>
 
   <!-- Custody layer -->
-  <g>
-    <rect x="70" y="268" width="820" height="212" rx="12" fill="none" stroke="#1f6f8b" stroke-width="2.5"/>
-    <text x="90" y="296" font-size="16" font-weight="700" fill="#1f6f8b">Enforcement layer &#8212; supervisor and runtime code</text>
+  <g filter="url(#card-shadow)">
+    <rect x="70" y="268" width="820" height="214" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <text x="94" y="298" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="16.5" font-weight="700" fill="#165e58">Enforcement layer &#8212; supervisor and runtime code</text>
 
-    <text x="90" y="326" font-size="13.5" fill="#3a3a44">&#8226; Evolution envelope: "Default OFF; only the owner enables"</text>
-    <text x="90" y="350" font-size="13.5" fill="#3a3a44">&#8226; Gates: idle, restart-verify, breaker, budget, owner id</text>
-    <text x="90" y="374" font-size="13.5" fill="#3a3a44">&#8226; Protected artifacts: reads, hashes, and traces denied by default</text>
-    <text x="90" y="398" font-size="13.5" fill="#3a3a44">&#8226; Commit admission: syntax + hermetic pytest before paid review</text>
+    <text x="94" y="328" font-size="13.5" fill="#1a1f2b">&#8226; Evolution envelope: "Default OFF; only the owner enables"</text>
+    <text x="94" y="352" font-size="13.5" fill="#1a1f2b">&#8226; Gates: idle, restart-verify, breaker, budget, owner id</text>
+    <text x="94" y="376" font-size="13.5" fill="#1a1f2b">&#8226; Protected artifacts: reads, hashes, and traces denied by default</text>
+    <text x="94" y="400" font-size="13.5" fill="#1a1f2b">&#8226; Commit admission: syntax + hermetic pytest before paid review</text>
 
-    <text x="510" y="326" font-size="13.5" fill="#3a3a44">&#8226; Multi-model review at every commit</text>
-    <text x="510" y="350" font-size="13.5" fill="#3a3a44">&#8226; Owner stop: graceful wrap-up or Panic hard cancel</text>
-    <text x="510" y="374" font-size="13.5" fill="#3a3a44">&#8226; Size ratchet: growth tracked as debt against a baseline SHA</text>
-    <text x="510" y="398" font-size="13.5" fill="#3a3a44">&#8226; Managed updates: every install is a fork; git decides merges</text>
+    <text x="514" y="328" font-size="13.5" fill="#1a1f2b">&#8226; Multi-model review at every commit</text>
+    <text x="514" y="352" font-size="13.5" fill="#1a1f2b">&#8226; Owner stop: graceful wrap-up or Panic hard cancel</text>
+    <text x="514" y="376" font-size="13.5" fill="#1a1f2b">&#8226; Size ratchet: growth tracked as debt against a baseline SHA</text>
+    <text x="514" y="400" font-size="13.5" fill="#1a1f2b">&#8226; Managed updates: every install is a fork; git decides merges</text>
 
-    <text x="90" y="440" font-size="13" font-style="italic" fill="#6b6b76">The constitution says agency wins. Every hard switch this audit read belongs to the owner.</text>
-    <text x="90" y="462" font-size="12" fill="#8a8a96">Quotes pinned at commit b9bcc2da &#183; BIBLE.md &#183; post_task_evolution.py &#183; protected_artifacts.py &#183; owner_stop.py &#183; update_merge_policy.py</text>
+    <line x1="94" y1="418" x2="866" y2="418" stroke="#b9d8d2" stroke-width="1"/>
+    <text x="94" y="442" font-size="13" font-style="italic" font-weight="600" fill="#165e58">The constitution says agency wins. Every hard switch this audit read belongs to the owner.</text>
+    <text x="94" y="464" font-size="11.2" fill="#474d59">Quotes pinned at commit b9bcc2da &#183; BIBLE.md &#183; post_task_evolution.py &#183; protected_artifacts.py &#183; owner_stop.py &#183; update_merge_policy.py</text>
   </g>
 
   <!-- Footer -->
-  <text x="480" y="516" text-anchor="middle" font-size="12" fill="#8a8a96">Source Audit &#183; fodev.org &#183; 2026-09-08</text>
+  <text x="480" y="516" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12" fill="#474d59">Source Audit &#183; fodev.org &#183; 2026-09-08</text>
 </svg>

@@ -11,7 +11,14 @@ const SPOTLIGHT_SELECTOR = [
   '.post-cta',
   '#related-posts .card',
   '.categories.card',
-  '.home-signal-card'
+  '.home-signal-card',
+  '.oss-card',
+  '.visual-card',
+  '.visual-side-card',
+  '.visual-format-card',
+  '.visual-track-card',
+  '.visual-metric-card',
+  '.visual-product-card'
 ].join(', ');
 
 const TILT_SELECTOR = '[data-rb-tilt], .universe-stage, .about-hero__art';
@@ -35,7 +42,14 @@ const REVEAL_SELECTOR = [
   '.home-feed-header',
   '.about-snapshot',
   '.about-project',
-  '.about-roadmap__stop'
+  '.about-roadmap__stop',
+  '.oss-card',
+  '.visual-card',
+  '.visual-side-card',
+  '.visual-format-card',
+  '.visual-track-card',
+  '.visual-metric-card',
+  '.visual-product-card'
 ].join(', ');
 
 const READING_PROGRESS_TARGET_SELECTOR = 'article[data-content-words], .post-header';

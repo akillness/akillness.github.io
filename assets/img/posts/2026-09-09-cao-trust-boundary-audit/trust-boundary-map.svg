@@ -1,57 +1,102 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-label="Map of the CAO trust boundary: network-edge defenses guard the outside while supervisor and worker agents share one trust domain inside, and a phantom CAO_AUTH_ENABLED switch floats disconnected">
-  <style>
-    .t { font-family: -apple-system, "Segoe UI", Roboto, sans-serif; }
-    .title { font-size: 30px; font-weight: 700; fill: #24324a; }
-    .label { font-size: 20px; font-weight: 600; fill: #24324a; }
-    .small { font-size: 16px; fill: #3d4a63; }
-    .tiny { font-size: 14px; fill: #55627d; }
-    .ghost { font-size: 17px; font-style: italic; fill: #a4423d; }
-  </style>
-  <text x="600" y="44" text-anchor="middle" class="t title">CAO 2.5.0 &#8212; where the shipped defenses actually sit</text>
+  <defs>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+    .t { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; }
+    .title { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 30px; font-weight: 700; fill: #1a1f2b; }
+    .label { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 19px; font-weight: 700; fill: #1a1f2b; }
+    .small { font-size: 14.5px; fill: #1a1f2b; }
+    .tiny { font-size: 13px; fill: #474d59; }
+    .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 13px; fill: #474d59; }
+    .ghost { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 16.5px; font-weight: 600; font-style: italic; fill: #9c3121; }
+    </style>
+  </defs>
+  <text x="600" y="46" text-anchor="middle" class="t title">CAO 2.5.0 &#8212; where the shipped defenses actually sit</text>
 
   <!-- outer boundary: network edge -->
-  <rect x="60" y="80" width="1080" height="470" rx="18" fill="none" stroke="#2f6f8f" stroke-width="3"/>
-  <text x="90" y="115" class="t label" fill="#2f6f8f">Defended edge: the network boundary of one machine</text>
-  <text x="90" y="145" class="t small">127.0.0.1:9889 bind &#183; TrustedHost allowlist (DNS rebinding) &#183; CORS loopback list</text>
-  <text x="90" y="170" class="t small">WS PTY: client-IP allowlist + Origin check (CWE-1385) &#183; OAuth 2.1 / RFC 9728 stack &#8212; default-off</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="78" width="1080" height="476" rx="16" fill="url(#grad-ivory)" stroke="#1f7a72" stroke-width="2"/>
+  </g>
+  <text x="90" y="114" class="t label" fill="#165e58">Defended edge: the network boundary of one machine</text>
+  <text x="90" y="144" class="t small">127.0.0.1:9889 bind &#183; TrustedHost allowlist (DNS rebinding) &#183; CORS loopback list</text>
+  <text x="90" y="169" class="t small">WS PTY: client-IP allowlist + Origin check (CWE-1385) &#183; OAuth 2.1 / RFC 9728 stack &#8212; default-off</text>
 
   <!-- inner domain -->
-  <rect x="90" y="200" width="1020" height="310" rx="14" fill="#f3e9d2" fill-opacity="0.45" stroke="#c9a227" stroke-width="2" stroke-dasharray="9 6"/>
-  <text x="120" y="235" class="t label" fill="#8a6d1a">Inside: one trust domain, no boundary between agents</text>
+  <rect x="90" y="198" width="1020" height="320" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8" stroke-dasharray="9 6"/>
+  <text x="120" y="233" class="t label" fill="#7d5211">Inside: one trust domain, no boundary between agents</text>
 
   <!-- supervisor + workers -->
-  <rect x="130" y="265" width="240" height="70" rx="10" fill="none" stroke="#24324a" stroke-width="2"/>
-  <text x="250" y="295" text-anchor="middle" class="t label">Supervisor CLI</text>
-  <text x="250" y="320" text-anchor="middle" class="t tiny">full scopes by default</text>
+  <g filter="url(#card-shadow)">
+    <rect x="130" y="262" width="240" height="72" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="430" y="262" width="200" height="72" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="690" y="262" width="200" height="72" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="930" y="262" width="150" height="72" rx="12" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+  </g>
+  <text x="250" y="294" text-anchor="middle" class="t label" font-size="18">Supervisor CLI</text>
+  <text x="250" y="319" text-anchor="middle" class="t tiny">full scopes by default</text>
 
-  <rect x="430" y="265" width="200" height="70" rx="10" fill="none" stroke="#24324a" stroke-width="2"/>
-  <text x="530" y="295" text-anchor="middle" class="t label">Worker CLI</text>
-  <text x="530" y="320" text-anchor="middle" class="t tiny">full scopes by default</text>
+  <text x="530" y="294" text-anchor="middle" class="t label" font-size="18">Worker CLI</text>
+  <text x="530" y="319" text-anchor="middle" class="t tiny">full scopes by default</text>
 
-  <rect x="690" y="265" width="200" height="70" rx="10" fill="none" stroke="#24324a" stroke-width="2"/>
-  <text x="790" y="295" text-anchor="middle" class="t label">Worker CLI</text>
-  <text x="790" y="320" text-anchor="middle" class="t tiny">full scopes by default</text>
+  <text x="790" y="294" text-anchor="middle" class="t label" font-size="18">Worker CLI</text>
+  <text x="790" y="319" text-anchor="middle" class="t tiny">full scopes by default</text>
 
-  <rect x="930" y="265" width="150" height="70" rx="10" fill="none" stroke="#24324a" stroke-width="2"/>
-  <text x="1005" y="295" text-anchor="middle" class="t label">cao-server</text>
-  <text x="1005" y="320" text-anchor="middle" class="t tiny">loopback API</text>
+  <text x="1005" y="294" text-anchor="middle" class="t label" font-size="18" fill="#165e58">cao-server</text>
+  <text x="1005" y="319" text-anchor="middle" class="t tiny">loopback API</text>
 
-  <line x1="370" y1="300" x2="430" y2="300" stroke="#55627d" stroke-width="2"/>
-  <line x1="630" y1="300" x2="690" y2="300" stroke="#55627d" stroke-width="2"/>
-  <line x1="890" y1="300" x2="930" y2="300" stroke="#55627d" stroke-width="2"/>
+  <line x1="370" y1="298" x2="430" y2="298" stroke="#5c5349" stroke-width="2"/>
+  <line x1="630" y1="298" x2="690" y2="298" stroke="#5c5349" stroke-width="2"/>
+  <line x1="890" y1="298" x2="930" y2="298" stroke="#5c5349" stroke-width="2"/>
 
-  <text x="130" y="385" class="t small">&#8220;group is an organizational label, not a security boundary&#8221; &#8212; docs/api.md</text>
-  <text x="130" y="412" class="t small">&#8220;a worker already has local shell access to this API&#8221; &#8212; docs/api.md</text>
-  <text x="130" y="439" class="t small">scope pre-checks: &#8220;a UX gate; the FastAPI boundary is the real enforcement point&#8221; &#8212; security/decorators.py</text>
-  <text x="130" y="466" class="t small">fleet mode: &#8220;the network is the trust boundary&#8221;, &#8220;no per-request API auth on a node&#8221; &#8212; docs/fleet-coordinator.md</text>
+  <text x="122" y="384" class="t small">&#8220;group is an organizational label, not a security boundary&#8221; &#8212; docs/api.md</text>
+  <text x="122" y="411" class="t small">&#8220;a worker already has local shell access to this API&#8221; &#8212; docs/api.md</text>
+  <text x="122" y="438" class="t small" font-size="11.2">scope pre-checks: &#8220;a UX gate; the FastAPI boundary is the real enforcement point&#8221; &#8212; security/decorators.py</text>
+  <text x="122" y="465" class="t small" font-size="10.8">fleet mode: &#8220;the network is the trust boundary&#8221;, &#8220;no per-request API auth on a node&#8221; &#8212; docs/fleet-coordinator.md</text>
 
   <!-- phantom switch -->
-  <g>
-    <rect x="800" y="390" width="300" height="90" rx="10" fill="none" stroke="#a4423d" stroke-width="2" stroke-dasharray="4 5"/>
-    <text x="950" y="425" text-anchor="middle" class="t ghost">CAO_AUTH_ENABLED</text>
-    <text x="950" y="452" text-anchor="middle" class="t tiny">cited in 4 places &#8212; read by no code;</text>
-    <text x="950" y="470" text-anchor="middle" class="t tiny">auth activates on IdP config presence</text>
+  <g filter="url(#card-shadow)">
+    <rect x="832" y="386" width="258" height="96" rx="12" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.8" stroke-dasharray="5 4"/>
+    <text x="961" y="421" text-anchor="middle" class="ghost">CAO_AUTH_ENABLED</text>
+    <text x="961" y="448" text-anchor="middle" class="t tiny" fill="#1a1f2b">cited in 4 places &#8212; read by no code;</text>
+    <text x="961" y="467" text-anchor="middle" class="t tiny" fill="#474d59">auth activates on IdP config presence</text>
   </g>
 
-  <text x="600" y="590" text-anchor="middle" class="t tiny">Coordinates: awslabs/cli-agent-orchestrator @ ce18db23 (v2.5.0) &#183; audited 2026-09-08 UTC</text>
+  <text x="600" y="592" text-anchor="middle" class="mono">Coordinates: awslabs/cli-agent-orchestrator @ ce18db23 (v2.5.0) &#183; audited 2026-09-08 UTC</text>
 </svg>

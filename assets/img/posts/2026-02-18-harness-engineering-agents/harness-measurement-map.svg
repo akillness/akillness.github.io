@@ -1,44 +1,83 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1650" viewBox="0 0 1080 1650" role="img" aria-labelledby="title desc">
   <title id="title">A reported agent score measures a complete setup</title>
   <desc id="desc">Model, harness, and task environment jointly shape a reported agent score.</desc>
-  <rect width="1080" height="1650" fill="#f4f1ea"/>
-  <text x="72" y="92" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="3" fill="#4678b8">BENCHMARK READING GUIDE</text>
-  <text x="72" y="182" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#162333">A reported score</text>
-  <text x="72" y="252" font-family="Arial, Helvetica, sans-serif" font-size="58" font-weight="700" fill="#162333">measures a whole setup</text>
-  <text x="72" y="318" font-family="Arial, Helvetica, sans-serif" font-size="36" fill="#516070">Keep these inputs with every benchmark claim.</text>
+  <defs>
+    <linearGradient id="jeo-card-neutral" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-teal" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-persimmon" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="jeo-card-honey" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <filter id="jeo-shadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <marker id="jeo-arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5c5349"/>
+    </marker>
+    <style>
+      .t-display { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; }
+      .t-body { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; }
+      .t-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
+    </style>
+  </defs>
 
-  <rect x="72" y="370" width="936" height="240" rx="24" fill="#ffffff" stroke="#c9d3df" stroke-width="3"/>
-  <rect x="72" y="370" width="14" height="240" rx="7" fill="#4678b8"/>
-  <text x="120" y="418" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#4678b8">MODEL</text>
-  <text x="120" y="478" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#162333">Which model?</text>
-  <text x="120" y="530" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Provider, model ID, and version</text>
-  <text x="120" y="576" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Reasoning and sampling settings</text>
+  <text x="72" y="92" class="t-mono" font-size="25" font-weight="700" letter-spacing="2.8" fill="#165e58">BENCHMARK READING GUIDE</text>
+  <text x="72" y="182" class="t-display" font-size="58" font-weight="700" fill="#1a1f2b">A reported score</text>
+  <text x="72" y="252" class="t-display" font-size="58" font-weight="700" fill="#1a1f2b">measures a whole setup</text>
+  <text x="72" y="318" class="t-body" font-size="35" fill="#474d59">Keep these inputs with every benchmark claim.</text>
 
-  <circle cx="540" cy="632" r="24" fill="#e5e9ed"/>
-  <text x="540" y="644" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#526170">+</text>
+  <g filter="url(#jeo-shadow)">
+    <rect x="72" y="370" width="936" height="240" rx="14" fill="url(#jeo-card-neutral)" stroke="#1f7a72" stroke-width="2.2"/>
+    <rect x="72" y="370" width="14" height="240" rx="7" fill="#1f7a72"/>
+  </g>
+  <text x="120" y="418" class="t-mono" font-size="25" font-weight="700" letter-spacing="2" fill="#165e58">MODEL</text>
+  <text x="120" y="478" class="t-display" font-size="45" font-weight="700" fill="#1a1f2b">Which model?</text>
+  <text x="120" y="530" class="t-body" font-size="36" fill="#474d59">Provider, model ID, and version</text>
+  <text x="120" y="576" class="t-body" font-size="36" fill="#474d59">Reasoning and sampling settings</text>
 
-  <rect x="72" y="660" width="936" height="240" rx="24" fill="#ffffff" stroke="#e6c78c" stroke-width="3"/>
-  <rect x="72" y="660" width="14" height="240" rx="7" fill="#c7832d"/>
-  <text x="120" y="708" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#b36c16">HARNESS</text>
-  <text x="120" y="768" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#162333">How was it run?</text>
-  <text x="120" y="820" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Prompts, tools, middleware, and state</text>
-  <text x="120" y="866" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Subagents and verification</text>
+  <circle cx="540" cy="632" r="24" fill="#ebe2d3" stroke="#d8cab8" stroke-width="1.5"/>
+  <text x="540" y="644" text-anchor="middle" class="t-mono" font-size="34" font-weight="700" fill="#5c5349">+</text>
 
-  <circle cx="540" cy="922" r="24" fill="#e5e9ed"/>
-  <text x="540" y="934" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700" fill="#526170">+</text>
+  <g filter="url(#jeo-shadow)">
+    <rect x="72" y="660" width="936" height="240" rx="14" fill="url(#jeo-card-neutral)" stroke="#c98a2c" stroke-width="2.2"/>
+    <rect x="72" y="660" width="14" height="240" rx="7" fill="#c98a2c"/>
+  </g>
+  <text x="120" y="708" class="t-mono" font-size="25" font-weight="700" letter-spacing="2" fill="#9f6a1b">HARNESS</text>
+  <text x="120" y="768" class="t-display" font-size="45" font-weight="700" fill="#1a1f2b">How was it run?</text>
+  <text x="120" y="820" class="t-body" font-size="36" fill="#474d59">Prompts, tools, middleware, and state</text>
+  <text x="120" y="866" class="t-body" font-size="36" fill="#474d59">Subagents and verification</text>
 
-  <rect x="72" y="950" width="936" height="240" rx="24" fill="#ffffff" stroke="#acd1c2" stroke-width="3"/>
-  <rect x="72" y="950" width="14" height="240" rx="7" fill="#34876b"/>
-  <text x="120" y="998" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#34876b">TASK + ENVIRONMENT</text>
-  <text x="120" y="1058" font-family="Arial, Helvetica, sans-serif" font-size="46" font-weight="700" fill="#162333">What was tested?</text>
-  <text x="120" y="1110" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Task set, sandbox, and evaluator</text>
-  <text x="120" y="1156" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#425163">Timeout, token, and cost budget</text>
+  <circle cx="540" cy="922" r="24" fill="#ebe2d3" stroke="#d8cab8" stroke-width="1.5"/>
+  <text x="540" y="934" text-anchor="middle" class="t-mono" font-size="34" font-weight="700" fill="#5c5349">+</text>
 
-  <path d="M540 1192 L540 1220" stroke="#647487" stroke-width="4"/>
-  <path d="M526 1208 L540 1222 L554 1208" fill="none" stroke="#647487" stroke-width="4"/>
-  <rect x="72" y="1240" width="936" height="270" rx="24" fill="#162333"/>
-  <text x="120" y="1300" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" letter-spacing="2" fill="#9fbedc">REPORTED OUTCOME</text>
-  <text x="120" y="1370" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="700" fill="#ffffff">A score for this exact setup</text>
-  <text x="120" y="1430" font-family="Arial, Helvetica, sans-serif" font-size="38" fill="#ffffff">Not a universal model or harness ranking</text>
-  <text x="72" y="1580" font-family="Arial, Helvetica, sans-serif" font-size="34" fill="#516070">Repeat nondeterministic tasks. Report run counts and variation.</text>
+  <g filter="url(#jeo-shadow)">
+    <rect x="72" y="950" width="936" height="240" rx="14" fill="url(#jeo-card-neutral)" stroke="#e7692e" stroke-width="2.2"/>
+    <rect x="72" y="950" width="14" height="240" rx="7" fill="#e7692e"/>
+  </g>
+  <text x="120" y="998" class="t-mono" font-size="25" font-weight="700" letter-spacing="2" fill="#c8521c">TASK + ENVIRONMENT</text>
+  <text x="120" y="1058" class="t-display" font-size="45" font-weight="700" fill="#1a1f2b">What was tested?</text>
+  <text x="120" y="1110" class="t-body" font-size="36" fill="#474d59">Task set, sandbox, and evaluator</text>
+  <text x="120" y="1156" class="t-body" font-size="36" fill="#474d59">Timeout, token, and cost budget</text>
+
+  <path d="M540 1192 L540 1230" stroke="#5c5349" stroke-width="4" marker-end="url(#jeo-arrow-muted)"/>
+
+  <g filter="url(#jeo-shadow)">
+    <rect x="72" y="1240" width="936" height="270" rx="14" fill="url(#jeo-card-persimmon)" stroke="#e7692e" stroke-width="2.2"/>
+    <rect x="72" y="1240" width="14" height="270" rx="7" fill="#c8521c"/>
+  </g>
+  <text x="120" y="1300" class="t-mono" font-size="25" font-weight="700" letter-spacing="2" fill="#c8521c">REPORTED OUTCOME</text>
+  <text x="120" y="1370" class="t-display" font-size="47" font-weight="700" fill="#1a1f2b">A score for this exact setup</text>
+  <text x="120" y="1430" class="t-body" font-size="36" fill="#474d59">Not a universal model or harness ranking</text>
+
+  <text x="72" y="1580" class="t-body" font-size="32.5" fill="#474d59">Repeat nondeterministic tasks. Report run counts and variation.</text>
 </svg>

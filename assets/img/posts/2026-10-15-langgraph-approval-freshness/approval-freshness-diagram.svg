@@ -1,1 +1,135 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101b1b"/><stop offset="1" stop-color="#182b2a"/></linearGradient><pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#ffffff" stroke-opacity=".045" stroke-width="1"/></pattern><filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter></defs><rect x="48" y="48" width="1104" height="534" rx="26" fill="#f4efe3" filter="url(#shadow)"/><rect x="48" y="48" width="430" height="534" rx="26" fill="#142321"/><path d="M452 48h26v534h-26z" fill="#142321"/><text x="82" y="100" fill="#78d2c2" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" letter-spacing="2.1">SOURCE AUDIT  /  2026.10.15</text><text x="82" y="184" fill="#f4efe3" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">STATE CAN</text><text x="82" y="238" fill="#f4efe3" font-family="Inter,system-ui,sans-serif" font-size="48" font-weight="800" letter-spacing="-1.5">RETURN.</text><text x="82" y="310" fill="#f0785a" font-family="Inter,system-ui,sans-serif" font-size="37" font-weight="800" letter-spacing="-.8">APPROVAL</text><text x="82" y="354" fill="#f0785a" font-family="Inter,system-ui,sans-serif" font-size="37" font-weight="800" letter-spacing="-.8">MUST BE CURRENT.</text><path d="M82 389h294" stroke="#35544e" stroke-width="2"/><text x="82" y="423" fill="#c7d2c8" font-family="Inter,system-ui,sans-serif" font-size="15">A checkpoint preserves state,</text><text x="82" y="446" fill="#c7d2c8" font-family="Inter,system-ui,sans-serif" font-size="15">not the permission to act.</text><text x="82" y="532" fill="#78d2c2" font-family="ui-monospace,Menlo,monospace" font-size="12" letter-spacing="1.3">LANGGRAPH  ·  RESUME-TIME CONTRACT</text><text x="526" y="104" fill="#44524d" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="800" letter-spacing="1.8">THE DECISION OUTLIVES ITS CONTEXT</text><g font-family="Inter,system-ui,sans-serif"><rect x="526" y="132" width="176" height="116" rx="16" fill="#ffffff" stroke="#d7d7ca"/><rect x="526" y="132" width="176" height="7" rx="3.5" fill="#3ab7a7"/><text x="546" y="170" fill="#60706b" font-size="11" font-weight="700" letter-spacing="1.1">PAUSED THREAD</text><text x="546" y="199" fill="#142321" font-size="18" font-weight="800">Approved</text><text x="546" y="222" fill="#53605b" font-size="12">behavior v1 · policy p4</text><path d="M713 190h40" stroke="#86908a" stroke-width="2.5"/><path d="m747 184 8 6-8 6" fill="none" stroke="#86908a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="766" y="132" width="154" height="116" rx="16" fill="#fff7e8" stroke="#eadbb9"/><rect x="766" y="132" width="154" height="7" rx="3.5" fill="#e2ae4c"/><text x="784" y="170" fill="#7b6739" font-size="11" font-weight="700" letter-spacing="1.1">DEPLOY</text><text x="784" y="199" fill="#322b1e" font-size="18" font-weight="800">New rules</text><text x="784" y="222" fill="#716248" font-size="12">behavior v2 · policy p5</text><path d="M931 190h39" stroke="#86908a" stroke-width="2.5"/><path d="m964 184 8 6-8 6" fill="none" stroke="#86908a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="983" y="132" width="145" height="116" rx="16" fill="#ffffff" stroke="#d7d7ca"/><rect x="983" y="132" width="145" height="7" rx="3.5" fill="#f0785a"/><text x="1001" y="170" fill="#60706b" font-size="11" font-weight="700" letter-spacing="1.1">RESUME</text><text x="1001" y="199" fill="#142321" font-size="18" font-weight="800">Load state</text><text x="1001" y="222" fill="#53605b" font-size="12">latest graph</text><path d="M1056 260v48" stroke="#86908a" stroke-width="2.5"/><path d="m1050 301 6 8 6-8" fill="none" stroke="#86908a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="526" y="322" width="602" height="178" rx="18" fill="#e6f2ed" stroke="#bcd8cd"/><text x="550" y="356" fill="#276b5d" font-size="12" font-weight="800" letter-spacing="1.4">FRESHNESS GATE BEFORE ANY SIDE EFFECT</text><g font-family="ui-monospace,Menlo,monospace" font-size="13" font-weight="700"><rect x="550" y="378" width="115" height="32" rx="8" fill="#ffffff"/><text x="566" y="399" fill="#28483f">ACTION HASH</text><rect x="677" y="378" width="123" height="32" rx="8" fill="#ffffff"/><text x="690" y="399" fill="#28483f">FLOW VERSION</text><rect x="812" y="378" width="116" height="32" rx="8" fill="#ffffff"/><text x="825" y="399" fill="#28483f">POLICY VERSION</text><rect x="940" y="378" width="165" height="32" rx="8" fill="#ffffff"/><text x="955" y="399" fill="#28483f">EXPIRY + SINGLE USE</text></g><path d="M550 432h554" stroke="#c1d7ce" stroke-width="1.5"/><circle cx="561" cy="465" r="13" fill="#2b9b83"/><path d="m555 465 4 4 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><text x="584" y="470" fill="#24574b" font-size="14" font-weight="700">Fresh → execute idempotently</text><circle cx="850" cy="465" r="13" fill="#e86d52"/><path d="m845 460 10 10m0-10-10 10" stroke="#fff" stroke-width="2.3" stroke-linecap="round"/><text x="873" y="470" fill="#8b4535" font-size="14" font-weight="700">Stale → ask again</text><text x="526" y="546" fill="#65716b" font-family="ui-monospace,Menlo,monospace" font-size="11" letter-spacing=".7">CHECKPOINT ≠ AUTHORIZATION</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .eyebrow{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12.5px;font-weight:700;letter-spacing:1.8px;fill:#165e58}
+      .hero-a{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:44px;font-weight:700;fill:#1a1f2b;letter-spacing:-1.2px}
+      .hero-b{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:34px;font-weight:700;fill:#c8521c;letter-spacing:-0.8px}
+      .mono-sm{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:11.5px;font-weight:700;letter-spacing:1px}
+      .kicker{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;font-weight:700;letter-spacing:1.5px;fill:#474d59}
+      .ct{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:18px;font-weight:700;fill:#1a1f2b}
+      .cb{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:12px;font-weight:500;fill:#474d59}
+      .pill-t{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:10.5px;font-weight:700;fill:#165e58}
+    </style>
+  </defs>
+
+  <g filter="url(#card-shadow)">
+    <rect x="44" y="44" width="1112" height="542" rx="18" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+  </g>
+
+  <rect x="44" y="44" width="434" height="542" rx="18" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.4"/>
+  <path d="M460 44h18v542h-18z" fill="#dceee9"/>
+  <line x1="478" y1="45" x2="478" y2="585" stroke="#1f7a72" stroke-opacity="0.3" stroke-width="1.4"/>
+  <rect x="44" y="80" width="7" height="470" rx="3.5" fill="#e7692e"/>
+
+  <text x="82" y="102" class="eyebrow">SOURCE AUDIT  /  2026.10.15</text>
+  <text x="82" y="182" class="hero-a">STATE CAN</text>
+  <text x="82" y="234" class="hero-a">RETURN.</text>
+  <text x="82" y="306" class="hero-b">APPROVAL</text>
+  <text x="82" y="348" class="hero-b">MUST BE CURRENT.</text>
+  <path d="M82 386h296" stroke="#1f7a72" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="82" y="422" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="16" font-weight="500" fill="#474d59">A checkpoint preserves state,</text>
+  <text x="82" y="446" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="16" font-weight="500" fill="#474d59">not the permission to act.</text>
+  <text x="82" y="534" class="mono-sm" fill="#165e58">LANGGRAPH  ·  RESUME-TIME CONTRACT</text>
+
+  <text x="520" y="102" class="kicker">THE DECISION OUTLIVES ITS CONTEXT</text>
+
+  <g filter="url(#card-shadow-sm)">
+    <rect x="520" y="128" width="180" height="120" rx="14" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.5"/>
+    <rect x="534" y="129" width="152" height="4.5" rx="2.25" fill="#1f7a72"/>
+  </g>
+  <text x="540" y="168" class="mono-sm" fill="#165e58" font-size="10.5">PAUSED THREAD</text>
+  <text x="540" y="198" class="ct">Approved</text>
+  <text x="540" y="222" class="cb">behavior v1 · policy p4</text>
+
+  <path d="M706 188h44" fill="none" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-muted)"/>
+
+  <g filter="url(#card-shadow-sm)">
+    <rect x="758" y="128" width="166" height="120" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.5"/>
+    <rect x="772" y="129" width="138" height="4.5" rx="2.25" fill="#c98a2c"/>
+  </g>
+  <text x="778" y="168" class="mono-sm" fill="#8a5912" font-size="10.5">DEPLOY</text>
+  <text x="778" y="198" class="ct">New rules</text>
+  <text x="778" y="222" class="cb">behavior v2 · policy p5</text>
+
+  <path d="M930 188h44" fill="none" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-muted)"/>
+
+  <g filter="url(#card-shadow-sm)">
+    <rect x="982" y="128" width="146" height="120" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.5"/>
+    <rect x="996" y="129" width="118" height="4.5" rx="2.25" fill="#e7692e"/>
+  </g>
+  <text x="1000" y="168" class="mono-sm" fill="#b04416" font-size="10.5">RESUME</text>
+  <text x="1000" y="198" class="ct">Load state</text>
+  <text x="1000" y="222" class="cb">latest graph</text>
+
+  <path d="M1055 254v58" fill="none" stroke="#e7692e" stroke-width="2.4" marker-end="url(#arrow-persimmon)"/>
+
+  <g filter="url(#card-shadow)">
+    <rect x="520" y="320" width="608" height="182" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="534" y="321" width="580" height="4.5" rx="2.25" fill="#1f7a72"/>
+  </g>
+  <text x="544" y="356" class="mono-sm" fill="#165e58" font-size="11.5">FRESHNESS GATE BEFORE ANY SIDE EFFECT</text>
+
+  <g>
+    <rect x="544" y="376" width="122" height="34" rx="8" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.1"/>
+    <text x="605" y="397" text-anchor="middle" class="pill-t">ACTION HASH</text>
+    <rect x="676" y="376" width="126" height="34" rx="8" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.1"/>
+    <text x="739" y="397" text-anchor="middle" class="pill-t">FLOW VERSION</text>
+    <rect x="812" y="376" width="132" height="34" rx="8" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.1"/>
+    <text x="878" y="397" text-anchor="middle" class="pill-t">POLICY VERSION</text>
+    <rect x="954" y="376" width="154" height="34" rx="8" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.1"/>
+    <text x="1031" y="397" text-anchor="middle" class="pill-t">EXPIRY + SINGLE USE</text>
+  </g>
+
+  <path d="M544 432h564" stroke="#1f7a72" stroke-opacity="0.28" stroke-width="1.5"/>
+
+  <circle cx="558" cy="466" r="13" fill="#1f7a72"/>
+  <path d="m552 466 4 4 8-9" fill="none" stroke="#fffcf6" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="580" y="471" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#165e58">Fresh → execute idempotently</text>
+
+  <circle cx="852" cy="466" r="13" fill="#b8402e"/>
+  <path d="m847 461 10 10m0-10-10 10" stroke="#fffcf6" stroke-width="2.3" stroke-linecap="round"/>
+  <text x="874" y="471" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14" font-weight="700" fill="#8f2e20">Stale → ask again</text>
+
+  <text x="520" y="544" class="mono-sm" fill="#474d59" font-size="11.5">CHECKPOINT ≠ AUTHORIZATION</text>
+</svg>

@@ -1,17 +1,100 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
-<title id="title">A proposed decision-backend boundary</title><desc id="desc">JavaScript requests pass through a contract gate to a selected decision backend, returning typed results with provenance. This is a proposed architecture, not an implemented or executed integration.</desc>
-<style>text{font-family:system-ui,-apple-system,Segoe UI,sans-serif;fill:#243447}.muted{fill:#536579}.accent{fill:#235a9f}.box{fill:#5b8eb8;fill-opacity:.08;stroke:#6595b8;stroke-width:2}.line{stroke:#427da6;stroke-width:3;fill:none}@media(prefers-color-scheme:dark){text{fill:#e0ebf4}.muted{fill:#b3c6d6}.accent{fill:#91c9ed}.box{stroke:#7db5da}.line{stroke:#7db5da}}</style>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6595b8"/></marker></defs>
-<text x="58" y="75" font-size="19" letter-spacing="3" class="accent">JEV-STYLE BACKEND MIGRATION</text>
-<text x="58" y="128" font-size="39" font-weight="650">Replace an interface, not an assumption.</text>
-<text x="58" y="166" font-size="21" class="muted">A proposed adapter boundary. No candidate model was executed.</text>
-<rect class="box" x="58" y="230" width="245" height="185" rx="18"/><rect class="box" x="345" y="230" width="245" height="185" rx="18"/><rect class="box" x="632" y="230" width="245" height="185" rx="18"/><rect class="box" x="919" y="230" width="223" height="185" rx="18"/>
-<path class="line" d="M305 320H337" marker-end="url(#arrow)"/><path class="line" d="M592 320H624" marker-end="url(#arrow)"/><path class="line" d="M879 320H911" marker-end="url(#arrow)"/>
-<text x="79" y="267" font-size="16" class="accent">01 REQUEST</text><text x="79" y="308" font-size="25" font-weight="600">JavaScript</text><text x="79" y="347" font-size="18">State and stable IDs</text><text x="79" y="377" font-size="18">Choice / Score / Noul</text>
-<text x="366" y="267" font-size="16" class="accent">02 VALIDATE</text><text x="366" y="308" font-size="25" font-weight="600">Contract gate</text><text x="366" y="347" font-size="18">Limits and permissions</text><text x="366" y="377" font-size="18">Exact confidence rule</text>
-<text x="653" y="267" font-size="16" class="accent">03 EXECUTE</text><text x="653" y="308" font-size="25" font-weight="600">One backend</text><text x="653" y="347" font-size="18">Bound checkpoint/head</text><text x="653" y="377" font-size="18">Verified serving mode</text>
-<text x="940" y="267" font-size="16" class="accent">04 RETURN</text><text x="940" y="308" font-size="25" font-weight="600">Typed result</text><text x="940" y="347" font-size="18">Raw probabilities</text><text x="940" y="377" font-size="18">Revision and provenance</text>
-<path class="line" d="M180 435V479H1030V435"/>
-<text x="58" y="539" font-size="22" font-weight="600">Unsupported input, error or unsafe confidence: review or fail safely.</text>
-<text x="58" y="578" font-size="19" class="muted">Model output is evidence. It is not an authorization record.</text>
+  <title id="title">A proposed decision-backend boundary</title>
+  <desc id="desc">JavaScript requests pass through a contract gate to a selected decision backend, returning typed results with provenance. This is a proposed architecture, not an implemented or executed integration.</desc>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .eyebrow{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:15px;font-weight:700;letter-spacing:2.4px;fill:#c8521c}
+      .h{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:38px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.6px}
+      .muted{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:19.5px;font-weight:500;fill:#474d59}
+      .step{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13.5px;font-weight:700;letter-spacing:0.8px}
+      .ct{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:24px;font-weight:700;fill:#1a1f2b}
+      .cb{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:16.5px;font-weight:500;fill:#474d59}
+      .foot{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:21px;font-weight:700;fill:#1a1f2b}
+    </style>
+  </defs>
+  <text x="58" y="72" class="eyebrow">JEV-STYLE BACKEND MIGRATION</text>
+  <text x="58" y="124" class="h">Replace an interface, not an assumption.</text>
+  <text x="58" y="162" class="muted">A proposed adapter boundary. No candidate model was executed.</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="58" y="230" width="245" height="185" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="72" y="231" width="217" height="4.5" rx="2.25" fill="#5c5349"/>
+    <rect x="345" y="230" width="245" height="185" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.8"/>
+    <rect x="359" y="231" width="217" height="4.5" rx="2.25" fill="#c98a2c"/>
+    <rect x="632" y="230" width="245" height="185" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <rect x="646" y="231" width="217" height="4.5" rx="2.25" fill="#e7692e"/>
+    <rect x="919" y="230" width="223" height="185" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <rect x="933" y="231" width="195" height="4.5" rx="2.25" fill="#1f7a72"/>
+  </g>
+
+  <path d="M305 322H339" fill="none" stroke="#c98a2c" stroke-width="2.6" marker-end="url(#arrow-honey)"/>
+  <path d="M592 322H626" fill="none" stroke="#e7692e" stroke-width="2.6" marker-end="url(#arrow-persimmon)"/>
+  <path d="M879 322H913" fill="none" stroke="#1f7a72" stroke-width="2.6" marker-end="url(#arrow-teal)"/>
+
+  <text x="79" y="269" class="step" fill="#474d59">01 REQUEST</text>
+  <text x="79" y="309" class="ct">JavaScript</text>
+  <text x="79" y="347" class="cb">State and stable IDs</text>
+  <text x="79" y="378" class="cb" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14.5">Choice / Score / Noul</text>
+
+  <text x="366" y="269" class="step" fill="#8a5912">02 VALIDATE</text>
+  <text x="366" y="309" class="ct">Contract gate</text>
+  <text x="366" y="347" class="cb">Limits and permissions</text>
+  <text x="366" y="378" class="cb">Exact confidence rule</text>
+
+  <text x="653" y="269" class="step" fill="#b04416">03 EXECUTE</text>
+  <text x="653" y="309" class="ct">One backend</text>
+  <text x="653" y="347" class="cb">Bound checkpoint/head</text>
+  <text x="653" y="378" class="cb">Verified serving mode</text>
+
+  <text x="940" y="269" class="step" fill="#165e58">04 RETURN</text>
+  <text x="940" y="309" class="ct">Typed result</text>
+  <text x="940" y="347" class="cb">Raw probabilities</text>
+  <text x="940" y="378" class="cb">Revision and provenance</text>
+
+  <path d="M180 434V472H1030V434" fill="none" stroke="#c7b8a4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="58" y="496" width="1084" height="94" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.4" filter="url(#card-shadow-sm)"/>
+  <rect x="72" y="497" width="1056" height="3.5" rx="1.75" fill="#1f7a72"/>
+  <text x="84" y="536" class="foot">Unsupported input, error or unsafe confidence: review or fail safely.</text>
+  <text x="84" y="569" class="muted" font-size="18">Model output is evidence. It is not an authorization record.</text>
 </svg>

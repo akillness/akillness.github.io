@@ -142,6 +142,8 @@ tail_includes:
     <div class="post-ad-bottom my-4">{% include adsense-post.html %}</div>
   {% endif %}
 
+  {% unless page.robots contains 'noindex' %}{% include oss-showcase.html variant='compact' %}{% endunless %}
+
   <div class="post-tail-wrapper text-muted">
     <!-- categories: links only to archives that were built -->
     {% include post-categories.html %}

@@ -1,48 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="titleId descId" font-family="Inter, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-labelledby="titleId descId" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif">
   <title id="titleId">What adopting an open-source AI stack moves and what it leaves with you</title>
   <desc id="descId">Two columns. The left column lists what open source transfers: who runs the software, who maintains the deployment, where conversation and run data sit, and the software licence line item. The right column lists what it does not remove: model API calls, market and news data access, hosting and uptime, upgrades and security response, and judging whether the output is any good. A bottom strip shows the two audited projects answering different jobs: TradingAgents is a research-only multi-agent trading framework, LibreChat is a self-hosted chat interface over providers you bring.</desc>
+  <defs>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
+    </marker>
+  </defs>
+  <text x="60" y="70" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="34" font-weight="700" letter-spacing="-0.02em" fill="#1a1f2b">Open source changes the operator, not the bill</text>
+  <text x="60" y="106" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="16" fill="#474d59">Read at TradingAgents be952b8e and LibreChat e18606e5</text>
 
-  <text x="60" y="70" font-size="34" font-weight="700" fill="#1b2733">Open source changes the operator, not the bill</text>
-  <text x="60" y="106" font-size="20" fill="#4a5a6a">Read at TradingAgents be952b8e and LibreChat e18606e5</text>
-
-  <g>
-    <rect x="60" y="140" width="510" height="300" rx="16" fill="#2f7d5a" fill-opacity="0.08" stroke="#2f7d5a" stroke-width="2"/>
-    <text x="88" y="182" font-size="23" font-weight="700" fill="#215c42">What adoption really transfers</text>
-    <text x="88" y="228" font-size="20" fill="#1b2733">• Who runs the software: a vendor → your team</text>
-    <text x="88" y="266" font-size="20" fill="#1b2733">• Who maintains the deployment and its config</text>
-    <text x="88" y="304" font-size="20" fill="#1b2733">• Where conversation and run data sit</text>
-    <text x="88" y="342" font-size="20" fill="#1b2733">• The software licence line item itself</text>
-    <text x="88" y="394" font-size="18" fill="#4a5a6a">Apache-2.0 and MIT are the source notes,</text>
-    <text x="88" y="418" font-size="18" fill="#4a5a6a">not a statement about your running cost.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="140" width="510" height="300" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.8"/>
+    <text x="88" y="182" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="22.5" font-weight="700" fill="#165e58">What adoption really transfers</text>
+    <line x1="88" y1="198" x2="542" y2="198" stroke="#b9d8d2" stroke-width="1"/>
+    <text x="88" y="232" font-size="19" fill="#1a1f2b">• Who runs the software: a vendor → your team</text>
+    <text x="88" y="269" font-size="19" fill="#1a1f2b">• Who maintains the deployment and its config</text>
+    <text x="88" y="306" font-size="19" fill="#1a1f2b">• Where conversation and run data sit</text>
+    <text x="88" y="343" font-size="19" fill="#1a1f2b">• The software licence line item itself</text>
+    <text x="88" y="394" font-size="17" fill="#474d59">Apache-2.0 and MIT are the source notes,</text>
+    <text x="88" y="418" font-size="17" fill="#474d59">not a statement about your running cost.</text>
   </g>
 
-  <g>
-    <rect x="630" y="140" width="510" height="300" rx="16" fill="#b4472e" fill-opacity="0.08" stroke="#b4472e" stroke-width="2"/>
-    <text x="658" y="182" font-size="23" font-weight="700" fill="#8f3320">What it does not remove</text>
-    <text x="658" y="228" font-size="20" fill="#1b2733">• Model API calls you still pay for or host</text>
-    <text x="658" y="266" font-size="20" fill="#1b2733">• Market, news and data-provider access</text>
-    <text x="658" y="304" font-size="20" fill="#1b2733">• Hosting, uptime and backup</text>
-    <text x="658" y="342" font-size="20" fill="#1b2733">• Upgrades, auth and security response</text>
-    <text x="658" y="380" font-size="20" fill="#1b2733">• Judging whether the output is any good</text>
-    <text x="658" y="418" font-size="18" fill="#4a5a6a">Both READMEs say this in their own words.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="630" y="140" width="510" height="300" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <text x="658" y="182" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="22.5" font-weight="700" fill="#a84114">What it does not remove</text>
+    <line x1="658" y1="198" x2="1112" y2="198" stroke="#e9c8b5" stroke-width="1"/>
+    <text x="658" y="232" font-size="19" fill="#1a1f2b">• Model API calls you still pay for or host</text>
+    <text x="658" y="269" font-size="19" fill="#1a1f2b">• Market, news and data-provider access</text>
+    <text x="658" y="306" font-size="19" fill="#1a1f2b">• Hosting, uptime and backup</text>
+    <text x="658" y="343" font-size="19" fill="#1a1f2b">• Upgrades, auth and security response</text>
+    <text x="658" y="380" font-size="19" fill="#1a1f2b">• Judging whether the output is any good</text>
+    <text x="658" y="418" font-size="17" fill="#474d59">Both READMEs say this in their own words.</text>
   </g>
 
-  <line x1="315" y1="452" x2="315" y2="492" stroke="#4a5a6a" stroke-width="2"/>
-  <line x1="885" y1="452" x2="885" y2="492" stroke="#4a5a6a" stroke-width="2"/>
+  <line x1="315" y1="440" x2="315" y2="492" stroke="#5c5349" stroke-width="1.8"/>
+  <line x1="885" y1="440" x2="885" y2="492" stroke="#5c5349" stroke-width="1.8"/>
 
-  <g>
-    <rect x="60" y="492" width="510" height="104" rx="14" fill="none" stroke="#4a5a6a" stroke-width="2" stroke-dasharray="6 5"/>
-    <text x="88" y="528" font-size="21" font-weight="700" fill="#1b2733">TradingAgents</text>
-    <text x="88" y="558" font-size="18" fill="#4a5a6a">Multi-agent research framework; the README</text>
-    <text x="88" y="580" font-size="18" fill="#4a5a6a">states it is not financial or trading advice.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="492" width="510" height="106" rx="14" fill="url(#grad-ivory)" stroke="#b5a48e" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="88" y="528" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20.5" font-weight="700" fill="#1a1f2b">TradingAgents</text>
+    <text x="88" y="558" font-size="17" fill="#474d59">Multi-agent research framework; the README</text>
+    <text x="88" y="581" font-size="17" fill="#474d59">states it is not financial or trading advice.</text>
   </g>
 
-  <g>
-    <rect x="630" y="492" width="510" height="104" rx="14" fill="none" stroke="#4a5a6a" stroke-width="2" stroke-dasharray="6 5"/>
-    <text x="658" y="528" font-size="21" font-weight="700" fill="#1b2733">LibreChat</text>
-    <text x="658" y="558" font-size="18" fill="#4a5a6a">Self-hosted chat platform that unifies the</text>
-    <text x="658" y="580" font-size="18" fill="#4a5a6a">providers you already bring to it.</text>
+  <g filter="url(#card-shadow)">
+    <rect x="630" y="492" width="510" height="106" rx="14" fill="url(#grad-ivory)" stroke="#b5a48e" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="658" y="528" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20.5" font-weight="700" fill="#1a1f2b">LibreChat</text>
+    <text x="658" y="558" font-size="17" fill="#474d59">Self-hosted chat platform that unifies the</text>
+    <text x="658" y="581" font-size="17" fill="#474d59">providers you already bring to it.</text>
   </g>
 
-  <text x="600" y="470" font-size="19" font-style="italic" fill="#4a5a6a" text-anchor="middle">Different jobs — not substitutes for each other</text>
+  <text x="600" y="472" font-size="17.5" font-style="italic" font-weight="600" fill="#5c5349" text-anchor="middle">Different jobs — not substitutes for each other</text>
 </svg>

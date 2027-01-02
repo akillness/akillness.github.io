@@ -1,22 +1,98 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="520" viewBox="0 0 1120 520" role="img" aria-labelledby="title desc">
   <title id="title">Separate local cancellation, remote stopping and artifact delivery</title>
   <desc id="desc">The top row summarizes inspected source boundaries, not a single executed trace. A proposed lower row records local state, reconciles the remote session and verifies delivered bytes. Graphiti memory admission is a separate caller-specific boundary, not execution permission.</desc>
-  <style>text{font-family:Arial,sans-serif}.heading{font-size:23px;font-weight:700;fill:#24344e}.label{font-size:20px;font-weight:700;fill:#24344e}.small{font-size:16px;fill:#52647c}.tag{font-size:13px;letter-spacing:1px;fill:#52647c}</style>
-  <text x="28" y="32" class="heading">A final state word is not every receipt</text>
-  <text x="28" y="62" class="tag">PINNED SOURCE BOUNDARIES · NOT ONE EXECUTED TRACE</text>
-  <rect x="28" y="82" width="334" height="124" rx="11" fill="#eef3fa" stroke="#8098bb"/>
-  <text x="50" y="119" class="label">Local driver result</text><text x="50" y="151" class="small">May emit cancelled</text><text x="50" y="181" class="small">with a remote-failure diagnostic</text>
-  <rect x="394" y="82" width="334" height="124" rx="11" fill="#fff5e8" stroke="#b5976d"/>
-  <text x="416" y="119" class="label">Remote cancellation</text><text x="416" y="151" class="small">Cancel request may fail</text><text x="416" y="181" class="small">Termination is then unknown</text>
-  <rect x="760" y="82" width="334" height="124" rx="11" fill="#edf5f1" stroke="#77968b"/>
-  <text x="782" y="119" class="label">Artifact delivery</text><text x="782" y="151" class="small">DeliverArtifacts is separate</text><text x="782" y="181" class="small">Scratch file is not a receipt</text>
-  <text x="28" y="242" class="tag">PROPOSED PRODUCT RECORD · NOT AN UPSTREAM SCHEMA</text>
-  <rect x="28" y="264" width="334" height="104" rx="11" fill="none" stroke="#8098bb" stroke-dasharray="7 5"/>
-  <text x="50" y="301" class="label">Retain local state</text><text x="50" y="336" class="small">and the diagnostic</text>
-  <rect x="394" y="264" width="334" height="104" rx="11" fill="none" stroke="#b5976d" stroke-dasharray="7 5"/>
-  <text x="416" y="301" class="label">Reconcile same session</text><text x="416" y="336" class="small">before re-execution</text>
-  <rect x="760" y="264" width="334" height="104" rx="11" fill="none" stroke="#77968b" stroke-dasharray="7 5"/>
-  <text x="782" y="301" class="label">Verify delivered bytes</text><text x="782" y="336" class="small">for the selected run</text>
-  <rect x="28" y="400" width="1066" height="88" rx="11" fill="#f4f0f8" stroke="#a497b7"/>
-  <text x="50" y="434" class="label">Separate memory boundary</text><text x="50" y="466" class="small">Graphiti type and time checks are caller-specific. Remembered content is not tool authorization.</text>
+  <defs>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
+    <style>
+      .heading{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:24px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.3px}
+      .label{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:19.5px;font-weight:700;fill:#1a1f2b}
+      .small{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:15px;font-weight:500;fill:#474d59}
+      .tag{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:12px;font-weight:700;letter-spacing:1px;fill:#474d59}
+    </style>
+  </defs>
+  <text x="28" y="34" class="heading">A final state word is not every receipt</text>
+  <text x="28" y="64" class="tag">PINNED SOURCE BOUNDARIES · NOT ONE EXECUTED TRACE</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="28" y="82" width="334" height="124" rx="14" fill="url(#grad-ivory)" stroke="#d8cab8" stroke-width="1.6"/>
+    <rect x="42" y="83" width="306" height="4" rx="2" fill="#5c5349"/>
+    <rect x="394" y="82" width="334" height="124" rx="14" fill="url(#grad-honey)" stroke="#c98a2c" stroke-width="1.6"/>
+    <rect x="408" y="83" width="306" height="4" rx="2" fill="#c98a2c"/>
+    <rect x="760" y="82" width="334" height="124" rx="14" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+    <rect x="774" y="83" width="306" height="4" rx="2" fill="#1f7a72"/>
+  </g>
+  <text x="50" y="121" class="label">Local driver result</text>
+  <text x="50" y="153" class="small">May emit cancelled</text>
+  <text x="50" y="181" class="small">with a remote-failure diagnostic</text>
+
+  <text x="416" y="121" class="label" fill="#8a5912">Remote cancellation</text>
+  <text x="416" y="153" class="small">Cancel request may fail</text>
+  <text x="416" y="181" class="small">Termination is then unknown</text>
+
+  <text x="782" y="121" class="label" fill="#165e58">Artifact delivery</text>
+  <text x="782" y="153" class="small">DeliverArtifacts is separate</text>
+  <text x="782" y="181" class="small">Scratch file is not a receipt</text>
+
+  <text x="28" y="242" class="tag" fill="#c8521c">PROPOSED PRODUCT RECORD · NOT AN UPSTREAM SCHEMA</text>
+
+  <g filter="url(#card-shadow-sm)">
+    <rect x="28" y="264" width="334" height="104" rx="14" fill="#fffcf6" stroke="#5c5349" stroke-width="1.6" stroke-dasharray="7 5"/>
+    <rect x="394" y="264" width="334" height="104" rx="14" fill="#fffcf6" stroke="#c98a2c" stroke-width="1.6" stroke-dasharray="7 5"/>
+    <rect x="760" y="264" width="334" height="104" rx="14" fill="#fffcf6" stroke="#1f7a72" stroke-width="1.6" stroke-dasharray="7 5"/>
+  </g>
+  <text x="50" y="303" class="label">Retain local state</text>
+  <text x="50" y="336" class="small">and the diagnostic</text>
+
+  <text x="416" y="303" class="label" fill="#8a5912">Reconcile same session</text>
+  <text x="416" y="336" class="small">before re-execution</text>
+
+  <text x="782" y="303" class="label" fill="#165e58">Verify delivered bytes</text>
+  <text x="782" y="336" class="small">for the selected run</text>
+
+  <g filter="url(#card-shadow)">
+    <rect x="28" y="398" width="1066" height="92" rx="14" fill="url(#grad-persimmon)" stroke="#e7692e" stroke-width="1.8"/>
+    <rect x="42" y="399" width="1038" height="4" rx="2" fill="#e7692e"/>
+  </g>
+  <text x="50" y="436" class="label" fill="#b04416">Separate memory boundary</text>
+  <text x="50" y="466" class="small">Graphiti type and time checks are caller-specific. Remembered content is not tool authorization.</text>
 </svg>

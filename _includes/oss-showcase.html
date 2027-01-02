@@ -1,0 +1,104 @@
+{% assign oss_variant = include.variant | default: 'home' %}
+{% assign oss_heading_id = 'oss-showcase-heading-' | append: oss_variant %}
+
+<section class="oss-showcase oss-showcase--{{ oss_variant }}" aria-labelledby="{{ oss_heading_id }}">
+  {% if oss_variant == 'compact' %}
+    <header class="oss-header">
+      <div class="oss-header-copy">
+        <p class="oss-eyebrow" id="{{ oss_heading_id }}">OPEN-SOURCE LAB &middot; BUILT BY JANG YOUNG JEONG</p>
+      </div>
+      <a class="oss-portfolio-link" href="{{ '/portfolio/' | relative_url }}">Portfolio <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="oss-grid">
+      <div class="oss-card" data-product="jeobts" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-bot" target="_blank" rel="noopener noreferrer" aria-label="JeoBts on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeobts.jpg' | relative_url }}" alt="JeoBts icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">JeoBts</span>
+        </a>
+        <p class="oss-summary">Local-first 8-bot AI team in one Rust binary.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-bot" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="oss-cta-link" href="{{ '/portfolio/' | relative_url }}" data-rb-magnet>Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="oss-card" data-product="jeo-code" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-code" target="_blank" rel="noopener noreferrer" aria-label="jeo-code on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeo.jpg' | relative_url }}" alt="jeo-code icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">jeo-code</span>
+        </a>
+        <p class="oss-summary">Spec-first multi-provider AI coding CLI harness.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-code" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="oss-cta-link" href="{{ '/portfolio/' | relative_url }}" data-rb-magnet>Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="oss-card" data-product="jeo-skills" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-skills" target="_blank" rel="noopener noreferrer" aria-label="jeo-skills on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeo-skills.jpg' | relative_url }}" alt="jeo-skills icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">jeo-skills</span>
+        </a>
+        <p class="oss-summary">Vendor-agnostic agent skill catalog and CLI.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-skills" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="oss-cta-link" href="{{ '/portfolio/' | relative_url }}" data-rb-magnet>Portfolio <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <header class="oss-header">
+      <div class="oss-header-copy">
+        <p class="oss-eyebrow">OPEN-SOURCE LAB &middot; BUILT BY JANG YOUNG JEONG</p>
+        <h2 class="oss-heading" id="{{ oss_heading_id }}">Open-source tools built in the open</h2>
+      </div>
+      <a class="oss-portfolio-link" href="{{ '/portfolio/' | relative_url }}" data-rb-magnet>Portfolio <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="oss-grid">
+      <div class="oss-card" data-product="jeobts" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-bot" target="_blank" rel="noopener noreferrer" aria-label="JeoBts repository on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeobts.jpg' | relative_url }}" alt="JeoBts icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">JeoBts</span>
+        </a>
+        <p class="oss-tag">RUST &middot; LOCAL 8-BOT TEAM</p>
+        <p class="oss-blurb">Single-binary local-first team of 8 AI bots (~/.jeo-bot) across Web UI, Tailscale QR mobile, terminal, and Slack/Discord.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-bot" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+          <a class="oss-cta-link" href="https://github.com/akillness/jeo-bot/releases" target="_blank" rel="noopener noreferrer" data-rb-magnet>Releases</a>
+        </div>
+      </div>
+
+      <div class="oss-card" data-product="jeo-code" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-code" target="_blank" rel="noopener noreferrer" aria-label="jeo-code repository on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeo.jpg' | relative_url }}" alt="jeo-code icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">jeo-code</span>
+        </a>
+        <p class="oss-tag">BUN &middot; MULTI-PROVIDER HARNESS</p>
+        <p class="oss-blurb">Spec-first multi-provider AI coding CLI with anchored-edit integrity, deterministic tool loops, and verify-before-done gates.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-code" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <div class="oss-card" data-product="jeo-skills" data-rb-spotlight>
+        <a class="oss-neon-stage" href="https://github.com/akillness/jeo-skills" target="_blank" rel="noopener noreferrer" aria-label="jeo-skills repository on GitHub">
+          <span class="oss-neon-orb" aria-hidden="true"></span>
+          <img class="oss-avatar" src="{{ '/portfolio/assets/brand/icons/jeo-skills.jpg' | relative_url }}" alt="jeo-skills icon" width="38" height="38" loading="lazy" decoding="async">
+          <span class="oss-neon-wordmark">jeo-skills</span>
+        </a>
+        <p class="oss-tag">OSS CATALOG &middot; AGENT SKILLS</p>
+        <p class="oss-blurb">Vendor-agnostic agent skill catalog and CLI for selective install, taxonomy routing, and cross-harness workflow reuse.</p>
+        <div class="oss-actions">
+          <a class="oss-cta-link oss-cta-link--primary" href="https://github.com/akillness/jeo-skills" target="_blank" rel="noopener noreferrer" data-rb-magnet>GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  {% endif %}
+</section>

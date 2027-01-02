@@ -2,40 +2,93 @@
   <title id="t">Which settings writers in deer-flow/llm-space pass a file mode</title>
   <desc id="d">The shared atomicWriteJsonFileSync writer in the centre. Left: plugin settings and its backup pass mode 0o600. Right: models.json (provider API keys), analytics.json, search settings and network settings pass no mode and inherit Node's 0o666 default masked by umask.</desc>
   <defs>
-    <marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker>
+    <filter id="card-shadow" x="-10%" y="-18%" width="120%" height="146%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dbd3"/>
+    </linearGradient>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arr-persimmon" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arr-honey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arr-rust" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M0 1 L9.5 5 L0 9 z" fill="#b8402e"/>
+    </marker>
   </defs>
-  <g font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" fill="#222">
-    <text x="480" y="28" text-anchor="middle" font-size="17" font-weight="600">deer-flow/llm-space @ e65eea24 &#8212; who asks the atomic JSON writer for a mode</text>
-    <rect x="360" y="170" width="240" height="78" rx="8" fill="none" stroke="#333" stroke-width="1.5"/>
-    <text x="480" y="200" text-anchor="middle" font-weight="600">atomicWriteJsonFileSync</text>
-    <text x="480" y="220" text-anchor="middle" font-size="12">packages/core/src/server/json-file.ts</text>
-    <text x="480" y="238" text-anchor="middle" font-size="12">openSync(tmp, O_CREAT|O_EXCL|O_WRONLY, options.mode)</text>
-    <rect x="40" y="90" width="260" height="60" rx="8" fill="none" stroke="#2a7" stroke-width="1.5"/>
-    <text x="170" y="114" text-anchor="middle" font-weight="600">plugin settings file</text>
-    <text x="170" y="134" text-anchor="middle" font-size="12">PluginSettingsStore._write &#8594; { mode: 0o600 }</text>
-    <rect x="40" y="250" width="260" height="60" rx="8" fill="none" stroke="#2a7" stroke-width="1.5"/>
-    <text x="170" y="274" text-anchor="middle" font-weight="600">plugin settings backup</text>
-    <text x="170" y="294" text-anchor="middle" font-size="12">_saveLastKnownGood &#8594; { mode: 0o600 }</text>
-    <line x1="300" y1="120" x2="360" y2="190" stroke="#2a7" stroke-width="1.5" marker-end="url(#a)"/>
-    <line x1="300" y1="280" x2="360" y2="228" stroke="#2a7" stroke-width="1.5" marker-end="url(#a)"/>
-    <rect x="660" y="60" width="260" height="60" rx="8" fill="none" stroke="#c44" stroke-width="1.5"/>
-    <text x="790" y="84" text-anchor="middle" font-weight="600">settings/models.json</text>
-    <text x="790" y="104" text-anchor="middle" font-size="12">provider profiles incl. apiKey &#8594; no mode</text>
-    <rect x="660" y="140" width="260" height="60" rx="8" fill="none" stroke="#c44" stroke-width="1.5"/>
-    <text x="790" y="164" text-anchor="middle" font-weight="600">settings/analytics.json</text>
-    <text x="790" y="184" text-anchor="middle" font-size="12">install id + opt-out flag &#8594; no mode</text>
-    <rect x="660" y="220" width="260" height="60" rx="8" fill="none" stroke="#c44" stroke-width="1.5"/>
-    <text x="790" y="244" text-anchor="middle" font-weight="600">search settings</text>
-    <text x="790" y="264" text-anchor="middle" font-size="12">SearchSettingsManager &#8594; no mode</text>
-    <rect x="660" y="300" width="260" height="60" rx="8" fill="none" stroke="#c44" stroke-width="1.5"/>
-    <text x="790" y="324" text-anchor="middle" font-weight="600">network settings</text>
-    <text x="790" y="344" text-anchor="middle" font-size="12">NetworkSettingsManager &#8594; no mode</text>
-    <line x1="600" y1="195" x2="660" y2="90" stroke="#c44" stroke-width="1.5" marker-end="url(#a)"/>
-    <line x1="600" y1="205" x2="660" y2="170" stroke="#c44" stroke-width="1.5" marker-end="url(#a)"/>
-    <line x1="600" y1="220" x2="660" y2="250" stroke="#c44" stroke-width="1.5" marker-end="url(#a)"/>
-    <line x1="600" y1="235" x2="660" y2="330" stroke="#c44" stroke-width="1.5" marker-end="url(#a)"/>
-    <text x="170" y="360" text-anchor="middle" font-size="12" fill="#2a7">explicit 0o600: owner read/write only</text>
-    <text x="790" y="390" text-anchor="middle" font-size="12" fill="#c44">no mode: Node default 0o666 &amp; ~umask (0644 under umask 022)</text>
-    <text x="480" y="400" text-anchor="middle" font-size="11" fill="#666">Read from the pinned commit; permission bits are inferred from documented defaults, not measured on disk.</text>
+  <g font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="13.5" fill="#1a1f2b">
+    <text x="480" y="30" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="17.5" font-weight="700" fill="#1a1f2b">deer-flow/llm-space @ e65eea24 &#8212; who asks the atomic JSON writer for a mode</text>
+
+    <g filter="url(#card-shadow)">
+      <rect x="336" y="168" width="288" height="82" rx="14" fill="url(#grad-ivory)" stroke="#5c5349" stroke-width="1.8"/>
+      <text x="480" y="198" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1a1f2b">atomicWriteJsonFileSync</text>
+      <text x="480" y="218" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.2" fill="#474d59">packages/core/src/server/json-file.ts</text>
+      <text x="480" y="236" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="8.2" fill="#474d59">openSync(tmp, O_CREAT|O_EXCL|O_WRONLY, options.mode)</text>
+    </g>
+
+    <g filter="url(#card-shadow)">
+      <rect x="24" y="90" width="284" height="62" rx="12" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+      <text x="166" y="115" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="700" fill="#165e58">plugin settings file</text>
+      <text x="166" y="136" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" fill="#1a1f2b">PluginSettingsStore._write &#8594; { mode: 0o600 }</text>
+
+      <rect x="24" y="250" width="284" height="62" rx="12" fill="url(#grad-teal)" stroke="#1f7a72" stroke-width="1.6"/>
+      <text x="166" y="275" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="700" fill="#165e58">plugin settings backup</text>
+      <text x="166" y="296" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.4" fill="#1a1f2b">_saveLastKnownGood &#8594; { mode: 0o600 }</text>
+    </g>
+
+    <line x1="308" y1="121" x2="334" y2="188" stroke="#1f7a72" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+    <line x1="308" y1="281" x2="334" y2="232" stroke="#1f7a72" stroke-width="1.8" marker-end="url(#arr-teal)"/>
+
+    <g filter="url(#card-shadow)">
+      <rect x="652" y="56" width="284" height="62" rx="12" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.6"/>
+      <text x="794" y="81" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9c3121">settings/models.json</text>
+      <text x="794" y="102" text-anchor="middle" font-size="11.5" fill="#1a1f2b">provider profiles incl. apiKey &#8594; no mode</text>
+
+      <rect x="652" y="136" width="284" height="62" rx="12" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.6"/>
+      <text x="794" y="161" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#9c3121">settings/analytics.json</text>
+      <text x="794" y="182" text-anchor="middle" font-size="11.5" fill="#1a1f2b">install id + opt-out flag &#8594; no mode</text>
+
+      <rect x="652" y="216" width="284" height="62" rx="12" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.6"/>
+      <text x="794" y="241" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="700" fill="#9c3121">search settings</text>
+      <text x="794" y="262" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.2" fill="#1a1f2b">SearchSettingsManager &#8594; no mode</text>
+
+      <rect x="652" y="296" width="284" height="62" rx="12" fill="url(#grad-rust)" stroke="#b8402e" stroke-width="1.6"/>
+      <text x="794" y="321" text-anchor="middle" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-weight="700" fill="#9c3121">network settings</text>
+      <text x="794" y="342" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="10.2" fill="#1a1f2b">NetworkSettingsManager &#8594; no mode</text>
+    </g>
+
+    <line x1="624" y1="192" x2="649" y2="90" stroke="#b8402e" stroke-width="1.8" marker-end="url(#arr-rust)"/>
+    <line x1="624" y1="204" x2="649" y2="167" stroke="#b8402e" stroke-width="1.8" marker-end="url(#arr-rust)"/>
+    <line x1="624" y1="216" x2="649" y2="246" stroke="#b8402e" stroke-width="1.8" marker-end="url(#arr-rust)"/>
+    <line x1="624" y1="228" x2="649" y2="325" stroke="#b8402e" stroke-width="1.8" marker-end="url(#arr-rust)"/>
+
+    <text x="166" y="352" text-anchor="middle" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="11" font-weight="600" fill="#165e58">explicit 0o600: owner read/write only</text>
+    <text x="936" y="381" text-anchor="end" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="9.2" font-weight="600" fill="#9c3121">no mode: Node default 0o666 &amp; ~umask (0644 under umask 022)</text>
+    <text x="480" y="405" text-anchor="middle" font-size="11" fill="#474d59">Read from the pinned commit; permission bits are inferred from documented defaults, not measured on disk.</text>
   </g>
 </svg>

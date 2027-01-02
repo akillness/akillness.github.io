@@ -2,81 +2,161 @@
   <title id="title">Rendering pipelines and production boundaries of four React UI effects</title>
   <desc id="desc">Four lanes compare Liquid Gooey, Border Beam, Metal FX, and Thinking Orbs from input DOM to rendered pixels, with the production boundary found in source.</desc>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#081321"/><stop offset="1" stop-color="#101728"/></linearGradient>
-    <linearGradient id="g1"><stop stop-color="#4ddcc0"/><stop offset="1" stop-color="#6d9cff"/></linearGradient>
-    <linearGradient id="g2"><stop stop-color="#f779c8"/><stop offset=".5" stop-color="#ffd26b"/><stop offset="1" stop-color="#63e4ff"/></linearGradient>
-    <filter id="s" x="-20%" y="-30%" width="140%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="15" flood-opacity=".28"/></filter>
-    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#617792"/></marker>
-    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#d4e2ff" stroke-opacity=".035"/></pattern>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
+    </marker>
   </defs>
-  <rect width="1600" height="1000" fill="url(#bg)"/><rect width="1600" height="1000" fill="url(#grid)"/>
-  <text x="80" y="84" fill="#f3f6ff" font-family="Inter, Arial, sans-serif" font-size="46" font-weight="730" letter-spacing="-1">The demo is only the last pixel</text>
-  <text x="80" y="126" fill="#8fa1ba" font-family="Inter, Arial, sans-serif" font-size="21">Source audit: input, renderer, scheduler, then the production boundary</text>
+  <text x="80" y="84" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="44" font-weight="700" letter-spacing="-0.8">The demo is only the last pixel</text>
+  <text x="80" y="126" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="20">Source audit: input, renderer, scheduler, then the production boundary</text>
 
-  <g font-family="Inter, Arial, sans-serif" filter="url(#s)">
+  <g font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif">
+    <!-- Lane 1: LIQUID GOOEY -->
     <g transform="translate(80 176)">
-      <rect width="1440" height="172" rx="28" fill="#0e2230" stroke="#4ddcc0" stroke-opacity=".28"/>
-      <rect width="218" height="172" rx="28" fill="#143140"/>
-      <text x="28" y="48" fill="#88f1dc" font-size="16" font-weight="720" letter-spacing="1.3">LIQUID GOOEY</text>
-      <text x="28" y="92" fill="#f2f7ff" font-size="26" font-weight="680">Two layers</text>
-      <text x="28" y="124" fill="#8ca3b7" font-size="16">interactive content survives</text>
+      <g filter="url(#ed-shadow)">
+        <rect width="1440" height="172" rx="14" fill="url(#ed-ivory)" stroke="#1f7a72" stroke-width="1.75"/>
+      </g>
+      <path d="M14,0 H228 V172 H14 A14,14 0 0 1 0,158 V14 A14,14 0 0 1 14,0 Z" fill="url(#ed-teal)"/>
+      <line x1="228" y1="0" x2="228" y2="172" stroke="#1f7a72" stroke-width="1.25" stroke-opacity="0.35"/>
+      <text x="26" y="48" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14.5" font-weight="700" letter-spacing="1">LIQUID GOOEY</text>
+      <text x="26" y="92" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700">Two layers</text>
+      <text x="26" y="124" fill="#474d59" font-size="14.5">interactive content survives</text>
       <g transform="translate(270 30)">
-        <rect width="210" height="112" rx="18" fill="#122d3c" stroke="#35576a"/><text x="105" y="50" text-anchor="middle" fill="#dce7f2" font-size="19" font-weight="620">Live DOM</text><text x="105" y="78" text-anchor="middle" fill="#7f95aa" font-size="15">text, focus, handlers</text>
-        <path d="M230 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="320" width="250" height="112" rx="18" fill="#122d3c" stroke="#35576a"/><text x="445" y="46" text-anchor="middle" fill="#dce7f2" font-size="19" font-weight="620">SVG silhouette</text><text x="445" y="74" text-anchor="middle" fill="#7f95aa" font-size="15">filter + merged shadow</text>
-        <path d="M590 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="680" width="194" height="112" rx="18" fill="#122d3c" stroke="#35576a"/><text x="777" y="50" text-anchor="middle" fill="#dce7f2" font-size="19" font-weight="620">Composited</text><text x="777" y="78" text-anchor="middle" fill="#7f95aa" font-size="15">crisp + liquid</text>
-        <rect x="914" width="226" height="112" rx="18" fill="#2b2024" stroke="#ef9a89" stroke-opacity=".6"/><text x="1027" y="39" text-anchor="middle" fill="#ffbdad" font-size="14" font-weight="720" letter-spacing="1">BOUNDARY</text><text x="1027" y="68" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">Reduced motion is</text><text x="1027" y="91" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">partial for observed modes</text>
+        <rect width="210" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="105" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Live DOM</text>
+        <text x="105" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">text, focus, handlers</text>
+        <path d="M228 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="320" width="250" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="445" y="46" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">SVG silhouette</text>
+        <text x="445" y="74" text-anchor="middle" fill="#474d59" font-size="14.5">filter + merged shadow</text>
+        <path d="M588 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="680" width="194" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="777" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Composited</text>
+        <text x="777" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">crisp + liquid</text>
+        <rect x="914" width="226" height="112" rx="12" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="1.5"/>
+        <text x="1027" y="38" text-anchor="middle" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" letter-spacing="1">BOUNDARY</text>
+        <text x="1027" y="67" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">Reduced motion is</text>
+        <text x="1027" y="90" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">partial for observed modes</text>
       </g>
     </g>
 
+    <!-- Lane 2: BORDER BEAM -->
     <g transform="translate(80 374)">
-      <rect width="1440" height="172" rx="28" fill="#181a31" stroke="#9a89ff" stroke-opacity=".3"/>
-      <rect width="218" height="172" rx="28" fill="#242142"/>
-      <text x="28" y="48" fill="#c7beff" font-size="16" font-weight="720" letter-spacing="1.3">BORDER BEAM</text>
-      <text x="28" y="92" fill="#f2f7ff" font-size="26" font-weight="680">CSS first</text>
-      <text x="28" y="124" fill="#9798b7" font-size="16">shared RAF only for pulse</text>
+      <g filter="url(#ed-shadow)">
+        <rect width="1440" height="172" rx="14" fill="url(#ed-ivory)" stroke="#c98a2c" stroke-width="1.75"/>
+      </g>
+      <path d="M14,0 H228 V172 H14 A14,14 0 0 1 0,158 V14 A14,14 0 0 1 14,0 Z" fill="url(#ed-honey)"/>
+      <line x1="228" y1="0" x2="228" y2="172" stroke="#c98a2c" stroke-width="1.25" stroke-opacity="0.35"/>
+      <text x="26" y="48" fill="#80520d" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14.5" font-weight="700" letter-spacing="1">BORDER BEAM</text>
+      <text x="26" y="92" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700">CSS first</text>
+      <text x="26" y="124" fill="#474d59" font-size="14.5">shared RAF only for pulse</text>
       <g transform="translate(270 30)">
-        <rect width="210" height="112" rx="18" fill="#20223d" stroke="#4d4e73"/><text x="105" y="50" text-anchor="middle" fill="#e4e5f5" font-size="19" font-weight="620">Child DOM</text><text x="105" y="78" text-anchor="middle" fill="#999bb7" font-size="15">radius is measured</text>
-        <path d="M230 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="320" width="250" height="112" rx="18" fill="#20223d" stroke="#4d4e73"/><text x="445" y="46" text-anchor="middle" fill="#e4e5f5" font-size="19" font-weight="620">Unique style block</text><text x="445" y="74" text-anchor="middle" fill="#999bb7" font-size="15">gradient, mask, keyframes</text>
-        <path d="M590 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="680" width="194" height="112" rx="18" fill="#20223d" stroke="#4d4e73"/><text x="777" y="50" text-anchor="middle" fill="#e4e5f5" font-size="19" font-weight="620">CSS paint</text><text x="777" y="78" text-anchor="middle" fill="#999bb7" font-size="15">border + bloom</text>
-        <rect x="914" width="226" height="112" rx="18" fill="#2b2024" stroke="#ef9a89" stroke-opacity=".6"/><text x="1027" y="39" text-anchor="middle" fill="#ffbdad" font-size="14" font-weight="720" letter-spacing="1">BOUNDARY</text><text x="1027" y="68" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">7 demo mounts emit</text><text x="1027" y="91" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">72.4 KB of CSS text</text>
+        <rect width="210" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="105" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Child DOM</text>
+        <text x="105" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">radius is measured</text>
+        <path d="M228 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="320" width="250" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="445" y="46" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Unique style block</text>
+        <text x="445" y="74" text-anchor="middle" fill="#474d59" font-size="14.5">gradient, mask, keyframes</text>
+        <path d="M588 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="680" width="194" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="777" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">CSS paint</text>
+        <text x="777" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">border + bloom</text>
+        <rect x="914" width="226" height="112" rx="12" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="1.5"/>
+        <text x="1027" y="38" text-anchor="middle" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" letter-spacing="1">BOUNDARY</text>
+        <text x="1027" y="67" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">7 demo mounts emit</text>
+        <text x="1027" y="90" text-anchor="middle" fill="#1a1f2b" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="15" font-weight="700">72.4 KB of CSS text</text>
       </g>
     </g>
 
+    <!-- Lane 3: METAL FX -->
     <g transform="translate(80 572)">
-      <rect width="1440" height="172" rx="28" fill="#201925" stroke="#f0a7db" stroke-opacity=".27"/>
-      <rect width="218" height="172" rx="28" fill="#382439"/>
-      <text x="28" y="48" fill="#ffd0f0" font-size="16" font-weight="720" letter-spacing="1.3">METAL FX</text>
-      <text x="28" y="92" fill="#f2f7ff" font-size="26" font-weight="680">One shader</text>
-      <text x="28" y="124" fill="#b09aac" font-size="16">many cheap canvas copies</text>
+      <g filter="url(#ed-shadow)">
+        <rect width="1440" height="172" rx="14" fill="url(#ed-ivory)" stroke="#e7692e" stroke-width="1.75"/>
+      </g>
+      <path d="M14,0 H228 V172 H14 A14,14 0 0 1 0,158 V14 A14,14 0 0 1 14,0 Z" fill="url(#ed-persimmon)"/>
+      <line x1="228" y1="0" x2="228" y2="172" stroke="#e7692e" stroke-width="1.25" stroke-opacity="0.35"/>
+      <text x="26" y="48" fill="#a63f10" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14.5" font-weight="700" letter-spacing="1">METAL FX</text>
+      <text x="26" y="92" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700">One shader</text>
+      <text x="26" y="124" fill="#474d59" font-size="14.5">many cheap canvas copies</text>
       <g transform="translate(270 30)">
-        <rect width="210" height="112" rx="18" fill="#2c2130" stroke="#64445f"/><text x="105" y="50" text-anchor="middle" fill="#f2e4ef" font-size="19" font-weight="620">Shared WebGL</text><text x="105" y="78" text-anchor="middle" fill="#b29aaf" font-size="15">15 fps plasma</text>
-        <path d="M230 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="320" width="250" height="112" rx="18" fill="#2c2130" stroke="#64445f"/><text x="445" y="46" text-anchor="middle" fill="#f2e4ef" font-size="19" font-weight="620">2D canvas copy</text><text x="445" y="74" text-anchor="middle" fill="#b29aaf" font-size="15">crop + ring hole per mount</text>
-        <path d="M590 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="680" width="194" height="112" rx="18" fill="#2c2130" stroke="#64445f"/><text x="777" y="50" text-anchor="middle" fill="#f2e4ef" font-size="19" font-weight="620">Composite</text><text x="777" y="78" text-anchor="middle" fill="#b29aaf" font-size="15">ring + SVG glow</text>
-        <rect x="914" width="226" height="112" rx="18" fill="#2b2024" stroke="#ef9a89" stroke-opacity=".6"/><text x="1027" y="39" text-anchor="middle" fill="#ffbdad" font-size="14" font-weight="720" letter-spacing="1">BOUNDARY</text><text x="1027" y="68" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">Preset and theme are</text><text x="1027" y="91" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">global, not per mount</text>
+        <rect width="210" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="105" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Shared WebGL</text>
+        <text x="105" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">15 fps plasma</text>
+        <path d="M228 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="320" width="250" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="445" y="46" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">2D canvas copy</text>
+        <text x="445" y="74" text-anchor="middle" fill="#474d59" font-size="14.5">crop + ring hole per mount</text>
+        <path d="M588 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="680" width="194" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="777" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Composite</text>
+        <text x="777" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">ring + SVG glow</text>
+        <rect x="914" width="226" height="112" rx="12" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="1.5"/>
+        <text x="1027" y="38" text-anchor="middle" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" letter-spacing="1">BOUNDARY</text>
+        <text x="1027" y="67" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">Preset and theme are</text>
+        <text x="1027" y="90" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">global, not per mount</text>
       </g>
     </g>
 
+    <!-- Lane 4: THINKING ORBS -->
     <g transform="translate(80 770)">
-      <rect width="1440" height="172" rx="28" fill="#102431" stroke="#69d3ff" stroke-opacity=".28"/>
-      <rect width="218" height="172" rx="28" fill="#173647"/>
-      <text x="28" y="48" fill="#a9eaff" font-size="16" font-weight="720" letter-spacing="1.3">THINKING ORBS</text>
-      <text x="28" y="92" fill="#f2f7ff" font-size="26" font-weight="680">Pure dots</text>
-      <text x="28" y="124" fill="#91aebe" font-size="16">portable geometry engine</text>
+      <g filter="url(#ed-shadow)">
+        <rect width="1440" height="172" rx="14" fill="url(#ed-ivory)" stroke="#165e58" stroke-width="1.75"/>
+      </g>
+      <path d="M14,0 H228 V172 H14 A14,14 0 0 1 0,158 V14 A14,14 0 0 1 14,0 Z" fill="#e5efec"/>
+      <line x1="228" y1="0" x2="228" y2="172" stroke="#165e58" stroke-width="1.25" stroke-opacity="0.35"/>
+      <text x="26" y="48" fill="#165e58" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="14.5" font-weight="700" letter-spacing="0.8">THINKING ORBS</text>
+      <text x="26" y="92" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="25" font-weight="700">Pure dots</text>
+      <text x="26" y="124" fill="#474d59" font-size="14.5">portable geometry engine</text>
       <g transform="translate(270 30)">
-        <rect width="210" height="112" rx="18" fill="#15303f" stroke="#3b6477"/><text x="105" y="50" text-anchor="middle" fill="#e1f2f8" font-size="19" font-weight="620">State preset</text><text x="105" y="78" text-anchor="middle" fill="#91aebe" font-size="15">nine semantic modes</text>
-        <path d="M230 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="320" width="250" height="112" rx="18" fill="#15303f" stroke="#3b6477"/><text x="445" y="46" text-anchor="middle" fill="#e1f2f8" font-size="19" font-weight="620">Pure geometry</text><text x="445" y="74" text-anchor="middle" fill="#91aebe" font-size="15">z-sort + dot painter</text>
-        <path d="M590 56h68" stroke="#617792" stroke-width="3" marker-end="url(#arrow)"/>
-        <rect x="680" width="194" height="112" rx="18" fill="#15303f" stroke="#3b6477"/><text x="777" y="50" text-anchor="middle" fill="#e1f2f8" font-size="19" font-weight="620">2D canvas</text><text x="777" y="78" text-anchor="middle" fill="#91aebe" font-size="15">DPR capped at 2</text>
-        <rect x="914" width="226" height="112" rx="18" fill="#2b2024" stroke="#ef9a89" stroke-opacity=".6"/><text x="1027" y="39" text-anchor="middle" fill="#ffbdad" font-size="14" font-weight="720" letter-spacing="1">BOUNDARY</text><text x="1027" y="68" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">Shared phase clock,</text><text x="1027" y="91" text-anchor="middle" fill="#f5dde0" font-size="17" font-weight="620">one RAF per visible orb</text>
+        <rect width="210" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="105" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">State preset</text>
+        <text x="105" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">nine semantic modes</text>
+        <path d="M228 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="320" width="250" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="445" y="46" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">Pure geometry</text>
+        <text x="445" y="74" text-anchor="middle" fill="#474d59" font-size="14.5">z-sort + dot painter</text>
+        <path d="M588 56h72" stroke="#5c5349" stroke-width="2.4" marker-end="url(#arrow-ink)"/>
+        <rect x="680" width="194" height="112" rx="12" fill="#fffcf6" stroke="#d8cab8" stroke-width="1.25"/>
+        <text x="777" y="50" text-anchor="middle" fill="#1a1f2b" font-family="'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="18.5" font-weight="700">2D canvas</text>
+        <text x="777" y="78" text-anchor="middle" fill="#474d59" font-size="14.5">DPR capped at 2</text>
+        <rect x="914" width="226" height="112" rx="12" fill="url(#ed-rust)" stroke="#b8402e" stroke-width="1.5"/>
+        <text x="1027" y="38" text-anchor="middle" fill="#962f20" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="12.5" font-weight="700" letter-spacing="1">BOUNDARY</text>
+        <text x="1027" y="67" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">Shared phase clock,</text>
+        <text x="1027" y="90" text-anchor="middle" fill="#1a1f2b" font-size="16" font-weight="600">one RAF per visible orb</text>
       </g>
     </g>
   </g>
-  <text x="1518" y="978" text-anchor="end" fill="#566b84" font-family="Inter, Arial, sans-serif" font-size="14">Original diagram for this audit</text>
+  <text x="1518" y="978" text-anchor="end" fill="#474d59" font-family="'Manrope', 'Apple SD Gothic Neo', sans-serif" font-size="14">Original diagram for this audit</text>
 </svg>

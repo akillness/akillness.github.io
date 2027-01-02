@@ -2,93 +2,131 @@
   <title id="title">Feynman inspection boundaries</title>
   <desc id="desc">Three separate inspected surfaces: local date prompt context, signed-in alpha tools with conditional recovery, and telemetry error text construction. The panels are intentionally not connected into a serial pipeline.</desc>
   <defs>
-    <marker id="arrow-blue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-      <path d="M0,0 L9,4.5 L0,9 Z" fill="#2563eb"/>
+    <filter id="ed-shadow" x="-12%" y="-12%" width="124%" height="132%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <linearGradient id="ed-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="ed-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="ed-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="ed-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="ed-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f4dcd5"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#1f7a72"/>
     </marker>
-    <marker id="arrow-amber" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-      <path d="M0,0 L9,4.5 L0,9 Z" fill="#b45309"/>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#e7692e"/>
     </marker>
-    <marker id="arrow-green" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">
-      <path d="M0,0 L9,4.5 L0,9 Z" fill="#047857"/>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,1 L9,5 L0,9 Z" fill="#5c5349"/>
     </marker>
     <style>
-      .ink { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #172033; }
-      .title { font-size: 28px; font-weight: 700; }
-      .panel-title { font-size: 21px; font-weight: 700; }
-      .label { font-size: 16px; font-weight: 650; }
-      .body { font-size: 15px; }
-      .small { font-size: 13px; }
-      .panel { fill: #ffffff; fill-opacity: 0.78; stroke-width: 2; rx: 18; }
-      .box { fill: #f8fafc; stroke: #94a3b8; stroke-width: 1.5; rx: 10; }
-      .note { fill: #fff7ed; stroke: #f59e0b; stroke-width: 1.5; rx: 10; }
-      .limit { fill: #fef2f2; stroke: #ef4444; stroke-width: 1.5; rx: 10; }
+      .ink { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; fill: #1a1f2b; }
+      .muted { font-family: 'Manrope', 'Apple SD Gothic Neo', sans-serif; fill: #474d59; }
+      .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; fill: #474d59; }
+      .title { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 28px; font-weight: 700; fill: #1a1f2b; }
+      .panel-title { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 20px; font-weight: 700; }
+      .label { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 15px; font-weight: 700; fill: #1a1f2b; }
+      .label-rust { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 15px; font-weight: 700; fill: #962f20; }
+      .label-persimmon { font-family: 'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif; font-size: 15px; font-weight: 700; fill: #a63f10; }
+      .label-mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 14px; font-weight: 600; fill: #1a1f2b; }
+      .body { font-size: 14.5px; fill: #474d59; }
+      .small { font-size: 13px; fill: #474d59; }
+      .panel { fill: url(#ed-ivory); stroke-width: 1.75; rx: 14; }
+      .box { fill: #fffcf6; stroke: #d8cab8; stroke-width: 1.25; rx: 10; }
+      .note-honey { fill: url(#ed-honey); stroke: #c98a2c; stroke-width: 1.25; rx: 10; }
+      .note-persimmon { fill: url(#ed-persimmon); stroke: #e7692e; stroke-width: 1.25; rx: 10; }
+      .limit { fill: url(#ed-rust); stroke: #b8402e; stroke-width: 1.25; rx: 10; }
       .arrow { fill: none; stroke-width: 2.2; }
     </style>
   </defs>
 
-  <text x="56" y="48" class="ink title">Feynman v0.5.47: three boundaries, not one proven pipeline</text>
-  <text x="56" y="76" class="ink body">Original explanatory illustration from the 2026-10-15 source audit; separate panels show only inspected conditional paths.</text>
+  <text x="56" y="48" class="title">Feynman v0.5.47: three boundaries, not one proven pipeline</text>
+  <text x="56" y="76" class="muted" font-size="15">Original explanatory illustration from the 2026-10-15 source audit; separate panels show only inspected conditional paths.</text>
 
-  <rect x="40" y="106" width="370" height="650" class="panel" stroke="#2563eb"/>
-  <text x="64" y="144" class="ink panel-title">1 · Prompt context</text>
-  <text x="64" y="170" class="ink small">current-date.ts / before_agent_start</text>
-  <rect x="64" y="198" width="322" height="90" class="box"/>
-  <text x="84" y="228" class="ink label">Local Date object</text>
+  <g filter="url(#ed-shadow)">
+    <rect x="40" y="106" width="370" height="650" rx="14" class="panel" stroke="#1f7a72"/>
+    <rect x="455" y="106" width="370" height="650" rx="14" class="panel" stroke="#c98a2c"/>
+    <rect x="870" y="106" width="370" height="650" rx="14" class="panel" stroke="#e7692e"/>
+  </g>
+
+  <rect x="54" y="106" width="342" height="4" rx="2" fill="#1f7a72"/>
+  <text x="64" y="146" class="panel-title" fill="#165e58">1 · Prompt context</text>
+  <text x="64" y="172" class="mono" font-size="12.5">current-date.ts / before_agent_start</text>
+  <rect x="64" y="198" width="322" height="90" rx="10" class="box"/>
+  <text x="84" y="228" class="label">Local Date object</text>
   <text x="84" y="254" class="ink body">year · month · day</text>
   <text x="84" y="276" class="ink body">calendar date string</text>
-  <path d="M225 288 L225 330" class="arrow" stroke="#2563eb" marker-end="url(#arrow-blue)"/>
-  <rect x="64" y="342" width="322" height="116" class="box"/>
-  <text x="84" y="372" class="ink label">sections.current_date</text>
+  <path d="M225 288 L225 334" class="arrow" stroke="#1f7a72" marker-end="url(#arrow-teal)"/>
+  <rect x="64" y="342" width="322" height="116" rx="10" class="box"/>
+  <text x="84" y="372" class="label-mono">sections.current_date</text>
   <text x="84" y="398" class="ink body">“verify current sources”</text>
   <text x="84" y="420" class="ink body">“do not reject later evidence”</text>
-  <rect x="64" y="492" width="322" height="144" class="limit"/>
-  <text x="84" y="522" class="ink label">Boundary</text>
+  <rect x="64" y="492" width="322" height="144" rx="10" class="limit"/>
+  <text x="84" y="522" class="label-rust">Boundary</text>
   <text x="84" y="550" class="ink body">Prompt construction ≠ observed</text>
   <text x="84" y="572" class="ink body">freshness, citation correctness,</text>
   <text x="84" y="594" class="ink body">or model compliance.</text>
 
-  <rect x="455" y="106" width="370" height="650" class="panel" stroke="#b45309"/>
-  <text x="479" y="144" class="ink panel-title">2 · Direct alpha tools</text>
-  <text x="479" y="170" class="ink small">research-tools.ts → alpha.ts</text>
-  <rect x="479" y="198" width="322" height="90" class="note"/>
-  <text x="499" y="228" class="ink label">registerAlphaTools(pi)</text>
+  <rect x="469" y="106" width="342" height="4" rx="2" fill="#c98a2c"/>
+  <text x="479" y="146" class="panel-title" fill="#80520d">2 · Direct alpha tools</text>
+  <text x="479" y="172" class="mono" font-size="12.5">research-tools.ts → alpha.ts</text>
+  <rect x="479" y="198" width="322" height="90" rx="10" class="note-honey"/>
+  <text x="499" y="228" class="label-mono">registerAlphaTools(pi)</text>
   <text x="499" y="254" class="ink body">caller is unconditional</text>
   <text x="499" y="276" class="ink body">signedIn gate lives inside alpha.ts</text>
-  <path d="M640 288 L640 330" class="arrow" stroke="#b45309" marker-end="url(#arrow-amber)"/>
-  <rect x="479" y="342" width="322" height="112" class="box"/>
-  <text x="499" y="372" class="ink label">signedIn ? account tools : none</text>
+  <path d="M640 288 L640 334" class="arrow" stroke="#c98a2c" marker-end="url(#arrow-honey)"/>
+  <rect x="479" y="342" width="322" height="112" rx="10" class="box"/>
+  <text x="499" y="372" class="label-mono">signedIn ? account tools : none</text>
   <text x="499" y="398" class="ink body">search · get · ask · read_code</text>
   <text x="499" y="420" class="ink body">annotations stay registered</text>
-  <path d="M560 454 L560 490" class="arrow" stroke="#b45309" marker-end="url(#arrow-amber)"/>
-  <path d="M720 454 L720 490" class="arrow" stroke="#b45309" marker-end="url(#arrow-amber)"/>
-  <rect x="479" y="502" width="150" height="126" class="box"/>
-  <text x="495" y="530" class="ink label">search failure</text>
+  <path d="M554 454 L554 494" class="arrow" stroke="#c98a2c" marker-end="url(#arrow-honey)"/>
+  <path d="M726 454 L726 494" class="arrow" stroke="#c98a2c" marker-end="url(#arrow-honey)"/>
+  <rect x="479" y="502" width="150" height="126" rx="10" class="box"/>
+  <text x="495" y="530" class="label">search failure</text>
   <text x="495" y="556" class="ink small">OpenAlex option</text>
   <text x="495" y="578" class="ink small">source label</text>
   <text x="495" y="600" class="ink small">not guaranteed</text>
-  <rect x="651" y="502" width="150" height="126" class="box"/>
-  <text x="667" y="530" class="ink label">get / ask</text>
+  <rect x="651" y="502" width="150" height="126" rx="10" class="box"/>
+  <text x="667" y="530" class="label">get / ask</text>
   <text x="667" y="556" class="ink small">ARXIV_ID needed</text>
   <text x="667" y="578" class="ink small">abstract / no answer</text>
   <text x="667" y="600" class="ink small">original error retained</text>
   <text x="479" y="682" class="ink small">science-database dispatcher is a distinct path</text>
   <text x="479" y="704" class="ink small">and is not traversed by these wrappers.</text>
 
-  <rect x="870" y="106" width="370" height="650" class="panel" stroke="#047857"/>
-  <text x="894" y="144" class="ink panel-title">3 · Telemetry event fields</text>
-  <text x="894" y="170" class="ink small">telemetry.ts / event construction</text>
-  <rect x="894" y="198" width="322" height="90" class="box"/>
-  <text x="914" y="228" class="ink label">generation metadata</text>
+  <rect x="884" y="106" width="342" height="4" rx="2" fill="#e7692e"/>
+  <text x="894" y="146" class="panel-title" fill="#a63f10">3 · Telemetry event fields</text>
+  <text x="894" y="172" class="mono" font-size="12.5">telemetry.ts / event construction</text>
+  <rect x="894" y="198" width="322" height="90" rx="10" class="box"/>
+  <text x="914" y="228" class="label">generation metadata</text>
   <text x="914" y="254" class="ink body">model · provider · token counts</text>
   <text x="914" y="276" class="ink body">no dedicated prompt/output fields</text>
-  <path d="M1055 288 L1055 330" class="arrow" stroke="#047857" marker-end="url(#arrow-green)"/>
-  <rect x="894" y="342" width="322" height="112" class="box"/>
-  <text x="914" y="372" class="ink label">conditional errorText(value)</text>
+  <path d="M1055 288 L1055 334" class="arrow" stroke="#e7692e" marker-end="url(#arrow-persimmon)"/>
+  <rect x="894" y="342" width="322" height="112" rx="10" class="box"/>
+  <text x="914" y="372" class="label-mono">conditional errorText(value)</text>
   <text x="914" y="398" class="ink body">trim → home path becomes ~</text>
   <text x="914" y="420" class="ink body">over 4,000 UTF-16 units: ... + tail</text>
-  <path d="M1055 454 L1055 490" class="arrow" stroke="#047857" marker-end="url(#arrow-green)"/>
-  <rect x="894" y="502" width="322" height="126" class="note"/>
-  <text x="914" y="530" class="ink label">up to 4,003 code units</text>
+  <path d="M1055 454 L1055 494" class="arrow" stroke="#e7692e" marker-end="url(#arrow-persimmon)"/>
+  <rect x="894" y="502" width="322" height="126" rx="10" class="note-persimmon"/>
+  <text x="914" y="530" class="label-persimmon">up to 4,003 code units</text>
   <text x="914" y="556" class="ink body">not bytes or Unicode characters</text>
   <text x="914" y="578" class="ink body">no general redaction shown</text>
   <text x="914" y="600" class="ink body">delivery / retention unobserved</text>

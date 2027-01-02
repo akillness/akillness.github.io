@@ -2,60 +2,117 @@
   <title id="title">D-073 reconstructs a proposal trace, then checks it against the writer</title>
   <desc id="desc">A proposal and committed pre-state feed an evaluation-trace mirror. The hash-bound machine independently returns refusal codes. The dashboard compares unique failure-code sets: a match permits explicit trace states; a mismatch returns no family states instead of a false pass.</desc>
   <defs>
-    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#3977a8"/></marker>
-    <marker id="dash-arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L10,5 L0,10 z" fill="#7a8793"/></marker>
+    <filter id="card-shadow" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1a1f2b" flood-opacity="0.08"/>
+    </filter>
+    <filter id="card-shadow-sm" x="-8%" y="-10%" width="116%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1a1f2b" flood-opacity="0.06"/>
+    </filter>
+    <linearGradient id="grad-ivory" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffcf6"/>
+      <stop offset="100%" stop-color="#f5ede0"/>
+    </linearGradient>
+    <linearGradient id="grad-teal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf5f3"/>
+      <stop offset="100%" stop-color="#dceee9"/>
+    </linearGradient>
+    <linearGradient id="grad-persimmon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdf1ea"/>
+      <stop offset="100%" stop-color="#f9e3d5"/>
+    </linearGradient>
+    <linearGradient id="grad-honey" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fcf6e6"/>
+      <stop offset="100%" stop-color="#f6e8c8"/>
+    </linearGradient>
+    <linearGradient id="grad-rust" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbece8"/>
+      <stop offset="100%" stop-color="#f5dad3"/>
+    </linearGradient>
+    <marker id="arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1f7a72"/>
+    </marker>
+    <marker id="arrow-persimmon" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#e7692e"/>
+    </marker>
+    <marker id="arrow-honey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#c98a2c"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#5c5349"/>
+    </marker>
+    <marker id="arrow-rust" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#b8402e"/>
+    </marker>
     <style>
-      text { font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; fill: #172b3b; }
-      .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 2px; fill: #3977a8; }
-      .title { font-size: 28px; font-weight: 750; }
-      .label { font-size: 22px; font-weight: 700; }
-      .body { font-size: 17px; font-weight: 500; }
-      .small { font-size: 15px; font-weight: 600; fill: #536575; }
-      .node { fill: #f7fafc; stroke: #9aafbf; stroke-width: 2; }
-      .machine { fill: #fff5e8; stroke: #d29b57; stroke-width: 2; }
-      .compare { fill: #eaf4fb; stroke: #3977a8; stroke-width: 2.5; }
-      .good { fill: #edf7f0; stroke: #45946a; stroke-width: 2; }
-      .guard { fill: #fff0ee; stroke: #ce6f65; stroke-width: 2; }
-      .line { fill: none; stroke: #3977a8; stroke-width: 3; marker-end: url(#arrow); }
-      .branch { fill: none; stroke: #7a8793; stroke-width: 2.5; stroke-dasharray: 8 7; marker-end: url(#dash-arrow); }
+      .eyebrow{font-family:'IBM Plex Mono', ui-monospace, monospace;font-size:13px;font-weight:700;letter-spacing:1.8px;fill:#c8521c}
+      .title{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:28px;font-weight:700;fill:#1a1f2b;letter-spacing:-0.4px}
+      .label{font-family:'Space Grotesk', 'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:21px;font-weight:700;fill:#1a1f2b}
+      .body{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:16.5px;font-weight:500;fill:#1a1f2b}
+      .small{font-family:'Manrope', 'Apple SD Gothic Neo', sans-serif;font-size:14.5px;font-weight:500;fill:#474d59}
+      .node{fill:url(#grad-ivory);stroke:#d8cab8;stroke-width:1.6}
+      .machine{fill:url(#grad-honey);stroke:#c98a2c;stroke-width:1.8}
+      .compare{fill:url(#grad-persimmon);stroke:#e7692e;stroke-width:2}
+      .good{fill:url(#grad-teal);stroke:#1f7a72;stroke-width:1.8}
+      .guard{fill:url(#grad-rust);stroke:#b8402e;stroke-width:1.8}
+      .line{fill:none;stroke:#1f7a72;stroke-width:2.6;marker-end:url(#arrow-teal)}
+      .line-p{fill:none;stroke:#e7692e;stroke-width:2.6;marker-end:url(#arrow-persimmon)}
+      .branch{fill:none;stroke:#5c5349;stroke-width:2.4;stroke-dasharray:8 7;marker-end:url(#arrow-muted)}
     </style>
   </defs>
-  <text x="60" y="48" class="eyebrow">D-073 · ONE PROPOSAL, TWO VIEWS</text>
-  <text x="60" y="88" class="title">Reconstruct first. Trust the trace only after agreement.</text>
+  <text x="60" y="46" class="eyebrow">D-073 · ONE PROPOSAL, TWO VIEWS</text>
+  <text x="60" y="86" class="title">Reconstruct first. Trust the trace only after agreement.</text>
 
-  <rect x="60" y="175" width="225" height="150" rx="18" class="node"/>
+  <g filter="url(#card-shadow)">
+    <rect x="60" y="175" width="225" height="150" rx="14" class="node"/>
+    <rect x="74" y="176" width="197" height="4" rx="2" fill="#5c5349"/>
+  </g>
   <text x="82" y="218" class="label">Proposal</text>
   <text x="82" y="251" class="body">operation + arguments</text>
-  <text x="82" y="282" class="small">shared committed PRE-state</text>
-  <text x="82" y="306" class="small">same input · mirror runs first</text>
+  <text x="82" y="281" class="small">shared committed PRE-state</text>
+  <text x="82" y="305" class="small">same input · mirror runs first</text>
 
-  <rect x="365" y="100" width="330" height="135" rx="18" class="node"/>
+  <g filter="url(#card-shadow)">
+    <rect x="365" y="100" width="330" height="135" rx="14" class="node"/>
+    <rect x="379" y="101" width="302" height="4" rx="2" fill="#1f7a72"/>
+  </g>
   <text x="389" y="143" class="label">Trace mirror</text>
   <text x="389" y="175" class="body">reconstruct ordered checks</text>
   <text x="389" y="204" class="small">predicts failures; no state writes</text>
 
-  <rect x="365" y="300" width="330" height="135" rx="18" class="machine"/>
+  <g filter="url(#card-shadow)">
+    <rect x="365" y="300" width="330" height="135" rx="14" class="machine"/>
+    <rect x="379" y="301" width="302" height="4" rx="2" fill="#c98a2c"/>
+  </g>
   <text x="389" y="343" class="label">Hash-bound machine</text>
   <text x="389" y="375" class="body">apply the same proposal</text>
   <text x="389" y="404" class="small">canonical decision + returned codes</text>
 
-  <rect x="780" y="190" width="340" height="145" rx="18" class="compare"/>
+  <g filter="url(#card-shadow)">
+    <rect x="780" y="190" width="340" height="145" rx="14" class="compare"/>
+    <rect x="794" y="191" width="312" height="4" rx="2" fill="#e7692e"/>
+  </g>
   <text x="805" y="234" class="label">Consistency check</text>
   <text x="805" y="267" class="body">compare unique failure-code sets</text>
   <text x="805" y="296" class="small">set match, not order or multiplicity proof</text>
 
-  <path d="M285 214 C320 214 327 168 350 168" class="line"/>
-  <path d="M285 286 C320 286 327 367 350 367" class="line"/>
-  <path d="M695 168 C731 168 743 221 765 229" class="line"/>
-  <path d="M695 367 C731 367 743 304 765 296" class="line"/>
-  <path d="M950 335 V438 H330 V456" class="line"/>
-  <path d="M950 438 H870 V456" class="line"/>
+  <path d="M285 214 C320 214 327 168 358 168" class="line"/>
+  <path d="M285 286 C320 286 327 367 358 367" class="line-p"/>
+  <path d="M695 168 C731 168 743 221 772 229" class="line"/>
+  <path d="M695 367 C731 367 743 304 772 296" class="line-p"/>
+  <path d="M950 335 V438 H330 V452" class="line"/>
+  <path d="M950 438 H870 V452" class="branch"/>
 
-  <rect x="80" y="456" width="500" height="80" rx="16" class="good"/>
-  <text x="108" y="488" class="label">Match → explicit trace states</text>
-  <text x="108" y="518" class="small">pass · fail · skipped · out_of_scope</text>
+  <g filter="url(#card-shadow)">
+    <rect x="80" y="456" width="500" height="80" rx="14" class="good"/>
+    <rect x="94" y="457" width="472" height="4" rx="2" fill="#1f7a72"/>
+  </g>
+  <text x="108" y="489" class="label" fill="#165e58">Match → explicit trace states</text>
+  <text x="108" y="518" class="small" font-family="'IBM Plex Mono', ui-monospace, monospace" font-size="13.5">pass · fail · skipped · out_of_scope</text>
 
-  <rect x="620" y="456" width="500" height="80" rx="16" class="guard"/>
-  <text x="648" y="488" class="label">Mismatch → empty family states</text>
+  <g filter="url(#card-shadow)">
+    <rect x="620" y="456" width="500" height="80" rx="14" class="guard"/>
+    <rect x="634" y="457" width="472" height="4" rx="2" fill="#b8402e"/>
+  </g>
+  <text x="648" y="489" class="label" fill="#8f2e20">Mismatch → empty family states</text>
   <text x="648" y="518" class="small">dashboard says “state missing,” never pass</text>
 </svg>
