@@ -1,0 +1,6 @@
+---
+layout: null
+sitemap: false
+permalink: /assets/js/data/jeobts-deployed.json
+---
+{{ site.data.jeobts | jsonify }}

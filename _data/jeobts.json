@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
-  "syncedAt": "2027-01-02T04:17:28.118Z",
+  "syncedAt": "2027-01-02T05:07:09.229Z",
+  "fingerprint": "0119718904b8b18f61e26f9ad8e24734211ef69bec6ab5f22742bcf54ace6a5f",
   "sourceRepo": "akillness/jeoBts",
   "productPage": "https://akillness.github.io/jeobts/",
   "source": "live",
@@ -74,11 +75,11 @@
   },
   "app": {
     "version": "0.0.7",
-    "build": 4,
-    "pubspecVersion": "0.0.7+4",
+    "build": 5,
+    "pubspecVersion": "0.0.7+5",
     "tag": "app-latest",
-    "versionedTag": "app-v0.0.7-b4",
-    "publishedAt": "2027-01-02T04:04:07.465Z",
+    "versionedTag": "app-v0.0.7-b5",
+    "publishedAt": "2027-01-02T05:03:38.225Z",
     "releaseUrl": "https://github.com/akillness/jeoBts/releases/tag/app-latest",
     "manifestUrl": "https://github.com/akillness/jeoBts/releases/download/app-latest/app-manifest.json",
     "sha256SumsUrl": "https://github.com/akillness/jeoBts/releases/download/app-latest/SHA256SUMS",
@@ -86,30 +87,30 @@
       "windowsExe": {
         "name": "JeoBts-App-Setup-x64.exe",
         "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-App-Setup-x64.exe",
-        "sizeBytes": 11839602,
-        "sizeLabel": "11.8 MB",
-        "sha256": "87d61a1188b096673a4b220503e18545da0ab6ed3c01204d011c0678b11b2264"
+        "sizeBytes": 11884399,
+        "sizeLabel": "11.9 MB",
+        "sha256": "074ddafe82689beb8e39f78506c8fcd37f3798013270e8bbe6e1f0c15bf3d9ed"
       },
       "macosDmg": {
         "name": "JeoBts-App-macOS.dmg",
         "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-App-macOS.dmg",
-        "sizeBytes": 20853087,
-        "sizeLabel": "20.9 MB",
-        "sha256": "43feb079830fc98376592aa7efd799a61af89e89d0d38c61d07a0ba7331d4dbd"
+        "sizeBytes": 20984280,
+        "sizeLabel": "21.0 MB",
+        "sha256": "8a3ceeddace1dd9713fb410644e067061c499e93eac91647938aeedd8d4034f5"
       },
       "androidApk": {
         "name": "JeoBts-Android.apk",
         "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-Android.apk",
-        "sizeBytes": 51531949,
-        "sizeLabel": "51.5 MB",
-        "sha256": "0fd8c1c75a344588f85c2802feb04ced7a9a3a2ea8fc3f7e8f511415b9f41e3a"
+        "sizeBytes": 51893273,
+        "sizeLabel": "51.9 MB",
+        "sha256": "91f77beed71ca9609e0df4924fb239d1011612c9a9afe8798e38f3cadd8ed19e"
       },
       "androidAab": {
         "name": "JeoBts-Android.aab",
         "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-Android.aab",
-        "sizeBytes": 24948994,
-        "sizeLabel": "24.9 MB",
-        "sha256": "a0e131e1b9e9f2d9a1a31ea094797b3c489e3835f60b0882ff1bdf1f644cd658"
+        "sizeBytes": 25149518,
+        "sizeLabel": "25.1 MB",
+        "sha256": "63771d3afa435e530aa020daf732c67ebacc9b2a8cc8c5752ba1cd0f83eef786"
       }
     },
     "apple": {

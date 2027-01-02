@@ -26,7 +26,7 @@ on:
       - jeobts-release
 
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: read
@@ -39,8 +39,53 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      should_build: ${{ steps.decide.outputs.should_build }}
+
+    steps:
+      - name: Mark non-scheduled triggers for build
+        id: decide_non_schedule
+        if: github.event_name != 'schedule'
+        run: echo "should_build=true" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout drift checker
+        if: github.event_name == 'schedule'
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 1
+          sparse-checkout: |
+            tools/sync-jeobts-downloads.mjs
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node
+        if: github.event_name == 'schedule'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Check whether deployed JeoBts feed drifted
+        id: decide_schedule
+        if: github.event_name == 'schedule'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/sync-jeobts-downloads.mjs --check-deployed https://akillness.github.io/assets/js/data/jeobts-deployed.json --github-output
+
+      - name: Export build decision
+        id: decide
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then
+            echo "should_build=${{ steps.decide_non_schedule.outputs.should_build }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_build=${{ steps.decide_schedule.outputs.should_build }}" >> "$GITHUB_OUTPUT"
+          fi
+
   build:
     runs-on: ubuntu-24.04
+    needs: check
+    if: ${{ needs.check.outputs.should_build == 'true' }}
 
     steps:
       - name: Checkout
@@ -177,8 +222,8 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
-    needs: build
-    if: github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.build_only)
+    needs: [check, build]
+    if: ${{ needs.check.outputs.should_build == 'true' && github.event_name != 'pull_request' && !(github.event_name == 'workflow_dispatch' && inputs.build_only) }}
 
     steps:
       - name: Deploy to GitHub Pages

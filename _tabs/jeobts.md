@@ -4,12 +4,14 @@ title: JeoBts
 icon: fas fa-robot
 order: 0
 permalink: /jeobts/
+hide_panel: true
 description: JeoBts product overview and one-click installers for Windows (.exe), macOS (.dmg & TestFlight), iOS (TestFlight), Android (.apk), and local Host Server (jbs CLI).
 mermaid: false
 ads: false
 ---
 
 {% assign jb = site.data.jeobts %}
+{% assign jb_ver = site.data.jeobts.syncedAt | default: '20270102-3' | url_encode %}
 {% assign host = jb.host %}
 {% assign app = jb.app %}
 {% assign h_assets = host.assets %}
@@ -18,23 +20,26 @@ ads: false
 {% assign host_date = host.publishedAt | slice: 0, 10 %}
 {% assign app_date = app.publishedAt | slice: 0, 10 %}
 {% assign sync_date = jb.syncedAt | slice: 0, 10 %}
+{% assign npm_pkg = host.npmPackage | default: 'jeobts' %}
 {% assign tf_href = apple.publicBetaUrl | default: '' %}
 {% if tf_href == '' %}{% assign tf_href = apple.testFlightAppUrl %}{% endif %}
 
 <div class="jb-page">
 <section class="jb-hero" aria-labelledby="jb-title">
-<div class="jb-hero-top">
-<div class="jb-brand">
-<img class="jb-app-icon" src="/assets/img/jeobts/app-icon.png" alt="JeoBts app icon" width="512" height="512" fetchpriority="high">
-<div>
+<div class="jb-hero-util">
 <p class="jb-eyebrow" data-i18n="eyebrow">LOCAL SUPERAGENT ORCHESTRATOR · RUST + FLUTTER</p>
-<h2 id="jb-title" class="jb-hero-title">JeoBts</h2>
-<p class="jb-tagline" data-i18n="tagline">A team of AI bots that runs on your own computer. One-click installers for Windows, macOS, iOS, Android, and your local jbs host server.</p>
-</div>
-</div>
 <div class="jb-lang" role="group" aria-label="Language switcher">
 <button type="button" class="jb-lang-btn is-active" data-lang="en" aria-pressed="true">EN</button>
 <button type="button" class="jb-lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+</div>
+</div>
+<div class="jb-hero-grid">
+<div class="jb-hero-left">
+<div class="jb-brand">
+<img class="jb-app-icon" src="/assets/img/jeobts/app-icon.png" alt="JeoBts app icon" width="512" height="512" fetchpriority="high">
+<div class="jb-brand-copy">
+<h2 id="jb-title" class="jb-hero-title">JeoBts</h2>
+<p class="jb-tagline" data-i18n="tagline">A team of AI bots that runs on your own computer. One-click installers for Windows, macOS, iOS, Android, and your local jbs host server.</p>
 </div>
 </div>
 <div class="jb-meta-strip" aria-label="Current release metadata">
@@ -42,6 +47,10 @@ ads: false
 <span class="jb-pill"><span data-i18n="meta_app_label">App</span> <strong data-jb-version="app">v{{ app.pubspecVersion | default: app.version }}</strong>{% if app_date != '' %} · <span data-jb-date="app">{{ app_date }}</span>{% endif %}</span>
 <span class="jb-pill"><span data-i18n="meta_license_label">License</span> <strong>MIT</strong></span>
 <span class="jb-pill jb-pill--sync" data-jb-sync-pill><span class="jb-dot" aria-hidden="true"></span><span data-jb-sync-status data-i18n="sync_ssr">Static snapshot</span>{% if sync_date != '' %} · <span data-jb-date="synced">{{ sync_date }}</span>{% endif %}</span>
+<button type="button" class="jb-refresh-btn" data-jb-refresh aria-label="Refresh release metadata">
+<i class="fas fa-rotate" aria-hidden="true"></i>
+<span data-i18n="refresh_btn">Refresh</span>
+</button>
 </div>
 <div class="jb-primary-cta" aria-live="polite">
 <div class="jb-primary-cta__copy">
@@ -50,8 +59,8 @@ ads: false
 <p class="jb-primary-cta__note" data-jb-primary-note>Choose the installer matching your operating system below.</p>
 </div>
 <div class="jb-primary-cta__actions">
-<a class="jb-btn jb-btn--primary" data-jb-primary-btn href="{{ a_assets.macosDmg.url }}" rel="noopener noreferrer"><i class="fab fa-apple" data-jb-primary-icon aria-hidden="true"></i><span data-jb-primary-btn-text>Download macOS .dmg</span></a>
-<a class="jb-btn jb-btn--ghost" href="#native-apps" data-i18n="other_platforms">All installers ↓</a>
+<a class="jb-btn jb-btn--primary jb-btn--hero" data-jb-primary-btn href="{{ a_assets.macosDmg.url }}" rel="noopener noreferrer"><i class="fab fa-apple" data-jb-primary-icon aria-hidden="true"></i><span data-jb-primary-btn-text>Download macOS .dmg</span></a>
+<a class="jb-btn jb-btn--ghost" href="#native-apps" data-i18n="other_platforms">All platforms ↓</a>
 </div>
 </div>
 <nav class="jb-jump" aria-label="On this page">
@@ -61,17 +70,21 @@ ads: false
 <a href="#versions-checksums" data-i18n="jump_checksums">Versions &amp; Checksums</a>
 <a href="{{ host.releaseUrl }}" data-jb-href="host.release" target="_blank" rel="noopener noreferrer" data-i18n="jump_releases">GitHub Releases ↗</a>
 </nav>
+</div>
+<div class="jb-hero-right">
 <figure class="jb-preview">
 <img src="/assets/img/jeobts/ui-app-4platform.gif" alt="JeoBts 4-platform native Flutter app running across macOS, iOS, Windows, and Android layouts" width="1280" height="760">
-<figcaption data-i18n="preview_caption">JeoBts 4-platform native Flutter app (macOS, iOS, Windows, Android) with offline Demo Mode and #pair= pairing.</figcaption>
+<figcaption data-i18n="preview_caption">JeoBts 4-platform native Flutter app with Mobile-Resolution Linked Mode, offline Demo Mode, and jeobts://pair QR linking.</figcaption>
 </figure>
+</div>
+</div>
 </section>
 
 <section id="native-apps" class="jb-section" aria-labelledby="jb-apps-heading">
 <div class="jb-section-head">
 <p class="jb-section-kicker" data-i18n="apps_kicker">SECTION 01 · NATIVE CLIENT</p>
 <h2 id="jb-apps-heading" data-i18n="apps_title">Desktop &amp; Mobile Native App</h2>
-<p data-i18n="apps_desc">Install the Flutter companion app directly on your device. Explore immediately in offline Demo Mode or connect to your own local/Tailscale jbs host via #pair= link.</p>
+<p data-i18n="apps_desc">Install the Flutter companion app directly on your device. Pair mobile with macOS/Windows over LAN or Tailscale via jeobts://pair QR, and toggle Mobile-Resolution Linked Mode on desktop (393×852, 375×667, 430×932, 360×800, 412×915).</p>
 </div>
 <div class="jb-grid">
 <article class="jb-card" data-jb-card="windows">
@@ -80,10 +93,10 @@ ads: false
 <span class="jb-card__icon" aria-hidden="true"><i class="fab fa-windows"></i></span>
 <div>
 <h3>Windows</h3>
-<span class="jb-card__sub" data-i18n="win_app_sub">Windows 10/11 · x64 Inno Setup</span>
+<span class="jb-card__sub" data-i18n="win_app_sub">Win 10/11 · x64 Setup</span>
 </div>
 </div>
-<p class="jb-card__desc" data-i18n="win_app_desc">Direct Windows installer (.exe) with Start Menu shortcut, desktop integration, and clean uninstall — no zip extraction required.</p>
+<p class="jb-card__desc" data-i18n="win_app_desc">Direct installer (.exe) with Start Menu shortcut and clean uninstall — no zip required.</p>
 <div class="jb-card__meta">
 <span class="jb-chip">{{ a_assets.windowsExe.name }}</span>
 <span class="jb-chip" data-jb-size="app.windowsExe">{% if a_assets.windowsExe.sizeLabel != '' %}{{ a_assets.windowsExe.sizeLabel }}{% else %}app-latest{% endif %}</span>
@@ -91,7 +104,7 @@ ads: false
 <div class="jb-card__actions">
 <a class="jb-btn jb-btn--primary" data-jb-href="app.windowsExe" href="{{ a_assets.windowsExe.url }}" rel="noopener noreferrer"><i class="fas fa-download" aria-hidden="true"></i><span data-i18n="win_app_btn">Download .exe</span></a>
 </div>
-<p class="jb-card__note" data-i18n="win_app_note">Unsigned CI build: click "More info → Run anyway" if SmartScreen prompts.</p>
+<p class="jb-card__note" data-i18n="win_app_note">SmartScreen: More info → Run anyway.</p>
 </article>
 
 <article class="jb-card" data-jb-card="macos">
@@ -100,10 +113,10 @@ ads: false
 <span class="jb-card__icon" aria-hidden="true"><i class="fab fa-apple"></i></span>
 <div>
 <h3>macOS</h3>
-<span class="jb-card__sub" data-i18n="mac_app_sub">macOS {{ apple.minMacos | default: '13.0' }}+ · Universal DMG / TestFlight</span>
+<span class="jb-card__sub" data-i18n="mac_app_sub">macOS {{ apple.minMacos | default: '13.0' }}+ · DMG / TestFlight</span>
 </div>
 </div>
-<p class="jb-card__desc" data-i18n="mac_app_desc">Drag-and-drop macOS disk image (.dmg) for direct installation, or join via Apple TestFlight for signed beta updates.</p>
+<p class="jb-card__desc" data-i18n="mac_app_desc">Drag-and-drop disk image (.dmg) or signed beta updates via Apple TestFlight.</p>
 <div class="jb-card__meta">
 <span class="jb-chip">{{ a_assets.macosDmg.name }}</span>
 <span class="jb-chip" data-jb-size="app.macosDmg">{% if a_assets.macosDmg.sizeLabel != '' %}{{ a_assets.macosDmg.sizeLabel }}{% else %}app-latest{% endif %}</span>
@@ -112,7 +125,7 @@ ads: false
 <a class="jb-btn jb-btn--primary" data-jb-href="app.macosDmg" href="{{ a_assets.macosDmg.url }}" rel="noopener noreferrer"><i class="fas fa-download" aria-hidden="true"></i><span data-i18n="mac_app_btn">Download .dmg</span></a>
 <a class="jb-btn jb-btn--secondary" data-jb-href="app.apple.testFlight" href="{{ tf_href }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-plane" aria-hidden="true"></i><span data-i18n="mac_tf_btn">TestFlight Beta</span></a>
 </div>
-<p class="jb-card__note" data-i18n="mac_app_note">Direct .dmg is unsigned CI output: allow via System Settings → Privacy &amp; Security → Open Anyway.</p>
+<p class="jb-card__note" data-i18n="mac_app_note">Gatekeeper: Privacy &amp; Security → Open Anyway.</p>
 </article>
 
 <article class="jb-card" data-jb-card="android">
@@ -121,10 +134,10 @@ ads: false
 <span class="jb-card__icon" aria-hidden="true"><i class="fab fa-android"></i></span>
 <div>
 <h3>Android</h3>
-<span class="jb-card__sub" data-i18n="android_app_sub">Android · Direct APK &amp; Play AAB</span>
+<span class="jb-card__sub" data-i18n="android_app_sub">Android · APK &amp; Play AAB</span>
 </div>
 </div>
-<p class="jb-card__desc" data-i18n="android_app_desc">Sideload the standalone APK on Android phones or tablets, or grab the AAB bundle prepared for Google Play distribution.</p>
+<p class="jb-card__desc" data-i18n="android_app_desc">Standalone sideload APK for phones and tablets, plus AAB bundle for Google Play.</p>
 <div class="jb-card__meta">
 <span class="jb-chip">{{ a_assets.androidApk.name }}</span>
 <span class="jb-chip" data-jb-size="app.androidApk">{% if a_assets.androidApk.sizeLabel != '' %}{{ a_assets.androidApk.sizeLabel }}{% else %}app-latest{% endif %}</span>
@@ -133,7 +146,7 @@ ads: false
 <a class="jb-btn jb-btn--primary" data-jb-href="app.androidApk" href="{{ a_assets.androidApk.url }}" rel="noopener noreferrer"><i class="fas fa-download" aria-hidden="true"></i><span data-i18n="android_apk_btn">Download .apk</span></a>
 <a class="jb-btn jb-btn--ghost" data-jb-href="app.androidAab" href="{{ a_assets.androidAab.url }}" rel="noopener noreferrer"><i class="fas fa-box-open" aria-hidden="true"></i><span data-i18n="android_aab_btn">AAB Bundle</span></a>
 </div>
-<p class="jb-card__note" data-i18n="android_app_note">Enable "Install unknown apps" once when sideloading the APK.</p>
+<p class="jb-card__note" data-i18n="android_app_note">Allow "Install unknown apps" once for APK.</p>
 </article>
 
 <article class="jb-card" data-jb-card="ios">
@@ -142,10 +155,10 @@ ads: false
 <span class="jb-card__icon" aria-hidden="true"><i class="fab fa-app-store-ios"></i></span>
 <div>
 <h3>iOS / iPadOS</h3>
-<span class="jb-card__sub" data-i18n="ios_app_sub">iOS {{ apple.minIos | default: '15.0' }}+ · Apple TestFlight</span>
+<span class="jb-card__sub" data-i18n="ios_app_sub">iOS {{ apple.minIos | default: '15.0' }}+ · TestFlight</span>
 </div>
 </div>
-<p class="jb-card__desc" data-i18n="ios_app_desc">Install the iOS companion through Apple TestFlight (Bundle ID: {{ apple.bundleId }}). Request beta access if no public link is open yet.</p>
+<p class="jb-card__desc" data-i18n="ios_app_desc">Signed iOS build on Apple TestFlight ({{ apple.bundleId }}). Ask if no public link is open.</p>
 <div class="jb-card__meta">
 <span class="jb-chip">{{ apple.bundleId }}</span>
 <span class="jb-chip">TestFlight</span>
@@ -154,7 +167,7 @@ ads: false
 <a class="jb-btn jb-btn--primary" data-jb-href="app.apple.testFlight" href="{{ tf_href }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-app-store-ios" aria-hidden="true"></i><span data-jb-ios-label data-i18n="{% if apple.publicBetaUrl != '' %}ios_public_beta_btn{% else %}ios_tf_btn{% endif %}">{% if apple.publicBetaUrl != '' %}Join Public Beta{% else %}Get TestFlight{% endif %}</span></a>
 <a class="jb-btn jb-btn--secondary" href="{{ apple.requestInviteUrl }}" rel="noopener noreferrer"><i class="fas fa-envelope" aria-hidden="true"></i><span data-i18n="ios_invite_btn">Request Invite</span></a>
 </div>
-<p class="jb-card__note" data-i18n="ios_app_note">Personal single-use invite links are never published here. Ask via Contact for an active invite.</p>
+<p class="jb-card__note" data-i18n="ios_app_note">TestFlight: no personal invites posted here.</p>
 </article>
 </div>
 </section>
@@ -212,7 +225,7 @@ ads: false
 </div>
 </div>
 <p class="jb-card__desc" data-i18n="host_linux_desc">Debian/Ubuntu .deb packages and portable .tar.gz archives for Linux hosts.</p>
-<div class="jb-card__actions">
+<div class="jb-card__actions jb-card__actions--grid">
 <a class="jb-btn jb-btn--primary jb-btn--sm" data-jb-href="host.linuxDebX64" href="{{ h_assets.linuxDebX64.url }}" rel="noopener noreferrer" data-i18n="host_deb_x64">x64 .deb</a>
 <a class="jb-btn jb-btn--ghost jb-btn--sm" data-jb-href="host.linuxDebArm64" href="{{ h_assets.linuxDebArm64.url }}" rel="noopener noreferrer" data-i18n="host_deb_arm64">arm64 .deb</a>
 <a class="jb-btn jb-btn--ghost jb-btn--sm" data-jb-href="host.linuxTarX64" href="{{ h_assets.linuxTarX64.url }}" rel="noopener noreferrer" data-i18n="host_tar_x64">x64 .tar.gz</a>
@@ -221,30 +234,27 @@ ads: false
 </article>
 </div>
 
-<div class="jb-cmd-list">
-<div class="jb-cmd">
+<div class="jb-cmd jb-tabs" data-jb-tabs>
 <div class="jb-cmd__bar">
-<span class="jb-cmd__label" data-i18n="cmd_unix_label">macOS / Linux shell installer (SHA-256 verified)</span>
-<button type="button" class="jb-copy-btn" data-copy="curl -fsSL https://github.com/akillness/jeoBts/releases/latest/download/install.sh | sh"><i class="far fa-copy" aria-hidden="true"></i><span data-jb-copy-label data-i18n="cmd_copy">Copy</span></button>
+<div class="jb-tablist" role="tablist" aria-label="Quickstart install commands">
+<button type="button" class="jb-tab is-active" role="tab" id="jb-tab-unix" aria-selected="true" aria-controls="jb-panel-unix" tabindex="0" data-jb-tab="unix" data-i18n="tab_unix">macOS / Linux</button>
+<button type="button" class="jb-tab" role="tab" id="jb-tab-ps" aria-selected="false" aria-controls="jb-panel-ps" tabindex="-1" data-jb-tab="ps" data-i18n="tab_ps">Windows PowerShell</button>
+<button type="button" class="jb-tab" role="tab" id="jb-tab-pkg" aria-selected="false" aria-controls="jb-panel-pkg" tabindex="-1" data-jb-tab="pkg" data-i18n="tab_pkg">Bun / npm</button>
 </div>
+<button type="button" class="jb-copy-btn" data-jb-active-copy data-copy="curl -fsSL https://github.com/akillness/jeoBts/releases/latest/download/install.sh | sh"><i class="far fa-copy" aria-hidden="true"></i><span data-jb-copy-label data-i18n="cmd_copy">Copy</span></button>
+</div>
+<div class="jb-tabpanel" role="tabpanel" id="jb-panel-unix" aria-labelledby="jb-tab-unix" data-jb-panel="unix">
+<p class="jb-cmd__hint" data-i18n="cmd_unix_label">SHA-256 verified shell installer for macOS &amp; Linux</p>
 <pre><code>curl -fsSL https://github.com/akillness/jeoBts/releases/latest/download/install.sh | sh</code></pre>
 </div>
-
-<div class="jb-cmd">
-<div class="jb-cmd__bar">
-<span class="jb-cmd__label" data-i18n="cmd_ps_label">Windows PowerShell installer (SHA-256 verified)</span>
-<button type="button" class="jb-copy-btn" data-copy="irm https://github.com/akillness/jeoBts/releases/latest/download/install.ps1 | iex"><i class="far fa-copy" aria-hidden="true"></i><span data-jb-copy-label data-i18n="cmd_copy">Copy</span></button>
-</div>
+<div class="jb-tabpanel" role="tabpanel" id="jb-panel-ps" aria-labelledby="jb-tab-ps" data-jb-panel="ps" hidden>
+<p class="jb-cmd__hint" data-i18n="cmd_ps_label">SHA-256 verified PowerShell installer for Windows</p>
 <pre><code>irm https://github.com/akillness/jeoBts/releases/latest/download/install.ps1 | iex</code></pre>
 </div>
-
-<div class="jb-cmd">
-<div class="jb-cmd__bar">
-<span class="jb-cmd__label" data-i18n="cmd_pkg_label">Bun / npm global install &amp; first start</span>
-<button type="button" class="jb-copy-btn" data-copy="bun add -g {{ host.npmPackage }}&#10;# or: npm install -g {{ host.npmPackage }}&#10;jbs ui"><i class="far fa-copy" aria-hidden="true"></i><span data-jb-copy-label data-i18n="cmd_copy">Copy</span></button>
-</div>
-<pre><code>bun add -g {{ host.npmPackage }}
-# or: npm install -g {{ host.npmPackage }}
+<div class="jb-tabpanel" role="tabpanel" id="jb-panel-pkg" aria-labelledby="jb-tab-pkg" data-jb-panel="pkg" hidden>
+<p class="jb-cmd__hint" data-i18n="cmd_pkg_label">Global CLI install via Bun or npm, then launch Web UI</p>
+<pre><code data-jb-npm-code>bun add -g {{ npm_pkg }}
+# or: npm install -g {{ npm_pkg }}
 jbs ui</code></pre>
 </div>
 </div>
@@ -287,7 +297,7 @@ jbs ui</code></pre>
 <div class="jb-section-head">
 <p class="jb-section-kicker" data-i18n="matrix_kicker">SECTION 04 · INTEGRITY &amp; AUTO-SYNC</p>
 <h2 id="jb-matrix-heading" data-i18n="matrix_title">Version Matrix &amp; Checksums</h2>
-<p data-i18n="matrix_desc">Metadata is refreshed automatically from akillness/jeoBts releases during GitHub Pages builds and client-side with a 10-minute session cache.</p>
+<p data-i18n="matrix_desc">Metadata stays synced automatically via live browser checks (2-minute session cache + manual Refresh) and 30-minute GitHub Pages smart drift detection.</p>
 </div>
 <div class="jb-matrix-wrap">
 <table class="jb-matrix">
@@ -388,11 +398,12 @@ jbs ui</code></pre>
 <div class="jb-verify-links">
 <a class="jb-btn jb-btn--ghost jb-btn--sm" data-jb-href="host.sha256sums" href="{{ host.sha256SumsUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="verify_sums_host">Host SHA256SUMS</a>
 <a class="jb-btn jb-btn--ghost jb-btn--sm" data-jb-href="app.sha256sums" href="{{ app.sha256SumsUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="verify_sums_app">App SHA256SUMS</a>
-<a class="jb-btn jb-btn--ghost jb-btn--sm" data-jb-href="app.manifest" href="{{ app.manifestUrl }}" target="_blank" rel="noopener noreferrer" data-i18n="verify_manifest">app-manifest.json</a>
+<a class="jb-btn jb-btn--ghost jb-btn--sm" href="https://raw.githubusercontent.com/akillness/jeoBts/release-feed/downloads.json" target="_blank" rel="noopener noreferrer" data-i18n="verify_feed">release-feed/downloads.json</a>
 <a class="jb-btn jb-btn--ghost jb-btn--sm" href="https://raw.githubusercontent.com/akillness/jeoBts/main/docs/downloads.json" target="_blank" rel="noopener noreferrer" data-i18n="verify_downloads">docs/downloads.json</a>
 <a class="jb-btn jb-btn--ghost jb-btn--sm" href="https://github.com/akillness/jeoBts/releases" target="_blank" rel="noopener noreferrer" data-i18n="verify_releases">All Releases ↗</a>
 </div>
+<p class="jb-sync-note" data-i18n="sync_note">Auto-sync: visitors fetch the live CORS-open release-feed branch and GitHub Releases API directly in the browser (2-minute session cache), while GitHub Pages checks every 30 minutes and rebuilds only when version, publish timestamp, beta link, or SHA-256 fingerprint changes.</p>
 </section>
 </div>
 
-<script defer src="{{ '/assets/js/jeobts-downloads.js' | relative_url }}?v=20270102-jeobts"></script>
+<script defer src="{{ '/assets/js/jeobts-downloads.js' | relative_url }}?v={{ jb_ver }}"></script>

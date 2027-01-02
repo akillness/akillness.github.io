@@ -1,20 +1,27 @@
 #!/usr/bin/env node
 
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const REPO = 'akillness/jeoBts';
 const PRODUCT_PAGE = 'https://akillness.github.io/jeobts/';
-const DOWNLOADS_JSON_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/downloads.json`;
-const RELEASES_API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
+const RELEASE_FEED_URL = `https://raw.githubusercontent.com/${REPO}/release-feed/downloads.json`;
+const RELEASES_API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
+const FALLBACK_DOWNLOADS_JSON_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/downloads.json`;
 const APP_MANIFEST_URL = `https://github.com/${REPO}/releases/download/app-latest/app-manifest.json`;
 const REQUEST_TIMEOUT_MS = 10_000;
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const OUTPUT_PATH = path.resolve(__dirname, '../_data/jeobts.json');
-const STRICT = process.argv.includes('--strict');
+
+const args = process.argv.slice(2);
+const STRICT = args.includes('--strict');
+const GITHUB_OUTPUT = args.includes('--github-output');
+const CHECK_DEPLOYED_INDEX = args.indexOf('--check-deployed');
+const CHECK_DEPLOYED_URL = CHECK_DEPLOYED_INDEX >= 0 ? args[CHECK_DEPLOYED_INDEX + 1] || '' : '';
 
 const HOST_ASSET_NAMES = {
   windowsExe: 'jeobts-windows-setup.exe',
@@ -50,6 +57,13 @@ function safeHttpsUrl(value, { rejectZip = false, rejectPersonalInvite = false }
   return parsed.toString();
 }
 
+function sanitizeNpmPackage(value) {
+  if (typeof value !== 'string') return 'jeobts';
+  const pkg = value.trim();
+  if (!pkg || pkg.includes('://')) return 'jeobts';
+  return /^[a-z0-9@/_.-]+$/i.test(pkg) ? pkg : 'jeobts';
+}
+
 function formatSize(bytes) {
   if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
   if (bytes < 1000) return `${Math.round(bytes)} B`;
@@ -67,6 +81,92 @@ function normalizeSha256(value) {
 function normalizeSizeBytes(value) {
   const num = Number(value);
   return Number.isFinite(num) && num > 0 ? Math.round(num) : null;
+}
+
+function parseSemver(value) {
+  if (typeof value !== 'string') return null;
+  const match = value.trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)$/);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function compareSemver(a, b) {
+  const pa = parseSemver(a);
+  const pb = parseSemver(b);
+  if (!pa && !pb) return 0;
+  if (pa && !pb) return 1;
+  if (!pa && pb) return -1;
+  for (let i = 0; i < 3; i += 1) {
+    if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+  }
+  return 0;
+}
+
+function parseAppVersion(value) {
+  if (typeof value !== 'string') return null;
+  const match = value.trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?$/);
+  if (!match) return null;
+  return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] ? Number(match[4]) : 0];
+}
+
+function compareAppVersion(a, b) {
+  const pa = parseAppVersion(a);
+  const pb = parseAppVersion(b);
+  if (!pa && !pb) return 0;
+  if (pa && !pb) return 1;
+  if (!pa && pb) return -1;
+  for (let i = 0; i < 4; i += 1) {
+    if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+  }
+  return 0;
+}
+
+function parseTimeMs(iso) {
+  if (typeof iso !== 'string' || !iso.trim()) return 0;
+  const ms = Date.parse(iso);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function stableSortValue(value) {
+  if (Array.isArray(value)) return value.map(stableSortValue);
+  if (value && typeof value === 'object') {
+    const sorted = {};
+    for (const key of Object.keys(value).sort()) {
+      sorted[key] = stableSortValue(value[key]);
+    }
+    return sorted;
+  }
+  return value;
+}
+
+function canonicalAssetShas(data) {
+  const assetShas = {};
+  for (const key of Object.keys(HOST_ASSET_NAMES).sort()) {
+    assetShas[`host.${key}`] = normalizeSha256(data?.host?.assets?.[key]?.sha256);
+  }
+  for (const key of Object.keys(APP_ASSET_NAMES).sort()) {
+    assetShas[`app.${key}`] = normalizeSha256(data?.app?.assets?.[key]?.sha256);
+  }
+  return assetShas;
+}
+
+function extractFingerprintInput(data) {
+  const rawHostTag = String(data?.host?.tag || '').trim();
+  const rawHostVer = String(data?.host?.version || '').trim().replace(/^v/i, '');
+  const hostTag = rawHostTag || (rawHostVer ? `v${rawHostVer}` : '');
+  return {
+    appPubspecVersion: String(data?.app?.pubspecVersion || data?.app?.version || '').trim(),
+    appPublishedAt: String(data?.app?.publishedAt || '').trim(),
+    assetShas: canonicalAssetShas(data),
+    hostPublishedAt: String(data?.host?.publishedAt || '').trim(),
+    hostTag,
+    publicBetaUrl: safeHttpsUrl(data?.app?.apple?.publicBetaUrl, { rejectPersonalInvite: true })
+  };
+}
+
+function computeFingerprint(data) {
+  const canonical = stableSortValue(extractFingerprintInput(data));
+  return crypto.createHash('sha256').update(JSON.stringify(canonical)).digest('hex');
 }
 
 function readExisting() {
@@ -103,6 +203,7 @@ function defaultSeed() {
   return {
     schemaVersion: 1,
     syncedAt: new Date().toISOString(),
+    fingerprint: '',
     sourceRepo: REPO,
     productPage: PRODUCT_PAGE,
     source: 'fallback',
@@ -152,26 +253,43 @@ async function fetchJson(url) {
   }
   const response = await fetch(url, {
     headers,
+    cache: 'no-store',
     signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS)
   });
   if (!response.ok) {
-    throw new Error(`HTTP ${response.status} from ${url}`);
+    const error = new Error(`HTTP ${response.status} from ${url}`);
+    error.status = response.status;
+    throw error;
   }
   return response.json();
 }
 
-function mergeAsset(base, incoming, { rejectZip = false } = {}) {
+function mergeAsset(base, incoming, { rejectZip = false, fillMissingOnly = false } = {}) {
   const name = typeof incoming?.name === 'string' && incoming.name.trim()
     ? incoming.name.trim()
     : base.name;
   const candidateUrl = safeHttpsUrl(incoming?.url || incoming?.browser_download_url, { rejectZip });
-  const sizeBytes = normalizeSizeBytes(incoming?.sizeBytes ?? incoming?.size) ?? base.sizeBytes ?? null;
-  const sha256 = normalizeSha256(incoming?.sha256 ?? incoming?.digest) || base.sha256 || '';
+  const incomingSize = normalizeSizeBytes(incoming?.sizeBytes ?? incoming?.size);
+  const incomingSha = normalizeSha256(incoming?.sha256 ?? incoming?.digest);
+
+  const sizeBytes = fillMissingOnly
+    ? (base.sizeBytes ?? incomingSize ?? null)
+    : (incomingSize ?? base.sizeBytes ?? null);
+  const sha256 = fillMissingOnly
+    ? (base.sha256 || incomingSha || '')
+    : (incomingSha || base.sha256 || '');
+  const url = fillMissingOnly
+    ? (base.url || candidateUrl)
+    : (candidateUrl || base.url);
+  const fallbackLabel = typeof incoming?.sizeLabel === 'string' && incoming.sizeLabel.trim()
+    ? incoming.sizeLabel.trim()
+    : '';
+
   return {
-    name,
-    url: candidateUrl || base.url,
+    name: fillMissingOnly ? (base.name || name) : name,
+    url,
     sizeBytes,
-    sizeLabel: formatSize(sizeBytes) || (typeof incoming?.sizeLabel === 'string' && incoming.sizeLabel.trim() ? incoming.sizeLabel.trim() : base.sizeLabel || ''),
+    sizeLabel: formatSize(sizeBytes) || (fillMissingOnly ? (base.sizeLabel || fallbackLabel) : (fallbackLabel || base.sizeLabel || '')),
     sha256
   };
 }
@@ -185,6 +303,17 @@ function indexReleaseAssets(release) {
   return byName;
 }
 
+const MODERN_HOST_ASSET_SENTINELS = new Set([
+  'jeobts-windows-setup.exe',
+  'jeobts-macos.pkg',
+  'jeobts-linux-x64.deb',
+  'install.sh'
+]);
+
+function hasModernHostAssets(rel) {
+  return Array.isArray(rel?.assets) && rel.assets.some((asset) => MODERN_HOST_ASSET_SENTINELS.has(asset?.name));
+}
+
 function findHostRelease(releases) {
   if (!Array.isArray(releases)) return null;
   const stable = releases.filter(
@@ -196,7 +325,15 @@ function findHostRelease(releases) {
       /^v\d+\.\d+\.\d+$/.test(rel.tag_name)
   );
   if (!stable.length) return null;
-  return stable.sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))[0];
+  const modern = stable.filter(hasModernHostAssets);
+  const candidates = modern.length ? modern : stable;
+  // Prefer most recently published modern JeoBts release (avoids legacy pre-reset v0.5.0 tags
+  // from 2026-12-28 that lack jeobts-* installers); break timestamp ties by semver descending.
+  return candidates.sort((a, b) => {
+    const timeDiff = parseTimeMs(b.published_at) - parseTimeMs(a.published_at);
+    if (timeDiff !== 0) return timeDiff;
+    return compareSemver(b.tag_name, a.tag_name);
+  })[0];
 }
 
 function findAppLatestRelease(releases) {
@@ -210,7 +347,13 @@ function findVersionedAppRelease(releases) {
     (rel) => rel && !rel.draft && typeof rel.tag_name === 'string' && /^app-v\d+\.\d+\.\d+(?:-b\d+)?$/i.test(rel.tag_name)
   );
   if (!matches.length) return null;
-  return matches.sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))[0];
+  return matches.sort((a, b) => {
+    const pa = parseVersionedAppTag(a.tag_name);
+    const pb = parseVersionedAppTag(b.tag_name);
+    const verDiff = compareAppVersion(pb.pubspecVersion, pa.pubspecVersion);
+    if (verDiff !== 0) return verDiff;
+    return parseTimeMs(b.published_at) - parseTimeMs(a.published_at);
+  })[0];
 }
 
 function parseVersionedAppTag(tag) {
@@ -226,218 +369,279 @@ function parseVersionedAppTag(tag) {
   };
 }
 
-function applyDownloadsJson(merged, payload) {
+function parseAppReleaseTitle(title) {
+  if (typeof title !== 'string') return {};
+  const match = title.match(/\(([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\)/);
+  if (!match) return {};
+  const version = match[1];
+  const build = Number(match[2]);
+  return {
+    version,
+    build: Number.isInteger(build) && build > 0 ? build : null,
+    pubspecVersion: `${version}+${match[2]}`
+  };
+}
+
+function applyDownloadsPayload(merged, payload, { fillMissingOnly = false } = {}) {
   if (!payload || typeof payload !== 'object') return;
   if (payload.host && typeof payload.host === 'object') {
     const h = payload.host;
-    if (typeof h.version === 'string' && h.version.trim()) merged.host.version = h.version.trim();
-    if (typeof h.tag === 'string' && h.tag.trim()) merged.host.tag = h.tag.trim();
-    if (typeof h.publishedAt === 'string' && h.publishedAt.trim()) merged.host.publishedAt = h.publishedAt.trim();
-    if (typeof h.npmPackage === 'string') {
-      const pkg = h.npmPackage.trim();
-      if (pkg && !pkg.includes('://') && /^[a-z0-9@/_.-]+$/i.test(pkg)) {
-        merged.host.npmPackage = pkg;
-      } else {
-        merged.host.npmPackage = 'jeobts';
+    const incomingVer = typeof h.version === 'string' ? h.version.trim().replace(/^v/i, '') : '';
+    const sameHostVersion = !incomingVer || !merged.host.version || compareSemver(incomingVer, merged.host.version) === 0;
+    const overwriteHost = !fillMissingOnly || !merged.host.version;
+
+    if (overwriteHost) {
+      if (incomingVer) merged.host.version = incomingVer;
+      if (typeof h.tag === 'string' && h.tag.trim()) merged.host.tag = h.tag.trim();
+      if (typeof h.publishedAt === 'string' && h.publishedAt.trim()) merged.host.publishedAt = h.publishedAt.trim();
+      const relUrl = safeHttpsUrl(h.releaseUrl);
+      if (relUrl) merged.host.releaseUrl = relUrl;
+      const latestUrl = safeHttpsUrl(h.latestReleaseUrl);
+      if (latestUrl) merged.host.latestReleaseUrl = latestUrl;
+      const sumsUrl = safeHttpsUrl(h.sha256SumsUrl);
+      if (sumsUrl) merged.host.sha256SumsUrl = sumsUrl;
+      const tarballUrl = safeHttpsUrl(h.npmTarballUrl);
+      if (tarballUrl) merged.host.npmTarballUrl = tarballUrl;
+    } else if (sameHostVersion) {
+      if (!merged.host.tag && typeof h.tag === 'string' && h.tag.trim()) merged.host.tag = h.tag.trim();
+      if (!merged.host.publishedAt && typeof h.publishedAt === 'string' && h.publishedAt.trim()) merged.host.publishedAt = h.publishedAt.trim();
+      if (!merged.host.npmTarballUrl) {
+        const tarballUrl = safeHttpsUrl(h.npmTarballUrl);
+        if (tarballUrl) merged.host.npmTarballUrl = tarballUrl;
       }
-    } else if (!merged.host.npmPackage || merged.host.npmPackage.includes('://')) {
-      merged.host.npmPackage = 'jeobts';
     }
-    const relUrl = safeHttpsUrl(h.releaseUrl);
-    if (relUrl) merged.host.releaseUrl = relUrl;
-    const latestUrl = safeHttpsUrl(h.latestReleaseUrl);
-    if (latestUrl) merged.host.latestReleaseUrl = latestUrl;
-    const sumsUrl = safeHttpsUrl(h.sha256SumsUrl);
-    if (sumsUrl) merged.host.sha256SumsUrl = sumsUrl;
-    if (h.assets && typeof h.assets === 'object') {
+
+    if (typeof h.npmPackage === 'string') {
+      const sanitized = sanitizeNpmPackage(h.npmPackage);
+      if (!fillMissingOnly || !merged.host.npmPackage || merged.host.npmPackage.includes('://')) {
+        merged.host.npmPackage = sanitized;
+      }
+    } else {
+      merged.host.npmPackage = sanitizeNpmPackage(merged.host.npmPackage);
+    }
+
+    if (h.assets && typeof h.assets === 'object' && (overwriteHost || sameHostVersion)) {
       for (const key of Object.keys(HOST_ASSET_NAMES)) {
         if (h.assets[key]) {
-          merged.host.assets[key] = mergeAsset(merged.host.assets[key], h.assets[key]);
+          merged.host.assets[key] = mergeAsset(merged.host.assets[key], h.assets[key], {
+            fillMissingOnly
+          });
         }
       }
     }
   }
+
   if (payload.app && typeof payload.app === 'object') {
     const a = payload.app;
-    if (typeof a.version === 'string' && a.version.trim()) merged.app.version = a.version.trim();
-    if (Number.isInteger(Number(a.build)) && Number(a.build) > 0) merged.app.build = Number(a.build);
-    if (typeof a.pubspecVersion === 'string' && a.pubspecVersion.trim()) merged.app.pubspecVersion = a.pubspecVersion.trim();
-    if (typeof a.tag === 'string' && a.tag.trim()) merged.app.tag = a.tag.trim();
-    if (typeof a.versionedTag === 'string' && a.versionedTag.trim()) merged.app.versionedTag = a.versionedTag.trim();
-    if (typeof a.publishedAt === 'string' && a.publishedAt.trim()) merged.app.publishedAt = a.publishedAt.trim();
-    const relUrl = safeHttpsUrl(a.releaseUrl);
-    if (relUrl) merged.app.releaseUrl = relUrl;
-    const manifestUrl = safeHttpsUrl(a.manifestUrl);
-    if (manifestUrl) merged.app.manifestUrl = manifestUrl;
-    const sumsUrl = safeHttpsUrl(a.sha256SumsUrl);
-    if (sumsUrl) merged.app.sha256SumsUrl = sumsUrl;
-    if (a.assets && typeof a.assets === 'object') {
+    const incomingPubspec = typeof a.pubspecVersion === 'string' && a.pubspecVersion.trim()
+      ? a.pubspecVersion.trim().replace(/^v/i, '')
+      : (typeof a.version === 'string' ? a.version.trim().replace(/^v/i, '') : '');
+    const currentPubspec = merged.app.pubspecVersion || merged.app.version;
+    const sameAppVersion = !incomingPubspec || !currentPubspec || compareAppVersion(incomingPubspec, currentPubspec) === 0;
+    const overwriteApp = !fillMissingOnly || !currentPubspec;
+
+    if (overwriteApp) {
+      if (typeof a.version === 'string' && a.version.trim()) merged.app.version = a.version.trim().replace(/^v/i, '');
+      if (Number.isInteger(Number(a.build)) && Number(a.build) > 0) merged.app.build = Number(a.build);
+      if (typeof a.pubspecVersion === 'string' && a.pubspecVersion.trim()) {
+        merged.app.pubspecVersion = a.pubspecVersion.trim().replace(/^v/i, '');
+      }
+      if (typeof a.tag === 'string' && a.tag.trim()) merged.app.tag = a.tag.trim();
+      if (typeof a.versionedTag === 'string' && a.versionedTag.trim()) merged.app.versionedTag = a.versionedTag.trim();
+      if (typeof a.publishedAt === 'string' && a.publishedAt.trim()) merged.app.publishedAt = a.publishedAt.trim();
+      const relUrl = safeHttpsUrl(a.releaseUrl);
+      if (relUrl) merged.app.releaseUrl = relUrl;
+      const manifestUrl = safeHttpsUrl(a.manifestUrl);
+      if (manifestUrl) merged.app.manifestUrl = manifestUrl;
+      const sumsUrl = safeHttpsUrl(a.sha256SumsUrl);
+      if (sumsUrl) merged.app.sha256SumsUrl = sumsUrl;
+    } else if (sameAppVersion) {
+      if (!merged.app.versionedTag && typeof a.versionedTag === 'string' && a.versionedTag.trim()) {
+        merged.app.versionedTag = a.versionedTag.trim();
+      }
+      if (!merged.app.publishedAt && typeof a.publishedAt === 'string' && a.publishedAt.trim()) {
+        merged.app.publishedAt = a.publishedAt.trim();
+      }
+    }
+
+    if (a.assets && typeof a.assets === 'object' && (overwriteApp || sameAppVersion)) {
       for (const key of Object.keys(APP_ASSET_NAMES)) {
         if (a.assets[key]) {
-          merged.app.assets[key] = mergeAsset(merged.app.assets[key], a.assets[key], { rejectZip: true });
+          merged.app.assets[key] = mergeAsset(merged.app.assets[key], a.assets[key], {
+            rejectZip: true,
+            fillMissingOnly
+          });
         }
       }
     }
+
     if (a.apple && typeof a.apple === 'object') {
       const apple = a.apple;
-      if (typeof apple.channel === 'string' && apple.channel.trim()) merged.app.apple.channel = apple.channel.trim();
-      if (typeof apple.bundleId === 'string' && apple.bundleId.trim()) merged.app.apple.bundleId = apple.bundleId.trim();
-      if (typeof apple.minIos === 'string' && apple.minIos.trim()) merged.app.apple.minIos = apple.minIos.trim();
-      if (typeof apple.minMacos === 'string' && apple.minMacos.trim()) merged.app.apple.minMacos = apple.minMacos.trim();
+      const pickText = (cur, inc) => {
+        const clean = typeof inc === 'string' ? inc.trim() : '';
+        if (fillMissingOnly) return cur || clean;
+        return clean || cur;
+      };
+      merged.app.apple.channel = pickText(merged.app.apple.channel, apple.channel);
+      merged.app.apple.bundleId = pickText(merged.app.apple.bundleId, apple.bundleId);
+      merged.app.apple.minIos = pickText(merged.app.apple.minIos, apple.minIos);
+      merged.app.apple.minMacos = pickText(merged.app.apple.minMacos, apple.minMacos);
       const tfAppUrl = safeHttpsUrl(apple.testFlightAppUrl, { rejectPersonalInvite: true });
-      if (tfAppUrl) merged.app.apple.testFlightAppUrl = tfAppUrl;
+      if (tfAppUrl && (!fillMissingOnly || !merged.app.apple.testFlightAppUrl)) {
+        merged.app.apple.testFlightAppUrl = tfAppUrl;
+      }
       const publicBeta = safeHttpsUrl(apple.publicBetaUrl, { rejectPersonalInvite: true });
-      if (publicBeta) merged.app.apple.publicBetaUrl = publicBeta;
+      if (publicBeta && (!fillMissingOnly || !merged.app.apple.publicBetaUrl)) {
+        merged.app.apple.publicBetaUrl = publicBeta;
+      }
       const inviteReq = safeHttpsUrl(apple.requestInviteUrl, { rejectPersonalInvite: true });
-      if (inviteReq) merged.app.apple.requestInviteUrl = inviteReq;
-    }
-  }
-}
-
-function applyAppManifest(merged, manifest) {
-  if (!manifest || typeof manifest !== 'object') return;
-  if (typeof manifest.version === 'string' && manifest.version.trim()) merged.app.version = manifest.version.trim();
-  if (Number.isInteger(Number(manifest.build)) && Number(manifest.build) > 0) merged.app.build = Number(manifest.build);
-  if (typeof manifest.pubspecVersion === 'string' && manifest.pubspecVersion.trim()) {
-    merged.app.pubspecVersion = manifest.pubspecVersion.trim();
-  } else if (merged.app.version && merged.app.build !== null) {
-    merged.app.pubspecVersion = `${merged.app.version}+${merged.app.build}`;
-  }
-  if (typeof manifest.tag === 'string' && manifest.tag.trim()) merged.app.tag = manifest.tag.trim();
-  if (typeof manifest.versionedTag === 'string' && manifest.versionedTag.trim()) {
-    merged.app.versionedTag = manifest.versionedTag.trim();
-  }
-  if (typeof manifest.publishedAt === 'string' && manifest.publishedAt.trim()) {
-    merged.app.publishedAt = manifest.publishedAt.trim();
-  }
-  const relUrl = safeHttpsUrl(manifest.releaseUrl);
-  if (relUrl) merged.app.releaseUrl = relUrl;
-  const sumsUrl = safeHttpsUrl(manifest.sha256SumsUrl);
-  if (sumsUrl) merged.app.sha256SumsUrl = sumsUrl;
-
-  if (manifest.assets && typeof manifest.assets === 'object') {
-    for (const [key, defaultName] of Object.entries(APP_ASSET_NAMES)) {
-      const candidate =
-        manifest.assets[key] ||
-        manifest.assets[defaultName] ||
-        Object.values(manifest.assets).find((item) => item?.name === defaultName);
-      if (candidate) {
-        merged.app.assets[key] = mergeAsset(merged.app.assets[key], candidate, { rejectZip: true });
+      if (inviteReq && (!fillMissingOnly || !merged.app.apple.requestInviteUrl)) {
+        merged.app.apple.requestInviteUrl = inviteReq;
       }
     }
   }
 }
 
-function applyReleases(merged, releases) {
+function applyReleasesCrossCheck(merged, releases) {
+  let overlaidNewer = false;
+
   const hostRel = findHostRelease(releases);
   if (hostRel) {
+    const relVersion = hostRel.tag_name.replace(/^v/i, '');
+    const verCmp = compareSemver(relVersion, merged.host.version);
+    const timeCmp = parseTimeMs(hostRel.published_at) - parseTimeMs(merged.host.publishedAt);
+    const shouldOverlayHost =
+      !merged.host.version ||
+      timeCmp > 0 ||
+      (timeCmp === 0 && verCmp > 0);
     const assetsByName = indexReleaseAssets(hostRel);
-    merged.host.tag = hostRel.tag_name;
-    merged.host.version = hostRel.tag_name.replace(/^v/, '');
-    merged.host.publishedAt = hostRel.published_at || merged.host.publishedAt;
-    merged.host.releaseUrl = safeHttpsUrl(hostRel.html_url) || merged.host.releaseUrl;
-    merged.host.latestReleaseUrl = `https://github.com/${REPO}/releases/latest`;
-    if (assetsByName.has('SHA256SUMS')) {
-      merged.host.sha256SumsUrl = safeHttpsUrl(assetsByName.get('SHA256SUMS').browser_download_url) || merged.host.sha256SumsUrl;
-    }
-    const tgzName = `jeobts-${merged.host.version}.tgz`;
-    if (assetsByName.has(tgzName)) {
-      merged.host.npmTarballUrl = safeHttpsUrl(assetsByName.get(tgzName).browser_download_url) || merged.host.npmTarballUrl;
-    }
-    for (const [key, name] of Object.entries(HOST_ASSET_NAMES)) {
-      if (assetsByName.has(name)) {
-        const asset = assetsByName.get(name);
-        // Keep stable /releases/latest/download/ URLs for one-click host installers,
-        // while syncing verified size and SHA-256 from the latest stable release.
-        const sizeBytes = normalizeSizeBytes(asset.size) ?? merged.host.assets[key].sizeBytes;
-        const sha256 = normalizeSha256(asset.digest) || merged.host.assets[key].sha256;
-        merged.host.assets[key] = {
-          name,
-          url: `https://github.com/${REPO}/releases/latest/download/${name}`,
-          sizeBytes,
-          sizeLabel: formatSize(sizeBytes),
-          sha256
-        };
+
+    if (shouldOverlayHost) {
+      merged.host.tag = hostRel.tag_name;
+      merged.host.version = relVersion;
+      merged.host.publishedAt = hostRel.published_at || merged.host.publishedAt;
+      merged.host.releaseUrl = safeHttpsUrl(hostRel.html_url) || merged.host.releaseUrl;
+      merged.host.latestReleaseUrl = `https://github.com/${REPO}/releases/latest`;
+      if (assetsByName.has('SHA256SUMS')) {
+        merged.host.sha256SumsUrl = safeHttpsUrl(assetsByName.get('SHA256SUMS').browser_download_url) || merged.host.sha256SumsUrl;
+      }
+      const tgzName = `jeobts-${relVersion}.tgz`;
+      if (assetsByName.has(tgzName)) {
+        merged.host.npmTarballUrl = safeHttpsUrl(assetsByName.get(tgzName).browser_download_url) || merged.host.npmTarballUrl;
+      }
+      for (const [key, name] of Object.entries(HOST_ASSET_NAMES)) {
+        if (assetsByName.has(name)) {
+          const asset = assetsByName.get(name);
+          const sizeBytes = normalizeSizeBytes(asset.size) ?? merged.host.assets[key].sizeBytes;
+          const sha256 = normalizeSha256(asset.digest) || (verCmp === 0 ? merged.host.assets[key].sha256 : '');
+          merged.host.assets[key] = {
+            name,
+            url: `https://github.com/${REPO}/releases/latest/download/${name}`,
+            sizeBytes,
+            sizeLabel: formatSize(sizeBytes),
+            sha256
+          };
+        }
+      }
+      if (timeCmp > 0 || (timeCmp === 0 && verCmp > 0)) overlaidNewer = true;
+    } else if (verCmp === 0) {
+      // Fill missing asset size/SHA-256 for the exact same host version without downgrading.
+      for (const [key, name] of Object.entries(HOST_ASSET_NAMES)) {
+        if (assetsByName.has(name)) {
+          merged.host.assets[key] = mergeAsset(
+            merged.host.assets[key],
+            {
+              ...assetsByName.get(name),
+              url: `https://github.com/${REPO}/releases/latest/download/${name}`
+            },
+            { fillMissingOnly: true }
+          );
+        }
+      }
+      const tgzName = `jeobts-${relVersion}.tgz`;
+      if (!merged.host.npmTarballUrl && assetsByName.has(tgzName)) {
+        merged.host.npmTarballUrl = safeHttpsUrl(assetsByName.get(tgzName).browser_download_url) || '';
       }
     }
   }
 
   const appLatest = findAppLatestRelease(releases);
+  const versionedApp = findVersionedAppRelease(releases);
   if (appLatest) {
+    const titleMeta = parseAppReleaseTitle(appLatest.name);
+    const versionedMeta = versionedApp ? parseVersionedAppTag(versionedApp.tag_name) : {};
+    const relPubspec = titleMeta.pubspecVersion || versionedMeta.pubspecVersion || '';
+    const relVersion = titleMeta.version || versionedMeta.version || '';
+    const relBuild = titleMeta.build ?? versionedMeta.build ?? null;
+    const currentPubspec = merged.app.pubspecVersion || merged.app.version;
+
+    const verCmp = relPubspec ? compareAppVersion(relPubspec, currentPubspec) : 0;
+    const timeCmp = parseTimeMs(appLatest.published_at) - parseTimeMs(merged.app.publishedAt);
+    const shouldOverlayApp = !currentPubspec || verCmp > 0 || (verCmp === 0 && timeCmp > 0);
     const assetsByName = indexReleaseAssets(appLatest);
-    merged.app.tag = 'app-latest';
-    merged.app.publishedAt = appLatest.published_at || merged.app.publishedAt;
-    merged.app.releaseUrl = safeHttpsUrl(appLatest.html_url) || merged.app.releaseUrl;
-    if (assetsByName.has('SHA256SUMS')) {
-      merged.app.sha256SumsUrl = safeHttpsUrl(assetsByName.get('SHA256SUMS').browser_download_url) || merged.app.sha256SumsUrl;
-    }
-    if (assetsByName.has('app-manifest.json')) {
-      merged.app.manifestUrl = safeHttpsUrl(assetsByName.get('app-manifest.json').browser_download_url) || merged.app.manifestUrl;
-    }
-    for (const [key, name] of Object.entries(APP_ASSET_NAMES)) {
-      if (assetsByName.has(name)) {
-        merged.app.assets[key] = mergeAsset(merged.app.assets[key], assetsByName.get(name), { rejectZip: true });
+
+    if (shouldOverlayApp) {
+      merged.app.tag = 'app-latest';
+      if (relVersion) merged.app.version = relVersion;
+      if (relBuild !== null) merged.app.build = relBuild;
+      if (relPubspec) merged.app.pubspecVersion = relPubspec;
+      if (versionedApp && (!relPubspec || compareAppVersion(versionedMeta.pubspecVersion, relPubspec) === 0)) {
+        merged.app.versionedTag = versionedApp.tag_name;
+      }
+      if (appLatest.published_at) merged.app.publishedAt = appLatest.published_at;
+      merged.app.releaseUrl = safeHttpsUrl(appLatest.html_url) || merged.app.releaseUrl;
+      if (assetsByName.has('SHA256SUMS')) {
+        merged.app.sha256SumsUrl = safeHttpsUrl(assetsByName.get('SHA256SUMS').browser_download_url) || merged.app.sha256SumsUrl;
+      }
+      if (assetsByName.has('app-manifest.json')) {
+        merged.app.manifestUrl = safeHttpsUrl(assetsByName.get('app-manifest.json').browser_download_url) || merged.app.manifestUrl;
+      }
+      for (const [key, name] of Object.entries(APP_ASSET_NAMES)) {
+        if (assetsByName.has(name)) {
+          const asset = assetsByName.get(name);
+          const sizeBytes = normalizeSizeBytes(asset.size) ?? (verCmp === 0 ? merged.app.assets[key].sizeBytes : null);
+          const sha256 = normalizeSha256(asset.digest) || (verCmp === 0 ? merged.app.assets[key].sha256 : '');
+          merged.app.assets[key] = {
+            name,
+            url: safeHttpsUrl(asset.browser_download_url, { rejectZip: true }) || merged.app.assets[key].url,
+            sizeBytes,
+            sizeLabel: formatSize(sizeBytes),
+            sha256
+          };
+        }
+      }
+      if (timeCmp > 0 || (timeCmp === 0 && verCmp > 0)) overlaidNewer = true;
+    } else if (!relPubspec || verCmp === 0) {
+      for (const [key, name] of Object.entries(APP_ASSET_NAMES)) {
+        if (assetsByName.has(name)) {
+          merged.app.assets[key] = mergeAsset(merged.app.assets[key], assetsByName.get(name), {
+            rejectZip: true,
+            fillMissingOnly: true
+          });
+        }
       }
     }
-  } else {
-    // Only refresh versionedTag/date metadata when app-latest is not yet published;
-    // keep clean app-latest direct installer URLs and never substitute .zip archives.
-    const versionedApp = findVersionedAppRelease(releases);
-    if (versionedApp) {
-      const parsed = parseVersionedAppTag(versionedApp.tag_name);
+  } else if (versionedApp) {
+    const parsed = parseVersionedAppTag(versionedApp.tag_name);
+    if (!merged.app.pubspecVersion && parsed.pubspecVersion) {
       merged.app.versionedTag = versionedApp.tag_name;
-      if (parsed.version && !merged.app.version) merged.app.version = parsed.version;
-      if (parsed.build !== undefined && parsed.build !== null && merged.app.build === null) merged.app.build = parsed.build;
-      if (parsed.pubspecVersion && !merged.app.pubspecVersion) merged.app.pubspecVersion = parsed.pubspecVersion;
-      if (versionedApp.published_at && !merged.app.publishedAt) merged.app.publishedAt = versionedApp.published_at;
+      merged.app.version = parsed.version;
+      merged.app.build = parsed.build;
+      merged.app.pubspecVersion = parsed.pubspecVersion;
+      if (!merged.app.publishedAt && versionedApp.published_at) {
+        merged.app.publishedAt = versionedApp.published_at;
+      }
     }
   }
+
+  return overlaidNewer;
 }
 
-async function main() {
-  const existing = readExisting();
-  const base = existing ? structuredClone(existing) : defaultSeed();
-  const merged = defaultSeed();
-
-  // Preserve existing fields before overlaying live data.
-  applyDownloadsJson(merged, base);
-  if (typeof base.syncedAt === 'string' && base.syncedAt) merged.syncedAt = base.syncedAt;
-
-  const sources = [
-    { name: 'downloads.json', url: DOWNLOADS_JSON_URL },
-    { name: 'releases', url: RELEASES_API_URL },
-    { name: 'app-manifest.json', url: APP_MANIFEST_URL }
-  ];
-
-  const results = await Promise.allSettled(sources.map((src) => fetchJson(src.url)));
-  const errors = [];
-  let liveCount = 0;
-
-  let downloadsPayload = null;
-  let releasesPayload = null;
-  let manifestPayload = null;
-
-  results.forEach((result, index) => {
-    const src = sources[index];
-    if (result.status === 'fulfilled') {
-      liveCount += 1;
-      if (src.name === 'downloads.json') downloadsPayload = result.value;
-      if (src.name === 'releases') releasesPayload = result.value;
-      if (src.name === 'app-manifest.json') manifestPayload = result.value;
-    } else {
-      errors.push(`${src.name}: ${result.reason?.message || result.reason}`);
-    }
-  });
-
-  // Merge order: releases -> downloads.json -> app-manifest.json (most authoritative last).
-  if (releasesPayload) applyReleases(merged, releasesPayload);
-  if (downloadsPayload) applyDownloadsJson(merged, downloadsPayload);
-  if (manifestPayload) applyAppManifest(merged, manifestPayload);
-
-  // Enforce clean invariants on final output.
+function enforceInvariants(merged) {
   merged.schemaVersion = 1;
   merged.sourceRepo = REPO;
   merged.productPage = PRODUCT_PAGE;
+  merged.host.npmPackage = sanitizeNpmPackage(merged.host.npmPackage);
   merged.app.apple.testFlightAppUrl =
     safeHttpsUrl(merged.app.apple.testFlightAppUrl, { rejectPersonalInvite: true }) ||
     'https://apps.apple.com/app/testflight/id899247664';
@@ -453,6 +657,7 @@ async function main() {
       safeHttpsUrl(asset.url, { rejectZip: true }) ||
       `https://github.com/${REPO}/releases/download/app-latest/${name}`;
     asset.sizeLabel = formatSize(asset.sizeBytes);
+    asset.sha256 = normalizeSha256(asset.sha256);
   }
   for (const [key, name] of Object.entries(HOST_ASSET_NAMES)) {
     const asset = merged.host.assets[key];
@@ -461,33 +666,233 @@ async function main() {
       safeHttpsUrl(asset.url) ||
       `https://github.com/${REPO}/releases/latest/download/${name}`;
     asset.sizeLabel = formatSize(asset.sizeBytes);
+    asset.sha256 = normalizeSha256(asset.sha256);
+  }
+  merged.fingerprint = computeFingerprint(merged);
+  return merged;
+}
+
+async function fetchUpstreamSources() {
+  const sources = [
+    { name: 'release-feed', url: RELEASE_FEED_URL },
+    { name: 'releases', url: RELEASES_API_URL },
+    { name: 'fallback-docs', url: FALLBACK_DOWNLOADS_JSON_URL }
+  ];
+  const results = await Promise.allSettled(sources.map((src) => fetchJson(src.url)));
+  const errors = [];
+  const payloads = { releaseFeed: null, releases: null, fallbackDocs: null };
+  const sourcesUsed = [];
+
+  results.forEach((result, index) => {
+    const src = sources[index];
+    if (result.status === 'fulfilled') {
+      sourcesUsed.push(src.name);
+      if (src.name === 'release-feed') payloads.releaseFeed = result.value;
+      if (src.name === 'releases') payloads.releases = result.value;
+      if (src.name === 'fallback-docs') payloads.fallbackDocs = result.value;
+    } else {
+      errors.push(`${src.name}: ${result.reason?.message || result.reason}`);
+    }
+  });
+
+  return { payloads, sourcesUsed, errors };
+}
+
+function buildMergedFromPayloads(base, payloads) {
+  const merged = defaultSeed();
+  if (base) {
+    applyDownloadsPayload(merged, base, { fillMissingOnly: false });
+    if (typeof base.syncedAt === 'string' && base.syncedAt) merged.syncedAt = base.syncedAt;
   }
 
-  if (liveCount > 0) {
-    merged.source = 'live';
-    merged.syncedAt = new Date().toISOString();
+  // Live-wins merge priority:
+  // 1) Primary: release-feed/downloads.json
+  // 2) Secondary/Cross-check: GitHub Releases API (only overlays strictly newer or fills missing size/SHA)
+  // 3) Fallback metadata only: main/docs/downloads.json (NEVER overwrites live versions/sizes/SHAs)
+  if (payloads.releaseFeed) {
+    applyDownloadsPayload(merged, payloads.releaseFeed, { fillMissingOnly: false });
+  }
+  if (payloads.releases) {
+    applyReleasesCrossCheck(merged, payloads.releases);
+  }
+  if (payloads.fallbackDocs) {
+    applyDownloadsPayload(merged, payloads.fallbackDocs, { fillMissingOnly: true });
+  }
+
+  const feedFp = normalizeSha256(payloads.releaseFeed?.fingerprint);
+  enforceInvariants(merged);
+  return { merged, feedFingerprint: feedFp };
+}
+
+function summarizeSnapshot(data, extras = {}) {
+  const fpInput = extractFingerprintInput(data);
+  return {
+    hostTag: fpInput.hostTag,
+    hostPublishedAt: fpInput.hostPublishedAt,
+    appPubspecVersion: fpInput.appPubspecVersion,
+    appPublishedAt: fpInput.appPublishedAt,
+    publicBetaUrl: fpInput.publicBetaUrl,
+    fingerprint: normalizeSha256(data?.fingerprint) || computeFingerprint(data),
+    ...extras
+  };
+}
+
+function writeGithubOutput(shouldBuild) {
+  if (!GITHUB_OUTPUT) return;
+  const outputFile = process.env.GITHUB_OUTPUT;
+  if (!outputFile) return;
+  fs.appendFileSync(outputFile, `should_build=${shouldBuild ? 'true' : 'false'}\n`, 'utf8');
+}
+
+function compareDeployedVsUpstream(deployed, upstream) {
+  const deployedFpRaw = normalizeSha256(deployed?.fingerprint);
+  const depInput = extractFingerprintInput(deployed);
+  const upInput = extractFingerprintInput(upstream);
+
+  if (!deployedFpRaw) {
+    return { changed: true, reason: 'deployed snapshot has no fingerprint yet' };
+  }
+  if (depInput.hostTag !== upInput.hostTag) {
+    return { changed: true, reason: `hostTag changed: ${depInput.hostTag || 'none'} -> ${upInput.hostTag || 'none'}` };
+  }
+  if (depInput.appPubspecVersion !== upInput.appPubspecVersion) {
+    return { changed: true, reason: `appPubspecVersion changed: ${depInput.appPubspecVersion || 'none'} -> ${upInput.appPubspecVersion || 'none'}` };
+  }
+  if (depInput.hostPublishedAt !== upInput.hostPublishedAt) {
+    return { changed: true, reason: `hostPublishedAt changed: ${depInput.hostPublishedAt || 'none'} -> ${upInput.hostPublishedAt || 'none'}` };
+  }
+  if (depInput.appPublishedAt !== upInput.appPublishedAt) {
+    return { changed: true, reason: `appPublishedAt changed: ${depInput.appPublishedAt || 'none'} -> ${upInput.appPublishedAt || 'none'}` };
+  }
+  if (depInput.publicBetaUrl !== upInput.publicBetaUrl) {
+    return { changed: true, reason: 'publicBetaUrl changed' };
+  }
+  for (const key of Object.keys(upInput.assetShas)) {
+    if ((depInput.assetShas[key] || '') !== (upInput.assetShas[key] || '')) {
+      return { changed: true, reason: `asset SHA-256 changed: ${key}` };
+    }
+  }
+  const depComputed = computeFingerprint(deployed);
+  const upComputed = computeFingerprint(upstream);
+  if (depComputed !== upComputed) {
+    return { changed: true, reason: `fingerprint changed: ${depComputed.slice(0, 12)} -> ${upComputed.slice(0, 12)}` };
+  }
+  return { changed: false, reason: 'deployed snapshot matches upstream live feed' };
+}
+
+async function runCheckDeployed(deployedUrl) {
+  if (!safeHttpsUrl(deployedUrl)) {
+    const out = { changed: false, reason: 'invalid deployed URL (must be https)', deployed: null, upstream: null };
+    console.log(JSON.stringify(out, null, 2));
+    writeGithubOutput(false);
+    return;
+  }
+
+  let deployed = null;
+  let deployedStatus = null;
+  try {
+    deployed = await fetchJson(deployedUrl);
+  } catch (error) {
+    deployedStatus = error?.status ?? null;
+    if (deployedStatus !== 404) {
+      const out = {
+        changed: false,
+        reason: `deployed endpoint temporarily unreachable (${error.message}); skipping build safely`,
+        deployed: null,
+        upstream: null
+      };
+      console.log(JSON.stringify(out, null, 2));
+      writeGithubOutput(false);
+      return;
+    }
+  }
+
+  const { payloads, sourcesUsed, errors } = await fetchUpstreamSources();
+  const hasPrimaryOrReleases = Boolean(payloads.releaseFeed || payloads.releases);
+  if (!hasPrimaryOrReleases) {
+    const out = {
+      changed: false,
+      reason: `upstream live sources unavailable (fail-safe skip): ${errors.join(' | ')}`,
+      deployed: deployed ? summarizeSnapshot(deployed) : null,
+      upstream: null
+    };
+    console.log(JSON.stringify(out, null, 2));
+    writeGithubOutput(false);
+    return;
+  }
+
+  const { merged } = buildMergedFromPayloads(null, payloads);
+  const upstreamSummary = summarizeSnapshot(merged, { sourcesUsed });
+
+  if (deployedStatus === 404) {
+    const out = {
+      changed: true,
+      reason: 'deployed endpoint returned 404 (initial rollout required)',
+      deployed: null,
+      upstream: upstreamSummary
+    };
+    console.log(JSON.stringify(out, null, 2));
+    writeGithubOutput(true);
+    return;
+  }
+
+  const diff = compareDeployedVsUpstream(deployed, merged);
+  const out = {
+    changed: diff.changed,
+    reason: diff.reason,
+    deployed: summarizeSnapshot(deployed),
+    upstream: upstreamSummary
+  };
+  console.log(JSON.stringify(out, null, 2));
+  writeGithubOutput(diff.changed);
+}
+
+async function main() {
+  if (CHECK_DEPLOYED_INDEX >= 0) {
+    await runCheckDeployed(CHECK_DEPLOYED_URL);
+    return;
+  }
+
+  const existing = readExisting();
+  const { payloads, sourcesUsed, errors } = await fetchUpstreamSources();
+  const liveSourcesUsed = sourcesUsed.filter((s) => s !== 'fallback-docs');
+  const { merged } = buildMergedFromPayloads(existing, payloads);
+
+  if (liveSourcesUsed.length > 0 || sourcesUsed.length > 0) {
+    merged.source = liveSourcesUsed.length > 0 ? 'live' : 'fallback';
+    if (liveSourcesUsed.length > 0) merged.syncedAt = new Date().toISOString();
   } else {
     merged.source = 'fallback';
   }
+  merged.fingerprint = computeFingerprint(merged);
 
   fs.mkdirSync(path.dirname(OUTPUT_PATH), { recursive: true });
   fs.writeFileSync(OUTPUT_PATH, `${JSON.stringify(merged, null, 2)}\n`, 'utf8');
 
   if (errors.length) {
-    console.warn(`[sync-jeobts] Partial/fallback sync (${liveCount}/${sources.length} live): ${errors.join(' | ')}`);
+    console.warn(`[sync-jeobts] Partial/fallback sync (${sourcesUsed.length}/3 sources): ${errors.join(' | ')}`);
     if (STRICT) {
       process.exitCode = 1;
       return;
     }
   } else {
-    console.log(`[sync-jeobts] Synced ${OUTPUT_PATH} from all ${sources.length} live sources (host v${merged.host.version}, app ${merged.app.pubspecVersion || merged.app.version}).`);
+    console.log(
+      `[sync-jeobts] Synced ${OUTPUT_PATH} from all 3 sources (host v${merged.host.version}, app ${merged.app.pubspecVersion || merged.app.version}, fp ${merged.fingerprint.slice(0, 12)}).`
+    );
     return;
   }
 
-  console.log(`[sync-jeobts] Wrote ${OUTPUT_PATH} (source=${merged.source}, host=${merged.host.tag || 'n/a'}, app=${merged.app.tag}).`);
+  console.log(
+    `[sync-jeobts] Wrote ${OUTPUT_PATH} (source=${merged.source}, host=${merged.host.tag || 'n/a'}, app=${merged.app.pubspecVersion || merged.app.tag}, fp=${merged.fingerprint.slice(0, 12)}).`
+  );
 }
 
 main().catch((error) => {
   console.warn(`[sync-jeobts] Unexpected failure: ${error.message}`);
+  if (CHECK_DEPLOYED_INDEX >= 0) {
+    console.log(JSON.stringify({ changed: false, reason: `unexpected error (fail-safe skip): ${error.message}`, deployed: null, upstream: null }, null, 2));
+    writeGithubOutput(false);
+    return;
+  }
   if (STRICT) process.exitCode = 1;
 });

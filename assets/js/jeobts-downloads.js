@@ -2,13 +2,30 @@
   'use strict';
 
   const REPO = 'akillness/jeoBts';
-  const DOWNLOADS_JSON_URL = `https://raw.githubusercontent.com/${REPO}/main/docs/downloads.json`;
-  const RELEASES_API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=10`;
-  const APP_MANIFEST_URL = `https://github.com/${REPO}/releases/download/app-latest/app-manifest.json`;
-  const CACHE_KEY = 'jeobts_downloads_v1';
-  const CACHE_TTL_MS = 10 * 60 * 1000;
+  const RELEASE_FEED_URL = `https://raw.githubusercontent.com/${REPO}/release-feed/downloads.json`;
+  const RELEASES_API_URL = `https://api.github.com/repos/${REPO}/releases?per_page=20`;
+  const CACHE_KEY = 'jeobts_downloads_v2';
+  const CACHE_TTL_MS = 2 * 60 * 1000;
   const LANG_STORAGE_KEY = 'resume-lang';
   const FETCH_TIMEOUT_MS = 8000;
+
+  const HOST_ASSET_MAP = {
+    'jeobts-windows-setup.exe': 'windowsExe',
+    'jeobts-macos.pkg': 'macosPkg',
+    'jeobts-linux-x64.deb': 'linuxDebX64',
+    'jeobts-linux-arm64.deb': 'linuxDebArm64',
+    'jeobts-linux-x64.tar.gz': 'linuxTarX64',
+    'jeobts-linux-arm64.tar.gz': 'linuxTarArm64',
+    'install.sh': 'installSh',
+    'install.ps1': 'installPs1'
+  };
+
+  const APP_ASSET_MAP = {
+    'JeoBts-App-Setup-x64.exe': 'windowsExe',
+    'JeoBts-App-macOS.dmg': 'macosDmg',
+    'JeoBts-Android.apk': 'androidApk',
+    'JeoBts-Android.aab': 'androidAab'
+  };
 
   const I18N = {
     en: {
@@ -18,47 +35,45 @@
       meta_host_label: 'Host',
       meta_app_label: 'App',
       meta_license_label: 'License',
-      meta_updated_label: 'Synced',
       sync_ssr: 'Static snapshot',
       sync_live: 'Live GitHub synced',
-      sync_cached: 'Cached GitHub data',
+      sync_cached: 'Cached live feed',
       sync_fallback: 'Snapshot fallback',
+      sync_refreshing: 'Refreshing…',
+      refresh_btn: 'Refresh',
+      refresh_aria: 'Refresh release metadata',
       jump_apps: 'Native Apps',
       jump_host: 'Host Server (jbs)',
       jump_arch: 'Architecture',
       jump_checksums: 'Versions & Checksums',
       jump_releases: 'GitHub Releases ↗',
       preview_caption:
-        'JeoBts 4-platform native Flutter app (macOS, iOS, Windows, Android) with offline Demo Mode and #pair= pairing.',
+        'JeoBts 4-platform native Flutter app with Mobile-Resolution Linked Mode, offline Demo Mode, and jeobts://pair QR linking.',
       apps_kicker: 'SECTION 01 · NATIVE CLIENT',
       apps_title: 'Desktop & Mobile Native App',
       apps_desc:
-        'Install the Flutter companion app directly on your device. Explore immediately in offline Demo Mode or connect to your own local/Tailscale jbs host via #pair= link.',
+        'Install the Flutter companion app directly on your device. Pair mobile with macOS/Windows over LAN or Tailscale via jeobts://pair QR, and toggle Mobile-Resolution Linked Mode on desktop (393×852, 375×667, 430×932, 360×800, 412×915).',
       rec_badge: 'Recommended for your OS',
-      win_app_sub: 'Windows 10/11 · x64 Inno Setup',
-      win_app_desc:
-        'Direct Windows installer (.exe) with Start Menu shortcut, desktop integration, and clean uninstall — no zip extraction required.',
+      win_app_sub: 'Win 10/11 · x64 Setup',
+      win_app_desc: 'Direct installer (.exe) with Start Menu shortcut and clean uninstall — no zip required.',
       win_app_btn: 'Download .exe',
-      win_app_note: 'Unsigned CI build: click "More info → Run anyway" if SmartScreen prompts.',
-      mac_app_sub: 'macOS 13.0+ · Universal DMG / TestFlight',
-      mac_app_desc:
-        'Drag-and-drop macOS disk image (.dmg) for direct installation, or join via Apple TestFlight for signed beta updates.',
+      win_app_note: 'SmartScreen: More info → Run anyway.',
+      mac_app_sub: 'macOS 13.0+ · DMG / TestFlight',
+      mac_app_desc: 'Drag-and-drop disk image (.dmg) or signed beta updates via Apple TestFlight.',
       mac_app_btn: 'Download .dmg',
       mac_tf_btn: 'TestFlight Beta',
-      mac_app_note: 'Direct .dmg is unsigned CI output: allow via System Settings → Privacy & Security → Open Anyway.',
-      android_app_sub: 'Android · Direct APK & Play AAB',
-      android_app_desc:
-        'Sideload the standalone APK on Android phones or tablets, or grab the AAB bundle prepared for Google Play distribution.',
+      mac_app_note: 'Gatekeeper: Privacy & Security → Open Anyway.',
+      android_app_sub: 'Android · APK & Play AAB',
+      android_app_desc: 'Standalone sideload APK for phones and tablets, plus AAB bundle for Google Play.',
       android_apk_btn: 'Download .apk',
       android_aab_btn: 'AAB Bundle',
-      android_app_note: 'Enable "Install unknown apps" once when sideloading the APK.',
-      ios_app_sub: 'iOS 15.0+ · Apple TestFlight',
-      ios_app_desc:
-        'Install the iOS companion through Apple TestFlight (Bundle ID: com.akillness.jeobts). Request beta access if no public link is open yet.',
+      android_app_note: 'Allow "Install unknown apps" once for APK.',
+      ios_app_sub: 'iOS 15.0+ · TestFlight',
+      ios_app_desc: 'Signed iOS build on Apple TestFlight (com.akillness.jeobts). Ask if no public link is open.',
       ios_tf_btn: 'Get TestFlight',
       ios_invite_btn: 'Request Invite',
       ios_public_beta_btn: 'Join Public Beta',
-      ios_app_note: 'Personal single-use invite links are never published here. Ask via Contact for an active invite.',
+      ios_app_note: 'TestFlight: no personal invites posted here.',
       host_kicker: 'SECTION 02 · LOCAL ORCHESTRATOR',
       host_title: 'Host Server (jbs CLI & Web UI)',
       host_desc:
@@ -75,9 +90,12 @@
       host_deb_arm64: 'arm64 .deb',
       host_tar_x64: 'x64 .tar.gz',
       host_tar_arm64: 'arm64 .tar.gz',
-      cmd_unix_label: 'macOS / Linux shell installer (SHA-256 verified)',
-      cmd_ps_label: 'Windows PowerShell installer (SHA-256 verified)',
-      cmd_pkg_label: 'Bun / npm global install & first start',
+      tab_unix: 'macOS / Linux',
+      tab_ps: 'Windows PowerShell',
+      tab_pkg: 'Bun / npm',
+      cmd_unix_label: 'SHA-256 verified shell installer for macOS & Linux',
+      cmd_ps_label: 'SHA-256 verified PowerShell installer for Windows',
+      cmd_pkg_label: 'Global CLI install via Bun or npm, then launch Web UI',
       cmd_copy: 'Copy',
       cmd_copied: 'Copied!',
       arch_kicker: 'SECTION 03 · ARCHITECTURE & SAFETY',
@@ -104,7 +122,7 @@
       matrix_kicker: 'SECTION 04 · INTEGRITY & AUTO-SYNC',
       matrix_title: 'Version Matrix & Checksums',
       matrix_desc:
-        'Metadata is refreshed automatically from akillness/jeoBts releases during GitHub Pages builds and client-side with a 10-minute session cache.',
+        'Metadata stays synced automatically via live browser checks (2-minute session cache + manual Refresh) and 30-minute GitHub Pages smart drift detection.',
       th_target: 'Target',
       th_file: 'Artifact',
       th_version: 'Version',
@@ -114,10 +132,12 @@
       tbl_download: 'Download',
       verify_sums_host: 'Host SHA256SUMS',
       verify_sums_app: 'App SHA256SUMS',
-      verify_manifest: 'app-manifest.json',
+      verify_feed: 'release-feed/downloads.json',
       verify_downloads: 'docs/downloads.json',
       verify_releases: 'All Releases ↗',
-      other_platforms: 'All installers ↓',
+      sync_note:
+        'Auto-sync: visitors fetch the live CORS-open release-feed branch and GitHub Releases API directly in the browser (2-minute session cache), while GitHub Pages checks every 30 minutes and rebuilds only when version, publish timestamp, beta link, or SHA-256 fingerprint changes.',
+      other_platforms: 'All platforms ↓',
       pending_label: 'Pending app-latest CI',
       cta_eyebrow_detected: 'DETECTED:',
       cta_eyebrow_fallback: 'ONE-CLICK INSTALLER',
@@ -141,47 +161,45 @@
       meta_host_label: '호스트',
       meta_app_label: '앱',
       meta_license_label: '라이선스',
-      meta_updated_label: '동기화',
       sync_ssr: '정적 스냅샷',
       sync_live: 'GitHub 실시간 동기화',
-      sync_cached: '캐시된 GitHub 데이터',
+      sync_cached: '캐시된 실시간 피드',
       sync_fallback: '스냅샷 폴백',
+      sync_refreshing: '새로고침 중…',
+      refresh_btn: '새로고침',
+      refresh_aria: '릴리스 메타데이터 새로고침',
       jump_apps: '네이티브 앱',
       jump_host: '호스트 서버 (jbs)',
       jump_arch: '아키텍처',
       jump_checksums: '버전 & 체크섬',
       jump_releases: 'GitHub 릴리스 ↗',
       preview_caption:
-        '오프라인 데모 모드와 #pair= 페어링을 지원하는 JeoBts 4플랫폼 Flutter 네이티브 앱(macOS, iOS, Windows, Android).',
+        '모바일 해상도 연동 모드, 오프라인 데모 모드, jeobts://pair QR 연동을 지원하는 JeoBts 4플랫폼 Flutter 네이티브 앱.',
       apps_kicker: 'SECTION 01 · 네이티브 클라이언트',
       apps_title: '데스크톱 & 모바일 네이티브 앱',
       apps_desc:
-        '기기별 원클릭 설치 파일로 Flutter 컴패니언 앱을 바로 시작하세요. 오프라인 데모 모드로 체험하거나 #pair= 링크로 로컬/Tailscale jbs 호스트에 연결할 수 있습니다.',
+        '기기별 원클릭 설치 파일로 바로 시작하세요. 사설 LAN/Tailscale에서 jeobts://pair QR로 모바일과 macOS/Windows를 독립 연동하고, 데스크톱에서 모바일 해상도 프리셋(393×852, 375×667, 430×932, 360×800, 412×915)으로 전환할 수 있습니다.',
       rec_badge: '현재 OS 권장',
-      win_app_sub: 'Windows 10/11 · x64 Inno Setup',
-      win_app_desc:
-        'ZIP 압축 해제 없이 바로 설치하는 Windows 설치 프로그램(.exe). 시작 메뉴 등록과 깔끔한 제거를 지원합니다.',
+      win_app_sub: 'Win 10/11 · x64 설치 파일',
+      win_app_desc: 'ZIP 압축 해제 없이 시작 메뉴 등록과 깔끔한 제거를 지원하는 .exe 설치 파일입니다.',
       win_app_btn: '.exe 다운로드',
-      win_app_note: '미서명 CI 빌드: SmartScreen 경고 시 "추가 정보 → 실행"을 선택하세요.',
-      mac_app_sub: 'macOS 13.0+ · Universal DMG / TestFlight',
-      mac_app_desc:
-        '드래그 앤 드롭으로 설치하는 macOS 디스크 이미지(.dmg) 또는 서명된 베타 업데이트용 Apple TestFlight를 선택할 수 있습니다.',
+      win_app_note: 'SmartScreen: 추가 정보 → 실행.',
+      mac_app_sub: 'macOS 13.0+ · DMG / TestFlight',
+      mac_app_desc: '드래그 앤 드롭 .dmg 디스크 이미지 또는 서명된 Apple TestFlight 베타를 지원합니다.',
       mac_app_btn: '.dmg 다운로드',
       mac_tf_btn: 'TestFlight 베타',
-      mac_app_note: '직접 배포 .dmg는 미서명 CI 빌드입니다. 시스템 설정 → 개인정보 보호 및 보안 → "확인 없이 열기"로 허용하세요.',
-      android_app_sub: 'Android · 직접 설치 APK & Play AAB',
-      android_app_desc:
-        'Android 스마트폰·태블릿에 바로 설치하는 APK와 Google Play 배포 준비용 AAB 번들을 제공합니다.',
+      mac_app_note: 'Gatekeeper: 개인정보 보호 및 보안 → 확인 없이 열기.',
+      android_app_sub: 'Android · APK & Play AAB',
+      android_app_desc: '스마트폰·태블릿 직접 설치용 APK와 Google Play 배포용 AAB 번들을 제공합니다.',
       android_apk_btn: '.apk 다운로드',
       android_aab_btn: 'AAB 번들',
-      android_app_note: 'APK 설치 시 최초 1회 "출처를 알 수 없는 앱 설치" 허용이 필요합니다.',
-      ios_app_sub: 'iOS 15.0+ · Apple TestFlight',
-      ios_app_desc:
-        'Apple TestFlight로 iOS 앱을 설치합니다(Bundle ID: com.akillness.jeobts). 공개 베타 링크가 열려 있지 않다면 초대를 요청해 주세요.',
+      android_app_note: 'APK 설치 시 "출처를 알 수 없는 앱" 1회 허용.',
+      ios_app_sub: 'iOS 15.0+ · TestFlight',
+      ios_app_desc: 'Apple TestFlight로 설치합니다(com.akillness.jeobts). 공개 베타 전에는 초대를 요청하세요.',
       ios_tf_btn: 'TestFlight 설치',
       ios_invite_btn: '초대 요청',
       ios_public_beta_btn: '공개 베타 참여',
-      ios_app_note: '개인 1회용 초대 링크는 이곳에 게시하지 않습니다. Contact 페이지로 문의해 주세요.',
+      ios_app_note: '개인 1회용 초대 링크는 게시하지 않습니다.',
       host_kicker: 'SECTION 02 · 로컬 오케스트레이터',
       host_title: '호스트 서버 (jbs CLI & 웹 UI)',
       host_desc:
@@ -198,9 +216,12 @@
       host_deb_arm64: 'arm64 .deb',
       host_tar_x64: 'x64 .tar.gz',
       host_tar_arm64: 'arm64 .tar.gz',
-      cmd_unix_label: 'macOS / Linux 셸 설치 (SHA-256 검증)',
-      cmd_ps_label: 'Windows PowerShell 설치 (SHA-256 검증)',
-      cmd_pkg_label: 'Bun / npm 전역 설치 및 첫 실행',
+      tab_unix: 'macOS / Linux',
+      tab_ps: 'Windows PowerShell',
+      tab_pkg: 'Bun / npm',
+      cmd_unix_label: 'macOS·Linux용 SHA-256 검증 셸 설치 스크립트',
+      cmd_ps_label: 'Windows용 SHA-256 검증 PowerShell 설치 스크립트',
+      cmd_pkg_label: 'Bun 또는 npm으로 전역 CLI 설치 후 웹 UI 실행',
       cmd_copy: '복사',
       cmd_copied: '복사됨!',
       arch_kicker: 'SECTION 03 · 아키텍처 & 안전성',
@@ -227,7 +248,7 @@
       matrix_kicker: 'SECTION 04 · 무결성 & 자동 동기화',
       matrix_title: '버전 매트릭스 & 체크섬',
       matrix_desc:
-        'akillness/jeoBts 릴리스 메타데이터는 GitHub Pages 빌드 시 자동 갱신되며 브라우저에서도 10분 세션 캐시로 최신 상태를 확인합니다.',
+        '브라우저 실시간 동기화(2분 세션 캐시 + 수동 새로고침)와 GitHub Pages 30분 주기 변경 감지로 최신 메타데이터를 유지합니다.',
       th_target: '대상',
       th_file: '파일',
       th_version: '버전',
@@ -237,10 +258,12 @@
       tbl_download: '다운로드',
       verify_sums_host: '호스트 SHA256SUMS',
       verify_sums_app: '앱 SHA256SUMS',
-      verify_manifest: 'app-manifest.json',
+      verify_feed: 'release-feed/downloads.json',
       verify_downloads: 'docs/downloads.json',
       verify_releases: '전체 릴리스 ↗',
-      other_platforms: '다른 설치 파일 ↓',
+      sync_note:
+        '자동 동기화: 방문자는 CORS가 열린 release-feed 브랜치와 GitHub Releases API를 브라우저에서 직접 확인하며(2분 세션 캐시), GitHub Pages는 30분마다 버전·발행 시각·베타 링크·SHA-256 지문 변경 시에만 재배포합니다.',
+      other_platforms: '다른 플랫폼 ↓',
       pending_label: 'app-latest CI 대기 중',
       cta_eyebrow_detected: '감지됨:',
       cta_eyebrow_fallback: '원클릭 설치 파일',
@@ -264,7 +287,8 @@
     env: detectClient(),
     publicBetaUrl: '',
     syncKey: 'sync_ssr',
-    syncFallback: false
+    syncFallback: false,
+    syncTimeLabel: ''
   };
 
   function safeHttpsUrl(value, { rejectZip = false, rejectPersonalInvite = false } = {}) {
@@ -283,6 +307,57 @@
     return parsed.toString();
   }
 
+  function sanitizeNpmPackage(value) {
+    if (typeof value !== 'string') return 'jeobts';
+    const pkg = value.trim();
+    if (!pkg || pkg.includes('://')) return 'jeobts';
+    return /^[a-z0-9@/_.-]+$/i.test(pkg) ? pkg : 'jeobts';
+  }
+
+  function parseSemver(value) {
+    if (typeof value !== 'string') return null;
+    const match = value.trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)$/);
+    if (!match) return null;
+    return [Number(match[1]), Number(match[2]), Number(match[3])];
+  }
+
+  function compareSemver(a, b) {
+    const pa = parseSemver(a);
+    const pb = parseSemver(b);
+    if (!pa && !pb) return 0;
+    if (pa && !pb) return 1;
+    if (!pa && pb) return -1;
+    for (let i = 0; i < 3; i += 1) {
+      if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+    }
+    return 0;
+  }
+
+  function parseAppVersion(value) {
+    if (typeof value !== 'string') return null;
+    const match = value.trim().replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)(?:\+(\d+))?$/);
+    if (!match) return null;
+    return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] ? Number(match[4]) : 0];
+  }
+
+  function compareAppVersion(a, b) {
+    const pa = parseAppVersion(a);
+    const pb = parseAppVersion(b);
+    if (!pa && !pb) return 0;
+    if (pa && !pb) return 1;
+    if (!pa && pb) return -1;
+    for (let i = 0; i < 4; i += 1) {
+      if (pa[i] !== pb[i]) return pa[i] > pb[i] ? 1 : -1;
+    }
+    return 0;
+  }
+
+  function parseTimeMs(iso) {
+    if (typeof iso !== 'string' || !iso.trim()) return 0;
+    const ms = Date.parse(iso);
+    return Number.isFinite(ms) ? ms : 0;
+  }
+
   function formatSize(bytes) {
     if (typeof bytes !== 'number' || !Number.isFinite(bytes) || bytes <= 0) return '';
     if (bytes < 1000) return `${Math.round(bytes)} B`;
@@ -294,6 +369,12 @@
   function shortDate(iso) {
     if (typeof iso !== 'string' || !iso) return '';
     return iso.slice(0, 10);
+  }
+
+  function formatClockTime(dateObj) {
+    const hh = String(dateObj.getHours()).padStart(2, '0');
+    const mm = String(dateObj.getMinutes()).padStart(2, '0');
+    return `${hh}:${mm}`;
   }
 
   function shortSha(sha) {
@@ -313,7 +394,7 @@
     if (/android/i.test(ua)) {
       os = 'android';
       osLabel = 'Android';
-    } else if (/iphone|ipod|ipad/i.test(ua) || (/macintosh|macintel/i.test(ua + ' ' + platformHint) && touchPoints > 1)) {
+    } else if (/iphone|ipod|ipad/i.test(ua) || (/macintosh|macintel/i.test(`${ua} ${platformHint}`) && touchPoints > 1)) {
       os = 'ios';
       osLabel = 'iOS / iPadOS';
     } else if (/win/i.test(platformHint) || /windows/i.test(ua)) {
@@ -322,7 +403,7 @@
     } else if (/mac/i.test(platformHint) || /mac os x/i.test(ua)) {
       os = 'macos';
       osLabel = 'macOS';
-    } else if (/linux|x11|cros/i.test(platformHint + ' ' + ua)) {
+    } else if (/linux|x11|cros/i.test(`${platformHint} ${ua}`)) {
       os = 'linux';
       osLabel = 'Linux';
     }
@@ -436,12 +517,18 @@
   function renderSyncPill() {
     const pill = document.querySelector('[data-jb-sync-pill]');
     const text = document.querySelector('[data-jb-sync-status]');
-    if (text) text.textContent = t(state.syncKey);
+    if (text) {
+      const base = t(state.syncKey);
+      text.textContent = state.syncTimeLabel && state.syncKey !== 'sync_refreshing'
+        ? `${base} · ${state.syncTimeLabel}`
+        : base;
+    }
     if (pill) pill.classList.toggle('is-fallback', state.syncFallback);
   }
 
   function applyLang(lang, { persist = true } = {}) {
     state.lang = lang === 'ko' ? 'ko' : 'en';
+    document.documentElement.lang = state.lang;
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
@@ -454,6 +541,9 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
+
+    const refreshBtn = document.querySelector('[data-jb-refresh]');
+    if (refreshBtn) refreshBtn.setAttribute('aria-label', t('refresh_aria'));
 
     const iosLabel = document.querySelector('[data-jb-ios-label]');
     if (iosLabel && state.publicBetaUrl) {
@@ -506,19 +596,35 @@
     if (sha) patchText(`[data-jb-sha="${prefix}"]`, sha);
   }
 
+  function syncActiveCopyCommand() {
+    const copyBtn = document.querySelector('[data-jb-active-copy]');
+    const activePanel = document.querySelector('.jb-tabpanel:not([hidden])');
+    if (!copyBtn || !activePanel) return;
+    const codeEl = activePanel.querySelector('pre code');
+    if (codeEl) copyBtn.setAttribute('data-copy', (codeEl.textContent || '').trim());
+  }
+
   function applySyncedData(data) {
     if (!data || typeof data !== 'object') return;
 
     if (data.host) {
       if (data.host.version) {
-        patchText('[data-jb-version="host"]', `v${String(data.host.version).replace(/^v/, '')}`);
+        patchText('[data-jb-version="host"]', `v${String(data.host.version).replace(/^v/i, '')}`);
       }
       if (data.host.publishedAt) {
         patchText('[data-jb-date="host"]', shortDate(data.host.publishedAt));
       }
       if (data.host.releaseUrl) patchHref('host.release', data.host.releaseUrl);
       if (data.host.sha256SumsUrl) patchHref('host.sha256sums', data.host.sha256SumsUrl);
-      if (data.host.npmPackage) patchHref('host.npm', data.host.npmPackage);
+
+      if (data.host.npmPackage) {
+        const pkg = sanitizeNpmPackage(data.host.npmPackage);
+        const npmCode = document.querySelector('[data-jb-npm-code]');
+        if (npmCode) {
+          npmCode.textContent = `bun add -g ${pkg}\n# or: npm install -g ${pkg}\njbs ui`;
+          syncActiveCopyCommand();
+        }
+      }
 
       if (data.host.assets) {
         Object.keys(data.host.assets).forEach((key) => {
@@ -530,7 +636,7 @@
     if (data.app) {
       const appVer = data.app.pubspecVersion || data.app.version;
       if (appVer) {
-        patchText('[data-jb-version="app"]', `v${String(appVer).replace(/^v/, '')}`);
+        patchText('[data-jb-version="app"]', `v${String(appVer).replace(/^v/i, '')}`);
       }
       if (data.app.publishedAt) {
         patchText('[data-jb-date="app"]', shortDate(data.app.publishedAt));
@@ -566,32 +672,64 @@
     renderRecommendedState();
   }
 
+  function parseAppReleaseTitle(title) {
+    if (typeof title !== 'string') return {};
+    const match = title.match(/\(([0-9]+\.[0-9]+\.[0-9]+)\+([0-9]+)\)/);
+    if (!match) return {};
+    return {
+      version: match[1],
+      build: Number(match[2]),
+      pubspecVersion: `${match[1]}+${match[2]}`
+    };
+  }
+
+  function parseVersionedAppTag(tag) {
+    if (typeof tag !== 'string') return {};
+    const match = tag.match(/^app-v(\d+\.\d+\.\d+)(?:-b(\d+))?$/i);
+    if (!match) return {};
+    const build = match[2] ? Number(match[2]) : null;
+    return {
+      version: match[1],
+      build,
+      pubspecVersion: build !== null ? `${match[1]}+${match[2]}` : match[1]
+    };
+  }
+
+  const MODERN_HOST_ASSET_SENTINELS = new Set([
+    'jeobts-windows-setup.exe',
+    'jeobts-macos.pkg',
+    'jeobts-linux-x64.deb',
+    'install.sh'
+  ]);
+
+  function hasModernHostAssets(rel) {
+    return Array.isArray(rel && rel.assets) && rel.assets.some((asset) => asset && MODERN_HOST_ASSET_SENTINELS.has(asset.name));
+  }
+
   function normalizeFromReleases(releases) {
     if (!Array.isArray(releases)) return null;
     const out = { host: { assets: {} }, app: { assets: {} } };
 
-    const hostRel = releases
-      .filter((r) => r && !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name || ''))
-      .sort((a, b) => Date.parse(b.published_at || 0) - Date.parse(a.published_at || 0))[0];
+    const stableHosts = releases.filter(
+      (r) => r && !r.draft && !r.prerelease && /^v\d+\.\d+\.\d+$/.test(r.tag_name || '')
+    );
+    const modernHosts = stableHosts.filter(hasModernHostAssets);
+    const hostCandidates = modernHosts.length ? modernHosts : stableHosts;
+    // Prefer most recently published modern JeoBts release (avoids pre-reset legacy v0.5.0 tags).
+    const hostRel = hostCandidates.sort((a, b) => {
+      const timeDiff = parseTimeMs(b.published_at) - parseTimeMs(a.published_at);
+      return timeDiff !== 0 ? timeDiff : compareSemver(b.tag_name, a.tag_name);
+    })[0];
 
     if (hostRel) {
-      out.host.version = hostRel.tag_name.replace(/^v/, '');
+      out.host.tag = hostRel.tag_name;
+      out.host.version = hostRel.tag_name.replace(/^v/i, '');
       out.host.publishedAt = hostRel.published_at || '';
       out.host.releaseUrl = hostRel.html_url || '';
-      const map = {
-        'jeobts-windows-setup.exe': 'windowsExe',
-        'jeobts-macos.pkg': 'macosPkg',
-        'jeobts-linux-x64.deb': 'linuxDebX64',
-        'jeobts-linux-arm64.deb': 'linuxDebArm64',
-        'jeobts-linux-x64.tar.gz': 'linuxTarX64',
-        'jeobts-linux-arm64.tar.gz': 'linuxTarArm64',
-        'install.sh': 'installSh',
-        'install.ps1': 'installPs1'
-      };
       (hostRel.assets || []).forEach((asset) => {
         if (asset.name === 'SHA256SUMS') out.host.sha256SumsUrl = asset.browser_download_url;
-        if (map[asset.name]) {
-          out.host.assets[map[asset.name]] = {
+        if (HOST_ASSET_MAP[asset.name]) {
+          out.host.assets[HOST_ASSET_MAP[asset.name]] = {
             name: asset.name,
             url: `https://github.com/${REPO}/releases/latest/download/${asset.name}`,
             sizeBytes: asset.size,
@@ -601,21 +739,35 @@
       });
     }
 
+    const versionedApp = releases
+      .filter((r) => r && !r.draft && /^app-v\d+\.\d+\.\d+(?:-b\d+)?$/i.test(r.tag_name || ''))
+      .sort((a, b) => {
+        const pa = parseVersionedAppTag(a.tag_name);
+        const pb = parseVersionedAppTag(b.tag_name);
+        const diff = compareAppVersion(pb.pubspecVersion, pa.pubspecVersion);
+        return diff !== 0 ? diff : parseTimeMs(b.published_at) - parseTimeMs(a.published_at);
+      })[0];
+
     const appRel = releases.find((r) => r && !r.draft && r.tag_name === 'app-latest');
     if (appRel) {
+      const titleMeta = parseAppReleaseTitle(appRel.name);
+      const versionedMeta = versionedApp ? parseVersionedAppTag(versionedApp.tag_name) : {};
+      if (titleMeta.version || versionedMeta.version) {
+        out.app.version = titleMeta.version || versionedMeta.version;
+      }
+      if (titleMeta.build || versionedMeta.build) {
+        out.app.build = titleMeta.build || versionedMeta.build;
+      }
+      if (titleMeta.pubspecVersion || versionedMeta.pubspecVersion) {
+        out.app.pubspecVersion = titleMeta.pubspecVersion || versionedMeta.pubspecVersion;
+      }
       out.app.publishedAt = appRel.published_at || '';
       out.app.releaseUrl = appRel.html_url || '';
-      const appMap = {
-        'JeoBts-App-Setup-x64.exe': 'windowsExe',
-        'JeoBts-App-macOS.dmg': 'macosDmg',
-        'JeoBts-Android.apk': 'androidApk',
-        'JeoBts-Android.aab': 'androidAab'
-      };
       (appRel.assets || []).forEach((asset) => {
         if (asset.name === 'SHA256SUMS') out.app.sha256SumsUrl = asset.browser_download_url;
         if (asset.name === 'app-manifest.json') out.app.manifestUrl = asset.browser_download_url;
-        if (appMap[asset.name]) {
-          out.app.assets[appMap[asset.name]] = {
+        if (APP_ASSET_MAP[asset.name]) {
+          out.app.assets[APP_ASSET_MAP[asset.name]] = {
             name: asset.name,
             url: asset.browser_download_url,
             sizeBytes: asset.size,
@@ -623,9 +775,88 @@
           };
         }
       });
+    } else if (versionedApp) {
+      const parsed = parseVersionedAppTag(versionedApp.tag_name);
+      if (parsed.version) out.app.version = parsed.version;
+      if (parsed.build) out.app.build = parsed.build;
+      if (parsed.pubspecVersion) out.app.pubspecVersion = parsed.pubspecVersion;
+      if (versionedApp.published_at) out.app.publishedAt = versionedApp.published_at;
     }
 
     return out;
+  }
+
+  function mergeLivePayloads(feedData, relData) {
+    const merged = { host: { assets: {} }, app: { assets: {}, apple: {} } };
+
+    if (feedData && typeof feedData === 'object') {
+      if (feedData.host && typeof feedData.host === 'object') {
+        merged.host = {
+          ...feedData.host,
+          npmPackage: sanitizeNpmPackage(feedData.host.npmPackage),
+          assets: { ...(feedData.host.assets || {}) }
+        };
+      }
+      if (feedData.app && typeof feedData.app === 'object') {
+        merged.app = {
+          ...feedData.app,
+          assets: { ...(feedData.app.assets || {}) },
+          apple: { ...(feedData.app.apple || {}) }
+        };
+      }
+    }
+
+    if (relData) {
+      // Live-wins overlay: only override feed when Releases API has a strictly newer version or publish timestamp,
+      // or fill missing size/SHA-256 for the exact same version.
+      if (relData.host && relData.host.version) {
+        const verCmp = compareSemver(relData.host.version, merged.host.version);
+        const timeCmp = parseTimeMs(relData.host.publishedAt) - parseTimeMs(merged.host.publishedAt);
+        if (!merged.host.version || timeCmp > 0 || (timeCmp === 0 && verCmp > 0)) {
+          merged.host = {
+            ...merged.host,
+            ...relData.host,
+            npmPackage: sanitizeNpmPackage(merged.host.npmPackage),
+            assets: { ...merged.host.assets, ...(relData.host.assets || {}) }
+          };
+        } else if (verCmp === 0) {
+          Object.entries(relData.host.assets || {}).forEach(([key, asset]) => {
+            const cur = merged.host.assets[key] || {};
+            merged.host.assets[key] = {
+              ...cur,
+              sizeBytes: cur.sizeBytes || asset.sizeBytes,
+              sha256: cur.sha256 || asset.sha256
+            };
+          });
+        }
+      }
+
+      if (relData.app && (relData.app.pubspecVersion || relData.app.version || Object.keys(relData.app.assets || {}).length)) {
+        const relPubspec = relData.app.pubspecVersion || relData.app.version || '';
+        const curPubspec = merged.app.pubspecVersion || merged.app.version || '';
+        const verCmp = relPubspec ? compareAppVersion(relPubspec, curPubspec) : 0;
+        const timeCmp = parseTimeMs(relData.app.publishedAt) - parseTimeMs(merged.app.publishedAt);
+        if (!curPubspec || verCmp > 0 || (verCmp === 0 && timeCmp > 0)) {
+          merged.app = {
+            ...merged.app,
+            ...relData.app,
+            assets: { ...merged.app.assets, ...(relData.app.assets || {}) },
+            apple: { ...merged.app.apple }
+          };
+        } else if (!relPubspec || verCmp === 0) {
+          Object.entries(relData.app.assets || {}).forEach(([key, asset]) => {
+            const cur = merged.app.assets[key] || {};
+            merged.app.assets[key] = {
+              ...cur,
+              sizeBytes: cur.sizeBytes || asset.sizeBytes,
+              sha256: cur.sha256 || asset.sha256
+            };
+          });
+        }
+      }
+    }
+
+    return merged;
   }
 
   async function fetchJsonWithTimeout(url) {
@@ -634,6 +865,7 @@
     try {
       const response = await fetch(url, {
         headers: { Accept: 'application/json' },
+        cache: 'no-store',
         signal: controller ? controller.signal : undefined
       });
       if (!response.ok) return null;
@@ -652,7 +884,7 @@
       const parsed = JSON.parse(raw);
       if (!parsed || typeof parsed.ts !== 'number' || !parsed.data) return null;
       if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
-      return parsed.data;
+      return parsed;
     } catch {
       return null;
     }
@@ -666,64 +898,103 @@
     }
   }
 
-  async function runLiveSync() {
-    const cached = readCache();
-    if (cached) {
-      applySyncedData(cached);
-      state.syncKey = 'sync_cached';
-      state.syncFallback = false;
-      renderSyncPill();
-      return;
-    }
+  function setRefreshingUi(active) {
+    const btn = document.querySelector('[data-jb-refresh]');
+    if (!btn) return;
+    btn.classList.toggle('is-refreshing', active);
+    btn.setAttribute('aria-busy', active ? 'true' : 'false');
+    btn.disabled = active;
+  }
 
-    const [downloadsJson, releasesJson, manifestJson] = await Promise.all([
-      fetchJsonWithTimeout(DOWNLOADS_JSON_URL),
-      fetchJsonWithTimeout(RELEASES_API_URL),
-      fetchJsonWithTimeout(APP_MANIFEST_URL)
-    ]);
-
-    let updated = false;
-    const mergedPayload = { host: { assets: {} }, app: { assets: {}, apple: {} } };
-
-    if (releasesJson) {
-      const relData = normalizeFromReleases(releasesJson);
-      if (relData) {
-        Object.assign(mergedPayload.host, relData.host);
-        Object.assign(mergedPayload.app, relData.app);
-        applySyncedData(relData);
-        updated = true;
+  async function runLiveSync({ force = false } = {}) {
+    if (!force) {
+      const cached = readCache();
+      if (cached) {
+        applySyncedData(cached.data);
+        state.syncKey = 'sync_cached';
+        state.syncFallback = false;
+        state.syncTimeLabel = formatClockTime(new Date(cached.ts));
+        renderSyncPill();
+        return;
       }
     }
 
-    if (downloadsJson && typeof downloadsJson === 'object') {
-      applySyncedData(downloadsJson);
-      if (downloadsJson.host) mergedPayload.host = downloadsJson.host;
-      if (downloadsJson.app) mergedPayload.app = downloadsJson.app;
-      updated = true;
-    }
-
-    if (manifestJson && typeof manifestJson === 'object') {
-      const normalized = { app: manifestJson };
-      applySyncedData(normalized);
-      mergedPayload.app = {
-        ...mergedPayload.app,
-        ...manifestJson,
-        assets: { ...mergedPayload.app.assets, ...(manifestJson.assets || {}) },
-        apple: { ...mergedPayload.app.apple, ...(manifestJson.apple || {}) }
-      };
-      updated = true;
-    }
-
-    if (updated) {
-      mergedPayload.syncedAt = new Date().toISOString();
-      writeCache(mergedPayload);
-      state.syncKey = 'sync_live';
-      state.syncFallback = false;
-    } else {
-      state.syncKey = 'sync_fallback';
-      state.syncFallback = true;
-    }
+    setRefreshingUi(true);
+    state.syncKey = 'sync_refreshing';
+    state.syncFallback = false;
     renderSyncPill();
+
+    try {
+      const [feedJson, releasesJson] = await Promise.all([
+        fetchJsonWithTimeout(RELEASE_FEED_URL),
+        fetchJsonWithTimeout(RELEASES_API_URL)
+      ]);
+
+      const relData = releasesJson ? normalizeFromReleases(releasesJson) : null;
+      const hasFeed = Boolean(feedJson && typeof feedJson === 'object');
+      const hasRel = Boolean(relData && (relData.host.version || relData.app.version || Object.keys(relData.app.assets).length));
+
+      if (hasFeed || hasRel) {
+        const mergedPayload = mergeLivePayloads(hasFeed ? feedJson : null, hasRel ? relData : null);
+        const now = new Date();
+        mergedPayload.syncedAt = now.toISOString();
+        applySyncedData(mergedPayload);
+        writeCache(mergedPayload);
+        state.syncKey = 'sync_live';
+        state.syncFallback = false;
+        state.syncTimeLabel = formatClockTime(now);
+      } else {
+        state.syncKey = 'sync_fallback';
+        state.syncFallback = true;
+        state.syncTimeLabel = formatClockTime(new Date());
+      }
+    } finally {
+      setRefreshingUi(false);
+      renderSyncPill();
+    }
+  }
+
+  function setupTabs() {
+    const container = document.querySelector('[data-jb-tabs]');
+    if (!container) return;
+    const tabs = Array.from(container.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(container.querySelectorAll('[role="tabpanel"]'));
+
+    function activate(tab, { focus = false } = {}) {
+      const targetId = tab.getAttribute('aria-controls');
+      tabs.forEach((btn) => {
+        const selected = btn === tab;
+        btn.classList.toggle('is-active', selected);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+        btn.setAttribute('tabindex', selected ? '0' : '-1');
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== targetId;
+      });
+      syncActiveCopyCommand();
+      if (focus) tab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => activate(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key === 'ArrowRight') {
+          event.preventDefault();
+          activate(tabs[(index + 1) % tabs.length], { focus: true });
+        } else if (event.key === 'ArrowLeft') {
+          event.preventDefault();
+          activate(tabs[(index - 1 + tabs.length) % tabs.length], { focus: true });
+        } else if (event.key === 'Home') {
+          event.preventDefault();
+          activate(tabs[0], { focus: true });
+        } else if (event.key === 'End') {
+          event.preventDefault();
+          activate(tabs[tabs.length - 1], { focus: true });
+        }
+      });
+    });
+
+    syncActiveCopyCommand();
   }
 
   function setupCopyButtons() {
@@ -774,9 +1045,17 @@
       });
     });
 
+    const refreshBtn = document.querySelector('[data-jb-refresh]');
+    if (refreshBtn) {
+      refreshBtn.addEventListener('click', () => {
+        void runLiveSync({ force: true });
+      });
+    }
+
+    setupTabs();
     setupCopyButtons();
     applyLang(getInitialLang(), { persist: false });
-    void runLiveSync();
+    void runLiveSync({ force: false });
   }
 
   if (document.readyState === 'loading') {

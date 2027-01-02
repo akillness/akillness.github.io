@@ -188,7 +188,8 @@
     <link rel="stylesheet" href="{{ '/assets/css/about.css' | relative_url }}?v=20270102-portfolio-rb">
   {% endif %}
   {% if page.url == '/jeobts/' %}
-    <link rel="stylesheet" href="{{ '/assets/css/jeobts.css' | relative_url }}?v=20270102-jeobts-3">
+    {% assign jb_ver = site.data.jeobts.syncedAt | default: '20270102-3' | url_encode %}
+    <link rel="stylesheet" href="{{ '/assets/css/jeobts.css' | relative_url }}?v={{ jb_ver }}">
   {% endif %}
 
   {% if site.toc and page.toc %}

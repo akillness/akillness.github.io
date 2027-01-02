@@ -1,10 +1,42 @@
 /* JeoBts product page styles — self-contained on top of origin/master Chirpy Light & Brown CSS tokens. */
 
+/* Opt-in wide mode symmetry for pages setting hide_panel: true */
+@media all and (min-width: 992px) {
+  main.jb-wide-main,
+  #tail-wrapper.jb-wide-tail {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media all and (min-width: 1650px) {
+  main.jb-wide-main,
+  #tail-wrapper.jb-wide-tail {
+    padding-right: 1.5rem !important;
+  }
+}
+
+main.jb-wide-main h1.dynamic-title {
+  max-width: 1120px;
+  margin: 0.9rem auto 0.55rem;
+  font-family: 'Space Grotesk', 'Manrope', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-muted-color);
+}
+
+main.jb-wide-main .content {
+  margin-top: 0.5rem;
+}
+
 .jb-page {
   --jb-accent-coral-border: rgba(231, 105, 46, 0.34);
   --jb-accent-sage-border: rgba(31, 122, 114, 0.3);
   --jb-accent-honey-border: rgba(201, 138, 44, 0.34);
-  --jb-code-bg: rgba(26, 31, 43, 0.94);
+  --jb-code-bg: rgba(26, 31, 43, 0.95);
   --jb-code-ink: #f7efe2;
   --jb-code-muted: #c2b3a3;
   --jb-code-border: rgba(241, 224, 204, 0.16);
@@ -15,9 +47,17 @@
 
   color: var(--text-color);
   display: grid;
-  gap: 2.25rem;
+  gap: 2.5rem;
+  max-width: 1120px;
+  margin-inline: auto;
   min-width: 0;
   overflow-x: clip;
+}
+
+html[lang='ko'] .jb-page {
+  font-family: 'Pretendard Variable', 'Apple SD Gothic Neo', 'Manrope', sans-serif;
+  word-break: keep-all;
+  line-height: 1.65;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -60,13 +100,13 @@ html[data-mode='dark'] .jb-page {
   outline-offset: 2px;
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Split Hero ---------- */
 .jb-hero {
   display: grid;
-  gap: 1.5rem;
-  padding: clamp(1.35rem, 3.2vw, 2.35rem);
+  gap: 1.15rem;
+  padding: clamp(1.2rem, 2.5vw, 1.75rem);
   border: 1px solid var(--main-border-color);
-  border-radius: 1.65rem;
+  border-radius: 1.55rem;
   background: var(--hero-surface-bg);
   box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
   -webkit-backdrop-filter: blur(14px);
@@ -74,57 +114,80 @@ html[data-mode='dark'] .jb-page {
   min-width: 0;
 }
 
-.jb-hero-top {
+.jb-hero-util {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem 1.25rem;
+  gap: 0.65rem 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--main-border-color);
+}
+
+.jb-eyebrow {
+  margin: 0;
+  color: var(--accent-deep);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.jb-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: 1.5rem 1.75rem;
+  min-width: 0;
+}
+
+.jb-hero-left {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.jb-hero-right {
+  min-width: 0;
 }
 
 .jb-brand {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.95rem;
   min-width: 0;
-  flex: 1 1 280px;
+}
+
+.jb-brand-copy {
+  min-width: 0;
 }
 
 .jb-app-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 18px;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
   border: 1px solid var(--main-border-color);
   box-shadow: 0 10px 24px rgba(31, 36, 48, 0.14);
   flex-shrink: 0;
   background: var(--card-bg);
 }
 
-.jb-eyebrow {
-  margin: 0 0 0.25rem;
-  color: var(--accent-deep);
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
 .content .jb-hero-title {
   margin: 0;
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
-  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
-  line-height: 1.1;
+  font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+  line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--heading-color);
 }
 
 .content .jb-tagline {
-  margin: 0.45rem 0 0;
+  margin: 0.4rem 0 0;
   color: var(--text-muted-color);
-  font-size: 0.98rem;
-  line-height: 1.55;
-  max-width: 58ch;
+  font-size: 0.94rem;
+  line-height: 1.52;
+  max-width: 48ch;
 }
 
 /* Language switcher */
@@ -132,7 +195,7 @@ html[data-mode='dark'] .jb-page {
   display: inline-flex;
   align-items: center;
   gap: 0.2rem;
-  padding: 0.22rem;
+  padding: 0.2rem;
   border: 1px solid var(--main-border-color);
   border-radius: 999px;
   background: var(--surface-glass-strong);
@@ -144,12 +207,12 @@ html[data-mode='dark'] .jb-page {
   appearance: none;
   border: 0;
   border-radius: 999px;
-  padding: 0.35rem 0.78rem;
-  min-height: 32px;
+  padding: 0.3rem 0.72rem;
+  min-height: 30px;
   background: transparent;
   color: var(--text-muted-color);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   cursor: pointer;
@@ -165,25 +228,25 @@ html[data-mode='dark'] .jb-page {
   color: var(--jb-btn-ink);
 }
 
-/* Live version strip */
+/* Live version strip + 1-click refresh */
 .jb-meta-strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 0.65rem;
+  gap: 0.42rem 0.5rem;
 }
 
 .jb-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.32rem 0.72rem;
+  gap: 0.35rem;
+  padding: 0.28rem 0.65rem;
   border-radius: 999px;
   border: 1px solid var(--main-border-color);
   background: var(--surface-glass-strong);
   color: var(--text-color);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.71rem;
   font-weight: 500;
   line-height: 1.25;
 }
@@ -213,15 +276,50 @@ html[data-mode='dark'] .jb-page {
   color: var(--accent-honey);
 }
 
+@keyframes jb-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.jb-refresh-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 28px;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  border: 1px solid var(--main-border-color);
+  background: var(--surface-glass-strong);
+  color: var(--text-color);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.jb-refresh-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-deep);
+}
+
+.jb-refresh-btn:disabled {
+  cursor: wait;
+  opacity: 0.8;
+}
+
+.jb-refresh-btn.is-refreshing i {
+  animation: jb-spin 0.8s linear infinite;
+}
+
 /* OS auto-detected primary CTA */
 .jb-primary-cta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem 1.25rem;
-  padding: 1.05rem 1.2rem;
-  border-radius: 1.2rem;
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.95rem 1.05rem;
+  border-radius: 1.15rem;
   border: 1.5px solid var(--jb-accent-coral-border);
   background: var(--surface-glass-strong);
   box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
@@ -229,13 +327,12 @@ html[data-mode='dark'] .jb-page {
 
 .jb-primary-cta__copy {
   min-width: 0;
-  flex: 1 1 240px;
 }
 
 .jb-primary-cta__eyebrow {
-  margin: 0 0 0.2rem;
+  margin: 0 0 0.16rem;
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -244,23 +341,23 @@ html[data-mode='dark'] .jb-page {
 
 .content .jb-primary-cta__title {
   margin: 0;
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--heading-color);
 }
 
 .content .jb-primary-cta__note {
-  margin: 0.25rem 0 0;
-  font-size: 0.84rem;
+  margin: 0.18rem 0 0;
+  font-size: 0.82rem;
   color: var(--text-muted-color);
-  line-height: 1.45;
+  line-height: 1.42;
 }
 
 .jb-primary-cta__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
 }
 
 /* Buttons */
@@ -268,18 +365,24 @@ html[data-mode='dark'] .jb-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.45rem;
-  min-height: 42px;
-  padding: 0.58rem 1.1rem;
+  gap: 0.42rem;
+  min-height: 40px;
+  padding: 0.5rem 1rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 650;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
   transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.content .jb-btn--hero {
+  min-height: 46px;
+  padding: 0.65rem 1.3rem;
+  font-size: 0.92rem;
 }
 
 .content .jb-btn:hover {
@@ -323,8 +426,8 @@ html[data-mode='dark'] .jb-page {
 
 .content .jb-btn--sm {
   min-height: 36px;
-  padding: 0.42rem 0.85rem;
-  font-size: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.79rem;
 }
 
 /* Quick anchor bar */
@@ -332,9 +435,9 @@ html[data-mode='dark'] .jb-page {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.9rem;
+  gap: 0.35rem 0.85rem;
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
 }
 
 .content .jb-jump a {
@@ -352,8 +455,8 @@ html[data-mode='dark'] .jb-page {
 /* Preview GIF frame */
 .jb-preview {
   margin: 0;
-  padding: 0.55rem;
-  border-radius: 1.25rem;
+  padding: 0.48rem;
+  border-radius: 1.2rem;
   border: 1px solid var(--main-border-color);
   background: var(--surface-glass-strong);
   box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
@@ -363,14 +466,15 @@ html[data-mode='dark'] .jb-page {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 0.9rem;
+  border-radius: 0.85rem;
   border: 1px solid var(--main-border-color);
   background: var(--card-bg);
 }
 
 .content .jb-preview figcaption {
-  margin: 0.55rem 0.45rem 0.15rem;
-  font-size: 0.8rem;
+  margin: 0.45rem 0.35rem 0.1rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
   color: var(--text-muted-color);
   text-align: center;
 }
@@ -384,14 +488,14 @@ html[data-mode='dark'] .jb-page {
 
 .jb-section-head {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.32rem;
 }
 
 .jb-section-kicker {
   margin: 0;
   color: var(--accent-secondary);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -400,7 +504,7 @@ html[data-mode='dark'] .jb-page {
 .content .jb-section-head h2 {
   margin: 0;
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+  font-size: clamp(1.35rem, 2.3vw, 1.72rem);
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--heading-color);
@@ -411,16 +515,16 @@ html[data-mode='dark'] .jb-page {
 .content .jb-section-head p {
   margin: 0;
   color: var(--text-muted-color);
-  font-size: 0.94rem;
+  font-size: 0.93rem;
   line-height: 1.58;
-  max-width: 68ch;
+  max-width: 70ch;
 }
 
-/* ---------- Download Card Grids ---------- */
+/* ---------- Section 01: Native App 4-column Grid ---------- */
 .jb-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9rem;
   min-width: 0;
 }
 
@@ -428,9 +532,9 @@ html[data-mode='dark'] .jb-page {
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.8rem;
-  padding: 1.2rem;
-  border-radius: 1.25rem;
+  gap: 0.7rem;
+  padding: 1.05rem;
+  border-radius: 1.2rem;
   border: 1px solid var(--main-border-color);
   background: var(--card-bg);
   box-shadow: var(--card-shadow), inset 0 1px 0 var(--glass-rim);
@@ -453,13 +557,13 @@ html[data-mode='dark'] .jb-page {
 .jb-card__rec-badge {
   display: none;
   align-self: flex-start;
-  padding: 0.22rem 0.62rem;
+  padding: 0.2rem 0.56rem;
   border-radius: 999px;
   background: var(--accent-soft-coral-bg);
   border: 1px solid var(--jb-accent-coral-border);
   color: var(--accent-deep);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.04em;
 }
@@ -471,7 +575,7 @@ html[data-mode='dark'] .jb-page {
 .jb-card__head {
   display: flex;
   align-items: center;
-  gap: 0.72rem;
+  gap: 0.68rem;
   min-width: 0;
 }
 
@@ -479,50 +583,50 @@ html[data-mode='dark'] .jb-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
   border: 1px solid var(--main-border-color);
   background: var(--surface-glass);
   color: var(--accent-deep);
-  font-size: 1.15rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
 }
 
 .content .jb-card__head h3 {
   margin: 0;
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
-  font-size: 1.08rem;
-  line-height: 1.25;
+  font-size: 1.04rem;
+  line-height: 1.2;
   color: var(--heading-color);
 }
 
 .jb-card__sub {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   color: var(--text-muted-color);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 .content .jb-card__desc {
   margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.5;
   color: var(--text-color);
 }
 
 .jb-card__meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem 0.5rem;
+  gap: 0.32rem 0.4rem;
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.73rem;
+  font-size: 0.69rem;
   color: var(--text-muted-color);
 }
 
 .jb-chip {
-  padding: 0.18rem 0.52rem;
-  border-radius: 8px;
+  padding: 0.16rem 0.48rem;
+  border-radius: 7px;
   border: 1px solid var(--main-border-color);
   background: var(--surface-glass);
   color: var(--text-muted-color);
@@ -532,59 +636,88 @@ html[data-mode='dark'] .jb-page {
 
 .jb-card__actions {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
   margin-top: auto;
   padding-top: 0.25rem;
 }
 
+.jb-card__actions--grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
 .content .jb-card__note {
   margin: 0;
-  font-size: 0.78rem;
-  line-height: 1.48;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--main-border-color);
+  font-size: 0.74rem;
+  line-height: 1.4;
   color: var(--text-muted-color);
 }
 
-/* ---------- Host Server Grid & Commands ---------- */
+/* ---------- Section 02: Host Server 3-column Grid & Tabbed Quickstart ---------- */
 .jb-host-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
-  min-width: 0;
-}
-
-.jb-cmd-list {
-  display: grid;
-  gap: 0.75rem;
+  gap: 0.95rem;
   min-width: 0;
 }
 
 .jb-cmd {
-  border-radius: 1rem;
+  border-radius: 1.1rem;
   border: 1px solid var(--jb-code-border);
   background: var(--jb-code-bg);
   color: var(--jb-code-ink);
   overflow: hidden;
   min-width: 0;
+  box-shadow: var(--card-shadow);
 }
 
 .jb-cmd__bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.45rem 0.85rem;
-  border-bottom: 1px solid rgba(241, 224, 204, 0.1);
-  background: rgba(255, 255, 255, 0.03);
+  gap: 0.5rem 0.75rem;
+  padding: 0.48rem 0.75rem;
+  border-bottom: 1px solid rgba(241, 224, 204, 0.12);
+  background: rgba(255, 255, 255, 0.04);
 }
 
-.jb-cmd__label {
-  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.jb-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.jb-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.28rem 0.72rem;
+  min-height: 30px;
+  background: transparent;
   color: var(--jb-code-muted);
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+.jb-tab:hover {
+  color: var(--jb-code-ink);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.jb-tab.is-active {
+  background: rgba(242, 136, 89, 0.22);
+  border-color: rgba(242, 136, 89, 0.55);
+  color: #fff6ec;
 }
 
 .jb-copy-btn {
@@ -592,11 +725,11 @@ html[data-mode='dark'] .jb-page {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  min-height: 28px;
-  padding: 0.2rem 0.62rem;
+  min-height: 30px;
+  padding: 0.22rem 0.68rem;
   border-radius: 999px;
-  border: 1px solid rgba(241, 224, 204, 0.22);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(241, 224, 204, 0.24);
+  background: rgba(255, 255, 255, 0.07);
   color: var(--jb-code-ink);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-size: 0.7rem;
@@ -616,16 +749,31 @@ html[data-mode='dark'] .jb-page {
   color: #d9f7f1;
 }
 
+.jb-tabpanel {
+  padding: 0.75rem 1rem 0.95rem;
+}
+
+.jb-tabpanel[hidden] {
+  display: none;
+}
+
+.content .jb-cmd__hint {
+  margin: 0 0 0.45rem;
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.7rem;
+  color: var(--jb-code-muted);
+}
+
 .jb-cmd pre {
   margin: 0;
-  padding: 0.85rem 0.95rem;
+  padding: 0;
   overflow-x: auto;
   background: transparent;
   border: 0;
   color: var(--jb-code-ink);
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.55;
   white-space: pre;
 }
 
@@ -636,16 +784,16 @@ html[data-mode='dark'] .jb-page {
   font-size: inherit;
 }
 
-/* ---------- Architecture ---------- */
+/* ---------- Section 03: Architecture ---------- */
 .jb-arch-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 0.95rem;
   min-width: 0;
 }
 
 .jb-arch-card {
-  padding: 1.1rem;
+  padding: 1.15rem;
   border-radius: 1.15rem;
   border: 1px solid var(--main-border-color);
   background: var(--card-bg);
@@ -665,21 +813,23 @@ html[data-mode='dark'] .jb-page {
 }
 
 .content .jb-arch-card h3 {
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.42rem;
   font-family: 'Space Grotesk', 'Manrope', sans-serif;
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--heading-color);
 }
 
 .content .jb-arch-card p {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.55;
+  font-size: 0.86rem;
+  line-height: 1.58;
   color: var(--text-muted-color);
 }
 
 .jb-diagram {
-  margin: 0;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
   padding: 0.7rem;
   border-radius: 1.25rem;
   border: 1px solid var(--main-border-color);
@@ -696,7 +846,7 @@ html[data-mode='dark'] .jb-page {
 
 .content .jb-diagram figcaption {
   margin: 0.5rem 0.4rem 0.1rem;
-  font-size: 0.79rem;
+  font-size: 0.8rem;
   color: #5b4640;
   text-align: center;
 }
@@ -719,7 +869,7 @@ html[data-mode='dark'] .jb-page {
   font-size: 0.8rem;
 }
 
-/* ---------- Matrix Table ---------- */
+/* ---------- Section 04: Matrix Table ---------- */
 .jb-matrix-wrap {
   width: 100%;
   overflow-x: auto;
@@ -732,7 +882,7 @@ html[data-mode='dark'] .jb-page {
 
 .content .jb-matrix {
   width: 100%;
-  min-width: 640px;
+  min-width: 680px;
   border-collapse: collapse;
   margin: 0;
   font-size: 0.84rem;
@@ -740,10 +890,10 @@ html[data-mode='dark'] .jb-page {
 
 .content .jb-matrix th,
 .content .jb-matrix td {
-  padding: 0.72rem 0.85rem;
+  padding: 0.72rem 0.9rem;
   text-align: left;
   border-bottom: 1px solid var(--tb-border-color);
-  vertical-align: top;
+  vertical-align: middle;
 }
 
 .content .jb-matrix thead th {
@@ -769,11 +919,15 @@ html[data-mode='dark'] .jb-page {
   background: var(--tb-odd-bg);
 }
 
+.content .jb-matrix tbody tr:hover td {
+  background: var(--accent-soft-coral-bg);
+}
+
 .jb-sha {
   font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--text-muted-color);
-  word-break: break-all;
+  white-space: nowrap;
 }
 
 .jb-verify-links {
@@ -782,27 +936,48 @@ html[data-mode='dark'] .jb-page {
   gap: 0.55rem;
 }
 
+.content .jb-sync-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--text-muted-color);
+  max-width: 82ch;
+}
+
 /* ---------- Responsive ---------- */
-@media (max-width: 960px) {
+@media (max-width: 1099px) {
+  .jb-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 959px) {
+  .jb-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 899px) {
   .jb-host-grid,
   .jb-arch-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 679px) {
   .jb-page {
-    gap: 1.75rem;
+    gap: 1.85rem;
   }
 
   .jb-hero {
-    padding: 1.15rem;
-    border-radius: 1.3rem;
+    padding: 1.05rem;
+    border-radius: 1.25rem;
   }
 
   .jb-app-icon {
-    width: 58px;
-    height: 58px;
+    width: 56px;
+    height: 56px;
     border-radius: 14px;
   }
 
@@ -810,10 +985,6 @@ html[data-mode='dark'] .jb-page {
   .jb-host-grid,
   .jb-arch-grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .jb-primary-cta {
-    padding: 0.95rem 1rem;
   }
 
   .jb-primary-cta__actions,
@@ -825,7 +996,7 @@ html[data-mode='dark'] .jb-page {
     padding: 1rem;
   }
 
-  .jb-card__actions .jb-btn {
-    flex: 1 1 auto;
+  .jb-card__actions--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
