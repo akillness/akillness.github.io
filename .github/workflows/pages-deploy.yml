@@ -21,6 +21,13 @@ on:
         type: boolean
         default: false
 
+  repository_dispatch:
+    types:
+      - jeobts-release
+
+  schedule:
+    - cron: "0 */6 * * *"
+
 permissions:
   contents: read
   pages: write
@@ -73,6 +80,11 @@ jobs:
         with:
           ruby-version: 3.2
           bundler-cache: true
+
+      - name: Sync latest JeoBts release metadata
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node tools/sync-jeobts-downloads.mjs
 
       - name: Build site
         run: bundle exec jekyll b -d _site

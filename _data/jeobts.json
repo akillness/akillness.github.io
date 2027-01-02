@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "syncedAt": "2027-01-02T04:08:30.709Z",
+  "sourceRepo": "akillness/jeoBts",
+  "productPage": "https://akillness.github.io/jeobts/",
+  "source": "live",
+  "host": {
+    "version": "0.0.7",
+    "tag": "v0.0.7",
+    "publishedAt": "2027-01-02T01:47:07Z",
+    "npmPackage": "https://github.com/akillness/jeoBts/releases/download/v0.0.7/jeobts-0.0.7.tgz",
+    "releaseUrl": "https://github.com/akillness/jeoBts/releases/tag/v0.0.7",
+    "latestReleaseUrl": "https://github.com/akillness/jeoBts/releases/latest",
+    "sha256SumsUrl": "https://github.com/akillness/jeoBts/releases/latest/download/SHA256SUMS",
+    "assets": {
+      "windowsExe": {
+        "name": "jeobts-windows-setup.exe",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-windows-setup.exe",
+        "sizeBytes": 11259226,
+        "sizeLabel": "11.3 MB",
+        "sha256": "c3d596ca84ac2675b9bdf2d640ea5851bbe03ca1fb7a6038ce37532683421b5c"
+      },
+      "macosPkg": {
+        "name": "jeobts-macos.pkg",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-macos.pkg",
+        "sizeBytes": 12035222,
+        "sizeLabel": "12.0 MB",
+        "sha256": "c631c6c88cdca0005e7da7d895db0bec8e2936ef974a85798a7cecc229d32731"
+      },
+      "linuxDebX64": {
+        "name": "jeobts-linux-x64.deb",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-linux-x64.deb",
+        "sizeBytes": 5417710,
+        "sizeLabel": "5.4 MB",
+        "sha256": "2e34bcaea08126d2e216a9cffe9d83974073061050df909d3f3b534cedd0f559"
+      },
+      "linuxDebArm64": {
+        "name": "jeobts-linux-arm64.deb",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-linux-arm64.deb",
+        "sizeBytes": 5537824,
+        "sizeLabel": "5.5 MB",
+        "sha256": "29de4bc53b1b35f03bd1a38ee4a492ff90204615d9983c92d582e1008918ec9f"
+      },
+      "linuxTarX64": {
+        "name": "jeobts-linux-x64.tar.gz",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-linux-x64.tar.gz",
+        "sizeBytes": 6456245,
+        "sizeLabel": "6.5 MB",
+        "sha256": "b07b1f90e69db15598ede941378b606027155fba9fc85250b0bb8d858e514bf1"
+      },
+      "linuxTarArm64": {
+        "name": "jeobts-linux-arm64.tar.gz",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/jeobts-linux-arm64.tar.gz",
+        "sizeBytes": 6264805,
+        "sizeLabel": "6.3 MB",
+        "sha256": "84d695d18d68ce5b2310e36040e837a9c01c6a386b3e39d69d13607df97f2e46"
+      },
+      "installSh": {
+        "name": "install.sh",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/install.sh",
+        "sizeBytes": 3210,
+        "sizeLabel": "3.2 KB",
+        "sha256": "7a1bd4a1b3f0056ffd2b47323b687e6ab49a9293d726a61ee198ece1bbd66e3b"
+      },
+      "installPs1": {
+        "name": "install.ps1",
+        "url": "https://github.com/akillness/jeoBts/releases/latest/download/install.ps1",
+        "sizeBytes": 3804,
+        "sizeLabel": "3.8 KB",
+        "sha256": "0f07ed4b35f839639b382eea379a5c091641c12904f9dfb7da75e47390040875"
+      }
+    }
+  },
+  "app": {
+    "version": "0.0.7",
+    "build": 4,
+    "pubspecVersion": "0.0.7+4",
+    "tag": "app-latest",
+    "versionedTag": "app-v0.0.7-b4",
+    "publishedAt": "2027-01-02T04:04:07.465Z",
+    "releaseUrl": "https://github.com/akillness/jeoBts/releases/tag/app-latest",
+    "manifestUrl": "https://github.com/akillness/jeoBts/releases/download/app-latest/app-manifest.json",
+    "sha256SumsUrl": "https://github.com/akillness/jeoBts/releases/download/app-latest/SHA256SUMS",
+    "assets": {
+      "windowsExe": {
+        "name": "JeoBts-App-Setup-x64.exe",
+        "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-App-Setup-x64.exe",
+        "sizeBytes": 11839602,
+        "sizeLabel": "11.8 MB",
+        "sha256": "87d61a1188b096673a4b220503e18545da0ab6ed3c01204d011c0678b11b2264"
+      },
+      "macosDmg": {
+        "name": "JeoBts-App-macOS.dmg",
+        "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-App-macOS.dmg",
+        "sizeBytes": 20853087,
+        "sizeLabel": "20.9 MB",
+        "sha256": "43feb079830fc98376592aa7efd799a61af89e89d0d38c61d07a0ba7331d4dbd"
+      },
+      "androidApk": {
+        "name": "JeoBts-Android.apk",
+        "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-Android.apk",
+        "sizeBytes": 51531949,
+        "sizeLabel": "51.5 MB",
+        "sha256": "0fd8c1c75a344588f85c2802feb04ced7a9a3a2ea8fc3f7e8f511415b9f41e3a"
+      },
+      "androidAab": {
+        "name": "JeoBts-Android.aab",
+        "url": "https://github.com/akillness/jeoBts/releases/download/app-latest/JeoBts-Android.aab",
+        "sizeBytes": 24948994,
+        "sizeLabel": "24.9 MB",
+        "sha256": "a0e131e1b9e9f2d9a1a31ea094797b3c489e3835f60b0882ff1bdf1f644cd658"
+      }
+    },
+    "apple": {
+      "channel": "testflight",
+      "bundleId": "com.akillness.jeobts",
+      "minIos": "15.0",
+      "minMacos": "13.0",
+      "testFlightAppUrl": "https://apps.apple.com/app/testflight/id899247664",
+      "publicBetaUrl": "",
+      "requestInviteUrl": "https://akillness.github.io/contact/"
+    }
+  }
+}

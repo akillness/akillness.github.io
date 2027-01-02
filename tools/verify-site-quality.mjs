@@ -178,7 +178,7 @@ const lastmodByLoc = new Map(
   [...sitemap.matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*(?:<lastmod>([^<]*)<\/lastmod>)?/g)]
     .map((match) => [match[1].replaceAll('&amp;', '&'), match[2] || ''])
 );
-const tabRoutes = ['/about/', '/projects/', '/start-here/', '/work-with-me/', '/contact/', '/privacy/', '/terms/', '/archives/', '/categories/', '/tags/'];
+const tabRoutes = ['/jeobts/', '/about/', '/projects/', '/start-here/', '/work-with-me/', '/contact/', '/privacy/', '/terms/', '/archives/', '/categories/', '/tags/'];
 const tabLastmods = tabRoutes.map((route) => lastmodByLoc.get(`${origin}${route}`)).filter(Boolean);
 check(tabLastmods.length === tabRoutes.length, `a navigation page has no <lastmod> in sitemap.xml (${tabLastmods.length}/${tabRoutes.length} present)`);
 check(new Set(tabLastmods).size > 1, 'every navigation page carries one identical <lastmod>: the build clock is being published instead of each page\'s commit date');
@@ -453,7 +453,7 @@ const home = exists('index.html') ? read('index.html') : '';
 listingSurfaces.push({ route: '/', html: home });
 check(/<html lang="en"/i.test(home), 'home page is not English');
 failures.push(...verifyAdBoundary(home, { route: '/', config: adConfig }));
-const navigationRoutes = ['/', '/start-here/', '/categories/', '/tags/', '/archives/', '/about/', '/projects/', '/work-with-me/', '/contact/', '/privacy/', '/terms/'];
+const navigationRoutes = ['/', '/jeobts/', '/start-here/', '/categories/', '/tags/', '/archives/', '/about/', '/projects/', '/work-with-me/', '/contact/', '/privacy/', '/terms/'];
 for (const route of navigationRoutes) {
   const output = route === '/' ? ['index.html'] : [route.slice(1, -1), 'index.html'];
   check(exists(...output), `navigation target is missing: ${route}`);
@@ -462,7 +462,7 @@ const sidebar = home.match(/<aside\b[^>]*id="sidebar"[\s\S]*?<\/aside>/i)?.[0] |
 const footer = home.match(/<footer\b[\s\S]*?<\/footer>/i)?.[0] || '';
 check(Boolean(sidebar), 'home sidebar is missing');
 check(Boolean(footer), 'home footer is missing');
-for (const route of ['/', '/start-here/', '/categories/', '/tags/', '/archives/', '/about/', '/projects/', '/work-with-me/']) {
+for (const route of ['/', '/jeobts/', '/start-here/', '/categories/', '/tags/', '/archives/', '/about/', '/projects/', '/work-with-me/']) {
   check(sidebar.includes(`href="${route}"`), `home sidebar does not link to: ${route}`);
 }
 for (const route of ['/archives/', '/contact/', '/privacy/', '/terms/']) {
@@ -471,7 +471,7 @@ for (const route of ['/archives/', '/contact/', '/privacy/', '/terms/']) {
   }
   check(footer.includes(`href="${route}"`), `home footer does not preserve access to: ${route}`);
 }
-for (const route of ['about', 'projects', 'start-here', 'work-with-me', 'contact', 'privacy', 'terms', 'archives', 'categories', 'tags']) {
+for (const route of ['jeobts', 'about', 'projects', 'start-here', 'work-with-me', 'contact', 'privacy', 'terms', 'archives', 'categories', 'tags']) {
   const html = exists(route, 'index.html') ? read(route, 'index.html') : '';
   failures.push(...verifyAdBoundary(html, { route: `/${route}/`, config: adConfig }));
 }
